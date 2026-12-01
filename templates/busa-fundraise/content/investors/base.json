@@ -1,0 +1,290 @@
+{
+  "name": "Investors",
+  "description": "Every fund, corporate investor and angel in this round’s pipeline: who the partner is, which founder owns the relationship, the stage, the check they might write, when we last spoke, the agreed next step and its date.",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "brief-meeting",
+      "label": {
+        "en": "Brief me before my meeting with this investor",
+        "zh-CN": "和这家投资方开会前给我讲讲"
+      },
+      "body": {
+        "en": "Read the `busa-fundraise` skill in this folder and follow it. For the investor I name, give a one-screen brief: the partner, the stage, the check, who introduced us, the last five touchpoints and what was said, open diligence requests, the agreed next step, and three questions they are likely to ask with the numbers to answer them. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-fundraise` Skill，按它的规则做。针对我说的投资方，给一屏简报：对接合伙人、进展、金额、引荐人、最近五次往来及内容、未完成的尽调请求、约定的下一步，以及对方可能问的三个问题和回答用的数字。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "update-after-meeting",
+      "label": {
+        "en": "Update this investor after a meeting",
+        "zh-CN": "开完会后更新这家投资方"
+      },
+      "body": {
+        "en": "Read the `busa-fundraise` skill in this folder and follow it. Record what I tell you about the meeting as one touchpoint with today’s date. Then update the investor: `last-contact`, `stage` if it moved, the agreed `next-step` and `next-step-due`, and a one-sentence `summary`. Log each document they asked for as a diligence request.",
+        "zh-CN": "先阅读本文件夹里的 `busa-fundraise` Skill，按它的规则做。把我说的会议情况记成一条往来记录，日期是今天。然后更新这家投资方：`last-contact`、有变化时更新 `stage`、约定的 `next-step` 和 `next-step-due`，以及一句话的 `summary`。对方要的每份材料各记一条尽调请求。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Investor",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "type",
+      "name": "Type",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "vc",
+            "name": "Venture fund",
+            "color": "cyan"
+          },
+          {
+            "id": "cvc",
+            "name": "Corporate",
+            "color": "slate"
+          },
+          {
+            "id": "angel",
+            "name": "Angel",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "holder",
+      "name": "Existing investor",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "existing",
+            "name": "Existing",
+            "color": "emerald"
+          },
+          {
+            "id": "new",
+            "name": "New",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "partner",
+      "name": "Partner",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "owner",
+      "name": "Our owner",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "stage",
+      "name": "Stage",
+      "type": "select",
+      "required": false,
+      "position": 5,
+      "options": {
+        "choices": [
+          {
+            "id": "target",
+            "name": "Target",
+            "color": "slate"
+          },
+          {
+            "id": "intro",
+            "name": "Intro",
+            "color": "slate"
+          },
+          {
+            "id": "first-meeting",
+            "name": "First meeting",
+            "color": "cyan"
+          },
+          {
+            "id": "partner-meeting",
+            "name": "Partner meeting",
+            "color": "cyan"
+          },
+          {
+            "id": "diligence",
+            "name": "Diligence",
+            "color": "cyan"
+          },
+          {
+            "id": "term-sheet",
+            "name": "Term sheet",
+            "color": "amber"
+          },
+          {
+            "id": "committed",
+            "name": "Committed",
+            "color": "emerald"
+          },
+          {
+            "id": "passed",
+            "name": "Passed",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "role",
+      "name": "Role",
+      "type": "select",
+      "required": false,
+      "position": 6,
+      "options": {
+        "choices": [
+          {
+            "id": "lead",
+            "name": "Could lead",
+            "color": "cyan"
+          },
+          {
+            "id": "follow",
+            "name": "Follow",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "check-size",
+      "name": "Expected check ($)",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "committed-amount",
+      "name": "Committed ($)",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "intro-from",
+      "name": "Intro from",
+      "type": "text",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "last-contact",
+      "name": "Last contact",
+      "type": "date",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "next-step",
+      "name": "Next step",
+      "type": "text",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "next-step-due",
+      "name": "Next step due",
+      "type": "date",
+      "required": false,
+      "position": 12,
+      "options": {}
+    },
+    {
+      "slug": "open-requests",
+      "name": "Open diligence requests",
+      "type": "number",
+      "required": false,
+      "position": 13,
+      "options": {}
+    },
+    {
+      "slug": "summary",
+      "name": "Latest word",
+      "type": "longtext",
+      "required": false,
+      "position": 14,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "pipeline",
+      "name": "Pipeline",
+      "description": "Every investor, with stage and next step",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "next-step-due",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "stage",
+          "partner",
+          "owner",
+          "check-size",
+          "last-contact",
+          "next-step",
+          "next-step-due"
+        ]
+      }
+    },
+    {
+      "slug": "committed",
+      "name": "Committed",
+      "description": "Investors who have committed to this round",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "stage",
+            "operator": "equals",
+            "value": "committed"
+          }
+        ],
+        "sorts": [],
+        "visibleFieldSlugs": [
+          "name",
+          "type",
+          "holder",
+          "committed-amount",
+          "last-contact"
+        ]
+      }
+    }
+  ]
+}

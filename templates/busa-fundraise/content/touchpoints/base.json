@@ -1,0 +1,244 @@
+{
+  "name": "Touchpoints",
+  "description": "One row for every meeting, call, email, document request or note with an investor: what was said, the stage it moved to, and which agent or person wrote it.",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "log-touchpoint",
+      "label": {
+        "en": "Log what I heard from an investor",
+        "zh-CN": "记下我从投资方那里听到的"
+      },
+      "body": {
+        "en": "Read the `busa-fundraise` skill in this folder and follow it. Record what I tell you about the investor I name as one touchpoint: the kind, today’s date, me as the writer and what was said in my words. If the stage moved, set `moved-to` and update the investor’s `stage`; update `last-contact` unless it is a note.",
+        "zh-CN": "先阅读本文件夹里的 `busa-fundraise` Skill，按它的规则做。把我说的关于某家投资方的情况记成一条往来记录：类型、今天的日期、写入者是我、内容用我的原话。如果进展变了，填 `moved-to` 并更新投资方的 `stage`；不是备注的话同时更新 `last-contact`。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "what-moved",
+      "label": {
+        "en": "What moved in the round this week?",
+        "zh-CN": "这周融资推进了什么"
+      },
+      "body": {
+        "en": "Read the `busa-fundraise` skill in this folder and follow it. Summarise the touchpoints of the last seven days by investor, furthest along first: what happened, which stage moved, and which agent or person wrote it. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-fundraise` Skill，按它的规则做。按投资方汇总最近七天的往来，进展最快的排前面：发生了什么、哪个阶段推进了、每条是哪个 Agent 或哪个人写的。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Touchpoint",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "investor",
+      "name": "Investor",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "investors",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "kind",
+      "name": "Kind",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "meeting",
+            "name": "Meeting",
+            "color": "cyan"
+          },
+          {
+            "id": "call",
+            "name": "Call",
+            "color": "cyan"
+          },
+          {
+            "id": "email",
+            "name": "Email",
+            "color": "slate"
+          },
+          {
+            "id": "request",
+            "name": "Request",
+            "color": "slate"
+          },
+          {
+            "id": "note",
+            "name": "Note",
+            "color": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "occurred-on",
+      "name": "Date",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "moved-to",
+      "name": "Moved to",
+      "type": "select",
+      "required": false,
+      "position": 4,
+      "options": {
+        "choices": [
+          {
+            "id": "target",
+            "name": "Target",
+            "color": "slate"
+          },
+          {
+            "id": "intro",
+            "name": "Intro",
+            "color": "slate"
+          },
+          {
+            "id": "first-meeting",
+            "name": "First meeting",
+            "color": "cyan"
+          },
+          {
+            "id": "partner-meeting",
+            "name": "Partner meeting",
+            "color": "cyan"
+          },
+          {
+            "id": "diligence",
+            "name": "Diligence",
+            "color": "cyan"
+          },
+          {
+            "id": "term-sheet",
+            "name": "Term sheet",
+            "color": "amber"
+          },
+          {
+            "id": "committed",
+            "name": "Committed",
+            "color": "emerald"
+          },
+          {
+            "id": "passed",
+            "name": "Passed",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "writer",
+      "name": "Writer",
+      "type": "select",
+      "required": false,
+      "position": 6,
+      "options": {
+        "choices": [
+          {
+            "id": "agent",
+            "name": "Agent",
+            "color": "cyan"
+          },
+          {
+            "id": "person",
+            "name": "Person",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "notes",
+      "name": "What happened",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "source-url",
+      "name": "Source link",
+      "type": "url",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every touchpoint, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "occurred-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "investor",
+          "kind",
+          "occurred-on",
+          "moved-to",
+          "written-by"
+        ]
+      }
+    },
+    {
+      "slug": "notes",
+      "name": "Notes",
+      "description": "What a founder heard that is not in any email or calendar",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "kind",
+            "operator": "equals",
+            "value": "note"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "occurred-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "investor",
+          "occurred-on",
+          "written-by"
+        ]
+      }
+    }
+  ]
+}
