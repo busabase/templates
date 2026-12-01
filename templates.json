@@ -483,6 +483,14 @@
         "assets/screenshots/signals.webp",
         "assets/screenshots/budget-review.webp"
       ],
+      "video": "assets/recordings/busa-budget-intro.mp4",
+      "videos": [
+        {
+          "src": "assets/recordings/busa-budget-intro.mp4",
+          "title": "Scenario introduction (English)",
+          "poster": "assets/screenshots/busa-budget-intro-poster.jpg"
+        }
+      ],
       "agentPrompts": [
         "Which cost centers are heading over budget, and by how much?",
         "Which renewals need a decision before notice periods close?",
@@ -591,6 +599,14 @@
         "assets/screenshots/project.webp",
         "assets/screenshots/signals.webp",
         "assets/screenshots/delivery-review.webp"
+      ],
+      "video": "assets/recordings/busa-client-delivery-intro.mp4",
+      "videos": [
+        {
+          "src": "assets/recordings/busa-client-delivery-intro.mp4",
+          "title": "Scenario introduction (English)",
+          "poster": "assets/screenshots/busa-client-delivery-intro-poster.jpg"
+        }
       ],
       "agentPrompts": [
         "Which client projects are slipping, and how much contract value is at risk?",
@@ -950,6 +966,14 @@
         "assets/screenshots/account.webp",
         "assets/screenshots/signals.webp",
         "assets/screenshots/retention-review.webp"
+      ],
+      "video": "assets/recordings/busa-customer-health-intro.mp4",
+      "videos": [
+        {
+          "src": "assets/recordings/busa-customer-health-intro.mp4",
+          "title": "Scenario introduction (English)",
+          "poster": "assets/screenshots/busa-customer-health-intro-poster.jpg"
+        }
       ],
       "agentPrompts": [
         "Which customers might churn, and how much revenue is at risk?",
@@ -2862,6 +2886,14 @@
         "assets/screenshots/signals.webp",
         "assets/screenshots/live-review.webp"
       ],
+      "video": "assets/recordings/busa-live-commerce-intro.mp4",
+      "videos": [
+        {
+          "src": "assets/recordings/busa-live-commerce-intro.mp4",
+          "title": "Scenario introduction (English)",
+          "poster": "assets/screenshots/busa-live-commerce-intro-poster.jpg"
+        }
+      ],
       "agentPrompts": [
         "Which sessions are slipping, and what goes live this week without stock?",
         "Run this week's live scan.",
@@ -3475,6 +3507,14 @@
         "assets/screenshots/objective.webp",
         "assets/screenshots/weekly-review.webp"
       ],
+      "video": "assets/recordings/busa-okr-intro.mp4",
+      "videos": [
+        {
+          "src": "assets/recordings/busa-okr-intro.mp4",
+          "title": "Scenario introduction (English)",
+          "poster": "assets/screenshots/busa-okr-intro-poster.jpg"
+        }
+      ],
       "agentPrompts": [
         "Which goals are at risk this quarter, and why?",
         "Update the Growth team's key results from our data and flag anything that turned red.",
@@ -3519,6 +3559,14 @@
         "assets/screenshots/new-hire.webp",
         "assets/screenshots/signals.webp",
         "assets/screenshots/onboarding-review.webp"
+      ],
+      "video": "assets/recordings/busa-onboarding-intro.mp4",
+      "videos": [
+        {
+          "src": "assets/recordings/busa-onboarding-intro.mp4",
+          "title": "Scenario introduction (English)",
+          "poster": "assets/screenshots/busa-onboarding-intro-poster.jpg"
+        }
       ],
       "agentPrompts": [
         "Which new hires are stuck, and who starts next week without a laptop?",
@@ -4359,6 +4407,14 @@
         "assets/screenshots/thanks.webp",
         "assets/screenshots/setup.webp"
       ],
+      "video": "assets/recordings/busa-shop-intro.mp4",
+      "videos": [
+        {
+          "src": "assets/recordings/busa-shop-intro.mp4",
+          "title": "Scenario introduction (English)",
+          "poster": "assets/screenshots/busa-shop-intro-poster.jpg"
+        }
+      ],
       "agentPrompts": [
         "Import this product list into my shop's Products (Excel with pictures, or CSV with photos and certificates). Show me the preview first.",
         "Open my shop: check the products it will list, the settings, shipping costs, policy pages, PayPal and order emails, and tell me what I still have to do before I click Go live.",
@@ -4548,6 +4604,14 @@
         "assets/screenshots/signals.webp",
         "assets/screenshots/store-review.webp"
       ],
+      "video": "assets/recordings/busa-store-ops-intro.mp4",
+      "videos": [
+        {
+          "src": "assets/recordings/busa-store-ops-intro.mp4",
+          "title": "Scenario introduction (English)",
+          "poster": "assets/screenshots/busa-store-ops-intro-poster.jpg"
+        }
+      ],
       "agentPrompts": [
         "Which stores are slipping, and how much revenue is at risk?",
         "Run this week's store scan.",
@@ -4594,6 +4658,14 @@
         "assets/screenshots/supplier.webp",
         "assets/screenshots/signals.webp",
         "assets/screenshots/procurement-review.webp"
+      ],
+      "video": "assets/recordings/busa-suppliers-intro.mp4",
+      "videos": [
+        {
+          "src": "assets/recordings/busa-suppliers-intro.mp4",
+          "title": "Scenario introduction (English)",
+          "poster": "assets/screenshots/busa-suppliers-intro-poster.jpg"
+        }
       ],
       "agentPrompts": [
         "Which suppliers put our supply at risk, and how much spend is exposed?",

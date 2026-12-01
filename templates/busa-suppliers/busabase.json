@@ -36,6 +36,14 @@
       "assets/screenshots/signals.webp",
       "assets/screenshots/procurement-review.webp"
     ],
+    "video": "assets/recordings/busa-suppliers-intro.mp4",
+    "videos": [
+      {
+        "src": "assets/recordings/busa-suppliers-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/busa-suppliers-intro-poster.jpg"
+      }
+    ],
     "agentPrompts": [
       "Which suppliers put our supply at risk, and how much spend is exposed?",
       "Run this week's supplier scan.",

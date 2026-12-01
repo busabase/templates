@@ -36,6 +36,14 @@
       "assets/screenshots/objective.webp",
       "assets/screenshots/weekly-review.webp"
     ],
+    "video": "assets/recordings/busa-okr-intro.mp4",
+    "videos": [
+      {
+        "src": "assets/recordings/busa-okr-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/busa-okr-intro-poster.jpg"
+      }
+    ],
     "agentPrompts": [
       "Which goals are at risk this quarter, and why?",
       "Update the Growth team's key results from our data and flag anything that turned red.",
