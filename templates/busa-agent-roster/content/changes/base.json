@@ -1,0 +1,194 @@
+{
+  "name": "Change Log",
+  "description": "Every change to an agent’s prompt, model, tools, access, budget or status: before and after, who made it, and who approved it.",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "log-change",
+      "label": {
+        "en": "Log a change to an agent",
+        "zh-CN": "记一次 Agent 变更"
+      },
+      "body": {
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. Record the change I describe on the agent I name: the kind, today’s date, who made it, who approved it, before and after, and why. Then update the agent’s matching field. If nobody approved an access or budget change, say so plainly.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。把我描述的变更记到某个 Agent 上：类型、今天的日期、修改人、批准人、改前改后、原因。然后更新这个 Agent 对应的字段。如果权限或预算变更没有人批准，要明确指出。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "unapproved",
+      "label": {
+        "en": "Which changes went in without an approval?",
+        "zh-CN": "哪些变更没有经过批准"
+      },
+      "body": {
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. List every change with no approver, newest first, with the agent, what changed and who made it. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。列出所有没有批准人的变更，新的在前，附 Agent、改了什么、谁改的。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Change",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "agent",
+      "name": "Agent",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "agents",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "kind",
+      "name": "Kind",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "prompt",
+            "name": "Prompt",
+            "color": "slate"
+          },
+          {
+            "id": "model",
+            "name": "Model",
+            "color": "cyan"
+          },
+          {
+            "id": "tool",
+            "name": "Tool",
+            "color": "slate"
+          },
+          {
+            "id": "access",
+            "name": "Access",
+            "color": "rose"
+          },
+          {
+            "id": "budget",
+            "name": "Budget",
+            "color": "amber"
+          },
+          {
+            "id": "status",
+            "name": "Status",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "changed-on",
+      "name": "Date",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "changed-by",
+      "name": "Changed by",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "approved-by",
+      "name": "Approved by",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "before",
+      "name": "Before",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "after",
+      "name": "After",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "reason",
+      "name": "Why",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every change, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "changed-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "agent",
+          "kind",
+          "changed-on",
+          "changed-by",
+          "approved-by"
+        ]
+      }
+    },
+    {
+      "slug": "access",
+      "name": "Access changes",
+      "description": "Every change to how far an agent can reach",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "kind",
+            "operator": "equals",
+            "value": "access"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "changed-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "agent",
+          "before",
+          "after",
+          "approved-by"
+        ]
+      }
+    }
+  ]
+}
