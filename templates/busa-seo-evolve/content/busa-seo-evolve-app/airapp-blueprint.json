@@ -1,0 +1,110 @@
+{
+  "app": {
+    "kind": "airapp",
+    "name": "Self-Improving SEO Agent",
+    "slug": "busa-seo-evolve-app",
+    "purpose": "The SEO loop's weekly console: one read-only page showing what waits for the human's decision, what is approved or shipped and waiting for a result, whether shipped work helped, what the agent has learned, the latest search data and the active goals."
+  },
+  "binding": {
+    "mode": "runtime",
+    "note": "Shipped inside the busa-seo-evolve template, so no Space, node or Base id exists at authoring time. At runtime the app resolves the installed resources via the SDK's inspectProvisionedResources, keyed by the folder slug, the per-Base slugs and the resourceKeys stamped at install. It never provisions, repairs or writes."
+  },
+  "rules": [
+    "Read-only: only nodes.list, nodes.get, records.list, records.get and records.count; no setup, write or Change Request procedures.",
+    "Decisions happen in agent chat; changes reach the Bases through Change Requests proposed there, never from this console.",
+    "Bounded reads: one page per Base per load at readLimit 50; when a page has a next cursor the console says so.",
+    "config.js is generated from content/*/base.json and records.ndjson by scripts/sync-app-config.mjs; never edit it by hand."
+  ],
+  "surfaces": [
+    {
+      "id": "decisions",
+      "title": {
+        "en": "Waiting for your decision",
+        "zh-CN": "等你拍板"
+      },
+      "reads": "reports with status = sent; issues with status = open (most occurrences first); keywords with decision = proposed; experience with status = candidate"
+    },
+    {
+      "id": "approved",
+      "title": {
+        "en": "Approved, for the agent to do",
+        "zh-CN": "已批准，等 Agent 执行"
+      },
+      "reads": "issues with status = approved"
+    },
+    {
+      "id": "waiting",
+      "title": {
+        "en": "Shipped, waiting for a result",
+        "zh-CN": "已上线，等效果"
+      },
+      "reads": "issues with status = shipped"
+    },
+    {
+      "id": "results",
+      "title": {
+        "en": "Did it work?",
+        "zh-CN": "改动有效吗？"
+      },
+      "reads": "issues with status in (worked, no-effect)"
+    },
+    {
+      "id": "learned",
+      "title": {
+        "en": "What the agent has learned",
+        "zh-CN": "Agent 学到了什么"
+      },
+      "reads": "experience with status in (adopted, promoted)"
+    },
+    {
+      "id": "snapshot",
+      "title": {
+        "en": "Latest search data",
+        "zh-CN": "最新搜索数据"
+      },
+      "reads": "the two snapshots with the latest period-end"
+    },
+    {
+      "id": "goals",
+      "title": {
+        "en": "Goals",
+        "zh-CN": "目标"
+      },
+      "reads": "goals with status = active"
+    }
+  ],
+  "workspace": {
+    "bases": [
+      {
+        "key": "goals",
+        "slug": "busa-seo-evolve-goals",
+        "read_limit": 50
+      },
+      {
+        "key": "keywords",
+        "slug": "busa-seo-evolve-keywords",
+        "read_limit": 50
+      },
+      {
+        "key": "snapshots",
+        "slug": "busa-seo-evolve-snapshots",
+        "read_limit": 50
+      },
+      {
+        "key": "reports",
+        "slug": "busa-seo-evolve-reports",
+        "read_limit": 50
+      },
+      {
+        "key": "issues",
+        "slug": "busa-seo-evolve-issues",
+        "read_limit": 50
+      },
+      {
+        "key": "experience",
+        "slug": "busa-seo-evolve-experience",
+        "read_limit": 50
+      }
+    ]
+  }
+}
