@@ -1,0 +1,41 @@
+{
+  "name": "Busa SEO Agent",
+  "description": "A self-improving SEO loop: search snapshots, weekly reports, a deduplicated issue queue, verified results, and an experience table the agent re-reads every week",
+  "agentPrompts": [
+    {
+      "key": "run-weekly",
+      "label": {
+        "en": "Run this week's SEO review",
+        "zh-CN": "跑本周的 SEO 复盘"
+      },
+      "body": {
+        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then run this week's cycle: import the new search data, check whether shipped work had an effect, write the weekly report, and bring me the recommendations in chat. Do not publish or change the live site.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后跑一轮本周循环：导入新的搜索数据、复查已上线改动的效果、写出周报，并在聊天里把建议拿给我。不要发布或改动线上网站。"
+      }
+    },
+    {
+      "key": "overview",
+      "label": {
+        "en": "What needs my decision?",
+        "zh-CN": "有什么等我拍板？"
+      },
+      "body": {
+        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then list what is waiting for me: reports awaiting a decision, open issues (most frequent first), proposed keywords, and candidate lessons. Do not change anything.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后列出等我处理的事：待决定的周报、未处理的待办（出现次数多的排前面）、待定的关键词、以及候选经验。不要修改任何内容。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "what-learned",
+      "label": {
+        "en": "What has the SEO agent learned?",
+        "zh-CN": "SEO Agent 学到了什么？"
+      },
+      "body": {
+        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then summarise the adopted and candidate lessons, each with the feedback or result it came from, and point out any that conflict with the Editorial Standards doc. Do not change anything.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后总结已采纳和候选的经验，每条附上来源的意见或结果，并指出与内容标准文档冲突的条目。不要修改任何内容。"
+      },
+      "intent": "read-only"
+    }
+  ]
+}

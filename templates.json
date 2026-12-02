@@ -4314,6 +4314,45 @@
       }
     },
     {
+      "subdir": "templates/busa-seo-agent",
+      "name": "busa-seo-agent",
+      "displayName": {
+        "en": "Busa SEO Agent",
+        "zh-CN": "Busa SEO Agent（自我进化版）"
+      },
+      "description": {
+        "en": "A self-improving SEO agent: it imports search data, writes a weekly report, keeps a deduplicated issue queue, checks whether shipped work actually helped, and turns your feedback into lessons it re-reads every week",
+        "zh-CN": "会自我进化的 SEO Agent：导入搜索数据、写每周复盘、维护去重的待办队列、复查上线后的改动是否真的有效，并把你的意见沉淀成经验，每周先读再干。"
+      },
+      "category": "growth",
+      "risk": "gated-write",
+      "tags": [
+        "growth",
+        "risk:gated-write",
+        "surface:busabase"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/issues.webp",
+        "assets/screenshots/keywords.webp"
+      ],
+      "agentPrompts": [
+        "Run this week's SEO review: import the new Search Console data, check whether last month's changes worked, and bring me the recommendations.",
+        "Show me what the SEO agent has learned so far, and which lessons are still waiting for my verdict."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 1,
+        "bases": 6,
+        "records": 18,
+        "files": 2,
+        "airapps": 0,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-shop",
       "name": "busa-shop",
       "displayName": {

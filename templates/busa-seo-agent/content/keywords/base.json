@@ -1,0 +1,231 @@
+{
+  "name": "Keywords",
+  "description": "The keyword decisions a human made: which searches to target, which are already won, which are parked or dropped and why. The agent proposes; only a human changes a decision.",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "propose-keywords",
+      "label": {
+        "en": "Suggest keywords worth targeting",
+        "zh-CN": "推荐值得做的关键词"
+      },
+      "body": {
+        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then find searches in the latest snapshot where we show up but rarely get clicked, check them against the existing decisions, and add only new ones as `proposed` with the evidence in the decision note.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后从最新快照里找出我们有展示但点击很少的搜索词，先对照已有取舍，只把新的写成 `proposed`，并在取舍说明里写上依据。"
+      }
+    },
+    {
+      "key": "decide-keyword",
+      "label": {
+        "en": "Record my decision on a keyword",
+        "zh-CN": "记录我对关键词的取舍"
+      },
+      "body": {
+        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then set the decision I give on the keyword I name and copy my reason word for word into the decision note.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后把我对指定关键词的取舍写上，并把我的理由原话写进取舍说明。"
+      }
+    }
+  ],
+  "fields": [
+    {
+      "slug": "keyword",
+      "name": "Keyword",
+      "type": "text",
+      "required": true,
+      "options": {},
+      "position": 0
+    },
+    {
+      "slug": "cluster",
+      "name": "Cluster",
+      "type": "text",
+      "required": false,
+      "options": {},
+      "position": 1
+    },
+    {
+      "slug": "intent",
+      "name": "Search intent",
+      "type": "select",
+      "required": false,
+      "options": {
+        "choices": [
+          {
+            "id": "informational",
+            "name": "Informational"
+          },
+          {
+            "id": "commercial",
+            "name": "Commercial"
+          },
+          {
+            "id": "transactional",
+            "name": "Transactional"
+          },
+          {
+            "id": "navigational",
+            "name": "Navigational"
+          }
+        ]
+      },
+      "position": 2
+    },
+    {
+      "slug": "decision",
+      "name": "Decision",
+      "type": "select",
+      "required": false,
+      "options": {
+        "choices": [
+          {
+            "id": "proposed",
+            "name": "Proposed"
+          },
+          {
+            "id": "targeting",
+            "name": "Targeting"
+          },
+          {
+            "id": "won",
+            "name": "Won"
+          },
+          {
+            "id": "parked",
+            "name": "Parked"
+          },
+          {
+            "id": "dropped",
+            "name": "Dropped"
+          }
+        ]
+      },
+      "position": 3
+    },
+    {
+      "slug": "decision-note",
+      "name": "Decision note",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 4
+    },
+    {
+      "slug": "priority",
+      "name": "Priority",
+      "type": "select",
+      "required": false,
+      "options": {
+        "choices": [
+          {
+            "id": "high",
+            "name": "High"
+          },
+          {
+            "id": "medium",
+            "name": "Medium"
+          },
+          {
+            "id": "low",
+            "name": "Low"
+          }
+        ]
+      },
+      "position": 5
+    },
+    {
+      "slug": "target-url",
+      "name": "Target URL",
+      "type": "url",
+      "required": false,
+      "options": {},
+      "position": 6
+    },
+    {
+      "slug": "goal",
+      "name": "Goal",
+      "type": "relation",
+      "required": false,
+      "options": {
+        "multiple": false,
+        "targetBaseSlug": "goals"
+      },
+      "position": 7
+    },
+    {
+      "slug": "baseline-position",
+      "name": "Baseline position",
+      "type": "number",
+      "required": false,
+      "options": {},
+      "position": 8
+    },
+    {
+      "slug": "observed-position",
+      "name": "Observed position",
+      "type": "number",
+      "required": false,
+      "options": {},
+      "position": 9
+    },
+    {
+      "slug": "observed-clicks",
+      "name": "Observed clicks",
+      "type": "number",
+      "required": false,
+      "options": {},
+      "position": 10
+    },
+    {
+      "slug": "observed-at",
+      "name": "Observed at",
+      "type": "date",
+      "required": false,
+      "options": {},
+      "position": 11
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "All",
+      "description": "Every keyword",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": []
+      }
+    },
+    {
+      "slug": "targeting",
+      "name": "Targeting",
+      "description": "Keywords we have decided to go after",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "decision",
+            "operator": "equals",
+            "value": "targeting"
+          }
+        ],
+        "sorts": []
+      }
+    },
+    {
+      "slug": "proposed",
+      "name": "Proposed",
+      "description": "Agent suggestions waiting for a human decision",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "decision",
+            "operator": "equals",
+            "value": "proposed"
+          }
+        ],
+        "sorts": []
+      }
+    }
+  ]
+}

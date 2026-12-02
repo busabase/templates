@@ -1,0 +1,314 @@
+{
+  "name": "Issues",
+  "description": "The work queue. One row per problem or opportunity, deduplicated by issue key: when the same problem shows up again, its occurrence count goes up instead of a new row appearing. Each row ends with what was shipped and what it did.",
+  "position": 4,
+  "agentPrompts": [
+    {
+      "key": "work-approved",
+      "label": {
+        "en": "Do the approved SEO work",
+        "zh-CN": "执行已批准的待办"
+      },
+      "body": {
+        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then take the approved issues one at a time, prepare the change (article draft, title rewrite, internal links), show it to me before anything goes live, then record the output URL and mark it shipped.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后逐条处理已批准的待办，准备好改动（文章草稿、标题改写、内链），上线前先给我看，上线后记下产出网址并标为已上线。"
+      }
+    },
+    {
+      "key": "check-results",
+      "label": {
+        "en": "Did last month's changes work?",
+        "zh-CN": "上个月的改动有效果吗？"
+      },
+      "body": {
+        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then for shipped issues old enough to have comparable data, compare the target page or query before and after, write the numbers into Result, and mark each worked or no-effect.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后对上线时间够长、已有可比数据的待办，对比目标页面或搜索词前后的数据，把数字写进结果，并逐条标为有效或无效果。"
+      }
+    },
+    {
+      "key": "recurring",
+      "label": {
+        "en": "What keeps coming back?",
+        "zh-CN": "哪些问题反复出现？"
+      },
+      "body": {
+        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then list the open issues with the highest occurrence count and say what they have in common. Do not change anything.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后列出出现次数最多的未处理待办，并说说它们的共同点。不要修改任何内容。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Title",
+      "type": "text",
+      "required": true,
+      "options": {},
+      "position": 0
+    },
+    {
+      "slug": "issue-key",
+      "name": "Issue key",
+      "type": "text",
+      "required": false,
+      "options": {},
+      "position": 1
+    },
+    {
+      "slug": "issue-type",
+      "name": "Type",
+      "type": "select",
+      "required": false,
+      "options": {
+        "choices": [
+          {
+            "id": "content-gap",
+            "name": "Content gap"
+          },
+          {
+            "id": "low-ctr",
+            "name": "Low CTR"
+          },
+          {
+            "id": "ranking-drop",
+            "name": "Ranking drop"
+          },
+          {
+            "id": "refresh",
+            "name": "Refresh"
+          },
+          {
+            "id": "internal-links",
+            "name": "Internal links"
+          },
+          {
+            "id": "technical",
+            "name": "Technical"
+          }
+        ]
+      },
+      "position": 2
+    },
+    {
+      "slug": "priority",
+      "name": "Priority",
+      "type": "select",
+      "required": false,
+      "options": {
+        "choices": [
+          {
+            "id": "high",
+            "name": "High"
+          },
+          {
+            "id": "medium",
+            "name": "Medium"
+          },
+          {
+            "id": "low",
+            "name": "Low"
+          }
+        ]
+      },
+      "position": 3
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "options": {
+        "choices": [
+          {
+            "id": "open",
+            "name": "Open"
+          },
+          {
+            "id": "approved",
+            "name": "Approved"
+          },
+          {
+            "id": "shipped",
+            "name": "Shipped"
+          },
+          {
+            "id": "worked",
+            "name": "Worked"
+          },
+          {
+            "id": "no-effect",
+            "name": "No effect"
+          },
+          {
+            "id": "dropped",
+            "name": "Dropped"
+          }
+        ]
+      },
+      "position": 4
+    },
+    {
+      "slug": "target-url",
+      "name": "Target URL",
+      "type": "url",
+      "required": false,
+      "options": {},
+      "position": 5
+    },
+    {
+      "slug": "target-query",
+      "name": "Target query",
+      "type": "text",
+      "required": false,
+      "options": {},
+      "position": 6
+    },
+    {
+      "slug": "evidence",
+      "name": "Evidence",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 7
+    },
+    {
+      "slug": "recommended-action",
+      "name": "Recommended action",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 8
+    },
+    {
+      "slug": "source-report",
+      "name": "Source report",
+      "type": "relation",
+      "required": false,
+      "options": {
+        "multiple": false,
+        "targetBaseSlug": "reports"
+      },
+      "position": 9
+    },
+    {
+      "slug": "keyword",
+      "name": "Keyword",
+      "type": "relation",
+      "required": false,
+      "options": {
+        "multiple": false,
+        "targetBaseSlug": "keywords"
+      },
+      "position": 10
+    },
+    {
+      "slug": "first-seen",
+      "name": "First seen",
+      "type": "date",
+      "required": false,
+      "options": {},
+      "position": 11
+    },
+    {
+      "slug": "last-seen",
+      "name": "Last seen",
+      "type": "date",
+      "required": false,
+      "options": {},
+      "position": 12
+    },
+    {
+      "slug": "occurrence-count",
+      "name": "Occurrences",
+      "type": "number",
+      "required": false,
+      "options": {},
+      "position": 13
+    },
+    {
+      "slug": "output-url",
+      "name": "Output URL",
+      "type": "url",
+      "required": false,
+      "options": {},
+      "position": 14
+    },
+    {
+      "slug": "shipped-at",
+      "name": "Shipped at",
+      "type": "date",
+      "required": false,
+      "options": {},
+      "position": 15
+    },
+    {
+      "slug": "result",
+      "name": "Result",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 16
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "All",
+      "description": "Every issue",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": []
+      }
+    },
+    {
+      "slug": "open",
+      "name": "Open",
+      "description": "Proposed work waiting for a human decision",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "open"
+          }
+        ],
+        "sorts": []
+      }
+    },
+    {
+      "slug": "approved",
+      "name": "Approved",
+      "description": "Approved by a human, ready for the agent to do",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "approved"
+          }
+        ],
+        "sorts": []
+      }
+    },
+    {
+      "slug": "waiting-for-result",
+      "name": "Waiting for result",
+      "description": "Shipped; check the effect once comparable data exists",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "shipped"
+          }
+        ],
+        "sorts": []
+      }
+    }
+  ]
+}

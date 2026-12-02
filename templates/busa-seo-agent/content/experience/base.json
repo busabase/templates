@@ -1,0 +1,191 @@
+{
+  "name": "Experience",
+  "description": "Lessons, one row per lesson: from the human's feedback on reports and from issues that worked or had no effect. Adopted rows are read before every weekly report and every draft; proven ones are promoted into the Editorial Standards doc or this skill.",
+  "position": 5,
+  "agentPrompts": [
+    {
+      "key": "distill",
+      "label": {
+        "en": "Turn this week's feedback into lessons",
+        "zh-CN": "把本周意见沉淀成经验"
+      },
+      "body": {
+        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then read this week's human feedback and the issues marked worked or no-effect, and add a candidate lesson for each new pattern, linked to its source with my words quoted. Skip anything already covered by an adopted lesson.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后读本周的人工意见和标为有效或无效果的待办，每个新规律写一条候选经验，关联到来源并引用我的原话。已有采纳经验覆盖的就跳过。"
+      }
+    },
+    {
+      "key": "review-candidates",
+      "label": {
+        "en": "Review candidate lessons with me",
+        "zh-CN": "和我一起过候选经验"
+      },
+      "body": {
+        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then show me each candidate lesson with its evidence and ask me to adopt, keep or retire it; record my verdict.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后逐条给我看候选经验和依据，问我采纳、保留还是作废，并记下我的决定。"
+      }
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Title",
+      "type": "text",
+      "required": true,
+      "options": {},
+      "position": 0
+    },
+    {
+      "slug": "type",
+      "name": "Type",
+      "type": "select",
+      "required": false,
+      "options": {
+        "choices": [
+          {
+            "id": "editorial",
+            "name": "Editorial"
+          },
+          {
+            "id": "prioritization",
+            "name": "Prioritization"
+          },
+          {
+            "id": "technical",
+            "name": "Technical"
+          },
+          {
+            "id": "forbidden",
+            "name": "Forbidden"
+          }
+        ]
+      },
+      "position": 1
+    },
+    {
+      "slug": "source-report",
+      "name": "Source report",
+      "type": "relation",
+      "required": false,
+      "options": {
+        "multiple": false,
+        "targetBaseSlug": "reports"
+      },
+      "position": 2
+    },
+    {
+      "slug": "source-issue",
+      "name": "Source issue",
+      "type": "relation",
+      "required": false,
+      "options": {
+        "multiple": false,
+        "targetBaseSlug": "issues"
+      },
+      "position": 3
+    },
+    {
+      "slug": "human-quote",
+      "name": "Human quote",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 4
+    },
+    {
+      "slug": "scope",
+      "name": "Scope",
+      "type": "text",
+      "required": false,
+      "options": {},
+      "position": 5
+    },
+    {
+      "slug": "limits",
+      "name": "Limits",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 6
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "options": {
+        "choices": [
+          {
+            "id": "candidate",
+            "name": "Candidate"
+          },
+          {
+            "id": "adopted",
+            "name": "Adopted"
+          },
+          {
+            "id": "promoted",
+            "name": "Promoted"
+          },
+          {
+            "id": "retired",
+            "name": "Retired"
+          }
+        ]
+      },
+      "position": 7
+    },
+    {
+      "slug": "last-verified",
+      "name": "Last verified",
+      "type": "date",
+      "required": false,
+      "options": {},
+      "position": 8
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "All",
+      "description": "Every lesson",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": []
+      }
+    },
+    {
+      "slug": "candidates",
+      "name": "Candidates",
+      "description": "Lessons waiting for a human verdict",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "candidate"
+          }
+        ],
+        "sorts": []
+      }
+    },
+    {
+      "slug": "adopted",
+      "name": "Adopted",
+      "description": "Lessons the agent reads before every report and draft",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "adopted"
+          }
+        ],
+        "sorts": []
+      }
+    }
+  ]
+}

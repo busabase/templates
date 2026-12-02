@@ -1,0 +1,141 @@
+{
+  "name": "Weekly Reports",
+  "description": "One row per weekly cycle: what the numbers say, what last round's shipped work did, what the agent recommends, and what the human decided. The human feedback field is the raw material for Experience.",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "run-weekly",
+      "label": {
+        "en": "Run this week's SEO review",
+        "zh-CN": "跑本周的 SEO 复盘"
+      },
+      "body": {
+        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then run the weekly cycle: read the newest snapshot, review the effect of shipped issues, write this week's report with recommendations, and bring it to me in chat. Do not publish or change the live site.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后跑一轮每周循环：读最新快照，复查已上线待办的效果，写出本周周报和建议，在聊天里拿给我看。不要发布或改动线上网站。"
+      }
+    },
+    {
+      "key": "record-decision",
+      "label": {
+        "en": "Record what I decided on this report",
+        "zh-CN": "记下我对周报的决定"
+      },
+      "body": {
+        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then copy my feedback on the report I name word for word into Human feedback, apply the decisions to the linked issues and keywords, and mark the report decided.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后把我对指定周报的意见原话写进人工意见，把决定同步到相关待办和关键词，并把周报标为已决定。"
+      }
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Title",
+      "type": "text",
+      "required": true,
+      "options": {},
+      "position": 0
+    },
+    {
+      "slug": "report-date",
+      "name": "Report date",
+      "type": "date",
+      "required": false,
+      "options": {},
+      "position": 1
+    },
+    {
+      "slug": "snapshot",
+      "name": "Snapshot",
+      "type": "relation",
+      "required": false,
+      "options": {
+        "multiple": false,
+        "targetBaseSlug": "snapshots"
+      },
+      "position": 2
+    },
+    {
+      "slug": "summary",
+      "name": "Summary",
+      "type": "markdown",
+      "required": false,
+      "options": {},
+      "position": 3
+    },
+    {
+      "slug": "effect-review",
+      "name": "Effect review",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 4
+    },
+    {
+      "slug": "recommendations",
+      "name": "Recommendations",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 5
+    },
+    {
+      "slug": "human-feedback",
+      "name": "Human feedback",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 6
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft"
+          },
+          {
+            "id": "sent",
+            "name": "Sent"
+          },
+          {
+            "id": "decided",
+            "name": "Decided"
+          }
+        ]
+      },
+      "position": 7
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "All",
+      "description": "Every weekly report",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": []
+      }
+    },
+    {
+      "slug": "awaiting-decision",
+      "name": "Awaiting decision",
+      "description": "Reports sent to a human and not yet decided",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "sent"
+          }
+        ],
+        "sorts": []
+      }
+    }
+  ]
+}
