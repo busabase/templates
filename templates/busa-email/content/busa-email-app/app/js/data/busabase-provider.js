@@ -52,6 +52,13 @@ function configSecretRefs(config) {
 export function createBusabaseProvider() {
   let clientPromise = null;
   const client = async () => (clientPromise ||= Promise.resolve(createEmailClient()));
+  // Setup (find or create the Folder, Bases and Drive, then confirm them) runs once
+  // per page session. Every read and write starts with `init()`, and one screen
+  // makes several of them, so without this each screen repeated the whole setup
+  // check about four times — ~30 requests, each a full round trip to Busabase.
+  // Concurrent callers share the one in flight; a setup that did not finish is
+  // not kept, so the next call tries again. `forgetSetup()` drops a finished one.
+  let setupPromise = null;
 
   async function readSettingsRows() {
     return (await client()).listSettingsFields();
@@ -127,16 +134,19 @@ export function createBusabaseProvider() {
         // Rows the app wrote are keyed `email-item-<id>`. Rows that arrived any other
         // way (the template's starter rows, an agent writing `record-id` directly) carry
         // no `item-id`, so the item's id IS its `record-id` and must be looked up as-is.
-        const fields =
-          (await busabase.findRecordFields(emailRecordId({ id }))) ||
-          (await busabase.findRecordFields(String(id))) ||
-          {};
-        return { fields, id };
+        const own = emailRecordId({ id });
+        const ownFields = await busabase.findRecordFields(own);
+        if (ownFields) return { fields: ownFields, id, key: own };
+        const asIs = await busabase.findRecordFields(String(id));
+        return { fields: asIs || {}, id, key: asIs ? String(id) : own };
       }),
     );
     return {
       batchId: String(rows[0]?.fields.batch_id || ""),
       items: rows.map(({ fields }) => emailRecordFieldsToReviewItem(fields)),
+      // The row each item was just found in, so the write that follows does not
+      // look every row up again (see reviewRowKey).
+      keys: new Map(rows.map(({ id, key }) => [String(id), key])),
     };
   }
 
@@ -150,7 +160,7 @@ export function createBusabaseProvider() {
     return own;
   }
 
-  async function writeReviewRows(batch, itemIds) {
+  async function writeReviewRows(batch, itemIds, knownKeys = null) {
     const busabase = await client();
     const wanted = itemIds ? new Set(itemIds.map(String)) : null;
     const writes = [];
@@ -158,7 +168,7 @@ export function createBusabaseProvider() {
       if (wanted && !wanted.has(String(item.id))) continue;
       writes.push(
         busabase.upsertRecord(
-          await reviewRowKey(busabase, item),
+          knownKeys?.get(String(item.id)) || (await reviewRowKey(busabase, item)),
           reviewItemToEmailRecordFields(item, batch.batch_id || ""),
           `Review item ${item.subject || item.id}`,
         ),
@@ -273,7 +283,7 @@ export function createBusabaseProvider() {
       const batch = { batch_id: selected.batchId, items: selected.items };
       const changed = applyItemsDecision(batch, input);
       const next = normalizeBatch({ ...batch, updated_at: utcNow() });
-      const writes = await writeReviewRows(next, changed);
+      const writes = await writeReviewRows(next, changed, selected.keys);
       return {
         changed,
         decisions: changed.length,
@@ -287,7 +297,7 @@ export function createBusabaseProvider() {
       const batch = { batch_id: selected.batchId, items: selected.items };
       const item = applyDetailUpdate(batch, input);
       const next = normalizeBatch({ ...batch, updated_at: utcNow() });
-      const [write] = await writeReviewRows(next, [item.id]);
+      const [write] = await writeReviewRows(next, [item.id], selected.keys);
       return { id: item.id, decisions: 1, change_requests: [write?.change_request_id].filter(Boolean) };
     },
 
@@ -426,11 +436,28 @@ export function createBusabaseProvider() {
       return (await client()).getSecret(name);
     },
 
-    async init() {
+    init() {
+      if (!setupPromise) {
+        const attempt = provider.runSetup();
+        setupPromise = attempt;
+        const forgetIfUnfinished = (status) => {
+          if (!status?.ok && setupPromise === attempt) setupPromise = null;
+        };
+        attempt.then(forgetIfUnfinished, () => forgetIfUnfinished(null));
+      }
+      return setupPromise;
+    },
+
+    forgetSetup() {
+      setupPromise = null;
+    },
+
+    async runSetup() {
       const busabase = await client();
       try {
         const resources = await busabase.provisionResources();
-        const connection = await busabase.verifyConnection();
+        // Confirm what provisioning just resolved, rather than resolving it again.
+        const connection = await busabase.verifyConnection(resources);
         return {
           ok: true,
           provider: "busabase",

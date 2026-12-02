@@ -110,7 +110,7 @@ export function applyRouteFromHash({ refreshData = false } = {}) {
   }
   store.isApplyingRoute = false;
   // Selecting or closing a message re-renders; switching page or queue fetches.
-  if (refreshData && dataChanged) hooks.refresh({ preserveScroll: false }).catch((error) => toast(error.message));
+  if (refreshData && dataChanged) hooks.refresh({ preserveScroll: false, reuse: true }).catch((error) => toast(error.message));
   else if (refreshData) hooks.renderAll();
 }
 
@@ -136,7 +136,7 @@ export function navigateTo(next = {}, { replace = false, refresh = false } = {})
   const hash = `#${routeFor()}`;
   Object.assign(store, previous);
   if (window.location.hash === hash) {
-    if (refresh) hooks.refresh({ preserveScroll: false }).catch((error) => toast(error.message));
+    if (refresh) hooks.refresh({ preserveScroll: false, reuse: true }).catch((error) => toast(error.message));
     else applyRouteFromHash({ refreshData: true });
     return;
   }

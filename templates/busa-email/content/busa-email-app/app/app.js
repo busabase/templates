@@ -97,7 +97,7 @@ function wire() {
   };
   wireList();
   $("loadMore").onclick = () => loadMore();
-  $("searchInput").addEventListener("input", () => refresh({ preserveScroll: false }));
+  $("searchInput").addEventListener("input", () => refresh({ preserveScroll: false, reuse: true }));
   $("overviewRefresh").onclick = () => refresh({ preserveScroll: false }).catch((error) => toast(error.message));
   $("overviewOpenQueue").onclick = () => navigateTo({ page: "view", mode: "needs_review", selectedId: null });
   document.querySelectorAll("[data-mode]").forEach((button) => {
