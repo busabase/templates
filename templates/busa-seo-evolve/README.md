@@ -25,6 +25,20 @@ Observe → Report → Decide → Act → Verify → Learn.
   Adopted lessons are read before every report and draft.
 - **Editorial Standards (Doc)** — your audience, topics, quality bar and red
   lines.
+- **Console (AirApp)** — one read-only page for the week: what waits for your
+  decision, what is approved or waiting for a result, whether shipped work
+  helped, what the agent has learned, and the latest search data.
+
+## Developing the console
+
+`content/busa-seo-evolve-app` is a plain Node project. Its `app/js/config.js`
+is generated from the package; after changing a Base, run:
+
+```bash
+node scripts/sync-app-config.mjs
+cd content/busa-seo-evolve-app && npm ci && npm run check
+npm run dev   # then open http://localhost:3000/?demo=1
+```
 
 ## What It Does Not Do
 

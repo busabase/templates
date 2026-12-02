@@ -108,6 +108,17 @@ Views ship with the Bases (each opens on All): Keywords → Targeting and Propos
 → Awaiting decision, Issues → Open, Approved and Waiting for result,
 Experience → Candidates and Adopted.
 
+`busa-seo-evolve-app` (Self-Improving SEO Agent, AirApp) is the weekly
+console: what waits for the human's decision (reports sent, open issues with
+the most-repeated first, proposed keywords, candidate lessons), what is
+approved, what is shipped and waiting for a result, the `worked` /
+`no-effect` verdicts, the adopted lessons, the latest snapshot against the
+previous one, and the active goals. It only reads. When the user asks "what
+needs my decision", answering from the console's sections or from the same
+filters on the Bases is equivalent; send them to the console when they want
+to see it rather than read it. Its config is generated from `content/` by
+`scripts/sync-app-config.mjs`; after changing a Base, regenerate it.
+
 The sample rows describe a fictional note-taking app on
 `northwind.example`. Tell the user they are samples, and offer to clear them
 before the first real run.
