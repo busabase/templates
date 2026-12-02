@@ -1,4 +1,0 @@
-interface:
-  display_name: "Busa SEO Agent"
-  short_description: "Self-improving SEO loop: weekly reports, deduplicated issues, verified results, compounding experience"
-  default_prompt: "Use $busa-seo-agent to run this week's SEO review and show me what needs my decision."

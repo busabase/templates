@@ -4314,11 +4314,11 @@
       }
     },
     {
-      "subdir": "templates/busa-seo-agent",
-      "name": "busa-seo-agent",
+      "subdir": "templates/busa-seo-evolve",
+      "name": "busa-seo-evolve",
       "displayName": {
-        "en": "Busa SEO Agent",
-        "zh-CN": "Busa SEO Agent（自我进化版）"
+        "en": "Self-Improving SEO Agent",
+        "zh-CN": "自我进化 SEO Agent"
       },
       "description": {
         "en": "A self-improving SEO agent: it imports search data, writes a weekly report, keeps a deduplicated issue queue, checks whether shipped work actually helped, and turns your feedback into lessons it re-reads every week",

@@ -10,8 +10,8 @@
         "zh-CN": "定一个新的 SEO 目标"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then add the goal I describe with how it will be measured, its current baseline from the latest snapshot, and a target. Ask me for the target if I did not give one.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后按我描述的内容新增一个目标，写明怎么衡量、从最新快照取当前基线、以及目标值。我没给目标值就先问我。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then add the goal I describe with how it will be measured, its current baseline from the latest snapshot, and a target. Ask me for the target if I did not give one.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后按我描述的内容新增一个目标，写明怎么衡量、从最新快照取当前基线、以及目标值。我没给目标值就先问我。"
       }
     },
     {
@@ -21,8 +21,8 @@
         "zh-CN": "目标进展怎么样？"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then compare each active goal with the latest snapshots and the issues shipped for it, and say plainly which goals are moving and which are not. Do not change anything.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后对照最新快照和为每个进行中目标完成的待办，直说哪些目标在推进、哪些没动。不要修改任何内容。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then compare each active goal with the latest snapshots and the issues shipped for it, and say plainly which goals are moving and which are not. Do not change anything.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后对照最新快照和为每个进行中目标完成的待办，直说哪些目标在推进、哪些没动。不要修改任何内容。"
       },
       "intent": "read-only"
     }

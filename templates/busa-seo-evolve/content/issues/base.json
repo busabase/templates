@@ -10,8 +10,8 @@
         "zh-CN": "执行已批准的待办"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then take the approved issues one at a time, prepare the change (article draft, title rewrite, internal links), show it to me before anything goes live, then record the output URL and mark it shipped.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后逐条处理已批准的待办，准备好改动（文章草稿、标题改写、内链），上线前先给我看，上线后记下产出网址并标为已上线。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then take the approved issues one at a time, prepare the change (article draft, title rewrite, internal links), show it to me before anything goes live, then record the output URL and mark it shipped.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后逐条处理已批准的待办，准备好改动（文章草稿、标题改写、内链），上线前先给我看，上线后记下产出网址并标为已上线。"
       }
     },
     {
@@ -21,8 +21,8 @@
         "zh-CN": "上个月的改动有效果吗？"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then for shipped issues old enough to have comparable data, compare the target page or query before and after, write the numbers into Result, and mark each worked or no-effect.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后对上线时间够长、已有可比数据的待办，对比目标页面或搜索词前后的数据，把数字写进结果，并逐条标为有效或无效果。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then for shipped issues old enough to have comparable data, compare the target page or query before and after, write the numbers into Result, and mark each worked or no-effect.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后对上线时间够长、已有可比数据的待办，对比目标页面或搜索词前后的数据，把数字写进结果，并逐条标为有效或无效果。"
       }
     },
     {
@@ -32,8 +32,8 @@
         "zh-CN": "哪些问题反复出现？"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then list the open issues with the highest occurrence count and say what they have in common. Do not change anything.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后列出出现次数最多的未处理待办，并说说它们的共同点。不要修改任何内容。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then list the open issues with the highest occurrence count and say what they have in common. Do not change anything.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后列出出现次数最多的未处理待办，并说说它们的共同点。不要修改任何内容。"
       },
       "intent": "read-only"
     }

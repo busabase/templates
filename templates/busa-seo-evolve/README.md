@@ -1,6 +1,6 @@
-# Busa SEO Agent
+# Self-Improving SEO Agent
 
-Busa SEO Agent is a weekly SEO loop that keeps its memory in Busabase. The
+Self-Improving SEO Agent is a weekly SEO loop that keeps its memory in Busabase. The
 agent imports the week's search data, writes a report, keeps a work queue,
 does what you approve, checks whether it worked, and turns your feedback and
 the results into lessons it reads again before the next round. It is a
@@ -37,10 +37,10 @@ before your first real run.
 
 ## Install
 
-Open the Template Center in Busabase and install **Busa SEO Agent**, or:
+Open the Template Center in Busabase and install **Self-Improving SEO Agent**, or:
 
 ```bash
-npx busabase-cli install https://github.com/busabase/templates/tree/main/templates/busa-seo-agent
+npx busabase-cli install https://github.com/busabase/templates/tree/main/templates/busa-seo-evolve
 ```
 
 Then ask your agent: "Run this week's SEO review."

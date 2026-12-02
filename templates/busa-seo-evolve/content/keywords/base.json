@@ -10,8 +10,8 @@
         "zh-CN": "推荐值得做的关键词"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then find searches in the latest snapshot where we show up but rarely get clicked, check them against the existing decisions, and add only new ones as `proposed` with the evidence in the decision note.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后从最新快照里找出我们有展示但点击很少的搜索词，先对照已有取舍，只把新的写成 `proposed`，并在取舍说明里写上依据。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then find searches in the latest snapshot where we show up but rarely get clicked, check them against the existing decisions, and add only new ones as `proposed` with the evidence in the decision note.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后从最新快照里找出我们有展示但点击很少的搜索词，先对照已有取舍，只把新的写成 `proposed`，并在取舍说明里写上依据。"
       }
     },
     {
@@ -21,8 +21,8 @@
         "zh-CN": "记录我对关键词的取舍"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then set the decision I give on the keyword I name and copy my reason word for word into the decision note.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后把我对指定关键词的取舍写上，并把我的理由原话写进取舍说明。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then set the decision I give on the keyword I name and copy my reason word for word into the decision note.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后把我对指定关键词的取舍写上，并把我的理由原话写进取舍说明。"
       }
     }
   ],

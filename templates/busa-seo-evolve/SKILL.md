@@ -1,6 +1,6 @@
 ---
-name: busa-seo-agent
-description: Self-improving SEO agent on Busabase — the agent imports search data, writes a weekly report, keeps a deduplicated issue queue, does the approved work, checks whether it worked, and distils the human's feedback and the results into an Experience table it re-reads before the next round. Use when the user invokes $busa-seo-agent or /busa-seo-agent, asks to run the weekly SEO review （SEO 周报/复盘）, import Search Console data, decide on keywords （关键词取舍）, work the SEO issue queue, check whether a past SEO change worked, or review what the SEO agent has learned.
+name: busa-seo-evolve
+description: Self-improving SEO agent on Busabase — the agent imports search data, writes a weekly report, keeps a deduplicated issue queue, does the approved work, checks whether it worked, and distils the human's feedback and the results into an Experience table it re-reads before the next round. Use when the user invokes $busa-seo-evolve or /busa-seo-evolve, asks to run the weekly SEO review （SEO 周报/复盘）, import Search Console data, decide on keywords （关键词取舍）, work the SEO issue queue, check whether a past SEO change worked, or review what the SEO agent has learned.
 metadata:
   category: growth
   tags:
@@ -8,7 +8,7 @@ metadata:
     - surface:busabase
   busabase:
     template: true
-    folderSlug: busa-seo-agent
+    folderSlug: busa-seo-evolve
     resources:
       - goals
       - keywords
@@ -19,11 +19,11 @@ metadata:
     risk: gated-write
 ---
 
-# Busa SEO Agent
+# Self-Improving SEO Agent
 
 ## Overview
 
-Busa SEO Agent is a weekly SEO loop that keeps its memory in Busabase. Most
+Self-Improving SEO Agent is a weekly SEO loop that keeps its memory in Busabase. Most
 SEO agents can draft an article; few remember what they recommended last
 month, whether it worked, or what the owner said about it. This folder is
 that memory. It is a simplified version of the SEO workspace the Busabase

@@ -10,8 +10,8 @@
         "zh-CN": "把本周意见沉淀成经验"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then read this week's human feedback and the issues marked worked or no-effect, and add a candidate lesson for each new pattern, linked to its source with my words quoted. Skip anything already covered by an adopted lesson.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后读本周的人工意见和标为有效或无效果的待办，每个新规律写一条候选经验，关联到来源并引用我的原话。已有采纳经验覆盖的就跳过。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then read this week's human feedback and the issues marked worked or no-effect, and add a candidate lesson for each new pattern, linked to its source with my words quoted. Skip anything already covered by an adopted lesson.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后读本周的人工意见和标为有效或无效果的待办，每个新规律写一条候选经验，关联到来源并引用我的原话。已有采纳经验覆盖的就跳过。"
       }
     },
     {
@@ -21,8 +21,8 @@
         "zh-CN": "和我一起过候选经验"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then show me each candidate lesson with its evidence and ask me to adopt, keep or retire it; record my verdict.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后逐条给我看候选经验和依据，问我采纳、保留还是作废，并记下我的决定。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then show me each candidate lesson with its evidence and ask me to adopt, keep or retire it; record my verdict.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后逐条给我看候选经验和依据，问我采纳、保留还是作废，并记下我的决定。"
       }
     }
   ],

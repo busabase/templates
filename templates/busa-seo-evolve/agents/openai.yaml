@@ -1,0 +1,4 @@
+interface:
+  display_name: "Self-Improving SEO Agent"
+  short_description: "Self-improving SEO loop: weekly reports, deduplicated issues, verified results, compounding experience"
+  default_prompt: "Use $busa-seo-evolve to run this week's SEO review and show me what needs my decision."

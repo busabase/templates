@@ -9,15 +9,15 @@ agentPrompts:
       zh-CN: "按内容标准检查一份草稿"
     intent: read-only
     body:
-      en: "Read the `busa-seo-agent` skill in this folder, then check the draft or title I name against this doc and the adopted Experience rows. List each problem with the line it breaks. Do not edit the draft."
-      zh-CN: "先阅读本文件夹的 `busa-seo-agent` skill，然后按本文和已采纳的经验检查我点名的草稿或标题，逐条列出问题并注明违反的是哪一行。不要修改草稿。"
+      en: "Read the `busa-seo-evolve` skill in this folder, then check the draft or title I name against this doc and the adopted Experience rows. List each problem with the line it breaks. Do not edit the draft."
+      zh-CN: "先阅读本文件夹的 `busa-seo-evolve` skill，然后按本文和已采纳的经验检查我点名的草稿或标题，逐条列出问题并注明违反的是哪一行。不要修改草稿。"
   - key: update-standards
     label:
       en: "Add a new standard"
       zh-CN: "补充一条内容标准"
     body:
-      en: "Read the `busa-seo-agent` skill in this folder and follow its workflow, then fold the standard I describe into the right section of this doc, keeping the rest unchanged, and show me the change before proposing it."
-      zh-CN: "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后把我描述的标准写进本文合适的章节，其余内容保持不变，提交前先给我看改动。"
+      en: "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then fold the standard I describe into the right section of this doc, keeping the rest unchanged, and show me the change before proposing it."
+      zh-CN: "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后把我描述的标准写进本文合适的章节，其余内容保持不变，提交前先给我看改动。"
 ---
 
 These are the human's standards, not the agent's method. The agent reads this

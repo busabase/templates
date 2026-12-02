@@ -10,8 +10,8 @@
         "zh-CN": "跑本周的 SEO 复盘"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then run the weekly cycle: read the newest snapshot, review the effect of shipped issues, write this week's report with recommendations, and bring it to me in chat. Do not publish or change the live site.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后跑一轮每周循环：读最新快照，复查已上线待办的效果，写出本周周报和建议，在聊天里拿给我看。不要发布或改动线上网站。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then run the weekly cycle: read the newest snapshot, review the effect of shipped issues, write this week's report with recommendations, and bring it to me in chat. Do not publish or change the live site.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后跑一轮每周循环：读最新快照，复查已上线待办的效果，写出本周周报和建议，在聊天里拿给我看。不要发布或改动线上网站。"
       }
     },
     {
@@ -21,8 +21,8 @@
         "zh-CN": "记下我对周报的决定"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then copy my feedback on the report I name word for word into Human feedback, apply the decisions to the linked issues and keywords, and mark the report decided.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后把我对指定周报的意见原话写进人工意见，把决定同步到相关待办和关键词，并把周报标为已决定。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then copy my feedback on the report I name word for word into Human feedback, apply the decisions to the linked issues and keywords, and mark the report decided.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后把我对指定周报的意见原话写进人工意见，把决定同步到相关待办和关键词，并把周报标为已决定。"
       }
     }
   ],

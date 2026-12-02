@@ -10,8 +10,8 @@
         "zh-CN": "导入本周搜索数据"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then turn the Search Console export or numbers I give you into one snapshot row for that period. Record exactly what the source says and the date the data runs through; leave a field empty rather than estimating it.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后把我给的 Search Console 导出或数字整理成该周期的一条快照，照数据源原样记录，并写明数据截止日期；没有的字段留空，不要估算。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then turn the Search Console export or numbers I give you into one snapshot row for that period. Record exactly what the source says and the date the data runs through; leave a field empty rather than estimating it.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后把我给的 Search Console 导出或数字整理成该周期的一条快照，照数据源原样记录，并写明数据截止日期；没有的字段留空，不要估算。"
       }
     },
     {
@@ -21,8 +21,8 @@
         "zh-CN": "和上一期比有什么变化？"
       },
       "body": {
-        "en": "Read the `busa-seo-agent` skill in this folder and follow its workflow, then compare the latest snapshot with the previous one for the same length of period and list the biggest movers in queries and pages. Do not change anything.",
-        "zh-CN": "先阅读本文件夹的 `busa-seo-agent` skill 并遵循其工作流程，然后把最新快照和上一期同样长度的快照对比，列出变化最大的搜索词和页面。不要修改任何内容。"
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then compare the latest snapshot with the previous one for the same length of period and list the biggest movers in queries and pages. Do not change anything.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后把最新快照和上一期同样长度的快照对比，列出变化最大的搜索词和页面。不要修改任何内容。"
       },
       "intent": "read-only"
     }
