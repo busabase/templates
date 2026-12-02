@@ -1,0 +1,170 @@
+{
+  "name": "Learnings",
+  "description": "What each decided experiment taught: won, lost or flat, the insight in one or two sentences, and where else it applies.",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "write-learning",
+      "label": {
+        "en": "Write the learning for a decided experiment",
+        "zh-CN": "给一个已定论的实验写经验"
+      },
+      "body": {
+        "en": "Read the `busa-experiments` skill in this folder and follow it. For the experiment I name, write one learning: won, lost or flat by the skill’s rule, the insight in one or two sentences with the numbers, and where else it might apply.",
+        "zh-CN": "先阅读本文件夹里的 `busa-experiments` Skill，按它的规则做。针对我说的实验写一条经验：按 Skill 的规则判断赢、输还是持平，用一两句话写结论并附数字，以及还能用在哪里。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "before-we-test",
+      "label": {
+        "en": "Have we tested something like this before?",
+        "zh-CN": "我们以前测过类似的吗"
+      },
+      "body": {
+        "en": "Read the `busa-experiments` skill in this folder and follow it. Search the learnings and decided experiments for anything close to the idea I describe, and summarise what happened with the numbers. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-experiments` Skill，按它的规则做。在经验库和已定论的实验里找和我描述的想法相近的，附数字总结当时的结果。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Learning",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "experiment",
+      "name": "Experiment",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "experiments",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "area",
+      "name": "Area",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "acquisition",
+            "name": "Acquisition",
+            "color": "cyan"
+          },
+          {
+            "id": "activation",
+            "name": "Activation",
+            "color": "cyan"
+          },
+          {
+            "id": "retention",
+            "name": "Retention",
+            "color": "cyan"
+          },
+          {
+            "id": "monetization",
+            "name": "Monetization",
+            "color": "cyan"
+          },
+          {
+            "id": "referral",
+            "name": "Referral",
+            "color": "cyan"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "result",
+      "name": "Result",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "won",
+            "name": "Won",
+            "color": "emerald"
+          },
+          {
+            "id": "lost",
+            "name": "Lost",
+            "color": "rose"
+          },
+          {
+            "id": "flat",
+            "name": "Flat",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "learned-on",
+      "name": "Date",
+      "type": "date",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "insight",
+      "name": "Insight",
+      "type": "longtext",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "applies-to",
+      "name": "Also applies to",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every learning, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "learned-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "area",
+          "result",
+          "learned-on",
+          "applies-to"
+        ]
+      }
+    }
+  ]
+}
