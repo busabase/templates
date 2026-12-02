@@ -1,0 +1,54 @@
+{
+  "name": "Agent Roster",
+  "description": "Every AI agent the company runs, with its owner, access, budget, success rate, incidents and change log, kept current from each platform’s run logs and billing.",
+  "agentPrompts": [
+    {
+      "key": "ask-roster",
+      "label": {
+        "en": "Which agents need attention?",
+        "zh-CN": "哪些 Agent 需要关注"
+      },
+      "body": {
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. Answer as the head of operations: how many agents are running, spend this month against budget and the pace, the success rate; then every open incident, every failing agent, every agent over its budget pace, every review due and every change without an approval, each with its owner. Keep it to one screen. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。以运营负责人的口吻回答：多少 Agent 在运行、本月花费对比预算及节奏、成功率；然后列出每个未关闭的事故、每个失败率高的 Agent、每个超预算节奏的 Agent、每个待审查的 Agent、每个未经批准的变更，各附负责人。控制在一屏以内。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "daily-sync",
+      "label": {
+        "en": "Run today’s agent sync",
+        "zh-CN": "跑今天的 Agent 同步"
+      },
+      "body": {
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. From each platform’s run logs and the billing dashboards, update every agent’s `runs-7d`, `success-rate`, `spend-mtd` and `last-run`. Log anything that looks like an incident. Never change an agent’s prompt, model, access or budget yourself; list what you would propose.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。从各平台的运行日志和账单后台，更新每个 Agent 的 `runs-7d`、`success-rate`、`spend-mtd` 和 `last-run`。看起来像事故的都记一条。不要自己修改任何 Agent 的提示词、模型、权限或预算；把你的建议列出来。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "write-review",
+      "label": {
+        "en": "Write this week’s agent ops review",
+        "zh-CN": "写本周的 Agent 运营周报"
+      },
+      "body": {
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. Write the review for last Monday to Sunday: headline, spend against budget, failing agents, agents over budget pace, open incidents, reviews due, unapproved changes, and what changed since last week. Save it as a draft.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。写上周一到周日的周报：一句话结论、花费对比预算、失败率高的 Agent、超预算节奏的 Agent、未关闭的事故、待审查的 Agent、未经批准的变更、与上周相比的变化。保存为草稿。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "access-audit",
+      "label": {
+        "en": "Which agents have more access than their job needs?",
+        "zh-CN": "哪些 Agent 的权限超出了职责所需"
+      },
+      "body": {
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. For every running agent, compare its job with its access in detail and name the ones that could do the same job with less, starting with those that act outside the company. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。对每个运行中的 Agent，对比职责和具体权限，列出权限更小也能完成工作的，从有对外操作权限的开始。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ]
+}

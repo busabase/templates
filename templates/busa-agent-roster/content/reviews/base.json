@@ -1,0 +1,182 @@
+{
+  "name": "Ops Reviews",
+  "description": "The weekly agent-operations review an agent writes from the records above: spend against budget, failing agents, open incidents, reviews due, unapproved changes.",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write-review",
+      "label": {
+        "en": "Write this week’s agent ops review",
+        "zh-CN": "写本周的 Agent 运营周报"
+      },
+      "body": {
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. Write the review for last Monday to Sunday from the agents, incidents and change log: a one-line headline, spend this month against budget and the pace, every failing agent, every agent over its budget pace, every open incident, every review due, every change without an approval, and what changed since last week. Save it as a draft.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。根据 Agent 名册、事故和变更记录写上周一到周日的周报：一句话结论、本月花费对比预算及节奏、每个失败率高的 Agent、每个超预算节奏的 Agent、每个未关闭的事故、每个待审查的 Agent、每个未经批准的变更、与上周相比的变化。保存为草稿。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "compare-weeks",
+      "label": {
+        "en": "What got better or worse since last week?",
+        "zh-CN": "和上周比哪些变好了、哪些变差了"
+      },
+      "body": {
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. Compare the two latest reviews and the incidents and changes between them. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。对比最近两份周报及期间的事故和变更。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Review",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft",
+            "color": "amber"
+          },
+          {
+            "id": "final",
+            "name": "Final",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "period-start",
+      "name": "From",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "period-end",
+      "name": "To",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "headline",
+      "name": "Headline",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "spend-mtd-total",
+      "name": "Spend this month ($)",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "budget-total",
+      "name": "Monthly budget ($)",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "live-count",
+      "name": "Agents running",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "failing-count",
+      "name": "Failing",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "over-pace-count",
+      "name": "Over budget pace",
+      "type": "number",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "review-due-count",
+      "name": "Reviews due",
+      "type": "number",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "open-incident-count",
+      "name": "Open incidents",
+      "type": "number",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by",
+      "type": "text",
+      "required": false,
+      "position": 12,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Review",
+      "type": "markdown",
+      "required": false,
+      "position": 13,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every ops review, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "period-end",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "period-end",
+          "spend-mtd-total",
+          "headline"
+        ]
+      }
+    }
+  ]
+}
