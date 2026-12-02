@@ -1,0 +1,144 @@
+{
+  "name": "Search Snapshots",
+  "description": "Raw observations, one row per import: the period, the date the data runs through, the totals, and the top queries and pages. Reports are written from these and nothing else.",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "import-snapshot",
+      "label": {
+        "en": "Import this week's search data",
+        "zh-CN": "导入本周搜索数据"
+      },
+      "body": {
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then turn the Search Console export or numbers I give you into one snapshot row for that period. Record exactly what the source says and the date the data runs through; leave a field empty rather than estimating it.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后把我给的 Search Console 导出或数字整理成该周期的一条快照，照数据源原样记录，并写明数据截止日期；没有的字段留空，不要估算。"
+      }
+    },
+    {
+      "key": "compare-snapshots",
+      "label": {
+        "en": "What changed since last period?",
+        "zh-CN": "和上一期比有什么变化？"
+      },
+      "body": {
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then compare the latest snapshot with the previous one for the same length of period and list the biggest movers in queries and pages. Do not change anything.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后把最新快照和上一期同样长度的快照对比，列出变化最大的搜索词和页面。不要修改任何内容。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Title",
+      "type": "text",
+      "required": true,
+      "options": {},
+      "position": 0
+    },
+    {
+      "slug": "source",
+      "name": "Source",
+      "type": "select",
+      "required": false,
+      "options": {
+        "choices": [
+          {
+            "id": "search-console",
+            "name": "Search Console"
+          },
+          {
+            "id": "analytics",
+            "name": "Analytics"
+          },
+          {
+            "id": "manual",
+            "name": "Manual"
+          }
+        ]
+      },
+      "position": 1
+    },
+    {
+      "slug": "period-start",
+      "name": "Period start",
+      "type": "date",
+      "required": false,
+      "options": {},
+      "position": 2
+    },
+    {
+      "slug": "period-end",
+      "name": "Period end",
+      "type": "date",
+      "required": false,
+      "options": {},
+      "position": 3
+    },
+    {
+      "slug": "data-through",
+      "name": "Data through",
+      "type": "date",
+      "required": false,
+      "options": {},
+      "position": 4
+    },
+    {
+      "slug": "clicks",
+      "name": "Clicks",
+      "type": "number",
+      "required": false,
+      "options": {},
+      "position": 5
+    },
+    {
+      "slug": "impressions",
+      "name": "Impressions",
+      "type": "number",
+      "required": false,
+      "options": {},
+      "position": 6
+    },
+    {
+      "slug": "ctr",
+      "name": "CTR",
+      "type": "number",
+      "required": false,
+      "options": {},
+      "position": 7
+    },
+    {
+      "slug": "average-position",
+      "name": "Average position",
+      "type": "number",
+      "required": false,
+      "options": {},
+      "position": 8
+    },
+    {
+      "slug": "top-queries",
+      "name": "Top queries",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 9
+    },
+    {
+      "slug": "top-pages",
+      "name": "Top pages",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 10
+    },
+    {
+      "slug": "notes",
+      "name": "Notes",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 11
+    }
+  ],
+  "views": []
+}

@@ -1,0 +1,108 @@
+{
+  "name": "Goals",
+  "description": "What the SEO work is for: one row per outcome, with how it is measured, the baseline and the target. Every report and every issue should trace back to one of these.",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "set-goal",
+      "label": {
+        "en": "Set a new SEO goal",
+        "zh-CN": "定一个新的 SEO 目标"
+      },
+      "body": {
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then add the goal I describe with how it will be measured, its current baseline from the latest snapshot, and a target. Ask me for the target if I did not give one.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后按我描述的内容新增一个目标，写明怎么衡量、从最新快照取当前基线、以及目标值。我没给目标值就先问我。"
+      }
+    },
+    {
+      "key": "goal-progress",
+      "label": {
+        "en": "How are we tracking against our goals?",
+        "zh-CN": "目标进展怎么样？"
+      },
+      "body": {
+        "en": "Read the `busa-seo-evolve` skill in this folder and follow its workflow, then compare each active goal with the latest snapshots and the issues shipped for it, and say plainly which goals are moving and which are not. Do not change anything.",
+        "zh-CN": "先阅读本文件夹的 `busa-seo-evolve` skill 并遵循其工作流程，然后对照最新快照和为每个进行中目标完成的待办，直说哪些目标在推进、哪些没动。不要修改任何内容。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Title",
+      "type": "text",
+      "required": true,
+      "options": {},
+      "position": 0
+    },
+    {
+      "slug": "objective",
+      "name": "Objective",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 1
+    },
+    {
+      "slug": "measurement",
+      "name": "Measurement",
+      "type": "longtext",
+      "required": false,
+      "options": {},
+      "position": 2
+    },
+    {
+      "slug": "baseline",
+      "name": "Baseline",
+      "type": "text",
+      "required": false,
+      "options": {},
+      "position": 3
+    },
+    {
+      "slug": "target-value",
+      "name": "Target",
+      "type": "text",
+      "required": false,
+      "options": {},
+      "position": 4
+    },
+    {
+      "slug": "review-by",
+      "name": "Review by",
+      "type": "date",
+      "required": false,
+      "options": {},
+      "position": 5
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "options": {
+        "choices": [
+          {
+            "id": "active",
+            "name": "Active"
+          },
+          {
+            "id": "achieved",
+            "name": "Achieved"
+          },
+          {
+            "id": "paused",
+            "name": "Paused"
+          },
+          {
+            "id": "dropped",
+            "name": "Dropped"
+          }
+        ]
+      },
+      "position": 6
+    }
+  ],
+  "views": []
+}
