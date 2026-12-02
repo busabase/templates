@@ -12,15 +12,36 @@ import { useSameOriginBusabase } from "./connection.js";
 import { updateDetail, updateItems } from "./decisions.js";
 import { createProvider } from "./index.js";
 import { lockPayload } from "./lock.js";
-import { statePayload } from "./state.js";
+import { forgetStateSnapshot, statePayload } from "./state.js";
 
 useSameOriginBusabase(window.location.origin);
 
+// Setup is checked once per page session (see busabase-provider.js). A failing
+// read is the sign that it may no longer hold — the Folder was removed, say — so
+// the next read checks it again, as every read used to.
+async function rechecksSetupOnFailure(read) {
+  try {
+    return await read();
+  } catch (error) {
+    createProvider().forgetSetup?.();
+    throw error;
+  }
+}
+
+// A decision changes the rows the remembered state page was read from.
+async function forgetsStateAfter(write) {
+  try {
+    return await write();
+  } finally {
+    forgetStateSnapshot();
+  }
+}
+
 const ROUTES = {
-  "/api/state": (query) => statePayload(query),
-  "/api/lock": async () => ({ lock: await lockPayload() }),
-  "/api/decision": (_query, body) => updateItems(body),
-  "/api/detail": (_query, body) => updateDetail(body),
+  "/api/state": (query) => rechecksSetupOnFailure(() => statePayload(query)),
+  "/api/lock": async () => ({ lock: await rechecksSetupOnFailure(() => lockPayload()) }),
+  "/api/decision": (_query, body) => forgetsStateAfter(() => rechecksSetupOnFailure(() => updateItems(body))),
+  "/api/detail": (_query, body) => forgetsStateAfter(() => rechecksSetupOnFailure(() => updateDetail(body))),
 };
 
 /** Whether `pathname` is one of the routes answered here. */

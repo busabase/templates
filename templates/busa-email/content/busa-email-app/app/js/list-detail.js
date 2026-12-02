@@ -637,7 +637,10 @@ export function renderAll() {
   applyLockState();
 }
 
-export async function refresh({ preserveScroll = true, append = false } = {}) {
+// `reuse`: switching queue or page, or searching, only re-filters the batch page
+// already read, so it may be answered from the data layer's remembered copy
+// (data/state.js). The 15s refresh, Refresh, Load more and decisions read anew.
+export async function refresh({ preserveScroll = true, append = false, reuse = false } = {}) {
   if (isEditing()) return pollLock();
   applyRouteFromHash();
   const scrollState = preserveScroll ? captureScrollState() : null;
@@ -649,7 +652,7 @@ export async function refresh({ preserveScroll = true, append = false } = {}) {
   // Overview summarises the whole batch; a queue reads only its own mode.
   const mode = store.page === "overview" ? "all" : store.mode;
   const query = store.page === "overview" ? "" : q;
-  const next = await api(`/api/state?mode=${mode}&q=${query}${cursor}${batchId}`);
+  const next = await api(`/api/state?mode=${mode}&q=${query}${cursor}${batchId}${reuse ? "&reuse=1" : ""}`);
   store.state = append ? appendStatePage(store.state, next) : next;
   store.stateMode = mode;
   store.pagesLoaded = append ? store.pagesLoaded + 1 : 1;

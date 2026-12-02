@@ -140,8 +140,10 @@ export function createEmailClient() {
     return { folder: resources.folder, bases: resources.bases, drive, missing: resources.missing };
   }
 
-  async function verifyConnection() {
-    const current = await inspectResources();
+  // `resolved` is what provisionResources just returned; without it the
+  // resources are inspected again first.
+  async function verifyConnection(resolved = null) {
+    const current = resolved || (await inspectResources());
     const byKey = new Map(current.bases.map((item) => [item.key, item]));
     await Promise.all(current.bases.map((item) => sdk.bases.get({ baseId: item.baseId })));
     return {
