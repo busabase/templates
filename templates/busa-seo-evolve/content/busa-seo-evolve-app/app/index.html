@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Self-Improving SEO Agent</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./vendor/busabase-airapp-gate.css">
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <strong id="brandName">Self-Improving SEO Agent</strong>
+          <span id="brandSub"></span>
+        </div>
+        <span class="topbar-side">
+          <select id="localeSelect" class="locale-select"></select>
+          <span class="badge" id="readOnlyBadge"></span>
+        </span>
+      </header>
+
+      <div class="state-message" id="loadingState" role="status"></div>
+      <div class="state-message error" id="errorState" role="alert" hidden></div>
+
+      <main id="overviewPage" hidden>
+        <section class="metrics" id="metrics" aria-label="Summary"></section>
+        <p class="page-note" id="pageNote" hidden></p>
+
+        <section class="card" aria-labelledby="decisionsTitle">
+          <header class="card-head">
+            <h2 id="decisionsTitle"></h2>
+            <span class="count" id="decisionsCount"></span>
+          </header>
+          <div id="decisionsList"></div>
+          <p class="empty" id="decisionsEmpty" hidden></p>
+        </section>
+
+        <div class="grid">
+          <section class="card" aria-labelledby="approvedTitle">
+            <header class="card-head"><h2 id="approvedTitle"></h2></header>
+            <div id="approvedList"></div>
+          </section>
+          <section class="card" aria-labelledby="waitingTitle">
+            <header class="card-head"><h2 id="waitingTitle"></h2></header>
+            <div id="waitingList"></div>
+          </section>
+        </div>
+
+        <div class="grid">
+          <section class="card" aria-labelledby="resultsTitle">
+            <header class="card-head"><h2 id="resultsTitle"></h2></header>
+            <div id="resultsList"></div>
+          </section>
+          <section class="card" aria-labelledby="learnedTitle">
+            <header class="card-head">
+              <h2 id="learnedTitle"></h2>
+              <span class="count" id="learnedCount"></span>
+            </header>
+            <div id="learnedList"></div>
+          </section>
+        </div>
+
+        <div class="grid">
+          <section class="card" aria-labelledby="snapshotTitle">
+            <header class="card-head">
+              <h2 id="snapshotTitle"></h2>
+              <span class="count" id="snapshotDate"></span>
+            </header>
+            <div class="stat-rows" id="snapshotStats"></div>
+          </section>
+          <section class="card" aria-labelledby="goalsTitle">
+            <header class="card-head"><h2 id="goalsTitle"></h2></header>
+            <div id="goalsList"></div>
+          </section>
+        </div>
+
+        <footer class="foot" id="readOnlyNote"></footer>
+      </main>
+    </div>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
