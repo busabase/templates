@@ -1,0 +1,209 @@
+{
+  "name": "Referrals",
+  "description": "Every customer a partner brought in, from lead to won or lost: the first-year deal value, the commission it earns at the partner’s rate, and whether that commission is owed, approved or paid.",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "sync-referrals",
+      "label": {
+        "en": "Sync referrals from the CRM",
+        "zh-CN": "从 CRM 同步推荐记录"
+      },
+      "body": {
+        "en": "Read the `busa-partners` skill in this folder and follow it. Read deals in the CRM tagged with a partner since the last sync. Add or update one referral per deal with its stage and first-year value; when a deal is won, set the closed date, the commission at the partner’s rate and status owed. Then update each partner’s last referral, 90-day revenue and commission owed.",
+        "zh-CN": "先阅读本文件夹里的 `busa-partners` Skill，按它的规则做。读取上次同步以来 CRM 里标了伙伴的商机。每个商机新增或更新一条推荐记录，写阶段和首年金额；成交时填结单日期、按伙伴比例算的佣金，佣金状态为应付。然后更新每个伙伴的最近推荐、近 90 天收入和应付佣金。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "disputes",
+      "label": {
+        "en": "Which referrals might be claimed twice?",
+        "zh-CN": "哪些推荐可能被重复认领"
+      },
+      "body": {
+        "en": "Read the `busa-partners` skill in this folder and follow it. Find customers referred by more than one partner, or referred after they were already in the CRM, and list them with both dates. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-partners` Skill，按它的规则做。找出被多个伙伴推荐的客户，或者已经在 CRM 里之后才被推荐的客户，附两个日期列出来。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Customer",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "partner",
+      "name": "Partner",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "partners",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "stage",
+      "name": "Stage",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "lead",
+            "name": "Lead",
+            "color": "slate"
+          },
+          {
+            "id": "qualified",
+            "name": "Qualified",
+            "color": "cyan"
+          },
+          {
+            "id": "won",
+            "name": "Won",
+            "color": "emerald"
+          },
+          {
+            "id": "lost",
+            "name": "Lost",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "referred-on",
+      "name": "Referred",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "deal-value",
+      "name": "First-year value ($)",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "closed-on",
+      "name": "Closed",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "commission",
+      "name": "Commission ($)",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "commission-status",
+      "name": "Commission",
+      "type": "select",
+      "required": false,
+      "position": 7,
+      "options": {
+        "choices": [
+          {
+            "id": "owed",
+            "name": "Owed",
+            "color": "amber"
+          },
+          {
+            "id": "approved",
+            "name": "Approved",
+            "color": "cyan"
+          },
+          {
+            "id": "paid",
+            "name": "Paid",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "notes",
+      "name": "Notes",
+      "type": "longtext",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every referral, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "referred-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "partner",
+          "stage",
+          "deal-value",
+          "commission",
+          "commission-status"
+        ]
+      }
+    },
+    {
+      "slug": "owed",
+      "name": "Commission owed",
+      "description": "Won referrals whose commission is not paid",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "commission-status",
+            "operator": "equals",
+            "value": "owed"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "closed-on",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "partner",
+          "closed-on",
+          "commission"
+        ]
+      }
+    }
+  ]
+}

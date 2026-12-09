@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { appConfig } from '../app/js/config.js';
+import { renderMarkdown } from '../app/js/markdown.js';
+import {
+  attentionItems, byRevenue, commissionFor, expectedTier, isDormant, isLatePayout, isStuck, lastReferral, overviewMetrics,
+  owedTo, relationIds, safeDisplay, tierChange, wonRevenue,
+} from '../app/js/model.js';
+
+globalThis.window = { location: { search: '' } };
+const { demoRows, demoPage } = await import('../app/js/providers/demo-provider.js');
+const { createLiveProvider } = await import('../app/js/providers/busabase-provider.js');
+
+const rows = demoRows();
+const partners = rows.filter((row) => row.baseKey === 'partners');
+const referrals = rows.filter((row) => row.baseKey === 'referrals');
+const byName = (name) => partners.find((row) => row.fields.name === name);
+const byTitle = (title) => referrals.find((row) => row.fields.title === title);
+const partner = (fields) => ({ id: 'x', baseKey: 'partners', fields: { status: 'active', ...fields } });
+const TODAY = appConfig.asOf;
+
+test('commission is the first-year value times the partner’s rate, and every won referral agrees', () => {
+  assert.equal(commissionFor(24000, 20), 4800);
+  assert.equal(commissionFor(3600, 30), 1080);
+  for (const row of referrals.filter((item) => item.fields.stage === 'won')) {
+    const owner = partners.find((item) => relationIds(row.fields.partner).includes(item.id));
+    assert.equal(row.fields.commission, commissionFor(row.fields['deal-value'], owner.fields['commission-rate']), row.fields.title);
+  }
+  for (const row of referrals.filter((item) => item.fields.stage !== 'won')) assert.equal(row.fields.commission, undefined, `${row.fields.title} earns nothing yet`);
+});
+
+test('each partner’s last referral, 90-day revenue and commission owed follow from its referrals', () => {
+  for (const row of partners) {
+    assert.equal(row.fields['last-referral'] ?? null, lastReferral(rows, row), `${row.fields.name} last referral`);
+    assert.equal(row.fields['revenue-90d'], wonRevenue(rows, row, TODAY), `${row.fields.name} revenue`);
+    assert.equal(row.fields['commission-owed'], owedTo(rows, row), `${row.fields.name} owed`);
+  }
+});
+
+test('tiers follow 90-day revenue: silver from $15K, gold from $40K', () => {
+  assert.equal(expectedTier(14999), 'registered');
+  assert.equal(expectedTier(15000), 'silver');
+  assert.equal(expectedTier(40000), 'gold');
+  assert.equal(tierChange(byName('Brightpath Agency')), 'up');
+  assert.equal(tierChange(byName('Orbit Resellers')), 'down');
+  assert.equal(tierChange(byName('Northlane Digital')), null, '$42,000 is gold');
+  assert.equal(tierChange(partner({ status: 'onboarding', 'revenue-90d': 90000 })), null, 'only active partners are reviewed');
+});
+
+test('late payout, dormant and stuck', () => {
+  assert.equal(isLatePayout(byTitle('Foxglove Studio'), TODAY), true, '40 days after close');
+  assert.equal(isLatePayout(byTitle('Umber Coffee'), TODAY), false, '29 days');
+  assert.equal(isLatePayout(byTitle('Kestrel Legal'), TODAY), false, 'approved, not owed');
+  assert.equal(isDormant(byName('Pixel & Pine'), TODAY), true, '73 days');
+  assert.equal(isDormant(byName('Fairway Partners'), TODAY), false, 'an ended partner is not dormant');
+  assert.equal(isStuck(byName('Stackcraft'), TODAY), true, '53 days, no referral');
+  assert.equal(isStuck(byName('Kindred CX'), TODAY), false, 'already referred a lead');
+});
+
+test('overview: revenue, pipeline, owed, active', () => {
+  const metrics = overviewMetrics(rows, TODAY);
+  assert.deepEqual([metrics.total, metrics.active, metrics.dormant], [12, 9, 2]);
+  assert.deepEqual([metrics.revenue, metrics.pipeline, metrics.openReferrals], [143600, 83400, 9]);
+  assert.deepEqual([metrics.owed, metrics.late, metrics.lateAmount, metrics.tierChanges], [17880, 3, 4920, 3]);
+});
+
+test('attention: late payouts first, then tiers (up before down), dormant, stuck, the draft', () => {
+  const items = attentionItems(rows, TODAY);
+  assert.deepEqual(items.map((item) => item.reason), ['late-payout', 'late-payout', 'late-payout', 'tier-up', 'tier-up', 'tier-down', 'dormant', 'dormant', 'stuck', 'draft']);
+  assert.equal(items[0].record.fields.title, 'Foxglove Studio', 'the oldest late commission first');
+  assert.equal(items[3].record.fields.name, 'Brightpath Agency', 'the larger promotion first');
+  assert.equal(items[6].record.fields.name, 'Loopwise Media', 'the longest quiet first');
+});
+
+test('the list puts active partners first, top revenue first', () => {
+  const ordered = [...partners].sort(byRevenue).map((row) => row.fields.name);
+  assert.equal(ordered[0], 'Northlane Digital');
+  assert.equal(ordered.at(-1), 'Fairway Partners');
+});
+
+test('the latest review agrees with the program', () => {
+  const metrics = overviewMetrics(rows, TODAY);
+  const latest = rows.filter((row) => row.baseKey === 'reviews').sort((a, b) => b.fields['period-end'].localeCompare(a.fields['period-end']))[0];
+  assert.equal(latest.fields.status, 'draft');
+  assert.deepEqual([latest.fields['revenue-90d'], latest.fields.pipeline, latest.fields['commission-owed']], [metrics.revenue, metrics.pipeline, metrics.owed]);
+});
+
+test('demo pages honour sort and limit', () => {
+  const source = appConfig.sources.find((item) => item.key === 'referrals');
+  const page = demoPage(rows, { ...source, limit: 5 }, TODAY);
+  assert.equal(page.records.length, 5);
+  assert.equal(page.nextCursor, 'demo');
+  const dates = page.records.map((row) => row.fields['referred-on']);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+});
+
+test('display never shows a raw id and markdown escapes HTML', () => {
+  assert.equal(safeDisplay('see recabc123def456ghi'), 'see -');
+  assert.doesNotMatch(renderMarkdown('<script>alert(1)</script> [x](javascript:alert(1))'), /<script|href="javascript/);
+});
+
+test('live provider refuses to guess when the install is incomplete', async () => {
+  const client = { nodes: { list: async () => [] } };
+  await assert.rejects(createLiveProvider(client).getState(), /SETUP_CONFLICT|SCHEMA/);
+});
