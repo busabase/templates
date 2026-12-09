@@ -4796,6 +4796,51 @@
       }
     },
     {
+      "subdir": "templates/busa-tool-stack",
+      "name": "busa-tool-stack",
+      "displayName": {
+        "en": "Tool Stack",
+        "zh-CN": "工具订阅"
+      },
+      "description": {
+        "en": "Every paid tool and AI API the company uses, with seats, cost and renewal dates kept current by a billing agent — and the money leaking out: idle seats, renewals about to roll over, APIs over budget, charges nobody recognises.",
+        "zh-CN": "公司在用的每个付费工具和 AI API，席位、成本和续费日期由账单 Agent 保持最新——标出闲置席位、快要自动续费的、超预算的 API 和没人认领的扣费，续费前给出处理建议，由人拍板。"
+      },
+      "category": "finance",
+      "risk": "gated-write",
+      "tags": [
+        "saas-spend",
+        "subscriptions",
+        "ai-spend",
+        "finance",
+        "risk:gated-write",
+        "multi-agent"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/tool.webp",
+        "assets/screenshots/charges.webp",
+        "assets/screenshots/stack-review.webp"
+      ],
+      "agentPrompts": [
+        "Where are we wasting money on tools?",
+        "What can we cancel this month?",
+        "Write this month's stack review."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 50,
+        "files": 28,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-vc-diligence",
       "name": "busa-vc-diligence",
       "displayName": "Busa VC Diligence",

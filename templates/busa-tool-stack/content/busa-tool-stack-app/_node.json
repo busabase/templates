@@ -1,0 +1,56 @@
+{
+  "type": "airapp",
+  "name": "Tool Stack",
+  "description": "Every paid tool and AI API the company uses, the charges a billing agent finds on the company cards, and the renewal decisions people make before each tool rolls over.",
+  "position": 4,
+  "agentPrompts": [
+    {
+      "key": "ask-stack",
+      "label": {
+        "en": "Where are we wasting money on tools?",
+        "zh-CN": "我们在工具上浪费了多少钱"
+      },
+      "body": {
+        "en": "Read the `busa-tool-stack` skill in this folder and follow it. Answer as the head of operations: total monthly spend, idle seats and what they cost, charges nobody recognised, notices closing in the next 14 days with no decision, APIs over budget, tools doing the same job, and the savings already proposed. Each with its owner. Keep it to one screen. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tool-stack` Skill，按它的规则做。以运营负责人的口吻回答：每月总花费、闲置席位及成本、没人认领的扣费、14 天内到期且没有决定的通知期、超预算的 API、功能重叠的工具，以及已经提议的节省。每条附负责人。控制在一屏以内。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "monthly-sync",
+      "label": {
+        "en": "Run this month’s billing and seat sync",
+        "zh-CN": "跑本月账单和席位同步"
+      },
+      "body": {
+        "en": "Read the `busa-tool-stack` skill in this folder and follow it. Read the company cards, vendor invoices and each tool’s admin panel. Write every new charge, update each tool’s monthly cost, seats paid and seats used in the last 30 days, and propose a decision for any tool whose notice period closes in the next 30 days. Never cancel, downsize or buy anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tool-stack` Skill，按它的规则做。读取公司卡、供应商发票和每个工具的管理后台。写入每一笔新扣费，更新每个工具的每月成本、已买席位和近 30 天在用席位，并给 30 天内到期通知期的工具提一条决定。不要取消、减席位或购买任何东西。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "write-review",
+      "label": {
+        "en": "Write this month’s stack review",
+        "zh-CN": "写本月的工具月报"
+      },
+      "body": {
+        "en": "Read the `busa-tool-stack` skill in this folder and follow it. Write the review for last month: headline, spend, idle seats, notices closing, APIs over budget, unrecognised charges, overlaps and savings. Save it as a draft.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tool-stack` Skill，按它的规则做。写上个月的月报：一句话结论、花费、闲置席位、快到期的通知期、超预算的 API、没人认领的扣费、重叠和节省。保存为草稿。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "cancel-list",
+      "label": {
+        "en": "What can we cancel this month?",
+        "zh-CN": "这个月能取消什么"
+      },
+      "body": {
+        "en": "Read the `busa-tool-stack` skill in this folder and follow it. List the tools where cancelling or downsizing saves the most a year, with the last day to give notice and who decides. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tool-stack` Skill，按它的规则做。列出取消或减席位一年能省最多的工具，附最晚通知日和决定人。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ]
+}
