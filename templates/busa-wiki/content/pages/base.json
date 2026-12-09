@@ -1,0 +1,263 @@
+{
+  "name": "Pages",
+  "description": "Every page the team relies on — SOPs, policies, how-tos, references and onboarding guides — with its owner, how often it must be reviewed, when it last was, and the page itself in Markdown.",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "check-page",
+      "label": {
+        "en": "Check this page against what the team says now",
+        "zh-CN": "对照团队最新说法检查这一页"
+      },
+      "body": {
+        "en": "Read the `busa-wiki` skill in this folder and follow it. For the page I name, compare what it says with recent announcements, the questions it was used to answer and its open update requests. List every line that may be out of date with the evidence. Do not edit the page; propose an update request for each finding.",
+        "zh-CN": "先阅读本文件夹里的 `busa-wiki` Skill，按它的规则做。针对我说的页面，把它的内容和最近的公告、它回答过的问题、未处理的更新请求对照，列出可能过时的每一行并附依据。不要修改页面；每条发现提一条更新请求。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "mark-reviewed",
+      "label": {
+        "en": "Record that I reviewed this page",
+        "zh-CN": "记下我复核过这一页"
+      },
+      "body": {
+        "en": "Read the `busa-wiki` skill in this folder and follow it. Set `last-reviewed` to today and `reviewed-by` to me for the page I name. If I tell you what changed, say which update requests that closes.",
+        "zh-CN": "先阅读本文件夹里的 `busa-wiki` Skill，按它的规则做。把我说的页面的 `last-reviewed` 设为今天、`reviewed-by` 设为我。如果我说了改了什么，指出这关闭了哪些更新请求。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Page",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "space",
+      "name": "Space",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "company",
+            "name": "Company",
+            "color": "slate"
+          },
+          {
+            "id": "engineering",
+            "name": "Engineering",
+            "color": "cyan"
+          },
+          {
+            "id": "sales",
+            "name": "Sales",
+            "color": "slate"
+          },
+          {
+            "id": "support",
+            "name": "Support",
+            "color": "slate"
+          },
+          {
+            "id": "people",
+            "name": "People",
+            "color": "slate"
+          },
+          {
+            "id": "finance",
+            "name": "Finance",
+            "color": "slate"
+          },
+          {
+            "id": "operations",
+            "name": "Operations",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "kind",
+      "name": "Kind",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "sop",
+            "name": "SOP",
+            "color": "cyan"
+          },
+          {
+            "id": "policy",
+            "name": "Policy",
+            "color": "amber"
+          },
+          {
+            "id": "how-to",
+            "name": "How-to",
+            "color": "slate"
+          },
+          {
+            "id": "reference",
+            "name": "Reference",
+            "color": "slate"
+          },
+          {
+            "id": "onboarding",
+            "name": "Onboarding",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "owner",
+      "name": "Owner",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 4,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft",
+            "color": "amber"
+          },
+          {
+            "id": "published",
+            "name": "Published",
+            "color": "emerald"
+          },
+          {
+            "id": "archived",
+            "name": "Archived",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "review-every-days",
+      "name": "Review every (days)",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "last-reviewed",
+      "name": "Last reviewed",
+      "type": "date",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "reviewed-by",
+      "name": "Reviewed by",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "last-edited",
+      "name": "Last edited",
+      "type": "date",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "summary",
+      "name": "In one line",
+      "type": "text",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Page",
+      "type": "markdown",
+      "required": false,
+      "position": 10,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "published",
+      "name": "Published",
+      "description": "Every published page, oldest review first",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "published"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "last-reviewed",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "space",
+          "kind",
+          "owner",
+          "last-reviewed",
+          "review-every-days"
+        ]
+      }
+    },
+    {
+      "slug": "drafts",
+      "name": "Drafts",
+      "description": "Pages not published yet",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "draft"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "last-edited",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "space",
+          "owner",
+          "last-edited"
+        ]
+      }
+    }
+  ]
+}

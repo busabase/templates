@@ -1,0 +1,165 @@
+{
+  "name": "Update Requests",
+  "description": "Every time a page looks wrong, out of date or missing: the evidence, the change an agent drafted, and whether the page owner applied it.",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "raise",
+      "label": {
+        "en": "Raise an update request",
+        "zh-CN": "提一条更新请求"
+      },
+      "body": {
+        "en": "Read the `busa-wiki` skill in this folder and follow it. Record what I describe as one update request on the page I name (or as a missing page): the kind, today’s date, the evidence with where it came from, and a drafted change in Markdown. Never edit the page itself; its owner applies the change.",
+        "zh-CN": "先阅读本文件夹里的 `busa-wiki` Skill，按它的规则做。把我描述的情况记成一条更新请求，挂在我说的页面上（或记为缺少页面）：类型、今天的日期、依据及来源，以及用 Markdown 起草的修改。不要直接改页面；由页面负责人采纳。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "chase",
+      "label": {
+        "en": "Which update requests are waiting on an owner?",
+        "zh-CN": "哪些更新请求在等负责人处理"
+      },
+      "body": {
+        "en": "Read the `busa-wiki` skill in this folder and follow it. List open and drafted requests by how long they have waited, with the page owner. Requests that say a page is wrong come first. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-wiki` Skill，按它的规则做。按等待时长列出待处理和已起草的请求，附页面负责人。说页面有错的排在最前面。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Request",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "page",
+      "name": "Page",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "pages",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "kind",
+      "name": "Kind",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "wrong",
+            "name": "Wrong",
+            "color": "rose"
+          },
+          {
+            "id": "outdated",
+            "name": "Out of date",
+            "color": "amber"
+          },
+          {
+            "id": "missing",
+            "name": "Missing page",
+            "color": "cyan"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "open",
+            "name": "Open",
+            "color": "amber"
+          },
+          {
+            "id": "drafted",
+            "name": "Change drafted",
+            "color": "cyan"
+          },
+          {
+            "id": "applied",
+            "name": "Applied",
+            "color": "emerald"
+          },
+          {
+            "id": "declined",
+            "name": "Declined",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "raised-on",
+      "name": "Raised",
+      "type": "date",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "raised-by",
+      "name": "Raised by",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "evidence",
+      "name": "Evidence",
+      "type": "longtext",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "proposed-change",
+      "name": "Proposed change",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every request, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "raised-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "page",
+          "kind",
+          "status",
+          "raised-on"
+        ]
+      }
+    }
+  ]
+}
