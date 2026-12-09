@@ -79,6 +79,7 @@ export function createEmailClient() {
   // back explicitly -- the same contract the hand-rolled version kept.
   function syncResolvedConfig(resources) {
     if (resources.folder?.nodeId) appConfig.folder.nodeId = resources.folder.nodeId;
+    if (resources.folder?.slug) appConfig.folder.resolvedSlug = resources.folder.slug;
     for (const resolved of resources.bases) {
       const declaration = appConfig.bases.find((candidate) => candidate.key === resolved.key);
       if (declaration) {
@@ -92,11 +93,19 @@ export function createEmailClient() {
     const detail = await sdk.nodes.get({ nodeId: folderNodeId, type: "folder" });
     const children = detail.children || [];
     let drive = appConfig.drive.nodeId ? children.find((item) => item.id === appConfig.drive.nodeId) : null;
+    // The ownership stamp before the slug: a Template Center install renames a
+    // Drive whose slug is already taken in the Space (`busa-email-files-2`), but
+    // stamps it with the package's own key. The slug is only the fallback for a
+    // Drive this app created itself before it stamped them.
+    drive ||= children.find((item) => item.type === "drive" && owns(item, appConfig.drive.resourceKey));
     drive ||= children.find((item) => item.type === "drive" && item.slug === appConfig.drive.slug);
     if (drive && !owns(drive, appConfig.drive.resourceKey)) {
       throw new Error("SETUP_CONFLICT: Busa Email Drive ownership mismatch");
     }
-    if (drive) appConfig.drive.nodeId = drive.id;
+    if (drive) {
+      appConfig.drive.nodeId = drive.id;
+      appConfig.drive.resolvedSlug = drive.slug;
+    }
     return drive;
   }
 
@@ -250,8 +259,14 @@ export function createEmailClient() {
     meta: {
       baseUrl: baseUrl || environmentValue("BUSABASE_BASE_URL"),
       spaceId: appConfig.spaceId || environmentValue("BUSABASE_SPACE_ID"),
-      folderSlug: appConfig.folder.slug,
-      driveSlug: appConfig.drive.slug,
+      // What the app actually resolved, once it has — a Template Center install
+      // lives under a generated Folder slug, and its Drive may carry a suffix.
+      get folderSlug() {
+        return appConfig.folder.resolvedSlug || appConfig.folder.slug;
+      },
+      get driveSlug() {
+        return appConfig.drive.resolvedSlug || appConfig.drive.slug;
+      },
       secretsNamespace: appConfig.vaultNamespace,
       get baseId() {
         return appConfig.bases.find((item) => item.key === "reviews")?.baseId || "";
