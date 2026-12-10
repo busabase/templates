@@ -9,7 +9,7 @@
     "en": "Casebase intake and anonymization desk for law-firm judgments and arbitral awards: agent-prepared case records, canonical case-library groupings, and deterministic QA checks that turn documents into a searchable case library",
     "zh-CN": "面向律所判决书与仲裁裁决文书的案例库录入与脱敏台：Agent 整理好的案例记录、规范化的案例库分组，以及把文书变成可检索案例库的规则化质检。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "legal",

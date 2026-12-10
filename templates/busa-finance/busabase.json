@@ -9,7 +9,7 @@
     "en": "Three-statement financial model desk: the current model snapshot (company, currency, periods, workbook) and model-quality checks such as balance-sheet ties, cash roll-forward and formula checks",
     "zh-CN": "三表联动财务模型工作台：当前模型快照（公司/币种/期间/工作簿）与模型质量检查，如资产负债表勾稽、现金滚存与公式检查。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "finance",

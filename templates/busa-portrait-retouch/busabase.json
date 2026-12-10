@@ -9,7 +9,7 @@
     "en": "Natural portrait retouching: retouch jobs, candidate edits to compare against the original, and non-secret workflow settings",
     "zh-CN": "自然风人像修图：修图任务、可与原图对比挑选的候选效果，以及不含密钥的设置。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "production",

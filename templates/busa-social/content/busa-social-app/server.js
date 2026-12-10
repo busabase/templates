@@ -1,6 +1,9 @@
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
-import { createBusabaseAirAppLocalGateway } from "busabase-sdk/airapp-node";
+import {
+  createBusabaseAirAppLocalGateway,
+  describeBusabaseAirAppRuntime,
+} from "busabase-sdk/airapp-node";
 import { Hono } from "hono";
 
 const AIRAPP_ID = "busa-social";
@@ -40,13 +43,8 @@ app.get("/health", (context) => context.json({ ok: true, app: "busa-social" }));
 // own connection gate, calls /api/v1 with no credential, and leaves the
 // operator with nothing to act on. Absence is the signal, exactly as the
 // comment above says; the name itself is only ever informational.
-const airappRuntime = (process.env.BUSABASE_AIRAPP_RUNTIME || "").trim();
-app.get("/__airapp/runtime", (context) =>
-  context.json({
-    runtime: airappRuntime || "standalone",
-    hosted: airappRuntime !== "",
-  }),
-);
+const airappRuntime = describeBusabaseAirAppRuntime();
+app.get("/__airapp/runtime", (context) => context.json(airappRuntime));
 
 app.get("/auth/status", (context) => gateway.statusResponse(context.req.raw));
 app.post("/auth/start", (context) => gateway.start(context.req.raw));

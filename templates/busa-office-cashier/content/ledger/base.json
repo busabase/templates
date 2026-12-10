@@ -1,7 +1,6 @@
 {
   "key": "ledger",
   "resourceKey": "ledger",
-  "slug": "busa-office-cashier-ledger",
   "name": "Cash ledger",
   "nameI18n": {
     "en": "Cash ledger",

@@ -9,7 +9,7 @@
     "en": "Orders that AI shopping agents (Meta Muse, ChatGPT, Gemini, Perplexity) bring in, the price paid versus the price listed, per-SKU price guardrails, price changes checked against them, and order exceptions.",
     "zh-CN": "AI 购物智能体（Meta Muse、ChatGPT、Gemini、Perplexity）带来的订单、实付价与标价对比、每个 SKU 的价格护栏、按护栏核对的改价提议，以及订单异常。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "ecommerce",

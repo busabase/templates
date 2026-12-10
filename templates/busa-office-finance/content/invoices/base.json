@@ -1,7 +1,6 @@
 {
   "key": "invoices",
   "resourceKey": "invoices",
-  "slug": "busa-office-finance-invoices",
   "name": "Invoice requests",
   "nameI18n": {
     "en": "Invoice requests",

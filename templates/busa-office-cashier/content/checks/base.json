@@ -1,7 +1,6 @@
 {
   "key": "checks",
   "resourceKey": "checks",
-  "slug": "busa-office-cashier-checks",
   "name": "Daily balance checks",
   "nameI18n": {
     "en": "Daily balance checks",
