@@ -1,0 +1,60 @@
+{
+  "format": "busabase-package@1",
+  "name": "busa-partners",
+  "displayName": {
+    "en": "Partner Program",
+    "zh-CN": "合作伙伴计划"
+  },
+  "description": {
+    "en": "Agencies, affiliates, resellers and integration partners in one program: an agent syncs every referral from the CRM, works out the commission, and flags the partners waiting too long to be paid, the ones who earned a better tier and the ones going quiet.",
+    "zh-CN": "代理公司、联盟推广者、经销商和集成伙伴放进一个计划里：Agent 从 CRM 同步每一条推荐、按比例算出佣金，标出等佣金太久的、该升级的、快要沉睡的伙伴，每月提议佣金付款，由财务批准。"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "tags": [
+    "partners",
+    "affiliates",
+    "channel-sales",
+    "commission",
+    "risk:gated-write"
+  ],
+  "template": {
+    "category": "sales-crm",
+    "schemaVersion": 1,
+    "airapp": "busa-partners-app",
+    "tags": [
+      "partners",
+      "affiliates",
+      "channel-sales",
+      "multi-agent",
+      "commission"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/partner.webp",
+      "assets/screenshots/referrals.webp",
+      "assets/screenshots/partner-review.webp"
+    ],
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/partner-zh-CN.webp",
+          "assets/screenshots/referrals-zh-CN.webp",
+          "assets/screenshots/partner-review-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "How is the partner program doing?",
+      "Which partners are waiting too long to be paid?",
+      "Write this month's partner review."
+    ],
+    "secrets": [],
+    "requires": {
+      "airapp": true
+    }
+  }
+}

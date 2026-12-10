@@ -1,0 +1,240 @@
+{
+  "name": "Partners",
+  "description": "Every agency, affiliate, reseller and integration partner: type, tier, the partner manager on our side, commission rate, when they joined, their last referral, the revenue they brought in the last 90 days and the commission we owe them.",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "brief-partner",
+      "label": {
+        "en": "Brief me before a call with this partner",
+        "zh-CN": "和这个伙伴通话前给我讲讲"
+      },
+      "body": {
+        "en": "Read the `busa-partners` skill in this folder and follow it. For the partner I name, give a one-screen brief: tier and whether their revenue still fits it, revenue in the last 90 days, open referrals, commission owed and how long it has waited, the last payout, and three things to raise. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-partners` Skill，按它的规则做。针对我说的伙伴，给一屏简报：等级以及收入是否还配得上这个等级、近 90 天收入、未结束的推荐、应付佣金及已等多久、上一次付款，以及要聊的三件事。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "add-partner",
+      "label": {
+        "en": "Add a new partner",
+        "zh-CN": "加一个新伙伴"
+      },
+      "body": {
+        "en": "Read the `busa-partners` skill in this folder and follow it. Record the partner I describe at status onboarding and tier registered: type, partner manager, commission rate and today as the join date. Ask for anything missing; never invent a commission rate.",
+        "zh-CN": "先阅读本文件夹里的 `busa-partners` Skill，按它的规则做。把我描述的伙伴记下来，状态为接入中、等级为注册伙伴：类型、伙伴经理、佣金比例，加入日期为今天。缺什么就问我；不要编造佣金比例。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Partner",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "type",
+      "name": "Type",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "agency",
+            "name": "Agency",
+            "color": "cyan"
+          },
+          {
+            "id": "affiliate",
+            "name": "Affiliate",
+            "color": "slate"
+          },
+          {
+            "id": "reseller",
+            "name": "Reseller",
+            "color": "slate"
+          },
+          {
+            "id": "integration",
+            "name": "Integration",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "tier",
+      "name": "Tier",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "registered",
+            "name": "Registered",
+            "color": "slate"
+          },
+          {
+            "id": "silver",
+            "name": "Silver",
+            "color": "cyan"
+          },
+          {
+            "id": "gold",
+            "name": "Gold",
+            "color": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "manager",
+      "name": "Partner manager",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "commission-rate",
+      "name": "Commission (%)",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 5,
+      "options": {
+        "choices": [
+          {
+            "id": "onboarding",
+            "name": "Onboarding",
+            "color": "cyan"
+          },
+          {
+            "id": "active",
+            "name": "Active",
+            "color": "emerald"
+          },
+          {
+            "id": "paused",
+            "name": "Paused",
+            "color": "amber"
+          },
+          {
+            "id": "ended",
+            "name": "Ended",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "joined-on",
+      "name": "Joined",
+      "type": "date",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "last-referral",
+      "name": "Last referral",
+      "type": "date",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "revenue-90d",
+      "name": "Won revenue, 90 days ($)",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "commission-owed",
+      "name": "Commission owed ($)",
+      "type": "number",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "summary",
+      "name": "Latest word",
+      "type": "longtext",
+      "required": false,
+      "position": 10,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "All partners",
+      "description": "Every partner, top revenue first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "revenue-90d",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "type",
+          "tier",
+          "manager",
+          "revenue-90d",
+          "commission-owed",
+          "last-referral",
+          "status"
+        ]
+      }
+    },
+    {
+      "slug": "onboarding",
+      "name": "Onboarding",
+      "description": "Partners not yet producing",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "onboarding"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "joined-on",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "type",
+          "manager",
+          "joined-on",
+          "last-referral"
+        ]
+      }
+    }
+  ]
+}

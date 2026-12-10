@@ -1,0 +1,54 @@
+{
+  "name": "Partner Program",
+  "description": "Every agency, affiliate, reseller and integration partner, the referrals they bring in synced from the CRM, the commission each one earns, and the payouts finance approves.",
+  "agentPrompts": [
+    {
+      "key": "ask-program",
+      "label": {
+        "en": "How is the partner program doing?",
+        "zh-CN": "伙伴计划现在怎么样"
+      },
+      "body": {
+        "en": "Read the `busa-partners` skill in this folder and follow it. Answer as the head of partnerships: revenue from partners over 90 days, pipeline, active partners, commission owed and how much of it is late; then every late commission, every tier change due, every dormant partner and every partner stuck in onboarding, each with its manager. Keep it to one screen. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-partners` Skill，按它的规则做。以伙伴负责人的口吻回答：近 90 天伙伴带来的收入、在途商机、合作中的伙伴数、应付佣金及逾期部分；然后列出每笔逾期佣金、每个该调整的等级、每个沉睡伙伴和每个卡在接入阶段的伙伴，各附伙伴经理。控制在一屏以内。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "weekly-sync",
+      "label": {
+        "en": "Run this week’s partner sync",
+        "zh-CN": "跑本周伙伴同步"
+      },
+      "body": {
+        "en": "Read the `busa-partners` skill in this folder and follow it. Sync referrals from the CRM, compute commission on newly won deals, update each partner’s last referral, 90-day revenue and commission owed, and list late commissions, tier changes due and dormant partners. Never change a tier, a rate or a payment yourself.",
+        "zh-CN": "先阅读本文件夹里的 `busa-partners` Skill，按它的规则做。从 CRM 同步推荐，给新成交的商机算佣金，更新每个伙伴的最近推荐、近 90 天收入和应付佣金，并列出逾期佣金、该调整的等级和沉睡伙伴。不要自己修改等级、佣金比例或付款。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "write-review",
+      "label": {
+        "en": "Write this month’s partner review",
+        "zh-CN": "写本月的伙伴月报"
+      },
+      "body": {
+        "en": "Read the `busa-partners` skill in this folder and follow it. Write the review for last month: headline, partner revenue, pipeline, top partners, commission owed and late, tier changes, dormant and stuck partners. Save it as a draft.",
+        "zh-CN": "先阅读本文件夹里的 `busa-partners` Skill，按它的规则做。写上个月的月报：一句话结论、伙伴收入、在途商机、头部伙伴、应付及逾期佣金、等级调整、沉睡和卡住的伙伴。保存为草稿。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "wake-up",
+      "label": {
+        "en": "Which dormant partners are worth waking up?",
+        "zh-CN": "哪些沉睡伙伴值得唤醒"
+      },
+      "body": {
+        "en": "Read the `busa-partners` skill in this folder and follow it. List dormant partners by the revenue they brought in before going quiet, with the last referral and one sentence on what to offer. Draft nothing to send. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-partners` Skill，按它的规则做。按沉睡前带来的收入列出沉睡伙伴，附最近推荐和一句话建议给什么。不要起草要发出的内容。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ]
+}

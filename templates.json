@@ -3706,6 +3706,62 @@
       }
     },
     {
+      "subdir": "templates/busa-partners",
+      "name": "busa-partners",
+      "displayName": {
+        "en": "Partner Program",
+        "zh-CN": "合作伙伴计划"
+      },
+      "description": {
+        "en": "Agencies, affiliates, resellers and integration partners in one program: an agent syncs every referral from the CRM, works out the commission, and flags the partners waiting too long to be paid, the ones who earned a better tier and the ones going quiet.",
+        "zh-CN": "代理公司、联盟推广者、经销商和集成伙伴放进一个计划里：Agent 从 CRM 同步每一条推荐、按比例算出佣金，标出等佣金太久的、该升级的、快要沉睡的伙伴，每月提议佣金付款，由财务批准。"
+      },
+      "category": "sales-crm",
+      "risk": "gated-write",
+      "tags": [
+        "partners",
+        "affiliates",
+        "channel-sales",
+        "commission",
+        "risk:gated-write",
+        "multi-agent"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/partner.webp",
+        "assets/screenshots/referrals.webp",
+        "assets/screenshots/partner-review.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/partner-zh-CN.webp",
+            "assets/screenshots/referrals-zh-CN.webp",
+            "assets/screenshots/partner-review-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "How is the partner program doing?",
+        "Which partners are waiting too long to be paid?",
+        "Write this month's partner review."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 45,
+        "files": 28,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-pe-diligence",
       "name": "busa-pe-diligence",
       "displayName": "Busa PE Diligence",

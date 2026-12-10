@@ -1,0 +1,150 @@
+{
+  "name": "Partner Reviews",
+  "description": "The monthly partner-program review an agent writes from the records above: partner-sourced revenue, pipeline, commission owed and late, tier changes due, dormant partners.",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write-review",
+      "label": {
+        "en": "Write this month’s partner review",
+        "zh-CN": "写本月的伙伴月报"
+      },
+      "body": {
+        "en": "Read the `busa-partners` skill in this folder and follow it. Write the review for last month from the partners, referrals and payouts: a one-line headline, partner-sourced revenue over 90 days, pipeline, top partners, commission owed and anything paid late, tier changes due, dormant partners and partners stuck in onboarding. Save it as a draft.",
+        "zh-CN": "先阅读本文件夹里的 `busa-partners` Skill，按它的规则做。根据伙伴、推荐和付款写上个月的月报：一句话结论、近 90 天伙伴带来的收入、在途商机、头部伙伴、应付佣金及逾期、该调整的等级、沉睡伙伴和卡在接入阶段的伙伴。保存为草稿。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "compare-months",
+      "label": {
+        "en": "What changed since last month?",
+        "zh-CN": "和上个月比有什么变化"
+      },
+      "body": {
+        "en": "Read the `busa-partners` skill in this folder and follow it. Compare the two latest reviews and the referrals and payouts between them. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-partners` Skill，按它的规则做。对比最近两份月报及期间的推荐和付款。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Review",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft",
+            "color": "amber"
+          },
+          {
+            "id": "final",
+            "name": "Final",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "period-start",
+      "name": "From",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "period-end",
+      "name": "To",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "headline",
+      "name": "Headline",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "revenue-90d",
+      "name": "Partner revenue, 90 days ($)",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "pipeline",
+      "name": "Partner pipeline ($)",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "commission-owed",
+      "name": "Commission owed ($)",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Review",
+      "type": "markdown",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every review, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "period-end",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "period-end",
+          "revenue-90d",
+          "headline"
+        ]
+      }
+    }
+  ]
+}
