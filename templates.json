@@ -220,6 +220,17 @@
         "assets/screenshots/change-log.webp",
         "assets/screenshots/ops-review.webp"
       ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/agent-zh-CN.webp",
+            "assets/screenshots/change-log-zh-CN.webp",
+            "assets/screenshots/ops-review-zh-CN.webp"
+          ]
+        }
+      },
       "agentPrompts": [
         "Which agents need attention?",
         "Which changes went in without an approval?",
