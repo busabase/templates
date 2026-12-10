@@ -1,0 +1,155 @@
+{
+  "name": "Diligence Requests",
+  "description": "Every document or answer an investor asked for: what they asked, who on our side owns it, the date we promised, and where the answer comes from.",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "draft-answer",
+      "label": {
+        "en": "Prepare the answer to a diligence request",
+        "zh-CN": "准备一条尽调请求的答案"
+      },
+      "body": {
+        "en": "Read the `busa-fundraise` skill in this folder and follow it. For the request I name, gather the answer from our own records and documents, write in `plan` where each number comes from, and set the request to in progress. Draft the reply for me to send; never send anything to an investor yourself.",
+        "zh-CN": "先阅读本文件夹里的 `busa-fundraise` Skill，按它的规则做。针对我说的请求，从我们自己的记录和文档里整理答案，在 `plan` 里写清每个数字的出处，并把请求改为准备中。起草回复交给我发送；不要自己给投资方发送任何东西。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "chase-requests",
+      "label": {
+        "en": "Which diligence requests are late?",
+        "zh-CN": "哪些尽调请求已经超期"
+      },
+      "body": {
+        "en": "Read the `busa-fundraise` skill in this folder and follow it. List open requests past the date we promised, with the investor, the owner and how late each is, furthest-along investor first. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-fundraise` Skill，按它的规则做。列出超过答应日期仍未完成的请求，附投资方、负责人和超期天数，进展最快的投资方排前面。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Request",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "investor",
+      "name": "Investor",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "investors",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "open",
+            "name": "Open",
+            "color": "amber"
+          },
+          {
+            "id": "in-progress",
+            "name": "In progress",
+            "color": "cyan"
+          },
+          {
+            "id": "sent",
+            "name": "Sent",
+            "color": "emerald"
+          },
+          {
+            "id": "dropped",
+            "name": "Dropped",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "owner",
+      "name": "Owner",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "asked-on",
+      "name": "Asked",
+      "type": "date",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "due-date",
+      "name": "Promised by",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "logged-by",
+      "name": "Logged by",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "detail",
+      "name": "What they asked",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "plan",
+      "name": "Where the answer comes from",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "by-due",
+      "name": "By promised date",
+      "description": "Every request, soonest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "due-date",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "investor",
+          "status",
+          "owner",
+          "due-date"
+        ]
+      }
+    }
+  ]
+}

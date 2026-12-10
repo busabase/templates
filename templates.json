@@ -1783,6 +1783,62 @@
       }
     },
     {
+      "subdir": "templates/busa-fundraise",
+      "name": "busa-fundraise",
+      "displayName": {
+        "en": "Fundraise Desk",
+        "zh-CN": "融资推进"
+      },
+      "description": {
+        "en": "Agents read the founders' inbox, calendar and data room, keep every investor's stage and next step current, catch the follow-ups that slip, and draft the monthly investor update from the company's numbers.",
+        "zh-CN": "Agent 读取创始人的邮箱、日历和数据室，让每家投资方的进展和下一步保持最新，盯住快要掉的跟进、超期的尽调请求，并根据公司数据起草每月的投资人月报——由创始人审定发送。"
+      },
+      "category": "finance",
+      "risk": "gated-write",
+      "tags": [
+        "fundraising",
+        "investors",
+        "startup",
+        "investor-updates",
+        "risk:gated-write",
+        "multi-agent"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/investor.webp",
+        "assets/screenshots/touchpoints.webp",
+        "assets/screenshots/investor-update.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/investor-zh-CN.webp",
+            "assets/screenshots/touchpoints-zh-CN.webp",
+            "assets/screenshots/investor-update-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "Where does the round stand?",
+        "Who should I follow up with today?",
+        "Draft this month's investor update."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 61,
+        "files": 28,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-homework-coach",
       "name": "busa-homework-coach",
       "displayName": {

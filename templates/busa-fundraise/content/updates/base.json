@@ -1,0 +1,195 @@
+{
+  "name": "Investor Updates",
+  "description": "The monthly update to existing investors, drafted by an agent from the company’s numbers and the round’s progress, and sent by a founder.",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write-update",
+      "label": {
+        "en": "Draft this month’s investor update",
+        "zh-CN": "起草本月的投资人月报"
+      },
+      "body": {
+        "en": "Read the `busa-fundraise` skill in this folder and follow it. Draft the update for last month from the company’s numbers and this round’s records: a one-line headline, MRR and its growth, net burn, cash and runway, the round’s progress (committed, in diligence or term sheet, against the target), three highlights, one lowlight, and up to three asks of existing investors. Save it as a draft; a founder approves and sends it.",
+        "zh-CN": "先阅读本文件夹里的 `busa-fundraise` Skill，按它的规则做。根据公司数据和本轮记录起草上个月的月报：一句话结论、MRR 及环比、月净消耗、现金和可撑月数、本轮进展（已承诺、尽调及 TS 阶段对比目标）、三个亮点、一个不足，以及最多三个请现有股东帮忙的事。保存为草稿；由创始人审定并发送。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "compare-months",
+      "label": {
+        "en": "What changed since last month’s update?",
+        "zh-CN": "和上个月的月报相比有什么变化"
+      },
+      "body": {
+        "en": "Read the `busa-fundraise` skill in this folder and follow it. Compare the two latest updates: MRR, burn, runway, committed and late-stage amounts, and which investors moved stage between them. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-fundraise` Skill，按它的规则做。对比最近两份月报：MRR、消耗、可撑月数、已承诺和后期阶段金额，以及两份之间哪些投资方推进了阶段。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Update",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft",
+            "color": "amber"
+          },
+          {
+            "id": "approved",
+            "name": "Approved",
+            "color": "cyan"
+          },
+          {
+            "id": "sent",
+            "name": "Sent",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "period-start",
+      "name": "From",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "period-end",
+      "name": "To",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "headline",
+      "name": "Headline",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "mrr",
+      "name": "MRR ($)",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "mrr-growth-pct",
+      "name": "MRR growth (%)",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "net-burn",
+      "name": "Net burn ($)",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "cash",
+      "name": "Cash ($)",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "runway-months",
+      "name": "Runway (months)",
+      "type": "number",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "round-target",
+      "name": "Round target ($)",
+      "type": "number",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "committed-total",
+      "name": "Committed ($)",
+      "type": "number",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "late-stage-total",
+      "name": "In diligence or term sheet ($)",
+      "type": "number",
+      "required": false,
+      "position": 12,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by",
+      "type": "text",
+      "required": false,
+      "position": 13,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Update",
+      "type": "markdown",
+      "required": false,
+      "position": 14,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every investor update, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "period-end",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "period-end",
+          "mrr",
+          "headline"
+        ]
+      }
+    }
+  ]
+}
