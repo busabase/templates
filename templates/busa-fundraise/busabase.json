@@ -36,6 +36,17 @@
       "assets/screenshots/touchpoints.webp",
       "assets/screenshots/investor-update.webp"
     ],
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/investor-zh-CN.webp",
+          "assets/screenshots/touchpoints-zh-CN.webp",
+          "assets/screenshots/investor-update-zh-CN.webp"
+        ]
+      }
+    },
     "agentPrompts": [
       "Where does the round stand?",
       "Who should I follow up with today?",
