@@ -1,0 +1,162 @@
+{
+  "name": "Readings",
+  "description": "One row each time the analytics agent reads a running experiment’s numbers: users and conversions in each arm, the date, the source.",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "take-reading",
+      "label": {
+        "en": "Take today’s reading for a running experiment",
+        "zh-CN": "给一个进行中的实验读今天的数"
+      },
+      "body": {
+        "en": "Read the `busa-experiments` skill in this folder and follow it. For the experiment I name, read users and conversions in each arm from the analytics source, write one reading with the source link, and copy the four counts onto the experiment. Never stop an experiment or decide it yourself.",
+        "zh-CN": "先阅读本文件夹里的 `busa-experiments` Skill，按它的规则做。针对我说的实验，从分析数据源读取两组的用户数和转化数，写一条读数并附来源链接，再把这四个数同步到实验上。不要自己停止实验或下结论。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "peeking",
+      "label": {
+        "en": "Which experiments look significant before their sample is reached?",
+        "zh-CN": "哪些实验在样本没够之前就看起来显著"
+      },
+      "body": {
+        "en": "Read the `busa-experiments` skill in this folder and follow it. List running experiments that look significant now but have not reached their sample, and say plainly that stopping early inflates false wins. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-experiments` Skill，按它的规则做。列出现在看起来显著、但还没达到样本量的进行中实验，并明确说明提前停止会让假阳性变多。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Reading",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "experiment",
+      "name": "Experiment",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "experiments",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "recorded-on",
+      "name": "Date",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "control-visitors",
+      "name": "Control: users",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "control-conversions",
+      "name": "Control: conversions",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "variant-visitors",
+      "name": "Variant: users",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "variant-conversions",
+      "name": "Variant: conversions",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "writer",
+      "name": "Writer",
+      "type": "select",
+      "required": false,
+      "position": 8,
+      "options": {
+        "choices": [
+          {
+            "id": "agent",
+            "name": "Agent",
+            "color": "cyan"
+          },
+          {
+            "id": "person",
+            "name": "Person",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "notes",
+      "name": "Notes",
+      "type": "longtext",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "source-url",
+      "name": "Source link",
+      "type": "url",
+      "required": false,
+      "position": 10,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every reading, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "recorded-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "experiment",
+          "recorded-on",
+          "control-visitors",
+          "variant-visitors",
+          "written-by"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "type": "airapp",
+  "name": "Team Wiki",
+  "description": "The team’s SOPs, policies, how-tos and onboarding pages, each with an owner and a review date, the questions an agent answered from them, and the update requests that keep them true.",
+  "position": 4,
+  "agentPrompts": [
+    {
+      "key": "ask-health",
+      "label": {
+        "en": "Which pages can we not trust right now?",
+        "zh-CN": "现在哪些页面不能信"
+      },
+      "body": {
+        "en": "Read the `busa-wiki` skill in this folder and follow it. Answer as the head of operations: pages reported wrong, pages without an owner, stale pages most asked about first, requests waiting more than 7 days, and the answer rate over 30 days with the topics nobody could answer. Each with its owner. Keep it to one screen. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-wiki` Skill，按它的规则做。以运营负责人的口吻回答：被报有错的页面、没有负责人的页面、过期页面（被问得最多的在前）、等待超过 7 天的请求，以及近 30 天答上率和答不上的主题。每条附负责人。控制在一屏以内。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "daily-sweep",
+      "label": {
+        "en": "Run today’s wiki sweep",
+        "zh-CN": "跑今天的知识库巡检"
+      },
+      "body": {
+        "en": "Read the `busa-wiki` skill in this folder and follow it. Read today’s announcements in the team channels and the questions asked since the last sweep. For anything that contradicts a page, raise an update request with the evidence and a drafted change; for a question asked twice with no page, raise a missing-page request. Never edit a page yourself.",
+        "zh-CN": "先阅读本文件夹里的 `busa-wiki` Skill，按它的规则做。读取今天各团队频道的公告和上次巡检以来的提问。凡是和页面矛盾的，提一条更新请求并附依据和起草的修改；同一个问题被问了两次以上却没有页面的，提一条缺少页面的请求。不要自己修改任何页面。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "write-review",
+      "label": {
+        "en": "Write this week’s wiki review",
+        "zh-CN": "写本周的知识库周报"
+      },
+      "body": {
+        "en": "Read the `busa-wiki` skill in this folder and follow it. Write the review for last Monday to Sunday: headline, pages wrong, pages without an owner, stale pages, the answer rate and unanswered topics, waiting requests, and what changed. Save it as a draft.",
+        "zh-CN": "先阅读本文件夹里的 `busa-wiki` Skill，按它的规则做。写上周一到周日的周报：一句话结论、有错的页面、没有负责人的页面、过期页面、答上率和答不上的主题、在等的请求、变化。保存为草稿。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "new-hire-path",
+      "label": {
+        "en": "What should a new hire on this team read first?",
+        "zh-CN": "这个团队的新人应该先读什么"
+      },
+      "body": {
+        "en": "Read the `busa-wiki` skill in this folder and follow it. For the team I name, list the onboarding pages and the five most-asked pages, in reading order, skipping anything stale or wrong and saying so. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-wiki` Skill，按它的规则做。针对我说的团队，按阅读顺序列出入职指南和被问得最多的五页，跳过过期或有错的页面并说明。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ]
+}

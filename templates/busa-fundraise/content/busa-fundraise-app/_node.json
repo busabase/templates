@@ -1,0 +1,56 @@
+{
+  "type": "airapp",
+  "name": "Fundraise Desk",
+  "description": "One round’s investor pipeline that agents keep current from the founders’ inbox, calendar and data room: every investor’s stage and next step, the diligence requests, and the monthly investor update.",
+  "position": 4,
+  "agentPrompts": [
+    {
+      "key": "ask-round",
+      "label": {
+        "en": "Where does the round stand?",
+        "zh-CN": "这轮融资现在到哪了"
+      },
+      "body": {
+        "en": "Read the `busa-fundraise` skill in this folder and follow it. Answer as the CEO: committed against the target, how much sits in diligence or term sheet, how many conversations are active; then every investor in diligence or term sheet with the next step and date; then every overdue next step and every investor gone quiet for 14 days. Keep it to one screen. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-fundraise` Skill，按它的规则做。以 CEO 的口吻回答：先说已承诺多少、目标多少、尽调及 TS 阶段有多少、活跃的有几家；再列出每家处于尽调或 TS 阶段的投资方及下一步和日期；然后列出所有超期的下一步和 14 天没联系的投资方。控制在一屏以内。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "daily-sweep",
+      "label": {
+        "en": "Run today’s fundraising sweep",
+        "zh-CN": "跑今天的融资巡检"
+      },
+      "body": {
+        "en": "Read the `busa-fundraise` skill in this folder and follow it. Read the founders’ inbox and calendar since the last sweep. For each investor email, meeting or call, write a touchpoint and update the investor’s last contact, stage and next step; log each document they asked for as a diligence request. Then list the next steps due in the next two days and the investors gone quiet.",
+        "zh-CN": "先阅读本文件夹里的 `busa-fundraise` Skill，按它的规则做。读取上次巡检以来创始人的邮箱和日历。每一封投资方邮件、每一次会面或电话，写一条往来记录并更新这家投资方的最近联系、进展和下一步；对方要的每份材料各记一条尽调请求。最后列出未来两天到期的下一步和失联的投资方。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "write-update",
+      "label": {
+        "en": "Draft this month’s investor update",
+        "zh-CN": "起草本月的投资人月报"
+      },
+      "body": {
+        "en": "Read the `busa-fundraise` skill in this folder and follow it. Draft the update for last month from the company’s numbers and this round’s records: headline, MRR and growth, net burn, cash and runway, the round’s progress, three highlights, one lowlight and up to three asks. Save it as a draft for a founder to approve and send.",
+        "zh-CN": "先阅读本文件夹里的 `busa-fundraise` Skill，按它的规则做。根据公司数据和本轮记录起草上个月的月报：一句话结论、MRR 及环比、月净消耗、现金和可撑月数、本轮进展、三个亮点、一个不足和最多三个请求。保存为草稿，由创始人审定并发送。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "who-to-chase",
+      "label": {
+        "en": "Who should I follow up with today?",
+        "zh-CN": "今天该跟进谁"
+      },
+      "body": {
+        "en": "Read the `busa-fundraise` skill in this folder and follow it. List every overdue next step, then every active investor with no contact for 14 days, then every late diligence request, each with what to say in one sentence. Draft nothing to send. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-fundraise` Skill，按它的规则做。先列出超期的下一步，再列出 14 天没联系的活跃投资方，然后是超期的尽调请求，每条附一句话该说什么。不要起草要发出的内容。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "name": "Growth Reviews",
+  "description": "The weekly growth review an agent writes from the records above: what is running, what is ready to call, what was decided, and what was learned.",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write-review",
+      "label": {
+        "en": "Write this week’s growth review",
+        "zh-CN": "写本周的增长周报"
+      },
+      "body": {
+        "en": "Read the `busa-experiments` skill in this folder and follow it. Write the review for last Monday to Sunday from the experiments, readings and learnings: a one-line headline, what is running and how far each is from its sample, what is ready to call with the result, what is past its planned end, what was decided and learned, the win rate this quarter, and the top three queued ideas by ICE. Save it as a draft.",
+        "zh-CN": "先阅读本文件夹里的 `busa-experiments` Skill，按它的规则做。根据实验、读数和经验写上周一到周日的周报：一句话结论、哪些在跑及各自离样本量还差多少、哪些可以下结论及结果、哪些超过了计划结束日期、做了哪些决定和学到了什么、本季度胜率，以及 ICE 最高的三个排队想法。保存为草稿。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "compare-weeks",
+      "label": {
+        "en": "What changed since last week?",
+        "zh-CN": "和上周比有什么变化"
+      },
+      "body": {
+        "en": "Read the `busa-experiments` skill in this folder and follow it. Compare the two latest reviews and the readings and decisions between them. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-experiments` Skill，按它的规则做。对比最近两份周报及期间的读数和决定。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Review",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft",
+            "color": "amber"
+          },
+          {
+            "id": "final",
+            "name": "Final",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "period-start",
+      "name": "From",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "period-end",
+      "name": "To",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "headline",
+      "name": "Headline",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "running-count",
+      "name": "Running",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "ready-count",
+      "name": "Ready to call",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "decided-count",
+      "name": "Decided this quarter",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "win-rate",
+      "name": "Win rate this quarter (%)",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by",
+      "type": "text",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Review",
+      "type": "markdown",
+      "required": false,
+      "position": 10,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every growth review, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "period-end",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "period-end",
+          "win-rate",
+          "headline"
+        ]
+      }
+    }
+  ]
+}

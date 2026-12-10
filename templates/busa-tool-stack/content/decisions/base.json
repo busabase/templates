@@ -1,0 +1,179 @@
+{
+  "name": "Renewal Decisions",
+  "description": "What to do with a tool before it renews: renew, downsize, switch or cancel, the saving a year, the last day to act, and who decides.",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "propose",
+      "label": {
+        "en": "Propose what to do with a tool before it renews",
+        "zh-CN": "在续费前给一个工具提处理建议"
+      },
+      "body": {
+        "en": "Read the `busa-tool-stack` skill in this folder and follow it. For the tool I name, propose one decision: renew, downsize, switch or cancel, the saving a year, the act-by date (the last day to give notice), the owner who decides, and the reason with the numbers. Never cancel, downsize or buy anything yourself.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tool-stack` Skill，按它的规则做。针对我说的工具提一条决定：续、减席位、换还是取消，每年能省多少，最晚动手日（最晚通知日），由谁决定，以及附数字的理由。不要自己取消、减席位或购买任何东西。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "due",
+      "label": {
+        "en": "Which decisions are due in the next two weeks?",
+        "zh-CN": "未来两周哪些决定到期"
+      },
+      "body": {
+        "en": "Read the `busa-tool-stack` skill in this folder and follow it. List decisions not done whose act-by date is in the next 14 days, soonest first, with the owner and the saving. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tool-stack` Skill，按它的规则做。列出 14 天内到最晚动手日、且还没完成的决定，最近的在前，附决定人和节省金额。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Decision",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "tool",
+      "name": "Tool",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "tools",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "action",
+      "name": "Action",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "renew",
+            "name": "Renew",
+            "color": "emerald"
+          },
+          {
+            "id": "downsize",
+            "name": "Downsize",
+            "color": "cyan"
+          },
+          {
+            "id": "switch",
+            "name": "Switch",
+            "color": "amber"
+          },
+          {
+            "id": "cancel",
+            "name": "Cancel",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "proposed",
+            "name": "Proposed",
+            "color": "amber"
+          },
+          {
+            "id": "approved",
+            "name": "Approved",
+            "color": "cyan"
+          },
+          {
+            "id": "done",
+            "name": "Done",
+            "color": "emerald"
+          },
+          {
+            "id": "rejected",
+            "name": "Rejected",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "saving-per-year",
+      "name": "Saving a year ($)",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "act-by",
+      "name": "Act by",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "owner",
+      "name": "Decides",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "proposed-by",
+      "name": "Proposed by",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "reason",
+      "name": "Why",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "by-date",
+      "name": "By act-by date",
+      "description": "Every decision, soonest deadline first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "act-by",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "tool",
+          "action",
+          "status",
+          "saving-per-year",
+          "act-by"
+        ]
+      }
+    }
+  ]
+}

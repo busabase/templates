@@ -1,0 +1,54 @@
+{
+  "name": "Growth Experiments",
+  "description": "Every growth experiment from idea to decision, with the readings an analytics agent takes from each arm, the result worked out by one rule, and the learnings every decision leaves behind.",
+  "agentPrompts": [
+    {
+      "key": "ask-board",
+      "label": {
+        "en": "What should we decide this week?",
+        "zh-CN": "这周该对哪些实验下结论"
+      },
+      "body": {
+        "en": "Read the `busa-experiments` skill in this folder and follow it. Answer as the head of growth: every experiment ready to call with its lift, p-value and what the rule proposes; every experiment past its planned end; every analysis stalled; every decided experiment with no learning; then the win rate this quarter and the top three queued ideas by ICE. Keep it to one screen. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-experiments` Skill，按它的规则做。以增长负责人的口吻回答：每个可以下结论的实验及其提升幅度、p 值和规则建议；每个超过计划结束日期的实验；每个分析停滞的实验；每个已定论但没写经验的实验；然后是本季度胜率和 ICE 最高的三个排队想法。控制在一屏以内。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "daily-readings",
+      "label": {
+        "en": "Take today’s readings",
+        "zh-CN": "读今天的实验数据"
+      },
+      "body": {
+        "en": "Read the `busa-experiments` skill in this folder and follow it. For every running experiment, read users and conversions in each arm from the analytics source, write one reading each, and copy the counts onto the experiment. Then list the experiments that reached their sample. Never stop, ship or kill an experiment yourself.",
+        "zh-CN": "先阅读本文件夹里的 `busa-experiments` Skill，按它的规则做。为每个进行中的实验从分析数据源读取两组的用户数和转化数，各写一条读数，并把数字同步到实验上。然后列出达到样本量的实验。不要自己停止、上线或放弃任何实验。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "write-review",
+      "label": {
+        "en": "Write this week’s growth review",
+        "zh-CN": "写本周的增长周报"
+      },
+      "body": {
+        "en": "Read the `busa-experiments` skill in this folder and follow it. Write the review for last Monday to Sunday: headline, running experiments and their sample progress, ready to call, past their end, decided and learned, the win rate this quarter and the top queued ideas. Save it as a draft.",
+        "zh-CN": "先阅读本文件夹里的 `busa-experiments` Skill，按它的规则做。写上周一到周日的周报：一句话结论、进行中的实验及样本进度、可以下结论的、超期的、已定论的和学到的、本季度胜率和排队中的最佳想法。保存为草稿。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "next-test",
+      "label": {
+        "en": "What should we test next?",
+        "zh-CN": "下一个该测什么"
+      },
+      "body": {
+        "en": "Read the `busa-experiments` skill in this folder and follow it. Rank the queued experiments by ICE, check each against the learnings for something we already tested, and propose the next two to start with why. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-experiments` Skill，按它的规则做。按 ICE 给排队中的实验排序，对照经验库看有没有已经测过的，提议接下来先启动哪两个并说明理由。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ]
+}

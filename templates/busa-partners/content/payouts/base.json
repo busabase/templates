@@ -1,0 +1,155 @@
+{
+  "name": "Payouts",
+  "description": "Commission payouts to partners: the period, the referrals it covers, the amount, and whether finance approved and paid it.",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "propose-payouts",
+      "label": {
+        "en": "Propose this month’s payouts",
+        "zh-CN": "提议本月的佣金付款"
+      },
+      "body": {
+        "en": "Read the `busa-partners` skill in this folder and follow it. For each partner with commission owed on referrals won before the end of last month, propose one payout with the amount and the referrals it covers. Never approve or send a payment; finance does.",
+        "zh-CN": "先阅读本文件夹里的 `busa-partners` Skill，按它的规则做。对每个在上月底前有成交且佣金应付的伙伴，提一笔付款，写清金额和包含哪些推荐。不要批准或发起付款；由财务来做。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "late",
+      "label": {
+        "en": "Which partners are waiting too long to be paid?",
+        "zh-CN": "哪些伙伴等佣金等太久了"
+      },
+      "body": {
+        "en": "Read the `busa-partners` skill in this folder and follow it. List won referrals whose commission is still owed more than 30 days after close, oldest first, with the partner and the amount. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-partners` Skill，按它的规则做。列出成交超过 30 天佣金仍是应付的推荐，最久的在前，附伙伴和金额。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Payout",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "partner",
+      "name": "Partner",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "partners",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "amount",
+      "name": "Amount ($)",
+      "type": "number",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "period-end",
+      "name": "Covers up to",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 4,
+      "options": {
+        "choices": [
+          {
+            "id": "proposed",
+            "name": "Proposed",
+            "color": "amber"
+          },
+          {
+            "id": "approved",
+            "name": "Approved",
+            "color": "cyan"
+          },
+          {
+            "id": "paid",
+            "name": "Paid",
+            "color": "emerald"
+          },
+          {
+            "id": "held",
+            "name": "Held",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "paid-on",
+      "name": "Paid",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "approved-by",
+      "name": "Approved by",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "proposed-by",
+      "name": "Proposed by",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "notes",
+      "name": "Covers",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every payout, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "period-end",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "partner",
+          "amount",
+          "status",
+          "paid-on"
+        ]
+      }
+    }
+  ]
+}

@@ -193,6 +193,62 @@
       }
     },
     {
+      "subdir": "templates/busa-agent-roster",
+      "name": "busa-agent-roster",
+      "displayName": {
+        "en": "Agent Roster",
+        "zh-CN": "Agent 花名册"
+      },
+      "description": {
+        "en": "Every AI agent the company runs, on any platform, in one roster: who owns it, how far its access reaches, what it costs, how often it fails, every change and who approved it — and the ones that need a person to look.",
+        "zh-CN": "公司在各个平台上运行的所有 AI Agent，一张名册管起来：谁负责、权限伸到哪里、花多少钱、多常失败、每次变更及批准人——事故、超预算、该审查和没人批准的变更都会标出来，每周自动出运营周报。"
+      },
+      "category": "operations",
+      "risk": "gated-write",
+      "tags": [
+        "ai-agents",
+        "agent-ops",
+        "governance",
+        "ai-spend",
+        "risk:gated-write",
+        "multi-agent"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/agent.webp",
+        "assets/screenshots/change-log.webp",
+        "assets/screenshots/ops-review.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/agent-zh-CN.webp",
+            "assets/screenshots/change-log-zh-CN.webp",
+            "assets/screenshots/ops-review-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "Which agents need attention?",
+        "Which changes went in without an approval?",
+        "Write this week's agent ops review."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 39,
+        "files": 28,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-agent-shelf",
       "name": "busa-agent-shelf",
       "displayName": {
@@ -1412,6 +1468,62 @@
       }
     },
     {
+      "subdir": "templates/busa-experiments",
+      "name": "busa-experiments",
+      "displayName": {
+        "en": "Growth Experiments",
+        "zh-CN": "增长实验"
+      },
+      "description": {
+        "en": "Every growth experiment from idea to decision: an analytics agent reads the numbers in each arm, the app works out the lift and whether it is real, and every result becomes a learning the next idea can check against.",
+        "zh-CN": "每个增长实验从想法到结论：分析 Agent 读取两组的数据，应用按同一规则算出提升幅度和是否显著，样本够了提醒下结论，每个结果都沉淀成经验，下一个想法可以先查一查。"
+      },
+      "category": "marketing",
+      "risk": "gated-write",
+      "tags": [
+        "growth",
+        "experiments",
+        "ab-testing",
+        "product",
+        "risk:gated-write",
+        "multi-agent"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/experiment.webp",
+        "assets/screenshots/learnings.webp",
+        "assets/screenshots/growth-review.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/experiment-zh-CN.webp",
+            "assets/screenshots/learnings-zh-CN.webp",
+            "assets/screenshots/growth-review-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "What should we decide this week?",
+        "What should we test next?",
+        "Write this week's growth review."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 45,
+        "files": 28,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-expo-leads",
       "name": "busa-expo-leads",
       "displayName": {
@@ -1778,6 +1890,62 @@
         "bases": 1,
         "records": 4,
         "files": 27,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
+      "subdir": "templates/busa-fundraise",
+      "name": "busa-fundraise",
+      "displayName": {
+        "en": "Fundraise Desk",
+        "zh-CN": "融资推进"
+      },
+      "description": {
+        "en": "Agents read the founders' inbox, calendar and data room, keep every investor's stage and next step current, catch the follow-ups that slip, and draft the monthly investor update from the company's numbers.",
+        "zh-CN": "Agent 读取创始人的邮箱、日历和数据室，让每家投资方的进展和下一步保持最新，盯住快要掉的跟进、超期的尽调请求，并根据公司数据起草每月的投资人月报——由创始人审定发送。"
+      },
+      "category": "finance",
+      "risk": "gated-write",
+      "tags": [
+        "fundraising",
+        "investors",
+        "startup",
+        "investor-updates",
+        "risk:gated-write",
+        "multi-agent"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/investor.webp",
+        "assets/screenshots/touchpoints.webp",
+        "assets/screenshots/investor-update.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/investor-zh-CN.webp",
+            "assets/screenshots/touchpoints-zh-CN.webp",
+            "assets/screenshots/investor-update-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "Where does the round stand?",
+        "Who should I follow up with today?",
+        "Draft this month's investor update."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 61,
+        "files": 28,
         "airapps": 1,
         "skill": true
       }
@@ -3538,6 +3706,62 @@
       }
     },
     {
+      "subdir": "templates/busa-partners",
+      "name": "busa-partners",
+      "displayName": {
+        "en": "Partner Program",
+        "zh-CN": "合作伙伴计划"
+      },
+      "description": {
+        "en": "Agencies, affiliates, resellers and integration partners in one program: an agent syncs every referral from the CRM, works out the commission, and flags the partners waiting too long to be paid, the ones who earned a better tier and the ones going quiet.",
+        "zh-CN": "代理公司、联盟推广者、经销商和集成伙伴放进一个计划里：Agent 从 CRM 同步每一条推荐、按比例算出佣金，标出等佣金太久的、该升级的、快要沉睡的伙伴，每月提议佣金付款，由财务批准。"
+      },
+      "category": "sales-crm",
+      "risk": "gated-write",
+      "tags": [
+        "partners",
+        "affiliates",
+        "channel-sales",
+        "commission",
+        "risk:gated-write",
+        "multi-agent"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/partner.webp",
+        "assets/screenshots/referrals.webp",
+        "assets/screenshots/partner-review.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/partner-zh-CN.webp",
+            "assets/screenshots/referrals-zh-CN.webp",
+            "assets/screenshots/partner-review-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "How is the partner program doing?",
+        "Which partners are waiting too long to be paid?",
+        "Write this month's partner review."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 45,
+        "files": 28,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-pe-diligence",
       "name": "busa-pe-diligence",
       "displayName": "Busa PE Diligence",
@@ -4796,6 +5020,62 @@
       }
     },
     {
+      "subdir": "templates/busa-tool-stack",
+      "name": "busa-tool-stack",
+      "displayName": {
+        "en": "Tool Stack",
+        "zh-CN": "工具订阅"
+      },
+      "description": {
+        "en": "Every paid tool and AI API the company uses, with seats, cost and renewal dates kept current by a billing agent — and the money leaking out: idle seats, renewals about to roll over, APIs over budget, charges nobody recognises.",
+        "zh-CN": "公司在用的每个付费工具和 AI API，席位、成本和续费日期由账单 Agent 保持最新——标出闲置席位、快要自动续费的、超预算的 API 和没人认领的扣费，续费前给出处理建议，由人拍板。"
+      },
+      "category": "finance",
+      "risk": "gated-write",
+      "tags": [
+        "saas-spend",
+        "subscriptions",
+        "ai-spend",
+        "finance",
+        "risk:gated-write",
+        "multi-agent"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/tool.webp",
+        "assets/screenshots/charges.webp",
+        "assets/screenshots/stack-review.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/tool-zh-CN.webp",
+            "assets/screenshots/charges-zh-CN.webp",
+            "assets/screenshots/stack-review-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "Where are we wasting money on tools?",
+        "What can we cancel this month?",
+        "Write this month's stack review."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 50,
+        "files": 28,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-vc-diligence",
       "name": "busa-vc-diligence",
       "displayName": "Busa VC Diligence",
@@ -4836,6 +5116,62 @@
         "bases": 5,
         "records": 25,
         "files": 20,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
+      "subdir": "templates/busa-wiki",
+      "name": "busa-wiki",
+      "displayName": {
+        "en": "Team Wiki",
+        "zh-CN": "团队知识库"
+      },
+      "description": {
+        "en": "The SOPs, policies and how-tos a team runs on, each with an owner and a review date. An agent answers questions from them, notices when a page has gone wrong or is missing, and drafts the fix for the owner.",
+        "zh-CN": "团队赖以运转的 SOP、制度和操作指南，每一页都有负责人和复核日期。Agent 只用已发布的页面回答问题，发现页面出错、过时或缺失时附上依据起草修改，交给负责人采纳。"
+      },
+      "category": "operations",
+      "risk": "gated-write",
+      "tags": [
+        "wiki",
+        "knowledge-base",
+        "sop",
+        "documentation",
+        "risk:gated-write",
+        "multi-agent"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/page.webp",
+        "assets/screenshots/update-request.webp",
+        "assets/screenshots/wiki-review.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/page-zh-CN.webp",
+            "assets/screenshots/update-request-zh-CN.webp",
+            "assets/screenshots/wiki-review-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "Which pages can we not trust right now?",
+        "What do people ask that no page answers?",
+        "Write this week's wiki review."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 46,
+        "files": 28,
         "airapps": 1,
         "skill": true
       }

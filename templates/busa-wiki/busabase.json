@@ -1,0 +1,60 @@
+{
+  "format": "busabase-package@1",
+  "name": "busa-wiki",
+  "displayName": {
+    "en": "Team Wiki",
+    "zh-CN": "团队知识库"
+  },
+  "description": {
+    "en": "The SOPs, policies and how-tos a team runs on, each with an owner and a review date. An agent answers questions from them, notices when a page has gone wrong or is missing, and drafts the fix for the owner.",
+    "zh-CN": "团队赖以运转的 SOP、制度和操作指南，每一页都有负责人和复核日期。Agent 只用已发布的页面回答问题，发现页面出错、过时或缺失时附上依据起草修改，交给负责人采纳。"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "tags": [
+    "wiki",
+    "knowledge-base",
+    "sop",
+    "documentation",
+    "risk:gated-write"
+  ],
+  "template": {
+    "category": "operations",
+    "schemaVersion": 1,
+    "airapp": "busa-wiki-app",
+    "tags": [
+      "wiki",
+      "knowledge-base",
+      "sop",
+      "multi-agent",
+      "documentation"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/page.webp",
+      "assets/screenshots/update-request.webp",
+      "assets/screenshots/wiki-review.webp"
+    ],
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/page-zh-CN.webp",
+          "assets/screenshots/update-request-zh-CN.webp",
+          "assets/screenshots/wiki-review-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Which pages can we not trust right now?",
+      "What do people ask that no page answers?",
+      "Write this week's wiki review."
+    ],
+    "secrets": [],
+    "requires": {
+      "airapp": true
+    }
+  }
+}

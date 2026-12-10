@@ -1,0 +1,336 @@
+{
+  "name": "Experiments",
+  "description": "Every growth experiment from idea to decision: the hypothesis, the one metric that decides it, its ICE score, the sample it needs, the users and conversions in each arm so far, and the decision.",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "read-result",
+      "label": {
+        "en": "Read this experiment’s result",
+        "zh-CN": "解读这个实验的结果"
+      },
+      "body": {
+        "en": "Read the `busa-experiments` skill in this folder and follow it. For the experiment I name, give the conversion rate in each arm, the lift, the p-value and whether it is significant at 95%, how far the sample is from the target, and what the skill’s rule proposes: wait, ship, iterate or kill. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-experiments` Skill，按它的规则做。针对我说的实验，给出两组的转化率、提升幅度、p 值以及在 95% 置信度下是否显著，样本离目标还差多少，以及按 Skill 的规则建议怎么做：继续等、上线、改了再试还是放弃。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "add-idea",
+      "label": {
+        "en": "Add an experiment idea",
+        "zh-CN": "加一个实验想法"
+      },
+      "body": {
+        "en": "Read the `busa-experiments` skill in this folder and follow it. Turn what I describe into one experiment at stage idea: a one-line name, the area, a hypothesis in the form “If we …, then … will …, because …”, one primary metric, and impact, confidence and ease from 1 to 10 with the ICE score. Ask me for anything missing; never invent a baseline number.",
+        "zh-CN": "先阅读本文件夹里的 `busa-experiments` Skill，按它的规则做。把我描述的内容变成一条阶段为想法的实验：一句话名称、环节、按「如果我们……，那么……会……，因为……」写的假设、一个主指标，以及 1–10 分的影响、把握、容易和 ICE 评分。缺什么就问我；不要编造基线数字。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Experiment",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "area",
+      "name": "Area",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "acquisition",
+            "name": "Acquisition",
+            "color": "cyan"
+          },
+          {
+            "id": "activation",
+            "name": "Activation",
+            "color": "cyan"
+          },
+          {
+            "id": "retention",
+            "name": "Retention",
+            "color": "cyan"
+          },
+          {
+            "id": "monetization",
+            "name": "Monetization",
+            "color": "cyan"
+          },
+          {
+            "id": "referral",
+            "name": "Referral",
+            "color": "cyan"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "owner",
+      "name": "Owner",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "stage",
+      "name": "Stage",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "idea",
+            "name": "Idea",
+            "color": "slate"
+          },
+          {
+            "id": "queued",
+            "name": "Queued",
+            "color": "slate"
+          },
+          {
+            "id": "running",
+            "name": "Running",
+            "color": "cyan"
+          },
+          {
+            "id": "analyzing",
+            "name": "Analyzing",
+            "color": "amber"
+          },
+          {
+            "id": "decided",
+            "name": "Decided",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "hypothesis",
+      "name": "Hypothesis",
+      "type": "longtext",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "metric",
+      "name": "Primary metric",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "impact",
+      "name": "Impact (1–10)",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "confidence",
+      "name": "Confidence (1–10)",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "ease",
+      "name": "Ease (1–10)",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "ice",
+      "name": "ICE score",
+      "type": "number",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "start-date",
+      "name": "Started",
+      "type": "date",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "end-date",
+      "name": "Planned end",
+      "type": "date",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "sample-target",
+      "name": "Users needed per arm",
+      "type": "number",
+      "required": false,
+      "position": 12,
+      "options": {}
+    },
+    {
+      "slug": "control-visitors",
+      "name": "Control: users",
+      "type": "number",
+      "required": false,
+      "position": 13,
+      "options": {}
+    },
+    {
+      "slug": "control-conversions",
+      "name": "Control: conversions",
+      "type": "number",
+      "required": false,
+      "position": 14,
+      "options": {}
+    },
+    {
+      "slug": "variant-visitors",
+      "name": "Variant: users",
+      "type": "number",
+      "required": false,
+      "position": 15,
+      "options": {}
+    },
+    {
+      "slug": "variant-conversions",
+      "name": "Variant: conversions",
+      "type": "number",
+      "required": false,
+      "position": 16,
+      "options": {}
+    },
+    {
+      "slug": "decision",
+      "name": "Decision",
+      "type": "select",
+      "required": false,
+      "position": 17,
+      "options": {
+        "choices": [
+          {
+            "id": "ship",
+            "name": "Ship",
+            "color": "emerald"
+          },
+          {
+            "id": "iterate",
+            "name": "Iterate",
+            "color": "amber"
+          },
+          {
+            "id": "kill",
+            "name": "Kill",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "decided-on",
+      "name": "Decided",
+      "type": "date",
+      "required": false,
+      "position": 18,
+      "options": {}
+    },
+    {
+      "slug": "decided-by",
+      "name": "Decided by",
+      "type": "text",
+      "required": false,
+      "position": 19,
+      "options": {}
+    },
+    {
+      "slug": "summary",
+      "name": "Latest word",
+      "type": "longtext",
+      "required": false,
+      "position": 20,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "running",
+      "name": "Running",
+      "description": "Experiments collecting data now",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "stage",
+            "operator": "equals",
+            "value": "running"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "end-date",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "area",
+          "owner",
+          "metric",
+          "end-date",
+          "sample-target"
+        ]
+      }
+    },
+    {
+      "slug": "backlog",
+      "name": "Backlog by ICE",
+      "description": "Queued experiments, highest ICE first",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "stage",
+            "operator": "equals",
+            "value": "queued"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "ice",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "area",
+          "owner",
+          "impact",
+          "confidence",
+          "ease",
+          "ice"
+        ]
+      }
+    }
+  ]
+}

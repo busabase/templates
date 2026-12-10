@@ -1,0 +1,60 @@
+{
+  "format": "busabase-package@1",
+  "name": "busa-agent-roster",
+  "displayName": {
+    "en": "Agent Roster",
+    "zh-CN": "Agent 花名册"
+  },
+  "description": {
+    "en": "Every AI agent the company runs, on any platform, in one roster: who owns it, how far its access reaches, what it costs, how often it fails, every change and who approved it — and the ones that need a person to look.",
+    "zh-CN": "公司在各个平台上运行的所有 AI Agent，一张名册管起来：谁负责、权限伸到哪里、花多少钱、多常失败、每次变更及批准人——事故、超预算、该审查和没人批准的变更都会标出来，每周自动出运营周报。"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "tags": [
+    "ai-agents",
+    "agent-ops",
+    "governance",
+    "ai-spend",
+    "risk:gated-write"
+  ],
+  "template": {
+    "category": "operations",
+    "schemaVersion": 1,
+    "airapp": "busa-agent-roster-app",
+    "tags": [
+      "ai-agents",
+      "agent-ops",
+      "governance",
+      "multi-agent",
+      "ai-spend"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/agent.webp",
+      "assets/screenshots/change-log.webp",
+      "assets/screenshots/ops-review.webp"
+    ],
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/agent-zh-CN.webp",
+          "assets/screenshots/change-log-zh-CN.webp",
+          "assets/screenshots/ops-review-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Which agents need attention?",
+      "Which changes went in without an approval?",
+      "Write this week's agent ops review."
+    ],
+    "secrets": [],
+    "requires": {
+      "airapp": true
+    }
+  }
+}
