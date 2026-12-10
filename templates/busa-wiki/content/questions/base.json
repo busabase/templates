@@ -1,0 +1,207 @@
+{
+  "name": "Questions",
+  "description": "Every question someone asked the answer agent: the page it answered from, and whether it answered, partly answered or could not answer.",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "answer",
+      "label": {
+        "en": "Answer a question from the wiki",
+        "zh-CN": "用知识库回答一个问题"
+      },
+      "body": {
+        "en": "Read the `busa-wiki` skill in this folder and follow it. Answer my question only from published pages, cite the page, and record one question row with the outcome. If no page answers it, say so plainly and record it as not answered — never answer from memory.",
+        "zh-CN": "先阅读本文件夹里的 `busa-wiki` Skill，按它的规则做。只用已发布的页面回答我的问题，注明出处页面，并记一条提问记录写明结果。如果没有页面能回答，直接说答不上并记为答不上——不要凭记忆回答。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "gaps",
+      "label": {
+        "en": "What do people ask that no page answers?",
+        "zh-CN": "大家问了哪些知识库答不上的问题"
+      },
+      "body": {
+        "en": "Read the `busa-wiki` skill in this folder and follow it. Group the questions not answered or partly answered in the last 30 days by topic, most asked first, and say which page should hold each answer and who should write it. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-wiki` Skill，按它的规则做。把近 30 天答不上或只答了一部分的问题按主题归类，问得最多的在前，并说明每类答案应该放在哪一页、由谁来写。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Question",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "page",
+      "name": "Answered from",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "pages",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "outcome",
+      "name": "Outcome",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "answered",
+            "name": "Answered",
+            "color": "emerald"
+          },
+          {
+            "id": "partly",
+            "name": "Partly answered",
+            "color": "amber"
+          },
+          {
+            "id": "unanswered",
+            "name": "Not answered",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "asked-on",
+      "name": "Asked",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "team",
+      "name": "Asked by team",
+      "type": "select",
+      "required": false,
+      "position": 4,
+      "options": {
+        "choices": [
+          {
+            "id": "company",
+            "name": "Company",
+            "color": "slate"
+          },
+          {
+            "id": "engineering",
+            "name": "Engineering",
+            "color": "cyan"
+          },
+          {
+            "id": "sales",
+            "name": "Sales",
+            "color": "slate"
+          },
+          {
+            "id": "support",
+            "name": "Support",
+            "color": "slate"
+          },
+          {
+            "id": "people",
+            "name": "People",
+            "color": "slate"
+          },
+          {
+            "id": "finance",
+            "name": "Finance",
+            "color": "slate"
+          },
+          {
+            "id": "operations",
+            "name": "Operations",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "channel",
+      "name": "Channel",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "notes",
+      "name": "Notes",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every question, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "asked-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "page",
+          "outcome",
+          "asked-on",
+          "team"
+        ]
+      }
+    },
+    {
+      "slug": "unanswered",
+      "name": "Not answered",
+      "description": "Questions no page could answer",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "outcome",
+            "operator": "equals",
+            "value": "unanswered"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "asked-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "asked-on",
+          "team",
+          "notes"
+        ]
+      }
+    }
+  ]
+}

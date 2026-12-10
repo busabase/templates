@@ -1,0 +1,158 @@
+{
+  "name": "Wiki Reviews",
+  "description": "The weekly wiki review an agent writes from the records above: pages wrong or stale, pages without an owner, questions nobody could answer, requests waiting.",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write-review",
+      "label": {
+        "en": "Write this week’s wiki review",
+        "zh-CN": "写本周的知识库周报"
+      },
+      "body": {
+        "en": "Read the `busa-wiki` skill in this folder and follow it. Write the review for last Monday to Sunday from the pages, questions and update requests: a one-line headline, pages reported wrong, pages without an owner, stale pages with their owners, the answer rate over 30 days and the unanswered topics, requests waiting more than 7 days, and what changed since last week. Save it as a draft.",
+        "zh-CN": "先阅读本文件夹里的 `busa-wiki` Skill，按它的规则做。根据页面、提问记录和更新请求写上周一到周日的周报：一句话结论、被报有错的页面、没有负责人的页面、过期页面及负责人、近 30 天答上率及答不上的主题、等待超过 7 天的请求、与上周相比的变化。保存为草稿。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "compare-weeks",
+      "label": {
+        "en": "What changed since last week?",
+        "zh-CN": "和上周比有什么变化"
+      },
+      "body": {
+        "en": "Read the `busa-wiki` skill in this folder and follow it. Compare the two latest reviews and the questions and requests between them. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-wiki` Skill，按它的规则做。对比最近两份周报及期间的提问和请求。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Review",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft",
+            "color": "amber"
+          },
+          {
+            "id": "final",
+            "name": "Final",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "period-start",
+      "name": "From",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "period-end",
+      "name": "To",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "headline",
+      "name": "Headline",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "published-count",
+      "name": "Published pages",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "stale-count",
+      "name": "Stale pages",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "answer-rate",
+      "name": "Answered, 30 days (%)",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "open-request-count",
+      "name": "Open requests",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by",
+      "type": "text",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Review",
+      "type": "markdown",
+      "required": false,
+      "position": 10,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every wiki review, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "period-end",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "period-end",
+          "answer-rate",
+          "headline"
+        ]
+      }
+    }
+  ]
+}
