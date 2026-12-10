@@ -26,6 +26,13 @@ test("flags a browser fetch of the runtime route, not the server route that answ
   assert.deepEqual(rules("const runtime = await detectAirAppRuntime();"), []);
 });
 
+test("flags a server that builds the runtime answer itself", () => {
+  const handWritten = 'app.get("/__airapp/runtime", (c) =>\n  c.json({ runtime: name, hosted: name !== "" }),\n);';
+  assert.deepEqual(rules(handWritten), ["private-runtime-report:1"]);
+  const shared = 'const report = describeBusabaseAirAppRuntime();\napp.get("/__airapp/runtime", (c) => c.json(report));';
+  assert.deepEqual(rules(shared), []);
+});
+
 test("flags the SDK's review sentence written out again, in any language it ships", () => {
   const en = "Sent for review. You don't have write access here, so this waits until someone who does approves it.";
   assert.deepEqual(rules(`savedForReview: "${en}",`), ["private-review-notice:1"]);

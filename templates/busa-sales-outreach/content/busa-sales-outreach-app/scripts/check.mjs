@@ -176,7 +176,7 @@ const assertions = [
     message: "Runtime must not be inferred from the hostname or from iframe nesting",
   },
   {
-    ok: serverSource.includes("process.env.BUSABASE_AIRAPP_RUNTIME") && serverSource.includes('"/__airapp/runtime"'),
+    ok: serverSource.includes("describeBusabaseAirAppRuntime()") && serverSource.includes('"/__airapp/runtime"'),
     message: "Server must expose the injected runtime at /__airapp/runtime",
   },
   {

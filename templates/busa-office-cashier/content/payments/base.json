@@ -1,7 +1,6 @@
 {
   "key": "payments",
   "resourceKey": "payments",
-  "slug": "busa-office-cashier-payments",
   "name": "Payment requests",
   "nameI18n": {
     "en": "Payment requests",

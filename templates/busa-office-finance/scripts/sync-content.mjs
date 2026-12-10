@@ -16,8 +16,11 @@ const { samples } = await import(
 const check = process.argv.includes("--check");
 let errors = 0;
 for (const [position, b] of appConfig.bases.entries()) {
+  // No `slug` in base.json: the installer prefixes the folder name itself and
+  // stamps each Base with its folder name, which is the `key` the app binds by.
+  const { slug: _slug, ...declaration } = b;
   const base = {
-    ...b,
+    ...declaration,
     position,
     fields: b.fields.map((f) => ({
       ...f,

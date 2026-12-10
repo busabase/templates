@@ -5,6 +5,8 @@
 //
 //   - a local `isQueued` -> import `isAirAppWriteQueued`
 //   - a `fetch("__airapp/runtime")` -> call `detectAirAppRuntime()`
+//   - a server that builds the `__airapp/runtime` answer itself -> return
+//     `describeBusabaseAirAppRuntime()`, or the app never learns which node it is
 //   - the SDK's "Sent for review." sentence written out again -> `airAppWriteMessage`
 //
 // It also fails when a page loads a script that is not a module (`<script src>` without
@@ -48,6 +50,15 @@ const RULES = [
     rule: "private-runtime-probe",
     find: (_code, text) => [...text.matchAll(/\bfetch\s*\(\s*(["'`])[^"'`\n]*__airapp\/runtime/g)],
     problem: 'a fetch of "__airapp/runtime": call detectAirAppRuntime() from the vendored busabase-airapp.js',
+  },
+  {
+    rule: "private-runtime-report",
+    find: (_code, text) =>
+      /\bdescribeBusabaseAirAppRuntime\s*\(/.test(text)
+        ? []
+        : [...text.matchAll(/\.(?:get|all)\s*\(\s*(["'`])[^"'`\n]*__airapp\/runtime/g)],
+    problem:
+      'a hand-written "__airapp/runtime" answer: return describeBusabaseAirAppRuntime() from busabase-sdk/airapp-node, which also reports the AirApp node id',
   },
   {
     rule: "private-review-notice",

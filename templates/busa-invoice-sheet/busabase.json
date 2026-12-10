@@ -9,7 +9,7 @@
     "en": "Turn invoices, receipts, credit notes and statements into one clean table: extraction batches, field confidence, line items, and export-ready rows",
     "zh-CN": "把发票、收据、贷记通知单和对账单整理成一张干净的表：批量提取、字段置信度、明细行，以及可直接导出的记录。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "finance",

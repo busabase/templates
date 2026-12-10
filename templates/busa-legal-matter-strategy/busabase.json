@@ -9,7 +9,7 @@
     "en": "Matter-strategy desk: new-case strategy, issue trees, evidence checklists, risk analysis, pleading outlines, and drafting packs grounded in internal precedents",
     "zh-CN": "案件策略台：新案策略、争议焦点树、证据清单、风险分析、诉状大纲，以及基于内部判例的文书撰写包。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "legal",

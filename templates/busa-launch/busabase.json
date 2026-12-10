@@ -9,7 +9,7 @@
     "en": "Product-launch command desk built on the RAMP discipline",
     "zh-CN": "基于 RAMP 方法构建的产品发布指挥台。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "marketing",

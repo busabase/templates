@@ -9,7 +9,7 @@
     "en": "Track whether AI shopping agents (ChatGPT, Gemini, Meta Muse, Amazon Rufus, Perplexity) recommend your products for real buyer questions, who they pick instead and why, and turn each gap into a sourced listing fix.",
     "zh-CN": "追踪 AI 购物智能体（ChatGPT、Gemini、Meta Muse、Amazon Rufus、Perplexity）在买家提问时是否推荐你的商品、改推了谁、为什么，并把缺口变成有来源的商品修改。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "ecommerce",

@@ -9,7 +9,7 @@
     "en": "Precedent-research desk: internal casebase search, local court-pattern analysis, similar-case packs and citations, packaged as research ready for matter strategy",
     "zh-CN": "判例研究台：内部案例库检索、地方法院裁判规律分析、类案检索包与引证，整理成可直接用于案件策略的研究成果。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "legal",
