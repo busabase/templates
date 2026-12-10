@@ -1,0 +1,166 @@
+{
+  "name": "Charges",
+  "description": "Every charge the billing agent found on the company cards and invoices: amount, date, card, and the tool it belongs to — or none, when nobody has recognised it yet.",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "sync-charges",
+      "label": {
+        "en": "Read this month’s charges",
+        "zh-CN": "读本月的扣费"
+      },
+      "body": {
+        "en": "Read the `busa-tool-stack` skill in this folder and follow it. Read the company cards and vendor invoices since the last sync. Write one charge per line with the amount, date, card and what it covers, link it to its tool, and update the tool’s monthly cost. A charge you cannot match goes in with no tool — never guess which tool it is.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tool-stack` Skill，按它的规则做。读取上次同步以来的公司卡和供应商发票。每一笔扣费写一行，附金额、日期、扣款卡和覆盖周期，关联到对应工具，并更新工具的每月成本。对不上的扣费不挂工具——不要猜是哪个工具。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "unknown",
+      "label": {
+        "en": "Which charges has nobody recognised?",
+        "zh-CN": "哪些扣费没人认领"
+      },
+      "body": {
+        "en": "Read the `busa-tool-stack` skill in this folder and follow it. List the charges with no tool, newest first, with the card and what the merchant name suggests. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tool-stack` Skill，按它的规则做。列出没有关联工具的扣费，新的在前，附扣款卡和商户名透露的信息。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Charge",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "tool",
+      "name": "Tool",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "tools",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "charged-on",
+      "name": "Date",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "amount",
+      "name": "Amount ($)",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "covers",
+      "name": "Covers",
+      "type": "select",
+      "required": false,
+      "position": 4,
+      "options": {
+        "choices": [
+          {
+            "id": "month",
+            "name": "One month",
+            "color": "slate"
+          },
+          {
+            "id": "year",
+            "name": "One year",
+            "color": "cyan"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "card",
+      "name": "Card",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "writer",
+      "name": "Writer",
+      "type": "select",
+      "required": false,
+      "position": 7,
+      "options": {
+        "choices": [
+          {
+            "id": "agent",
+            "name": "Agent",
+            "color": "cyan"
+          },
+          {
+            "id": "person",
+            "name": "Person",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "notes",
+      "name": "Notes",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "source-url",
+      "name": "Source link",
+      "type": "url",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every charge, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "charged-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "tool",
+          "amount",
+          "charged-on",
+          "card"
+        ]
+      }
+    }
+  ]
+}

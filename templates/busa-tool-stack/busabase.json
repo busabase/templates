@@ -1,0 +1,60 @@
+{
+  "format": "busabase-package@1",
+  "name": "busa-tool-stack",
+  "displayName": {
+    "en": "Tool Stack",
+    "zh-CN": "工具订阅"
+  },
+  "description": {
+    "en": "Every paid tool and AI API the company uses, with seats, cost and renewal dates kept current by a billing agent — and the money leaking out: idle seats, renewals about to roll over, APIs over budget, charges nobody recognises.",
+    "zh-CN": "公司在用的每个付费工具和 AI API，席位、成本和续费日期由账单 Agent 保持最新——标出闲置席位、快要自动续费的、超预算的 API 和没人认领的扣费，续费前给出处理建议，由人拍板。"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "tags": [
+    "saas-spend",
+    "subscriptions",
+    "ai-spend",
+    "finance",
+    "risk:gated-write"
+  ],
+  "template": {
+    "category": "finance",
+    "schemaVersion": 1,
+    "airapp": "busa-tool-stack-app",
+    "tags": [
+      "saas-spend",
+      "subscriptions",
+      "ai-spend",
+      "multi-agent",
+      "finance"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/tool.webp",
+      "assets/screenshots/charges.webp",
+      "assets/screenshots/stack-review.webp"
+    ],
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/tool-zh-CN.webp",
+          "assets/screenshots/charges-zh-CN.webp",
+          "assets/screenshots/stack-review-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Where are we wasting money on tools?",
+      "What can we cancel this month?",
+      "Write this month's stack review."
+    ],
+    "secrets": [],
+    "requires": {
+      "airapp": true
+    }
+  }
+}

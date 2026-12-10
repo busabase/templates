@@ -1,0 +1,150 @@
+{
+  "name": "Stack Reviews",
+  "description": "The monthly tool-stack review an agent writes from the records above: spend, idle seats, notices closing, APIs over budget, charges nobody recognised, savings on the table.",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write-review",
+      "label": {
+        "en": "Write this month’s stack review",
+        "zh-CN": "写本月的工具月报"
+      },
+      "body": {
+        "en": "Read the `busa-tool-stack` skill in this folder and follow it. Write the review for last month from the tools, charges and decisions: a one-line headline, total monthly spend and the change, idle seats and what they cost, notices closing in the next 30 days, APIs over budget, charges nobody recognised, tools doing the same job, and the savings proposed and approved. Save it as a draft.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tool-stack` Skill，按它的规则做。根据工具、扣费和决定写上个月的月报：一句话结论、每月总花费及变化、闲置席位及成本、30 天内到期的通知期、超预算的 API、没人认领的扣费、功能重叠的工具，以及已提议和已批准的节省。保存为草稿。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "compare-months",
+      "label": {
+        "en": "What changed since last month?",
+        "zh-CN": "和上个月比有什么变化"
+      },
+      "body": {
+        "en": "Read the `busa-tool-stack` skill in this folder and follow it. Compare the two latest reviews and the charges and decisions between them. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tool-stack` Skill，按它的规则做。对比最近两份月报及期间的扣费和决定。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Review",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft",
+            "color": "amber"
+          },
+          {
+            "id": "final",
+            "name": "Final",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "period-start",
+      "name": "From",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "period-end",
+      "name": "To",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "headline",
+      "name": "Headline",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "monthly-spend",
+      "name": "Monthly spend ($)",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "idle-cost",
+      "name": "Idle seats per month ($)",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "savings-proposed",
+      "name": "Savings on the table a year ($)",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Review",
+      "type": "markdown",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every review, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "period-end",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "period-end",
+          "monthly-spend",
+          "headline"
+        ]
+      }
+    }
+  ]
+}
