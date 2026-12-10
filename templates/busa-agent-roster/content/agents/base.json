@@ -1,0 +1,314 @@
+{
+  "name": "Agents",
+  "description": "Every AI agent the company runs, on any platform: its job, the person who owns it, how far its access reaches, its monthly budget and spend, its success rate over the last seven days, and when a person last reviewed it.",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "review-agent",
+      "label": {
+        "en": "Review this agent",
+        "zh-CN": "审查这个 Agent"
+      },
+      "body": {
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. For the agent I name, give a one-screen review: its job, owner, access in detail, spend against budget and its pace for the month, runs and success rate, open incidents, every change in the last 60 days and who approved it, and whether its access is wider than its job needs. End with keep, narrow access, pause or retire, and why. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。针对我说的 Agent，给一屏审查：职责、负责人、具体权限、花费对比预算及本月节奏、运行次数和成功率、未关闭的事故、近 60 天的每次变更及审批人，以及权限是否超出职责所需。最后给出保留、收窄权限、暂停或下线的建议和理由。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "mark-reviewed",
+      "label": {
+        "en": "Record that I reviewed this agent",
+        "zh-CN": "记下我审查过这个 Agent"
+      },
+      "body": {
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. Set `last-review` to today and `reviewer` to me for the agent I name, and rewrite `summary` in one sentence from what I tell you.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。把我说的 Agent 的 `last-review` 设为今天、`reviewer` 设为我，并根据我说的内容用一句话重写 `summary`。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Agent",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "team",
+      "name": "Team",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "support",
+            "name": "Support",
+            "color": "slate"
+          },
+          {
+            "id": "sales",
+            "name": "Sales",
+            "color": "slate"
+          },
+          {
+            "id": "engineering",
+            "name": "Engineering",
+            "color": "cyan"
+          },
+          {
+            "id": "finance",
+            "name": "Finance",
+            "color": "slate"
+          },
+          {
+            "id": "marketing",
+            "name": "Marketing",
+            "color": "slate"
+          },
+          {
+            "id": "operations",
+            "name": "Operations",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "owner",
+      "name": "Owner",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "job",
+      "name": "Job",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "platform",
+      "name": "Platform",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "model",
+      "name": "Model",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "access-level",
+      "name": "Access",
+      "type": "select",
+      "required": false,
+      "position": 6,
+      "options": {
+        "choices": [
+          {
+            "id": "read-only",
+            "name": "Read only",
+            "color": "slate"
+          },
+          {
+            "id": "drafts",
+            "name": "Drafts for review",
+            "color": "cyan"
+          },
+          {
+            "id": "writes-internal",
+            "name": "Writes internal systems",
+            "color": "amber"
+          },
+          {
+            "id": "acts-external",
+            "name": "Acts outside the company",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "access-scopes",
+      "name": "Access in detail",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 8,
+      "options": {
+        "choices": [
+          {
+            "id": "trial",
+            "name": "Trial",
+            "color": "cyan"
+          },
+          {
+            "id": "active",
+            "name": "Active",
+            "color": "emerald"
+          },
+          {
+            "id": "paused",
+            "name": "Paused",
+            "color": "amber"
+          },
+          {
+            "id": "retired",
+            "name": "Retired",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "monthly-budget",
+      "name": "Monthly budget ($)",
+      "type": "number",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "spend-mtd",
+      "name": "Spend this month ($)",
+      "type": "number",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "spend-as-of",
+      "name": "Spend counted through",
+      "type": "date",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "runs-7d",
+      "name": "Runs, last 7 days",
+      "type": "number",
+      "required": false,
+      "position": 12,
+      "options": {}
+    },
+    {
+      "slug": "success-rate",
+      "name": "Success rate, last 7 days (%)",
+      "type": "number",
+      "required": false,
+      "position": 13,
+      "options": {}
+    },
+    {
+      "slug": "open-incidents",
+      "name": "Open incidents",
+      "type": "number",
+      "required": false,
+      "position": 14,
+      "options": {}
+    },
+    {
+      "slug": "last-run",
+      "name": "Last run",
+      "type": "date",
+      "required": false,
+      "position": 15,
+      "options": {}
+    },
+    {
+      "slug": "last-review",
+      "name": "Last reviewed",
+      "type": "date",
+      "required": false,
+      "position": 16,
+      "options": {}
+    },
+    {
+      "slug": "reviewer",
+      "name": "Reviewed by",
+      "type": "text",
+      "required": false,
+      "position": 17,
+      "options": {}
+    },
+    {
+      "slug": "summary",
+      "name": "Latest word",
+      "type": "longtext",
+      "required": false,
+      "position": 18,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "roster",
+      "name": "Roster",
+      "description": "Every agent, with owner, access and status",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "last-review",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "team",
+          "owner",
+          "access-level",
+          "status",
+          "spend-mtd",
+          "success-rate",
+          "last-review"
+        ]
+      }
+    },
+    {
+      "slug": "external",
+      "name": "Acts outside the company",
+      "description": "Agents that can send, pay or change something outside",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "access-level",
+            "operator": "equals",
+            "value": "acts-external"
+          }
+        ],
+        "sorts": [],
+        "visibleFieldSlugs": [
+          "name",
+          "owner",
+          "access-scopes",
+          "status",
+          "last-review"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "name": "Incidents",
+  "description": "Every time an agent did something wrong or failed in a way a person had to notice: how bad it was, what happened, and the fix.",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "log-incident",
+      "label": {
+        "en": "Log an incident with an agent",
+        "zh-CN": "记一次 Agent 事故"
+      },
+      "body": {
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. Record what I tell you as one incident on the agent I name: severity, today’s date, who found it and what happened in my words. Update the agent’s `open-incidents`. If the severity is high and the agent acts outside the company, propose pausing it — a person decides.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。把我说的情况记成某个 Agent 的一条事故：严重程度、今天的日期、发现者、发生了什么用我的原话。更新这个 Agent 的 `open-incidents`。如果严重程度为高且这个 Agent 有对外操作权限，建议暂停它——由人来决定。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "incident-pattern",
+      "label": {
+        "en": "Which agents keep failing the same way?",
+        "zh-CN": "哪些 Agent 反复出同样的问题"
+      },
+      "body": {
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. Group the incidents of the last 90 days by agent and by cause, and name any agent with two or more incidents of the same kind, with what would stop it. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。把近 90 天的事故按 Agent 和原因分组，列出同类事故两次及以上的 Agent，并说明怎样能杜绝。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Incident",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "agent",
+      "name": "Agent",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "agents",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "severity",
+      "name": "Severity",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "high",
+            "name": "High",
+            "color": "rose"
+          },
+          {
+            "id": "medium",
+            "name": "Medium",
+            "color": "amber"
+          },
+          {
+            "id": "low",
+            "name": "Low",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Status",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "open",
+            "name": "Open",
+            "color": "rose"
+          },
+          {
+            "id": "investigating",
+            "name": "Investigating",
+            "color": "amber"
+          },
+          {
+            "id": "resolved",
+            "name": "Resolved",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "opened-on",
+      "name": "Opened",
+      "type": "date",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "resolved-on",
+      "name": "Resolved",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "found-by",
+      "name": "Found by",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "what-happened",
+      "name": "What happened",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "fix",
+      "name": "Fix",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first",
+      "description": "Every incident, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "opened-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "agent",
+          "severity",
+          "status",
+          "opened-on"
+        ]
+      }
+    },
+    {
+      "slug": "open",
+      "name": "Open",
+      "description": "Incidents nobody has started on",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "open"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "opened-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "agent",
+          "severity",
+          "opened-on",
+          "found-by"
+        ]
+      }
+    }
+  ]
+}
