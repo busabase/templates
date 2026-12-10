@@ -36,6 +36,17 @@
       "assets/screenshots/referrals.webp",
       "assets/screenshots/partner-review.webp"
     ],
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/partner-zh-CN.webp",
+          "assets/screenshots/referrals-zh-CN.webp",
+          "assets/screenshots/partner-review-zh-CN.webp"
+        ]
+      }
+    },
     "agentPrompts": [
       "How is the partner program doing?",
       "Which partners are waiting too long to be paid?",
