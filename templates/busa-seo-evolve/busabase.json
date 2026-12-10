@@ -9,7 +9,7 @@
     "en": "A self-improving SEO agent: it imports search data, writes a weekly report, keeps a deduplicated issue queue, checks whether shipped work actually helped, and turns your feedback into lessons it re-reads every week",
     "zh-CN": "会自我进化的 SEO Agent：导入搜索数据、写每周复盘、维护去重的待办队列、复查上线后的改动是否真的有效，并把你的意见沉淀成经验，每周先读再干。"
   },
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "tags": [
     "growth",

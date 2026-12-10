@@ -9,7 +9,7 @@
     "en": "A child-friendly homework desk: homework questions explained gently, step by step, plus a mistake notebook and practice papers",
     "zh-CN": "面向孩子的作业工作台：耐心分步讲解作业题，配错题本和练习卷。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "education",

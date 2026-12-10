@@ -19673,7 +19673,7 @@ function date4(params) {
   return _coercedDate(ZodDate, params);
 }
 
-// node_modules/.pnpm/busabase-sdk@0.99.0/node_modules/busabase-sdk/dist/template-Bnkq4diD.js
+// node_modules/.pnpm/busabase-sdk@1.7.0/node_modules/busabase-sdk/dist/template-C_EjkSli.js
 async function hashBytes(bytes) {
   const subtle = globalThis.crypto?.subtle;
   if (!subtle) return void 0;
@@ -19758,7 +19758,9 @@ var TemplateSecretSchema = external_exports.object({
 });
 var TemplateVideoSchema = external_exports.object({
   src: external_exports.string().min(1),
-  title: external_exports.string().optional()
+  title: external_exports.string().optional(),
+  /** Package-relative image path, resolved like a screenshot. */
+  poster: external_exports.string().min(1).optional()
 });
 var TemplateLocaleMediaSchema = external_exports.object({
   /** Replaces the default list WHOLE for this locale — never merged per index. */
@@ -19880,14 +19882,15 @@ external_exports.object({
   ["isTemplateSkill"]: external_exports.literal(true)
 });
 
-// node_modules/.pnpm/busabase-sdk@0.99.0/node_modules/busabase-sdk/dist/airapp.js
+// node_modules/.pnpm/busabase-sdk@1.7.0/node_modules/busabase-sdk/dist/airapp.js
 var AIRAPP_RUNTIME_PATH = "__airapp/runtime";
 var AIRAPP_RUNTIME_TIMEOUT_MS = 3e3;
 var AIRAPP_RUNTIME_UNKNOWN = Object.freeze({
   runtime: "unknown",
   hosted: false,
   devProxy: false,
-  determined: false
+  determined: false,
+  nodeId: null
 });
 function normalizeAirAppRuntime(body) {
   if (!body || typeof body !== "object") return { ...AIRAPP_RUNTIME_UNKNOWN };
@@ -19897,7 +19900,8 @@ function normalizeAirAppRuntime(body) {
     runtime: report.runtime,
     hosted: report.hosted === true,
     devProxy: report.devProxy === true,
-    determined: true
+    determined: true,
+    nodeId: typeof report.nodeId === "string" && report.nodeId.trim() ? report.nodeId.trim() : null
   };
 }
 var probe = async (doFetch, timeoutMs) => {
@@ -20138,8 +20142,8 @@ function resolveProvisionedFolder(folder, config2) {
     repairs: [],
     airApp: null
   };
-  if (folder.node?.type !== "folder" || folder.node?.slug !== config2.folder.slug) throw setupError("SETUP_CONFLICT", `A different Folder already uses the slug ${config2.folder.slug}; nothing was changed`);
   const rootOwned = hasResourceIdentity(folder.node, config2.appId, APP_ROOT_RESOURCE_KEY);
+  if (folder.node?.type !== "folder" || !rootOwned && folder.node?.slug !== config2.folder.slug) throw setupError("SETUP_CONFLICT", `A different Folder already uses the slug ${config2.folder.slug}; nothing was changed`);
   const legacyRoot = hasEmptyMetadata(folder.node) && matchesDeclaration(folder.node, config2.folder, "folder");
   if (!rootOwned && !legacyRoot) throw setupError("SETUP_CONFLICT", `The Folder ${config2.folder.slug} does not belong to this app; nothing was changed`);
   const bases = [];
@@ -20150,8 +20154,10 @@ function resolveProvisionedFolder(folder, config2) {
     resourceKey: APP_ROOT_RESOURCE_KEY,
     metadata: resourceMetadata(config2, APP_ROOT_RESOURCE_KEY)
   });
+  const children = folder.children ?? [];
   for (const base of config2.bases) {
-    const matches = (folder.children ?? []).filter((node3) => node3.slug === base.slug);
+    const stamped = children.filter((node3) => hasResourceIdentity(node3, config2.appId, base.key));
+    const matches = stamped.length ? stamped : children.filter((node3) => node3.slug === base.slug);
     if (!matches.length) {
       if (legacyRoot) throw setupError("SETUP_CONFLICT", `The existing unstamped Folder is missing the resource ${base.slug}, so it cannot be claimed safely`);
       missing.push(base);
@@ -20166,10 +20172,12 @@ function resolveProvisionedFolder(folder, config2) {
       nodeId: node2.id,
       baseId: node2.baseId,
       resourceKey: base.key,
+      slug: node2.slug,
       metadata: resourceMetadata(config2, base.key)
     });
     bases.push({
       ...base,
+      slug: node2.slug,
       nodeId: node2.id,
       baseId: node2.baseId
     });
@@ -20188,6 +20196,7 @@ function resolveProvisionedFolder(folder, config2) {
   return {
     folder: {
       ...config2.folder,
+      slug: folder.node.slug,
       nodeId: folder.node.id
     },
     bases,
@@ -20227,7 +20236,36 @@ var findTopLevelFolder = async (client, config2) => {
   if (candidates.length > 1) throw setupError("SETUP_CONFLICT", `Found more than one Folder with the slug ${config2.folder.slug}; nothing was changed`);
   return candidates[0] ?? null;
 };
+var resolveRunningAirAppNodeId = async (config2) => {
+  if (config2.airAppNodeId !== void 0) return config2.airAppNodeId?.trim() || null;
+  if (typeof document === "undefined") return null;
+  return (await detectAirAppRuntime()).nodeId;
+};
+var readInstallFolder = async (client, config2) => {
+  const runningNodeId = await resolveRunningAirAppNodeId(config2);
+  if (!runningNodeId) return null;
+  try {
+    const running = await client.nodes.get({
+      nodeId: runningNodeId,
+      type: "airapp"
+    });
+    const parentId = running?.node?.parentId;
+    if (!parentId || running.node?.metadata?.appId !== config2.appId) return null;
+    const parent = await client.nodes.get({
+      nodeId: parentId,
+      type: "folder"
+    });
+    return hasResourceIdentity(parent?.node, config2.appId, "app-root") ? parent : null;
+  } catch (error62) {
+    if (isNotFound(error62) || isForbidden(error62)) return null;
+    throw error62;
+  }
+};
 var readFolder = async (client, config2) => {
+  if (!config2.folder.nodeId) {
+    const installFolder = await readInstallFolder(client, config2);
+    if (installFolder) return installFolder;
+  }
   let nodeId = config2.folder.nodeId;
   if (!nodeId) nodeId = (await findTopLevelFolder(client, config2))?.id;
   if (!nodeId) return null;
@@ -20275,11 +20313,11 @@ var additiveFieldsFor = (actual, expected) => {
   if (fields.length > expected.fields.length || !fields.every((field, index) => fieldMatches(field, expected.fields[index]))) throw setupError("SETUP_CONFLICT", `The structure of ${expected.slug} does not match this app's declaration, so it cannot be upgraded safely`);
   return expected.fields.slice(fields.length);
 };
-var validateRepairBase = (actual, expected, nodeId) => {
+var validateRepairBase = (actual, expected, nodeId, actualSlug) => {
   if (!expected) throw setupError("SETUP_CONFLICT", "Cannot repair a resource this app does not declare");
   const fields = actual?.fields ?? [];
   const exactFields = fields.length === expected.fields.length && fields.every((field, index) => fieldMatches(field, expected.fields[index]));
-  if (actual?.nodeId !== nodeId || actual?.slug !== expected.slug || actual?.name !== expected.name || actual?.description !== (expected.description ?? "") || !exactFields) throw setupError("SETUP_CONFLICT", `The structure of ${expected.slug} does not match this app's declaration, so it cannot be claimed safely`);
+  if (actual?.nodeId !== nodeId || actual?.slug !== (actualSlug ?? expected.slug) || actual?.name !== expected.name || actual?.description !== (expected.description ?? "") || !exactFields) throw setupError("SETUP_CONFLICT", `The structure of ${expected.slug} does not match this app's declaration, so it cannot be claimed safely`);
 };
 async function repairResourceOwnership(client, config2, current) {
   if (!current.repairs.length) return current;
@@ -20291,7 +20329,7 @@ async function repairResourceOwnership(client, config2, current) {
     const repair = baseRepairs[index];
     const expected = baseByKey.get(repair.resourceKey);
     if (!expected) throw setupError("SETUP_CONFLICT", "Cannot repair a resource this app does not declare");
-    if (detail?.nodeId !== repair.nodeId || detail?.slug !== expected.slug || detail?.name !== expected.name || detail?.description !== (expected.description ?? "")) throw setupError("SETUP_CONFLICT", `The structure of ${expected.slug} does not match this app's declaration, so it cannot be upgraded safely`);
+    if (detail?.nodeId !== repair.nodeId || detail?.slug !== (repair.slug ?? expected.slug) || detail?.name !== expected.name || detail?.description !== (expected.description ?? "")) throw setupError("SETUP_CONFLICT", `The structure of ${expected.slug} does not match this app's declaration, so it cannot be upgraded safely`);
     return {
       repair,
       expected,
@@ -20315,7 +20353,7 @@ async function repairResourceOwnership(client, config2, current) {
   if (pendingFieldRequests.length) throw setupError("SETUP_PENDING", `Submitted ${pendingFieldRequests.length} field upgrade request(s) awaiting Space admin approval: ${pendingFieldRequests.join(", ")}`);
   (migrations.some((migration) => migration.fields.length) ? await Promise.all(baseRepairs.map((repair) => client.bases.get({ baseId: repair.baseId }))) : details).forEach((detail, index) => {
     const repair = baseRepairs[index];
-    validateRepairBase(detail, baseByKey.get(repair.resourceKey), repair.nodeId);
+    validateRepairBase(detail, baseByKey.get(repair.resourceKey), repair.nodeId, repair.slug);
   });
   if (state.metadataUpdatesSupported === false) return {
     ...current,

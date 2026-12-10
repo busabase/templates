@@ -9,7 +9,7 @@
     "en": "Read-only insurance data governance desk: the policy file drive plus QA pairs, featured information, insurer notices and user feedback, with metadata completeness checks and backup and restore from local PDFs.",
     "zh-CN": "只读的保险数据治理工作台：保险文件网盘，加上问答对、精选资讯、保司通知与用户反馈，配合元数据完整度检查，以及从本地 PDF 备份与还原。"
   },
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "MIT",
   "tags": [
     "industry-intel",

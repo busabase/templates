@@ -9,7 +9,7 @@
     "en": "Trade-show lead desk: capture booth leads, watch the follow-up SLA count down, and get a multilingual follow-up drafted for every lead",
     "zh-CN": "展会线索台：记下展位线索，盯住跟进 SLA 倒计时，Agent 为每条线索起草多语言跟进。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "sales-crm",

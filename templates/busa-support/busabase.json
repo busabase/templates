@@ -9,7 +9,7 @@
     "en": "Customer-support desk: tickets from every channel, a knowledge base, and replies drafted from it with a built-in quality check",
     "zh-CN": "客户支持工作台：各渠道工单、知识库，以及依据知识库起草并经质量检查的回复。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "sales-crm",

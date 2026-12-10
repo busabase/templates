@@ -45,7 +45,7 @@
         "Log this customer interaction and schedule the next follow-up.",
         "Add this opportunity to the pipeline and show me deals by stage."
       ],
-      "version": "0.3.0",
+      "version": "0.3.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -110,7 +110,7 @@
         "Summarize the latest Platforms and flag what needs my attention.",
         "Show me the campaigns wasting the most spend and the adjustment the evidence supports for each."
       ],
-      "version": "0.1.2",
+      "version": "0.1.3",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -180,7 +180,7 @@
         "Show me the price proposals that breach a guardrail and what each would cost.",
         "Summarise open order exceptions and suggest how to close each one."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -236,7 +236,7 @@
         "Which changes went in without an approval?",
         "Write this week's agent ops review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -306,7 +306,7 @@
         "Which high-priority buyer questions are we missing from, and who gets recommended instead?",
         "Turn this week's gaps into listing fixes with a source for every new value."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -370,7 +370,7 @@
         "Summarize the latest Signals and flag what needs my attention.",
         "Turn today's strongest signals into sales actions and draft the LinkedIn post for the best one."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -434,7 +434,7 @@
         "Summarize the latest Orders and flag what needs my attention.",
         "Open Busa Audit and show me the items that need review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -498,7 +498,7 @@
         "Summarize the latest Narrative Items and flag what needs my attention.",
         "Show me the message house and where our channels have drifted off-brand."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -544,7 +544,7 @@
         "Which renewals need a decision before notice periods close?",
         "Write this Monday's budget review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -608,7 +608,7 @@
         "Summarize the latest Segments and flag what needs my attention.",
         "Draft this month's newsletter for our most engaged segment and run the deliverability checks."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -653,7 +653,7 @@
         "What can we invoice this week?",
         "Write this Monday's delivery review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -710,7 +710,7 @@
         "Show me which clients are waiting for a report this period.",
         "Open a client's report page and walk me through its headline KPIs."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -777,7 +777,7 @@
         "Summarize the latest Contracts and flag what needs my attention.",
         "List the renewals and notice deadlines coming up in the next 60 days, with the owner for each."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -838,7 +838,7 @@
         "Move the pricing page back to draft until finance confirms the numbers.",
         "Give me the snippet for wiring my Next.js site to this Folder."
       ],
-      "version": "0.2.0",
+      "version": "0.2.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -902,7 +902,7 @@
         "Summarize the latest Creator Engagements and flag what needs my attention.",
         "Find creators who fit our product and draft the first outreach for the top three."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -966,7 +966,7 @@
         "Summarize the pipeline and flag which deals need my attention this week.",
         "Draft follow-ups for the contacts I met this week, based on our last conversations."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1012,7 +1012,7 @@
         "Run this week's health scan for every account.",
         "Write this Monday's retention review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1082,7 +1082,7 @@
         "What did the team see this week, what did we find, and what needs following up?",
         "Write this week's team digest for leadership."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1129,7 +1129,7 @@
         "Summarize the videos in production and flag which claims still need verification.",
         "Show me which shots are still left to record for each video."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1196,7 +1196,7 @@
         "Summarize the latest Services and flag what needs my attention.",
         "Run the checks that are due and tell me what is down, expiring or overspending."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1260,7 +1260,7 @@
         "Summarize the latest QA Decisions and flag what needs my attention.",
         "Which route fits my scenario, 2D or 3D, and what still blocks launch?"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1326,7 +1326,7 @@
         "Summarize the latest Project and flag what needs my attention.",
         "Show me which characters still need reference cards and which shots are ready to generate."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1391,7 +1391,7 @@
         "Summarize the latest Signals and flag what needs my attention.",
         "Turn today's strongest signals into actions and draft the listing copy for the best one."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1455,7 +1455,7 @@
         "List the drafted replies that are ready to send, newest first.",
         "Summarise what changed in the inbox since yesterday."
       ],
-      "version": "0.3.2",
+      "version": "0.3.3",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1511,7 +1511,7 @@
         "What should we test next?",
         "Write this week's growth review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1575,7 +1575,7 @@
         "Show me which leads are about to blow past the 24-hour follow-up window.",
         "Draft follow-ups in each lead's language for everyone I met at the booth today."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1640,7 +1640,7 @@
         "Summarize the latest Beneficiaries and flag what needs my attention.",
         "Which family is furthest from a fair share, and what does this month's ledger show?"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1707,7 +1707,7 @@
         "Summarize the latest Entities and flag what needs my attention.",
         "Show me total AUM by entity and where we are most concentrated."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1771,7 +1771,7 @@
         "Summarize the latest Products and flag what needs my attention.",
         "Cluster this week's new feedback into feature requests and show me what people ask for most."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1833,7 +1833,7 @@
         "Summarize the latest Model and flag what needs my attention.",
         "Build a three-statement model from these assumptions and check that the balance sheet ties."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1882,7 +1882,7 @@
         "Log a follow-up: who to follow up with, and what about.",
         "Who do I need to follow up with today, and about what?"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1938,7 +1938,7 @@
         "Who should I follow up with today?",
         "Draft this month's investor update."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2003,7 +2003,7 @@
         "Summarize the latest Questions and flag what needs my attention.",
         "Explain this homework question step by step, the way a patient tutor would."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2060,7 +2060,7 @@
         "Open the idea vault and show me which ideas are still waiting on my answers.",
         "Take this idea all the way to a PRD, and ask me about anything that's missing first."
       ],
-      "version": "0.2.5",
+      "version": "0.2.6",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2114,7 +2114,7 @@
         "Summarize the latest featured information and flag what needs my attention.",
         "Which insurance files are missing metadata or PDF text, and which QA pairs lack a source?"
       ],
-      "version": "0.1.2",
+      "version": "0.1.3",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2179,7 +2179,7 @@
         "Summarize the latest Accounts and flag what needs my attention.",
         "What changed in my portfolio today, and where am I most concentrated?"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2245,7 +2245,7 @@
         "Summarize the latest Invoices and flag what needs my attention.",
         "Extract this batch of invoices and flag any fields with low confidence."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2301,7 +2301,7 @@
         "Summarize my job-search profile and flag what needs my attention.",
         "Find new target companies that fit my profile and draft a tailored email for each."
       ],
-      "version": "0.1.2",
+      "version": "0.1.3",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2365,7 +2365,7 @@
         "Summarize the latest Launch Items and flag what needs my attention.",
         "Assemble the launch checklist from my product docs and tell me what is blocking launch."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2427,7 +2427,7 @@
         "Summarize the latest Leads and flag what needs my attention.",
         "Explain how the newest leads were scored and which ones should move to the next stage."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2496,7 +2496,7 @@
         "Summarize the latest Case Records and flag what needs my attention.",
         "Ingest this judgment as a case record and show me which QA checks it fails."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2565,7 +2565,7 @@
         "Summarize the latest Contracts and flag what needs my attention.",
         "Open Busa Legal Contracts and show me the items that need review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2632,7 +2632,7 @@
         "Summarize the latest Management Insights and flag what needs my attention.",
         "Prepare a management insight on our practice-area mix from the anonymized metrics."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2699,7 +2699,7 @@
         "Summarize the latest Strategy Packs and flag what needs my attention.",
         "Draft a strategy pack for this new matter: issue tree, evidence checklist and main risks."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2766,7 +2766,7 @@
         "Summarize the latest Research Packs and flag what needs my attention.",
         "Research precedents for this legal question and package the most similar cases with citations."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2831,7 +2831,7 @@
         "Summarize the latest Teachers and flag what needs my attention.",
         "Draft a lesson plan from this curriculum material and run the compliance checks."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2920,7 +2920,7 @@
         "Run today's LinkedIn triage: log new messages, draft replies for the interested ones, and show me what is waiting for my approval.",
         "Show me this week's candidate experience rows with their evidence, and draft what should be promoted into the desk's skill."
       ],
-      "version": "0.3.1",
+      "version": "0.3.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2989,7 +2989,7 @@
         "Summarize the latest Products and flag what needs my attention.",
         "Draft Amazon and TikTok Shop listings for this product and run the compliance checks."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3035,7 +3035,7 @@
         "Run this week's live scan.",
         "Write this Monday's live review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3089,7 +3089,7 @@
         "Prepare a reproducible local QLoRA run from the curated Busabase dataset.",
         "Compare the latest adapter with its untouched baseline on locked cases."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3159,7 +3159,7 @@
         "Summarize the latest Accounts and flag what needs my attention.",
         "Show me the conversations waiting on a reply and draft responses in my style."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3229,7 +3229,7 @@
         "Summarize the latest Accounts and flag what needs my attention.",
         "Which transactions still need to be matched to an invoice?"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3294,7 +3294,7 @@
         "Summarize the latest Project and flag what needs my attention.",
         "Which storyboard shots still need images or videos?"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3370,7 +3370,7 @@
         "Find certificates and administrative contracts expiring within 60 days and draft an owner-by-owner renewal plan.",
         "Compare original-document dates with archive summaries and prepare verification tasks without resolving conflicting evidence by guesswork."
       ],
-      "version": "0.2.1",
+      "version": "0.2.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3445,7 +3445,7 @@
         "Compare each daily check with its book balance and bank evidence; list discrepancies and stale checks without inventing adjustments.",
         "Review pending, approved and blocked payments, separating approval from actual payment and flagging missing invoice or bank receipt references."
       ],
-      "version": "1.1.2",
+      "version": "1.1.3",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3520,7 +3520,7 @@
         "Check invoice requests against supplied customer and contract details; flag missing tax information without inventing it.",
         "Compare monthly actual reports against their evidence, identify incomplete sources and explain variances without presenting this as an audited statement."
       ],
-      "version": "1.1.2",
+      "version": "1.1.3",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3596,7 +3596,7 @@
         "Compare salary proposals with confirmed employee salaries and prepare a payroll-review checklist without applying unapproved changes.",
         "Find labor contracts expiring within 60 days and assign renewal follow-ups to their HR owners."
       ],
-      "version": "0.2.1",
+      "version": "0.2.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3674,7 +3674,7 @@
         "Check active cases and preservation deadlines and identify missing legal evidence.",
         "Reconcile case recovery and legal costs by currency, then prepare a summary by case."
       ],
-      "version": "0.2.1",
+      "version": "0.2.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3752,7 +3752,7 @@
         "Find applicants whose next step is overdue and prepare a hiring follow-up plan.",
         "Check interview feedback and draft offer proposals for human review."
       ],
-      "version": "0.2.1",
+      "version": "0.2.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3798,7 +3798,7 @@
         "Update the Growth team's key results from our data and flag anything that turned red.",
         "Write this Monday's business review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3843,7 +3843,7 @@
         "Run this week's onboarding scan.",
         "Write this Monday's onboarding review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3899,7 +3899,7 @@
         "Which partners are waiting too long to be paid?",
         "Write this month's partner review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3947,7 +3947,7 @@
         "Cross-check management's claims against the evidence register and raise a flag wherever they disagree.",
         "Draft the IC memo for the target I name — verified facts as facts, everything else in the Unverified section."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4012,7 +4012,7 @@
         "Summarize the latest Candidates and flag what needs my attention.",
         "Sweep this week's trend sources and file the candidates that clear our margin floor."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4074,7 +4074,7 @@
         "Summarize the latest Contracts and flag what needs my attention.",
         "Which contracts need attention this week, and why are they on the watchlist?"
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4125,7 +4125,7 @@
         "Summarize the retouch batches and flag what needs my attention.",
         "Retouch this portrait naturally and show me the candidates next to the original."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4195,7 +4195,7 @@
         "Summarize the latest Projects and flag what needs my attention.",
         "Start a new deck from this outline in our style kit and draft the slide cards."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4264,7 +4264,7 @@
         "Summarize the latest Reviews and flag what needs my attention.",
         "Open Busa PR Review and show me the items that need review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4335,7 +4335,7 @@
         "Summarize the latest products and flag what needs my attention.",
         "Which products are at stock risk or not ready to publish on a new channel?"
       ],
-      "version": "0.5.5",
+      "version": "0.5.6",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4401,7 +4401,7 @@
         "Summarize the latest Watchlist and flag what needs my attention.",
         "Run a monitoring pass on my watchlist and tell me which competitor moves matter."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4466,7 +4466,7 @@
         "Summarize the latest Signals and flag what needs my attention.",
         "Turn today's strongest signals into store actions and draft the staff brief."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4548,7 +4548,7 @@
         "Connect this code repository to the R&D desk, so every coding agent working here updates its task and logs a changelog row when it merges.",
         "Package last week's merged changes into deliveries I can accept, with acceptance steps written from each task's criteria."
       ],
-      "version": "0.2.1",
+      "version": "0.2.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4602,7 +4602,7 @@
         "Summarize my product and ICP and flag what needs my attention.",
         "Find new target accounts that match my ICP and draft a first-touch email for each."
       ],
-      "version": "0.1.2",
+      "version": "0.1.3",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4675,7 +4675,7 @@
         "Summarize the latest Sites and flag what needs my attention.",
         "Find the queries closest to breaking through and draft SEO opportunities for them."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4725,7 +4725,7 @@
         "Run this week's SEO review: import the new Search Console data, check whether last month's changes worked, and bring me the recommendations.",
         "Show me what the SEO agent has learned so far, and which lessons are still waiting for my verdict."
       ],
-      "version": "0.2.0",
+      "version": "0.2.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4792,7 +4792,7 @@
         "Let AI assistants sell for my shop: tell me my MCP address and how to add it to Claude or ChatGPT, then check that it finds my products and gives a working buy link.",
         "What do I need to ship today? List the paid orders with addresses, and draft replies for any new order requests."
       ],
-      "version": "0.11.1",
+      "version": "0.11.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4866,7 +4866,7 @@
         "Summarize the latest Accounts and flag what needs my attention.",
         "Show me what is scheduled this week and draft replies for anything that needs an urgent answer."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4932,7 +4932,7 @@
         "Summarize the latest Members and flag what needs my attention.",
         "Collect today's updates and show me the open blockers."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4977,7 +4977,7 @@
         "Run this week's store scan.",
         "Write this Monday's store review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -5024,7 +5024,7 @@
         "Run this week's supplier scan.",
         "Write this Monday's procurement review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -5091,7 +5091,7 @@
         "Summarize the latest Accounts and flag what needs my attention.",
         "Triage the latest incoming tickets and draft replies from the knowledge base."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -5157,7 +5157,7 @@
         "Summarize the latest Crews and flag what needs my attention.",
         "Triage the new complaints into tickets and suggest which crew should take each one."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -5213,7 +5213,7 @@
         "What can we cancel this month?",
         "Write this month's stack review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -5258,7 +5258,7 @@
         "Cross-check the company's claims against the evidence register and raise a finding for anything that does not line up.",
         "Draft the IC memo for this target: verified facts, red flags and unverified claims in separate sections."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -5314,7 +5314,7 @@
         "What do people ask that no page answers?",
         "Write this week's wiki review."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -5378,7 +5378,7 @@
         "Summarize the latest Drafts and flag what needs my attention.",
         "Turn this article into drafts for LinkedIn, X and our newsletter."
       ],
-      "version": "0.1.1",
+      "version": "0.1.2",
       "license": "MIT",
       "stats": {
         "folders": 0,

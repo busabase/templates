@@ -9,7 +9,7 @@
     "en": "Aggregated money ledger across Mercury, Stripe, Airwallex, and Creem",
     "zh-CN": "汇总 Mercury、Stripe、Airwallex 与 Creem 的资金台账。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "finance",

@@ -9,7 +9,7 @@
     "en": "The SOPs, policies and how-tos a team runs on, each with an owner and a review date. An agent answers questions from them, notices when a page has gone wrong or is missing, and drafts the fix for the owner.",
     "zh-CN": "团队赖以运转的 SOP、制度和操作指南，每一页都有负责人和复核日期。Agent 只用已发布的页面回答问题，发现页面出错、过时或缺失时附上依据起草修改，交给负责人采纳。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "wiki",

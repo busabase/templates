@@ -9,7 +9,7 @@
     "en": "A CRM for contacts, companies, deals and interactions, where your agent logs every touchpoint and drafts the next follow-up",
     "zh-CN": "联系人、公司、成交机会与沟通记录集于一处，Agent 记下每次接触并起草跟进。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "sales-crm",

@@ -9,7 +9,7 @@
     "en": "Every growth experiment from idea to decision: an analytics agent reads the numbers in each arm, the app works out the lift and whether it is real, and every result becomes a learning the next idea can check against.",
     "zh-CN": "每个增长实验从想法到结论：分析 Agent 读取两组的数据，应用按同一规则算出提升幅度和是否显著，样本够了提醒下结论，每个结果都沉淀成经验，下一个想法可以先查一查。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "growth",

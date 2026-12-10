@@ -9,7 +9,7 @@
     "en": "Every AI agent the company runs, on any platform, in one roster: who owns it, how far its access reaches, what it costs, how often it fails, every change and who approved it — and the ones that need a person to look.",
     "zh-CN": "公司在各个平台上运行的所有 AI Agent，一张名册管起来：谁负责、权限伸到哪里、花多少钱、多常失败、每次变更及批准人——事故、超预算、该审查和没人批准的变更都会标出来，每周自动出运营周报。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "ai-agents",
