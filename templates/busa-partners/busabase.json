@@ -9,7 +9,7 @@
     "en": "Agencies, affiliates, resellers and integration partners in one program: an agent syncs every referral from the CRM, works out the commission, and flags the partners waiting too long to be paid, the ones who earned a better tier and the ones going quiet.",
     "zh-CN": "代理公司、联盟推广者、经销商和集成伙伴放进一个计划里：Agent 从 CRM 同步每一条推荐、按比例算出佣金，标出等佣金太久的、该升级的、快要沉睡的伙伴，每月提议佣金付款，由财务批准。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "partners",

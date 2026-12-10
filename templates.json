@@ -236,7 +236,7 @@
         "Which changes went in without an approval?",
         "Write this week's agent ops review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -544,7 +544,7 @@
         "Which renewals need a decision before notice periods close?",
         "Write this Monday's budget review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -653,7 +653,7 @@
         "What can we invoice this week?",
         "Write this Monday's delivery review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1012,7 +1012,7 @@
         "Run this week's health scan for every account.",
         "Write this Monday's retention review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1082,7 +1082,7 @@
         "What did the team see this week, what did we find, and what needs following up?",
         "Write this week's team digest for leadership."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1455,7 +1455,7 @@
         "List the drafted replies that are ready to send, newest first.",
         "Summarise what changed in the inbox since yesterday."
       ],
-      "version": "0.3.1",
+      "version": "0.3.2",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1511,7 +1511,7 @@
         "What should we test next?",
         "Write this week's growth review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -1938,7 +1938,7 @@
         "Who should I follow up with today?",
         "Draft this month's investor update."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -2114,7 +2114,7 @@
         "Summarize the latest featured information and flag what needs my attention.",
         "Which insurance files are missing metadata or PDF text, and which QA pairs lack a source?"
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3035,7 +3035,7 @@
         "Run this week's live scan.",
         "Write this Monday's live review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3370,7 +3370,7 @@
         "Find certificates and administrative contracts expiring within 60 days and draft an owner-by-owner renewal plan.",
         "Compare original-document dates with archive summaries and prepare verification tasks without resolving conflicting evidence by guesswork."
       ],
-      "version": "0.2.0",
+      "version": "0.2.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3446,7 +3446,7 @@
         "Compare salary proposals with confirmed employee salaries and prepare a payroll-review checklist without applying unapproved changes.",
         "Find labor contracts expiring within 60 days and assign renewal follow-ups to their HR owners."
       ],
-      "version": "0.2.0",
+      "version": "0.2.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3524,7 +3524,7 @@
         "Check active cases and preservation deadlines and identify missing legal evidence.",
         "Reconcile case recovery and legal costs by currency, then prepare a summary by case."
       ],
-      "version": "0.2.0",
+      "version": "0.2.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3602,7 +3602,7 @@
         "Find applicants whose next step is overdue and prepare a hiring follow-up plan.",
         "Check interview feedback and draft offer proposals for human review."
       ],
-      "version": "0.2.0",
+      "version": "0.2.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3648,7 +3648,7 @@
         "Update the Growth team's key results from our data and flag anything that turned red.",
         "Write this Monday's business review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3693,7 +3693,7 @@
         "Run this week's onboarding scan.",
         "Write this Monday's onboarding review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -3749,7 +3749,7 @@
         "Which partners are waiting too long to be paid?",
         "Write this month's partner review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4398,7 +4398,7 @@
         "Connect this code repository to the R&D desk, so every coding agent working here updates its task and logs a changelog row when it merges.",
         "Package last week's merged changes into deliveries I can accept, with acceptance steps written from each task's criteria."
       ],
-      "version": "0.2.0",
+      "version": "0.2.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4827,7 +4827,7 @@
         "Run this week's store scan.",
         "Write this Monday's store review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -4874,7 +4874,7 @@
         "Run this week's supplier scan.",
         "Write this Monday's procurement review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -5063,7 +5063,7 @@
         "What can we cancel this month?",
         "Write this month's stack review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,
@@ -5164,7 +5164,7 @@
         "What do people ask that no page answers?",
         "Write this week's wiki review."
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "stats": {
         "folders": 0,

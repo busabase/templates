@@ -9,7 +9,7 @@
     "en": "Agents read the founders' inbox, calendar and data room, keep every investor's stage and next step current, catch the follow-ups that slip, and draft the monthly investor update from the company's numbers.",
     "zh-CN": "Agent 读取创始人的邮箱、日历和数据室，让每家投资方的进展和下一步保持最新，盯住快要掉的跟进、超期的尽调请求，并根据公司数据起草每月的投资人月报——由创始人审定发送。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "fundraising",
