@@ -9,7 +9,7 @@
     "en": "Channel-ready content desk: turn one source into drafts for every channel, then export a publish-ready pack",
     "zh-CN": "面向各渠道的内容工坊：把一份素材改写成各渠道草稿，再导出可直接发布的内容包。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "marketing",

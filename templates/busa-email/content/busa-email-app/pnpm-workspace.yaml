@@ -2,4 +2,4 @@ packages:
   - "."
 
 minimumReleaseAgeExclude:
-  - "busabase-sdk@0.99.0"
+  - "busabase-sdk@1.7.0"

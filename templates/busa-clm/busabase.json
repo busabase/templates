@@ -9,7 +9,7 @@
     "en": "Lightweight contract lifecycle desk: contract inventory, lifecycle stage, owners, obligations, renewal and notice dates, and sign-off reminders, so nothing lapses unnoticed. For clause-level redlines, see busa-legal-contracts.",
     "zh-CN": "轻量级合同生命周期台：合同台账、生命周期阶段、责任人、履约义务、续约与到期通知日期，以及签批提醒，不让任何合同悄悄过期。条款级红线修订请用 busa-legal-contracts。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "legal",

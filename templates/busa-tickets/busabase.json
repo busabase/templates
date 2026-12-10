@@ -9,7 +9,7 @@
     "en": "Complaint and ticket desk: an intake stream, a ticket board, and dispatch suggestions that match each ticket to the right crew",
     "zh-CN": "投诉/工单分诊派单台：接入流、工单看板，以及把每张工单派给合适班组的建议。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "sales-crm",

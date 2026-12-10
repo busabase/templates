@@ -9,7 +9,7 @@
     "en": "Market-intelligence desk: competitor signals, research briefs and cited reports, trend movers, and opportunities, triaged into what to act on",
     "zh-CN": "市场情报工作台：竞对信号、带引用的调研报告、趋势变化与机会，分诊出值得做的事。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "growth",

@@ -9,7 +9,7 @@
     "en": "SEO + GEO (AI-search) + brand-entity desk: Search Console analytics, SEO opportunities, an AI-visibility tracker, a GEO content queue with quality checks, and an entity/knowledge-panel readiness checklist",
     "zh-CN": "SEO + GEO（AI 搜索优化）+ 品牌实体工作台：Search Console 数据分析、SEO 机会、AI 可见度追踪、带质量检查的 GEO 内容队列，以及实体/知识面板就绪度清单。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "growth",

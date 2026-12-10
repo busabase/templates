@@ -13185,9 +13185,9 @@ function codePointLengthVar(doc, ctx, accessor, inDoubt) {
   doc.write(`const ${v} = typeof ${accessor} === "string" && ${inDoubt} ? ${cpLen}(${accessor}) : ${accessor}.length;`);
   return v;
 }
-function numericOperand(value2, label) {
+function numericOperand(value2, label2) {
   if (typeof value2 !== "number" || !Number.isFinite(value2)) {
-    throw new ZodCompileUnsupportedError(`${label} bound of type ${typeof value2}`);
+    throw new ZodCompileUnsupportedError(`${label2} bound of type ${typeof value2}`);
   }
   return `${value2}`;
 }
@@ -19673,7 +19673,7 @@ function date4(params) {
   return _coercedDate(ZodDate, params);
 }
 
-// node_modules/.pnpm/busabase-sdk@0.99.0/node_modules/busabase-sdk/dist/template-Bnkq4diD.js
+// node_modules/.pnpm/busabase-sdk@1.7.0/node_modules/busabase-sdk/dist/template-C_EjkSli.js
 async function hashBytes(bytes) {
   const subtle = globalThis.crypto?.subtle;
   if (!subtle) return void 0;
@@ -19758,7 +19758,9 @@ var TemplateSecretSchema = external_exports.object({
 });
 var TemplateVideoSchema = external_exports.object({
   src: external_exports.string().min(1),
-  title: external_exports.string().optional()
+  title: external_exports.string().optional(),
+  /** Package-relative image path, resolved like a screenshot. */
+  poster: external_exports.string().min(1).optional()
 });
 var TemplateLocaleMediaSchema = external_exports.object({
   /** Replaces the default list WHOLE for this locale — never merged per index. */
@@ -19880,7 +19882,7 @@ external_exports.object({
   ["isTemplateSkill"]: external_exports.literal(true)
 });
 
-// node_modules/.pnpm/busabase-sdk@0.99.0/node_modules/busabase-sdk/dist/url-B8GMXalA.js
+// node_modules/.pnpm/busabase-sdk@1.7.0/node_modules/busabase-sdk/dist/url-B8GMXalA.js
 function normalizeBaseUrl(raw) {
   return raw.replace(/\/+$/, "").replace(/\/api\/v1$/, "");
 }
@@ -20696,6 +20698,41 @@ function createORPCClient(link, options = {}) {
   return preventNativeAwait(recursive2);
 }
 
+// node_modules/.pnpm/@orpc+contract@1.15.4/node_modules/@orpc/contract/dist/shared/contract.D_dZrO__.mjs
+var ValidationError = class extends Error {
+  issues;
+  data;
+  constructor(options) {
+    super(options.message, options);
+    this.issues = options.issues;
+    this.data = options.data;
+  }
+};
+function mergeErrorMap(errorMap1, errorMap2) {
+  return { ...errorMap1, ...errorMap2 };
+}
+var ContractProcedure = class {
+  /**
+   * This property holds the defined options for the contract procedure.
+   */
+  "~orpc";
+  constructor(def) {
+    if (def.route?.successStatus && isORPCErrorStatus(def.route.successStatus)) {
+      throw new Error("[ContractProcedure] Invalid successStatus.");
+    }
+    if (Object.values(def.errorMap).some((val) => val && val.status && !isORPCErrorStatus(val.status))) {
+      throw new Error("[ContractProcedure] Invalid error status code.");
+    }
+    this["~orpc"] = def;
+  }
+};
+function isContractProcedure(item) {
+  if (item instanceof ContractProcedure) {
+    return true;
+  }
+  return (typeof item === "object" || typeof item === "function") && item !== null && "~orpc" in item && typeof item["~orpc"] === "object" && item["~orpc"] !== null && "errorMap" in item["~orpc"] && "route" in item["~orpc"] && "meta" in item["~orpc"];
+}
+
 // node_modules/.pnpm/@orpc+standard-server-fetch@1.15.4/node_modules/@orpc/standard-server-fetch/dist/index.mjs
 function toEventIterator(stream, options = {}) {
   const eventStream = stream?.pipeThrough(new TextDecoderStream()).pipeThrough(new EventDecoderStream());
@@ -21064,216 +21101,6 @@ function getMalformedResponseErrorCode(status) {
   return Object.entries(COMMON_ORPC_ERROR_DEFS).find(([, def]) => def.status === status)?.[0] ?? "MALFORMED_ORPC_ERROR_RESPONSE";
 }
 
-// node_modules/.pnpm/@orpc+client@1.15.4/node_modules/@orpc/client/dist/adapters/fetch/index.mjs
-var CompositeLinkFetchPlugin = class extends CompositeStandardLinkPlugin {
-  initRuntimeAdapter(options) {
-    for (const plugin of this.plugins) {
-      plugin.initRuntimeAdapter?.(options);
-    }
-  }
-};
-var LinkFetchClient = class {
-  fetch;
-  toFetchRequestOptions;
-  adapterInterceptors;
-  constructor(options) {
-    const plugin = new CompositeLinkFetchPlugin(options.plugins);
-    plugin.initRuntimeAdapter(options);
-    this.fetch = options.fetch ?? globalThis.fetch.bind(globalThis);
-    this.toFetchRequestOptions = options;
-    this.adapterInterceptors = toArray(options.adapterInterceptors);
-  }
-  async call(standardRequest, options, path, input2) {
-    const request = toFetchRequest(standardRequest, this.toFetchRequestOptions);
-    const fetchResponse = await intercept(
-      this.adapterInterceptors,
-      { ...options, request, path, input: input2, init: { redirect: "manual" } },
-      ({ request: request2, path: path2, input: input22, init, ...options2 }) => this.fetch(request2, init, options2, path2, input22)
-    );
-    const lazyResponse = toStandardLazyResponse(fetchResponse, { signal: request.signal });
-    return lazyResponse;
-  }
-};
-
-// node_modules/.pnpm/@orpc+openapi-client@1.15.4/node_modules/@orpc/openapi-client/dist/shared/openapi-client.t9fCAe3x.mjs
-var StandardBracketNotationSerializer = class {
-  maxArrayIndex;
-  constructor(options = {}) {
-    this.maxArrayIndex = options.maxBracketNotationArrayIndex ?? 9999;
-  }
-  serialize(data, segments = [], result = []) {
-    if (Array.isArray(data)) {
-      data.forEach((item, i) => {
-        this.serialize(item, [...segments, i], result);
-      });
-    } else if (isObject2(data)) {
-      for (const key in data) {
-        this.serialize(data[key], [...segments, key], result);
-      }
-    } else {
-      result.push([this.stringifyPath(segments), data]);
-    }
-    return result;
-  }
-  deserialize(serialized) {
-    if (serialized.length === 0) {
-      return {};
-    }
-    const arrayPushStyles = /* @__PURE__ */ new WeakSet();
-    const ref = { value: [] };
-    for (const [path, value2] of serialized) {
-      const segments = this.parsePath(path);
-      let currentRef = ref;
-      let nextSegment = "value";
-      segments.forEach((segment, i) => {
-        if (!Array.isArray(currentRef[nextSegment]) && !isObject2(currentRef[nextSegment])) {
-          currentRef[nextSegment] = [];
-        }
-        if (i !== segments.length - 1) {
-          if (Array.isArray(currentRef[nextSegment]) && !isValidArrayIndex(segment, this.maxArrayIndex)) {
-            if (arrayPushStyles.has(currentRef[nextSegment])) {
-              arrayPushStyles.delete(currentRef[nextSegment]);
-              currentRef[nextSegment] = pushStyleArrayToObject(currentRef[nextSegment]);
-            } else {
-              currentRef[nextSegment] = arrayToObject(currentRef[nextSegment]);
-            }
-          }
-        } else {
-          if (Array.isArray(currentRef[nextSegment])) {
-            if (segment === "") {
-              if (currentRef[nextSegment].length && !arrayPushStyles.has(currentRef[nextSegment])) {
-                currentRef[nextSegment] = arrayToObject(currentRef[nextSegment]);
-              }
-            } else {
-              if (arrayPushStyles.has(currentRef[nextSegment])) {
-                arrayPushStyles.delete(currentRef[nextSegment]);
-                currentRef[nextSegment] = pushStyleArrayToObject(currentRef[nextSegment]);
-              } else if (!isValidArrayIndex(segment, this.maxArrayIndex)) {
-                currentRef[nextSegment] = arrayToObject(currentRef[nextSegment]);
-              }
-            }
-          }
-        }
-        currentRef = currentRef[nextSegment];
-        nextSegment = segment;
-      });
-      if (Array.isArray(currentRef) && nextSegment === "") {
-        arrayPushStyles.add(currentRef);
-        currentRef.push(value2);
-      } else if (nextSegment in currentRef) {
-        if (Array.isArray(currentRef[nextSegment])) {
-          currentRef[nextSegment].push(value2);
-        } else {
-          currentRef[nextSegment] = [currentRef[nextSegment], value2];
-        }
-      } else {
-        currentRef[nextSegment] = value2;
-      }
-    }
-    return ref.value;
-  }
-  stringifyPath(segments) {
-    return segments.map((segment) => {
-      return segment.toString().replace(/[\\[\]]/g, (match) => {
-        switch (match) {
-          case "\\":
-            return "\\\\";
-          case "[":
-            return "\\[";
-          case "]":
-            return "\\]";
-          /* v8 ignore next 2 */
-          default:
-            return match;
-        }
-      });
-    }).reduce((result, segment, i) => {
-      if (i === 0) {
-        return segment;
-      }
-      return `${result}[${segment}]`;
-    }, "");
-  }
-  parsePath(path) {
-    const segments = [];
-    let inBrackets = false;
-    let currentSegment = "";
-    let backslashCount = 0;
-    for (let i = 0; i < path.length; i++) {
-      const char = path[i];
-      const nextChar = path[i + 1];
-      if (inBrackets && char === "]" && (nextChar === void 0 || nextChar === "[") && backslashCount % 2 === 0) {
-        if (nextChar === void 0) {
-          inBrackets = false;
-        }
-        segments.push(currentSegment);
-        currentSegment = "";
-        i++;
-      } else if (segments.length === 0 && char === "[" && backslashCount % 2 === 0) {
-        inBrackets = true;
-        segments.push(currentSegment);
-        currentSegment = "";
-      } else if (char === "\\") {
-        backslashCount++;
-      } else {
-        currentSegment += "\\".repeat(backslashCount / 2) + char;
-        backslashCount = 0;
-      }
-    }
-    return inBrackets || segments.length === 0 ? [path] : segments;
-  }
-};
-function isValidArrayIndex(value2, maxIndex) {
-  return /^0$|^[1-9]\d*$/.test(value2) && Number(value2) <= maxIndex;
-}
-function arrayToObject(array2) {
-  const obj = new NullProtoObj();
-  array2.forEach((item, i) => {
-    obj[i] = item;
-  });
-  return obj;
-}
-function pushStyleArrayToObject(array2) {
-  const obj = new NullProtoObj();
-  obj[""] = array2.length === 1 ? array2[0] : array2;
-  return obj;
-}
-
-// node_modules/.pnpm/@orpc+contract@1.15.4/node_modules/@orpc/contract/dist/shared/contract.D_dZrO__.mjs
-var ValidationError = class extends Error {
-  issues;
-  data;
-  constructor(options) {
-    super(options.message, options);
-    this.issues = options.issues;
-    this.data = options.data;
-  }
-};
-function mergeErrorMap(errorMap1, errorMap2) {
-  return { ...errorMap1, ...errorMap2 };
-}
-var ContractProcedure = class {
-  /**
-   * This property holds the defined options for the contract procedure.
-   */
-  "~orpc";
-  constructor(def) {
-    if (def.route?.successStatus && isORPCErrorStatus(def.route.successStatus)) {
-      throw new Error("[ContractProcedure] Invalid successStatus.");
-    }
-    if (Object.values(def.errorMap).some((val) => val && val.status && !isORPCErrorStatus(val.status))) {
-      throw new Error("[ContractProcedure] Invalid error status code.");
-    }
-    this["~orpc"] = def;
-  }
-};
-function isContractProcedure(item) {
-  if (item instanceof ContractProcedure) {
-    return true;
-  }
-  return (typeof item === "object" || typeof item === "function") && item !== null && "~orpc" in item && typeof item["~orpc"] === "object" && item["~orpc"] !== null && "errorMap" in item["~orpc"] && "route" in item["~orpc"] && "meta" in item["~orpc"];
-}
-
 // node_modules/.pnpm/@orpc+contract@1.15.4/node_modules/@orpc/contract/dist/index.mjs
 function mergeMeta(meta1, meta22) {
   return { ...meta1, ...meta22 };
@@ -21520,6 +21347,181 @@ function eventIterator(yields, returns) {
       }
     }
   };
+}
+
+// node_modules/.pnpm/@orpc+client@1.15.4/node_modules/@orpc/client/dist/adapters/fetch/index.mjs
+var CompositeLinkFetchPlugin = class extends CompositeStandardLinkPlugin {
+  initRuntimeAdapter(options) {
+    for (const plugin of this.plugins) {
+      plugin.initRuntimeAdapter?.(options);
+    }
+  }
+};
+var LinkFetchClient = class {
+  fetch;
+  toFetchRequestOptions;
+  adapterInterceptors;
+  constructor(options) {
+    const plugin = new CompositeLinkFetchPlugin(options.plugins);
+    plugin.initRuntimeAdapter(options);
+    this.fetch = options.fetch ?? globalThis.fetch.bind(globalThis);
+    this.toFetchRequestOptions = options;
+    this.adapterInterceptors = toArray(options.adapterInterceptors);
+  }
+  async call(standardRequest, options, path, input2) {
+    const request = toFetchRequest(standardRequest, this.toFetchRequestOptions);
+    const fetchResponse = await intercept(
+      this.adapterInterceptors,
+      { ...options, request, path, input: input2, init: { redirect: "manual" } },
+      ({ request: request2, path: path2, input: input22, init, ...options2 }) => this.fetch(request2, init, options2, path2, input22)
+    );
+    const lazyResponse = toStandardLazyResponse(fetchResponse, { signal: request.signal });
+    return lazyResponse;
+  }
+};
+
+// node_modules/.pnpm/@orpc+openapi-client@1.15.4/node_modules/@orpc/openapi-client/dist/shared/openapi-client.t9fCAe3x.mjs
+var StandardBracketNotationSerializer = class {
+  maxArrayIndex;
+  constructor(options = {}) {
+    this.maxArrayIndex = options.maxBracketNotationArrayIndex ?? 9999;
+  }
+  serialize(data, segments = [], result = []) {
+    if (Array.isArray(data)) {
+      data.forEach((item, i) => {
+        this.serialize(item, [...segments, i], result);
+      });
+    } else if (isObject2(data)) {
+      for (const key in data) {
+        this.serialize(data[key], [...segments, key], result);
+      }
+    } else {
+      result.push([this.stringifyPath(segments), data]);
+    }
+    return result;
+  }
+  deserialize(serialized) {
+    if (serialized.length === 0) {
+      return {};
+    }
+    const arrayPushStyles = /* @__PURE__ */ new WeakSet();
+    const ref = { value: [] };
+    for (const [path, value2] of serialized) {
+      const segments = this.parsePath(path);
+      let currentRef = ref;
+      let nextSegment = "value";
+      segments.forEach((segment, i) => {
+        if (!Array.isArray(currentRef[nextSegment]) && !isObject2(currentRef[nextSegment])) {
+          currentRef[nextSegment] = [];
+        }
+        if (i !== segments.length - 1) {
+          if (Array.isArray(currentRef[nextSegment]) && !isValidArrayIndex(segment, this.maxArrayIndex)) {
+            if (arrayPushStyles.has(currentRef[nextSegment])) {
+              arrayPushStyles.delete(currentRef[nextSegment]);
+              currentRef[nextSegment] = pushStyleArrayToObject(currentRef[nextSegment]);
+            } else {
+              currentRef[nextSegment] = arrayToObject(currentRef[nextSegment]);
+            }
+          }
+        } else {
+          if (Array.isArray(currentRef[nextSegment])) {
+            if (segment === "") {
+              if (currentRef[nextSegment].length && !arrayPushStyles.has(currentRef[nextSegment])) {
+                currentRef[nextSegment] = arrayToObject(currentRef[nextSegment]);
+              }
+            } else {
+              if (arrayPushStyles.has(currentRef[nextSegment])) {
+                arrayPushStyles.delete(currentRef[nextSegment]);
+                currentRef[nextSegment] = pushStyleArrayToObject(currentRef[nextSegment]);
+              } else if (!isValidArrayIndex(segment, this.maxArrayIndex)) {
+                currentRef[nextSegment] = arrayToObject(currentRef[nextSegment]);
+              }
+            }
+          }
+        }
+        currentRef = currentRef[nextSegment];
+        nextSegment = segment;
+      });
+      if (Array.isArray(currentRef) && nextSegment === "") {
+        arrayPushStyles.add(currentRef);
+        currentRef.push(value2);
+      } else if (nextSegment in currentRef) {
+        if (Array.isArray(currentRef[nextSegment])) {
+          currentRef[nextSegment].push(value2);
+        } else {
+          currentRef[nextSegment] = [currentRef[nextSegment], value2];
+        }
+      } else {
+        currentRef[nextSegment] = value2;
+      }
+    }
+    return ref.value;
+  }
+  stringifyPath(segments) {
+    return segments.map((segment) => {
+      return segment.toString().replace(/[\\[\]]/g, (match) => {
+        switch (match) {
+          case "\\":
+            return "\\\\";
+          case "[":
+            return "\\[";
+          case "]":
+            return "\\]";
+          /* v8 ignore next 2 */
+          default:
+            return match;
+        }
+      });
+    }).reduce((result, segment, i) => {
+      if (i === 0) {
+        return segment;
+      }
+      return `${result}[${segment}]`;
+    }, "");
+  }
+  parsePath(path) {
+    const segments = [];
+    let inBrackets = false;
+    let currentSegment = "";
+    let backslashCount = 0;
+    for (let i = 0; i < path.length; i++) {
+      const char = path[i];
+      const nextChar = path[i + 1];
+      if (inBrackets && char === "]" && (nextChar === void 0 || nextChar === "[") && backslashCount % 2 === 0) {
+        if (nextChar === void 0) {
+          inBrackets = false;
+        }
+        segments.push(currentSegment);
+        currentSegment = "";
+        i++;
+      } else if (segments.length === 0 && char === "[" && backslashCount % 2 === 0) {
+        inBrackets = true;
+        segments.push(currentSegment);
+        currentSegment = "";
+      } else if (char === "\\") {
+        backslashCount++;
+      } else {
+        currentSegment += "\\".repeat(backslashCount / 2) + char;
+        backslashCount = 0;
+      }
+    }
+    return inBrackets || segments.length === 0 ? [path] : segments;
+  }
+};
+function isValidArrayIndex(value2, maxIndex) {
+  return /^0$|^[1-9]\d*$/.test(value2) && Number(value2) <= maxIndex;
+}
+function arrayToObject(array2) {
+  const obj = new NullProtoObj();
+  array2.forEach((item, i) => {
+    obj[i] = item;
+  });
+  return obj;
+}
+function pushStyleArrayToObject(array2) {
+  const obj = new NullProtoObj();
+  obj[""] = array2.length === 1 ? array2[0] : array2;
+  return obj;
 }
 
 // node_modules/.pnpm/@orpc+openapi-client@1.15.4/node_modules/@orpc/openapi-client/dist/shared/openapi-client.B2Q9qU5m.mjs
@@ -21821,7 +21823,7 @@ var OpenAPILink = class extends StandardOpenAPILink {
   }
 };
 
-// node_modules/.pnpm/busabase-sdk@0.99.0/node_modules/busabase-sdk/dist/index.js
+// node_modules/.pnpm/busabase-sdk@1.7.0/node_modules/busabase-sdk/dist/index.js
 var normalizeOrigin = (raw) => raw.trim().replace(/\/+$/, "").replace(/\/api\/v1$/, "");
 function nodeWebUrl({ webOrigin, spaceId, nodeType, nodeSlug, extraSegments = [] }) {
   const origin = normalizeOrigin(webOrigin);
@@ -21833,6 +21835,402 @@ function nodeWebUrl({ webOrigin, spaceId, nodeType, nodeSlug, extraSegments = []
     nodeSlug,
     ...extraSegments
   ].filter((segment) => segment != null && segment !== "").map((segment) => encodeURIComponent(segment)).join("/")}`;
+}
+var APP_USER_SESSION_HEADER = "x-busabase-app-user-session";
+var APP_USER_IP_HEADER = "x-busabase-app-user-ip";
+var APP_USERS_ERROR_CODES = {
+  loginDisabled: "APP_LOGIN_DISABLED",
+  invalidEmail: "INVALID_EMAIL",
+  rateLimited: "RATE_LIMITED",
+  invalidCode: "INVALID_CODE",
+  codeExpired: "CODE_EXPIRED",
+  userDisabled: "APP_USER_DISABLED",
+  sessionInvalid: "APP_USER_SESSION_INVALID",
+  invalidOwnerField: "INVALID_OWNER_FIELD",
+  /** The space's plan does not include app user sign-in (Busabase Cloud: Plus and above). */
+  planRequired: "APP_USERS_PLAN_REQUIRED"
+};
+var AppUserRateLimitReasonSchema = external_exports.enum([
+  "cooldown",
+  "ip_hourly_limit",
+  "ip_daily_limit",
+  "email_daily_limit",
+  "space_daily_limit"
+]);
+var AppUsersSettingsVOSchema = external_exports.object({
+  appId: external_exports.string(),
+  enabled: external_exports.boolean(),
+  appName: external_exports.string().nullable()
+});
+var GetAppUsersSettingsInputSchema = external_exports.object({ appId: external_exports.string().min(1) });
+var PutAppUsersSettingsInputSchema = external_exports.object({
+  appId: external_exports.string().min(1),
+  enabled: external_exports.boolean(),
+  appName: external_exports.string().trim().max(100).optional()
+});
+var AppUserEmailSchema = external_exports.string().trim().toLowerCase().pipe(external_exports.string().email().max(254));
+var SendAppUserCodeInputSchema = external_exports.object({
+  appId: external_exports.string().min(1),
+  email: external_exports.string().max(1e3),
+  locale: external_exports.string().max(35).optional()
+});
+var SendAppUserCodeRequestSchema = external_exports.object({
+  body: SendAppUserCodeInputSchema,
+  headers: external_exports.object({ [APP_USER_IP_HEADER]: external_exports.string().optional() })
+});
+var SendAppUserCodeResultSchema = external_exports.object({
+  ok: external_exports.literal(true),
+  resendAfterSeconds: external_exports.number().int()
+});
+var VerifyAppUserCodeInputSchema = external_exports.object({
+  appId: external_exports.string().min(1),
+  email: AppUserEmailSchema,
+  code: external_exports.string().trim().min(1).max(32)
+});
+var AppUserRefVOSchema = external_exports.object({
+  id: external_exports.string(),
+  email: external_exports.string()
+});
+var VerifyAppUserCodeResultSchema = external_exports.object({
+  sessionToken: external_exports.string(),
+  expiresAt: external_exports.string(),
+  user: AppUserRefVOSchema
+});
+var AppUserSessionHeadersSchema = external_exports.object({ [APP_USER_SESSION_HEADER]: external_exports.string().optional() });
+var GetAppUserSessionInputSchema = external_exports.object({
+  query: external_exports.object({ appId: external_exports.string().min(1) }),
+  headers: AppUserSessionHeadersSchema
+});
+var AppUserSessionResultSchema = external_exports.object({ user: AppUserRefVOSchema });
+var SignOutAppUserInputSchema = external_exports.object({
+  body: external_exports.object({ appId: external_exports.string().min(1) }),
+  headers: AppUserSessionHeadersSchema
+});
+var AppUserOkSchema = external_exports.object({ ok: external_exports.literal(true) });
+var QueryAppUserRecordsInputSchema = external_exports.object({
+  body: external_exports.object({
+    appId: external_exports.string().min(1),
+    baseId: external_exports.string().min(1),
+    /**
+    * Slug of the App user (`appUser`) or text field in that Base that holds
+    * the owning app user's id.
+    * The app's own server picks it; the platform fills in the verified value.
+    */
+    ownerField: external_exports.string().min(1).max(200),
+    limit: external_exports.number().int().min(1).max(100).optional(),
+    cursor: external_exports.string().optional()
+  }),
+  headers: AppUserSessionHeadersSchema
+});
+var AppUserRecordVOSchema = external_exports.object({
+  id: external_exports.string(),
+  fields: external_exports.record(external_exports.string(), external_exports.unknown()),
+  createdAt: external_exports.string(),
+  updatedAt: external_exports.string()
+});
+var QueryAppUserRecordsResultSchema = external_exports.object({
+  records: external_exports.array(AppUserRecordVOSchema),
+  nextCursor: external_exports.string().nullable()
+});
+var AppUserStatusSchema = external_exports.enum(["active", "disabled"]);
+var AppUserVOSchema = external_exports.object({
+  id: external_exports.string(),
+  email: external_exports.string(),
+  status: AppUserStatusSchema,
+  createdAt: external_exports.string(),
+  lastSignInAt: external_exports.string().nullable(),
+  apps: external_exports.array(external_exports.string())
+});
+var ListAppUsersInputSchema = external_exports.object({
+  email: external_exports.string().optional(),
+  appId: external_exports.string().optional()
+});
+var ListAppUsersResultSchema = external_exports.object({ users: external_exports.array(AppUserVOSchema) });
+var AppUserIdInputSchema = external_exports.object({ id: external_exports.string().min(1) });
+var ErrorBodySchema = external_exports.object({ error: external_exports.string() });
+var PlanRequiredErrorBodySchema = ErrorBodySchema.extend({ requiredPlan: external_exports.string() });
+var authErrors = {
+  UNAUTHORIZED: {
+    status: 401,
+    message: "Unauthorized",
+    data: ErrorBodySchema
+  },
+  FORBIDDEN: {
+    status: 403,
+    message: "Forbidden",
+    data: ErrorBodySchema
+  },
+  NOT_FOUND: {
+    status: 404,
+    message: "Not Found",
+    data: ErrorBodySchema
+  }
+};
+var sessionErrors = { APP_USER_SESSION_INVALID: {
+  status: 401,
+  message: "The app user session is missing, expired, revoked, or for another app",
+  data: ErrorBodySchema
+} };
+var securedOperation$1 = (operation) => ({
+  ...operation,
+  security: [{ bearerAuth: [] }]
+});
+var CALLER_NOTE = "Called by the app's own server with its API key and `x-busabase-space`; the credential needs at least `read` on the app node.";
+var SESSION_NOTE = `Acts as the signed-in app user: send the session token from \`verify\` in the \`${APP_USER_SESSION_HEADER}\` header.`;
+var ADMIN_NOTE = "The person behind the credential must be an owner or admin of the space.";
+var cloudAppUsersRoutes = {
+  getSettings: oc.route({
+    method: "GET",
+    path: "/app-users/apps/{appId}/settings",
+    tags: ["App Users"],
+    summary: "Read an app's user sign-in settings",
+    description: `Returns \`enabled: false\` for an app that was never configured. ${CALLER_NOTE}`,
+    successDescription: "The app's sign-in settings.",
+    spec: securedOperation$1
+  }).errors(authErrors).input(GetAppUsersSettingsInputSchema).output(AppUsersSettingsVOSchema),
+  putSettings: oc.route({
+    method: "PUT",
+    path: "/app-users/apps/{appId}/settings",
+    tags: ["App Users"],
+    summary: "Turn app user sign-in on or off",
+    description: "`appName` is the name sign-in emails use (defaults to the app node's name); leave it out to keep the current name, send an empty string to clear it. Which rows belong to which app user is decided by the app's own server when it calls `records/query`. Requires `manage` on the app node (space owners and admins have it). On Busabase Cloud, turning sign-in on requires a paid plan (Plus or above); otherwise `APP_USERS_PLAN_REQUIRED`. Turning it off is always allowed.",
+    successDescription: "The saved settings.",
+    spec: securedOperation$1
+  }).errors({
+    ...authErrors,
+    BAD_REQUEST: {
+      status: 400,
+      message: "Bad Request",
+      data: ErrorBodySchema
+    },
+    APP_USERS_PLAN_REQUIRED: {
+      status: 403,
+      message: "App user sign-in requires a paid plan",
+      data: PlanRequiredErrorBodySchema
+    }
+  }).input(PutAppUsersSettingsInputSchema).output(AppUsersSettingsVOSchema),
+  sendCode: oc.route({
+    method: "POST",
+    path: "/app-users/send-code",
+    tags: ["App Users"],
+    summary: "Email a 6-digit sign-in code to an app user",
+    description: `Same response whether or not the address already has an account. The code is valid for 10 minutes and 5 attempts; sending a new one invalidates the older ones. The email is written in \`locale\` when supported (en, zh-CN, zh-TW, ja, ko, de, fr, es, pt, vi), else English. Limits, checked in this order: one code per email per 60 s (\`cooldown\`); with the end user's IP in \`${APP_USER_IP_HEADER}\`, 5 per IP per app per hour (\`ip_hourly_limit\`) and 20 per day (\`ip_daily_limit\`); 10 per email per day (\`email_daily_limit\`); 1000 per space per day for addresses that are not yet active app users (\`space_daily_limit\`) \u2014 returning users are exempt. On Busabase Cloud the space needs a paid plan (Plus or above); otherwise \`APP_USERS_PLAN_REQUIRED\` and no email is sent. ${CALLER_NOTE}`,
+    successDescription: "The code was sent.",
+    inputStructure: "detailed",
+    spec: securedOperation$1
+  }).errors({
+    ...authErrors,
+    APP_LOGIN_DISABLED: {
+      status: 403,
+      message: "Sign-in is not enabled for this app",
+      data: ErrorBodySchema
+    },
+    APP_USERS_PLAN_REQUIRED: {
+      status: 403,
+      message: "App user sign-in requires a paid plan",
+      data: PlanRequiredErrorBodySchema
+    },
+    INVALID_EMAIL: {
+      status: 400,
+      message: "That is not a valid email address",
+      data: ErrorBodySchema
+    },
+    RATE_LIMITED: {
+      status: 429,
+      message: "Too many codes",
+      data: ErrorBodySchema.extend({
+        retryAfterSeconds: external_exports.number().int(),
+        reason: AppUserRateLimitReasonSchema
+      })
+    }
+  }).input(SendAppUserCodeRequestSchema).output(SendAppUserCodeResultSchema),
+  verify: oc.route({
+    method: "POST",
+    path: "/app-users/verify",
+    tags: ["App Users"],
+    summary: "Exchange an emailed code for an app user session",
+    description: `Creates the app user in the space's pool on first sign-in. The returned \`sessionToken\` is valid for 30 days; store it in an HttpOnly cookie on the app's own domain. ${CALLER_NOTE}`,
+    successDescription: "Signed in.",
+    spec: securedOperation$1
+  }).errors({
+    ...authErrors,
+    INVALID_CODE: {
+      status: 400,
+      message: "Wrong code",
+      data: ErrorBodySchema.extend({ attemptsLeft: external_exports.number().int() })
+    },
+    CODE_EXPIRED: {
+      status: 410,
+      message: "The code expired or was used up; send a new one",
+      data: ErrorBodySchema
+    },
+    APP_USER_DISABLED: {
+      status: 403,
+      message: "This account was disabled",
+      data: ErrorBodySchema
+    },
+    APP_LOGIN_DISABLED: {
+      status: 403,
+      message: "Sign-in is not enabled for this app",
+      data: ErrorBodySchema
+    },
+    APP_USERS_PLAN_REQUIRED: {
+      status: 403,
+      message: "App user sign-in requires a paid plan",
+      data: PlanRequiredErrorBodySchema
+    }
+  }).input(VerifyAppUserCodeInputSchema).output(VerifyAppUserCodeResultSchema),
+  session: oc.route({
+    method: "GET",
+    path: "/app-users/session",
+    tags: ["App Users"],
+    summary: "Who is signed in with this app user session",
+    description: `${SESSION_NOTE} ${CALLER_NOTE}`,
+    successDescription: "The signed-in app user.",
+    inputStructure: "detailed",
+    spec: securedOperation$1
+  }).errors({
+    ...authErrors,
+    ...sessionErrors
+  }).input(GetAppUserSessionInputSchema).output(AppUserSessionResultSchema),
+  signOut: oc.route({
+    method: "POST",
+    path: "/app-users/sign-out",
+    tags: ["App Users"],
+    summary: "End an app user session",
+    description: `Idempotent: an unknown or already-ended session is still \`ok\`. ${SESSION_NOTE}`,
+    successDescription: "Signed out.",
+    inputStructure: "detailed",
+    spec: securedOperation$1
+  }).errors(authErrors).input(SignOutAppUserInputSchema).output(AppUserOkSchema),
+  queryRecords: oc.route({
+    method: "POST",
+    path: "/app-users/records/query",
+    tags: ["App Users"],
+    summary: "List the signed-in app user's own records in one Base",
+    description: `The app's server names \`ownerField\` \u2014 an App user (\`appUser\`) or text field of that Base holding the owning app user's id \u2014 and the platform forces \`ownerField = signed-in user id\`, the id taken from the verified session; no parameter can widen it. Rows whose owner field is empty belong to nobody. A field that does not exist or is neither an App user nor a text field answers 400 \`INVALID_OWNER_FIELD\`. ${SESSION_NOTE}`,
+    successDescription: "The user's own records, newest first.",
+    inputStructure: "detailed",
+    spec: securedOperation$1
+  }).errors({
+    ...authErrors,
+    ...sessionErrors,
+    INVALID_OWNER_FIELD: {
+      status: 400,
+      message: "ownerField is not an App user or text field of this Base",
+      data: ErrorBodySchema
+    }
+  }).input(QueryAppUserRecordsInputSchema).output(QueryAppUserRecordsResultSchema),
+  list: oc.route({
+    method: "GET",
+    path: "/app-users",
+    tags: ["App Users"],
+    summary: "List the space's app users",
+    description: `Filter by exact \`email\` and/or by an app the user has signed in to. ${ADMIN_NOTE} With \`appId\`, \`manage\` on that app is enough.`,
+    successDescription: "App users, newest first.",
+    spec: securedOperation$1
+  }).errors(authErrors).input(ListAppUsersInputSchema).output(ListAppUsersResultSchema),
+  disable: oc.route({
+    method: "POST",
+    path: "/app-users/{id}/disable",
+    tags: ["App Users"],
+    summary: "Disable an app user and end all their sessions",
+    description: ADMIN_NOTE,
+    successDescription: "Disabled.",
+    spec: securedOperation$1
+  }).errors(authErrors).input(AppUserIdInputSchema).output(AppUserOkSchema),
+  enable: oc.route({
+    method: "POST",
+    path: "/app-users/{id}/enable",
+    tags: ["App Users"],
+    summary: "Re-enable a disabled app user",
+    description: ADMIN_NOTE,
+    successDescription: "Enabled.",
+    spec: securedOperation$1
+  }).errors(authErrors).input(AppUserIdInputSchema).output(AppUserOkSchema),
+  delete: oc.route({
+    method: "DELETE",
+    path: "/app-users/{id}",
+    tags: ["App Users"],
+    summary: "Delete an app user, their codes and sessions",
+    description: `Business rows are untouched: an owner field that held this id keeps it as an orphaned value. ${ADMIN_NOTE}`,
+    successDescription: "Deleted.",
+    spec: securedOperation$1
+  }).errors(authErrors).input(AppUserIdInputSchema).output(AppUserOkSchema)
+};
+var DEFAULT_APP_USER_SESSION_COOKIE = "busabase_app_session";
+var APP_USER_SESSION_MAX_AGE_SECONDS = 2592e3;
+var sessionHeaders = (sessionToken) => sessionToken ? { [APP_USER_SESSION_HEADER]: sessionToken } : {};
+var isSessionInvalid = (error62) => typeof error62 === "object" && error62 !== null && error62.code === "APP_USER_SESSION_INVALID";
+function createAppUsersClient(client) {
+  const raw = client.appUsers;
+  const session = (input2) => raw.session({
+    query: { appId: input2.appId },
+    headers: sessionHeaders(input2.sessionToken)
+  });
+  return {
+    sendCode: ({ ip, ...body }) => raw.sendCode({
+      body,
+      headers: ip ? { [APP_USER_IP_HEADER]: ip } : {}
+    }),
+    verify: (input2) => raw.verify(input2),
+    session,
+    getUser: async ({ appId, sessionToken }) => {
+      if (!sessionToken) return null;
+      try {
+        return (await session({
+          appId,
+          sessionToken
+        })).user;
+      } catch (error62) {
+        if (isSessionInvalid(error62)) return null;
+        throw error62;
+      }
+    },
+    signOut: ({ appId, sessionToken }) => raw.signOut({
+      body: { appId },
+      headers: sessionHeaders(sessionToken)
+    }),
+    queryRecords: ({ sessionToken, ...body }) => raw.queryRecords({
+      body,
+      headers: sessionHeaders(sessionToken)
+    }),
+    getSettings: (input2) => raw.getSettings(input2),
+    putSettings: (input2) => raw.putSettings(input2),
+    list: (input2 = {}) => raw.list(input2),
+    disable: (input2) => raw.disable(input2),
+    enable: (input2) => raw.enable(input2),
+    delete: (input2) => raw.delete(input2)
+  };
+}
+function getAppUserSessionToken(request, options = {}) {
+  const name = options.cookieName ?? "busabase_app_session";
+  const header = request.headers.get("cookie");
+  if (!header) return null;
+  for (const part of header.split(";")) {
+    const index = part.indexOf("=");
+    if (index === -1) continue;
+    if (part.slice(0, index).trim() !== name) continue;
+    const value2 = part.slice(index + 1).trim();
+    if (!value2) return null;
+    try {
+      return decodeURIComponent(value2);
+    } catch {
+      return value2;
+    }
+  }
+  return null;
+}
+function appUserSessionCookie(sessionToken, options = {}) {
+  const name = options.cookieName ?? "busabase_app_session";
+  const maxAge = options.maxAgeSeconds ?? 2592e3;
+  return `${name}=${encodeURIComponent(sessionToken)}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${maxAge}`;
+}
+function clearAppUserSessionCookie(options = {}) {
+  return appUserSessionCookie("", {
+    ...options,
+    maxAgeSeconds: 0
+  });
 }
 var toUnifiedFilesGrepInput = (input2) => ({
   pattern: input2.pattern,
@@ -21857,269 +22255,85 @@ var toFilesOnlyGrepResult = (result) => ({
   truncated: result.truncated
 });
 var grepAssets = async (client, input2) => toFilesOnlyGrepResult(await client.grep(toUnifiedFilesGrepInput(input2)));
-external_exports.object({ redirectUrl: external_exports.string() });
-external_exports.object({
-  grantId: external_exports.string(),
-  acprouterSpaceName: external_exports.string()
-});
-var RouterGrantVOSchema = external_exports.object({
-  grantId: external_exports.string(),
-  spaceName: external_exports.string()
-});
-var RouterEnrollmentInputSchema = external_exports.object({
-  grantId: external_exports.string().min(1),
-  enrollmentId: external_exports.string().min(1)
-});
-var RouterEnrollmentMintInputSchema = external_exports.object({
-  grantId: external_exports.string().min(1),
-  agentSlug: external_exports.enum(["claude-acp", "codex-acp"])
-});
-var RouterEnrollmentMintVOSchema = external_exports.object({
-  enrollmentId: external_exports.string(),
-  command: external_exports.string(),
-  expiresAt: external_exports.string()
-});
-var RouterEnrollmentStatusVOSchema = external_exports.object({
-  state: external_exports.enum([
-    "not_redeemed",
-    "redeemed_offline",
-    "online",
-    "failed"
-  ]),
-  machineId: external_exports.string().optional()
-});
-var RouterEnrollmentCompleteInputSchema = RouterEnrollmentInputSchema.extend({ agentSlug: external_exports.enum(["claude-acp", "codex-acp"]) });
-var RouterEnrollmentConnectionVOSchema = external_exports.object({
-  connectionSlug: external_exports.string(),
-  agentSlug: external_exports.string()
-});
-var AgentTransportSchema = external_exports.enum(["local-subprocess", "remote-websocket"]);
-var AgentCatalogEntryVOSchema = external_exports.object({
-  /** Stable slug. For registry agents this is the official ACP registry id. */
-  slug: external_exports.string(),
-  name: external_exports.string(),
-  description: external_exports.string().default(""),
-  transport: AgentTransportSchema,
-  /** Present for registry-sourced entries; absent for built-ins like Buda. */
-  version: external_exports.string().nullable().default(null),
-  /** Whether this entry can be launched right now (binary present / URL configured). */
-  available: external_exports.boolean().default(false),
-  /** Whether this integration is listed for discovery but not available yet. */
-  comingSoon: external_exports.boolean().default(false),
-  /** Human-readable reason when `available` is false — never a bare "failed". */
-  unavailableReason: external_exports.string().nullable().default(null),
-  connectionRequired: external_exports.boolean().default(false),
-  connectedAgentName: external_exports.string().nullable().default(null),
-  connectedAgents: external_exports.array(external_exports.object({
-    slug: external_exports.string(),
-    name: external_exports.string()
-  })).default([])
-});
-var AgentSessionStatusSchema = external_exports.enum([
-  "connecting",
-  "idle",
-  "busy",
-  "waiting_permission",
-  "ended",
-  "failed"
+var AgentSessionCommandIdSchema = external_exports.string().regex(/^[A-Za-z0-9_-]{8,128}$/);
+var AgentSessionCommandKindSchema = external_exports.enum([
+  "prompt",
+  "config",
+  "cancel",
+  "permission",
+  "input",
+  "close"
 ]);
-var AgentPermissionOptionVOSchema = external_exports.object({
-  optionId: external_exports.string(),
-  name: external_exports.string(),
-  kind: external_exports.string().optional()
-});
-var AgentPermissionRequestVOSchema = external_exports.object({
-  requestId: external_exports.string(),
-  title: external_exports.string().optional(),
-  description: external_exports.string().optional(),
-  options: external_exports.array(AgentPermissionOptionVOSchema)
-});
-var AgentSessionModelOptionVOSchema = external_exports.object({
-  /** The ACP `configId` to send back on `session/set_config_option`. */
-  id: external_exports.string(),
-  name: external_exports.string(),
-  currentValue: external_exports.string(),
-  options: external_exports.array(external_exports.object({
-    value: external_exports.string(),
-    name: external_exports.string()
-  }))
-});
-var AgentSessionVOSchema = external_exports.object({
-  /** Busabase's own id for the session; not the agent's ACP sessionId. */
-  id: external_exports.string(),
-  slug: external_exports.string(),
-  agentName: external_exports.string(),
-  transport: AgentTransportSchema,
-  status: AgentSessionStatusSchema,
-  /** ISO 8601 — never a Date at the transport boundary. */
+var AgentSessionCommandStateSchema = external_exports.enum([
+  "queued",
+  "claimed",
+  "dispatching",
+  "observed",
+  "completed",
+  "rejected",
+  "unknown"
+]);
+var AgentSessionCommandReceiptVOSchema = external_exports.object({
+  commandId: AgentSessionCommandIdSchema,
+  kind: AgentSessionCommandKindSchema,
+  state: AgentSessionCommandStateSchema,
+  payload: external_exports.record(external_exports.string(), external_exports.unknown()),
+  presentation: external_exports.record(external_exports.string(), external_exports.unknown()).optional(),
+  targetCommandId: AgentSessionCommandIdSchema.optional(),
   createdAt: external_exports.string(),
-  lastActivityAt: external_exports.string(),
-  /** Set when status is "failed"; surfaced verbatim to the user. */
-  error: external_exports.string().nullable().default(null),
-  /**
-  * Present only while the agent's `session/new` (or a later
-  * `config_option_update`) has advertised a `category: "model"` select.
-  * `null` for agents that offer no model choice, and for every session
-  * loaded from history — a finished process cannot take a config change,
-  * so there is nothing to render a picker for.
-  */
-  modelOption: AgentSessionModelOptionVOSchema.nullable().default(null)
+  expiresAt: external_exports.string(),
+  errorCode: external_exports.string().max(80).optional()
 });
-var ListAgentSessionsPagedInputSchema = external_exports.object({
-  slug: external_exports.string().min(1),
-  limit: external_exports.number().int().min(1).max(50).default(20),
-  cursor: external_exports.string().min(1).optional()
-});
-var AgentSessionsPageVOSchema = external_exports.object({
-  items: AgentSessionVOSchema.array(),
-  nextCursor: external_exports.string().nullable()
-});
-var AgentConnectionVOSchema = external_exports.object({
-  slug: external_exports.string(),
-  agentName: external_exports.string(),
-  transport: AgentTransportSchema,
-  sessionCount: external_exports.number().int().nonnegative(),
-  latest: AgentSessionVOSchema.nullable(),
-  /** Whether Busabase can start another conversation with this agent right now. */
-  connected: external_exports.boolean(),
-  connectionState: external_exports.enum([
-    "ready",
-    "activating",
-    "disconnecting"
-  ]).optional(),
-  /** Controls owner-only actions such as deleting the saved OAuth grant. */
-  ownedByCurrentUser: external_exports.boolean()
-});
-var AgentSessionEventVOSchema = external_exports.object({
-  sessionId: external_exports.string(),
-  /** Monotonic per session, so a reconnecting client can tell what it missed. */
-  seq: external_exports.number().int(),
-  kind: external_exports.enum([
-    "acpUpdate",
-    "status",
-    "error",
-    "permissionRequest",
-    "permissionResolved"
+var AgentSessionReliabilityVOSchema = external_exports.object({
+  connection: external_exports.enum([
+    "connecting",
+    "connected",
+    "disconnected"
   ]),
-  acpUpdate: external_exports.unknown().optional(),
-  status: AgentSessionStatusSchema.optional(),
-  message: external_exports.string().optional(),
-  permissionRequest: AgentPermissionRequestVOSchema.optional(),
-  /** Present on a `permissionResolved` event — which request, and what the user picked. */
-  permissionRequestId: external_exports.string().optional(),
-  permissionOptionId: external_exports.string().optional(),
-  at: external_exports.string()
-});
-var AgentConnectionScopeSchema = external_exports.enum(["mine", "space"]);
-var ListAgentConnectionsInputSchema = external_exports.object({ scope: AgentConnectionScopeSchema.default("mine") });
-var CreateAgentSessionInputSchema = external_exports.object({
-  /** Must name a catalog entry. Deliberately NOT a command line — see below. */
-  slug: external_exports.string().min(1)
-});
-var DisconnectAgentInputSchema = external_exports.object({
-  /** The exact connected-agent slug shown by the sessions/catalog surfaces. */
-  slug: external_exports.string().min(1)
-});
-var DeleteAgentHistoryInputSchema = external_exports.object({
-  /** Deletes only the current actor's sessions for this agent in the active space. */
-  slug: external_exports.string().min(1)
-});
-var PromptAttachmentInputSchema = external_exports.object({
-  kind: external_exports.enum([
-    "image",
-    "audio",
-    "file"
+  execution: external_exports.enum([
+    "idle",
+    "reserved",
+    "running",
+    "waiting",
+    "terminal",
+    "unknown"
   ]),
-  data: external_exports.string().min(1).max(2e7),
-  mimeType: external_exports.string().min(1),
-  /** The original filename, carried for `file` so the agent and the transcript can name it. */
-  filename: external_exports.string().max(255).optional()
+  synchronization: external_exports.enum([
+    "synced",
+    "recovering",
+    "degraded",
+    "gap"
+  ]),
+  diagnosticRef: external_exports.string().regex(/^[A-Za-z0-9_-]{1,128}$/).optional()
 });
-var PromptAgentSessionInputSchema = external_exports.object({
-  sessionId: external_exports.string().min(1),
-  text: external_exports.string(),
-  attachments: external_exports.array(PromptAttachmentInputSchema).optional()
-}).refine((value2) => value2.text.trim().length > 0 || (value2.attachments?.length ?? 0) > 0, { message: "A prompt needs text, an attachment, or both." });
-var AgentSessionIdInputSchema = external_exports.object({ sessionId: external_exports.string().min(1) });
-var RespondToAgentPermissionInputSchema = external_exports.object({
-  sessionId: external_exports.string().min(1),
-  requestId: external_exports.string().min(1),
-  optionId: external_exports.string().min(1)
+var AgentSessionRecoverySnapshotVOSchema = external_exports.object({
+  capturedAt: external_exports.string(),
+  complete: external_exports.boolean(),
+  truncated: external_exports.boolean(),
+  updates: external_exports.array(external_exports.record(external_exports.string(), external_exports.unknown())).max(500)
 });
-var SetAgentSessionConfigOptionInputSchema = external_exports.object({
-  sessionId: external_exports.string().min(1),
-  configId: external_exports.string().min(1),
-  value: external_exports.string().min(1)
+var AgentConnectionIssueVOSchema = external_exports.object({
+  provider: external_exports.literal("buda"),
+  reason: external_exports.enum([
+    "credential_unreadable",
+    "credential_invalid",
+    "credential_rejected",
+    "access_denied",
+    "upstream_unavailable",
+    "invalid_response",
+    "connection_changed"
+  ]),
+  stage: external_exports.enum([
+    "vault_decode",
+    "payload_validation",
+    "oauth_refresh",
+    "websocket_upgrade",
+    "initialize"
+  ]),
+  diagnosticRef: external_exports.string().regex(/^bdiag_[a-f0-9]{32}$/),
+  retryable: external_exports.boolean(),
+  reconnectRequired: external_exports.boolean()
 });
-var agentsContract = {
-  routerEnrollment: {
-    grants: oc.output(RouterGrantVOSchema.array()),
-    mint: oc.input(RouterEnrollmentMintInputSchema).output(RouterEnrollmentMintVOSchema),
-    status: oc.input(RouterEnrollmentInputSchema).output(RouterEnrollmentStatusVOSchema),
-    complete: oc.input(RouterEnrollmentCompleteInputSchema).output(RouterEnrollmentConnectionVOSchema),
-    cancel: oc.input(RouterEnrollmentInputSchema).output(external_exports.object({ ok: external_exports.boolean() }))
-  },
-  /** Connectable backends. Availability is resolved per request, not cached in the client. */
-  catalog: oc.output(AgentCatalogEntryVOSchema.array()),
-  disconnect: oc.input(DisconnectAgentInputSchema).output(external_exports.object({
-    ok: external_exports.boolean(),
-    endedSessionCount: external_exports.number().int().nonnegative()
-  })),
-  deleteHistory: oc.input(DeleteAgentHistoryInputSchema).output(external_exports.object({
-    ok: external_exports.boolean(),
-    deletedSessionCount: external_exports.number().int().nonnegative()
-  })),
-  connections: {
-    /** Connected backends in the current user's personal or active-space scope. */
-    list: oc.input(ListAgentConnectionsInputSchema).output(AgentConnectionVOSchema.array())
-  },
-  sessions: {
-    list: oc.output(AgentSessionVOSchema.array()),
-    listPaged: oc.input(ListAgentSessionsPagedInputSchema).output(AgentSessionsPageVOSchema),
-    create: oc.input(CreateAgentSessionInputSchema).output(AgentSessionVOSchema),
-    /**
-    * Accept a message for asynchronous execution. `accepted: true` means the
-    * prompt is durable and the turn slot is owned; progress and completion
-    * arrive through `subscribe`, so this RPC never spans the whole agent run.
-    * A terminal session returns `accepted: false` instead of relying on error
-    * text; `promptRecorded` tells the caller whether automatic continuation
-    * can resend without duplicating a server echo.
-    */
-    prompt: oc.input(PromptAgentSessionInputSchema).output(external_exports.discriminatedUnion("accepted", [external_exports.object({
-      accepted: external_exports.literal(true),
-      sessionId: external_exports.string()
-    }), external_exports.object({
-      accepted: external_exports.literal(false),
-      sessionId: external_exports.string(),
-      status: AgentSessionStatusSchema.extract(["ended", "failed"]),
-      promptRecorded: external_exports.boolean(),
-      message: external_exports.string()
-    })])),
-    cancel: oc.input(AgentSessionIdInputSchema).output(external_exports.object({ ok: external_exports.boolean() })),
-    close: oc.input(AgentSessionIdInputSchema).output(external_exports.object({ ok: external_exports.boolean() })),
-    /**
-    * Answer a pending `session/request_permission`. There is no auto-approve
-    * and no "remember this choice" in this pass (deliberate, see spec) — every
-    * request blocks the turn until a human calls this.
-    */
-    respondToPermission: oc.input(RespondToAgentPermissionInputSchema).output(external_exports.object({ ok: external_exports.boolean() })),
-    /**
-    * Change the session's advertised model via ACP `session/set_config_option`.
-    * `value` is validated against the session's currently advertised options
-    * server-side — this is not a passthrough to the agent.
-    */
-    setConfigOption: oc.input(SetAgentSessionConfigOptionInputSchema).output(AgentSessionVOSchema),
-    /**
-    * Live event stream for one session. Replays buffered events from `afterSeq`
-    * first so a client that reconnects mid-turn does not lose the tokens it
-    * missed, then follows live.
-    */
-    subscribe: oc.input(external_exports.object({
-      sessionId: external_exports.string().min(1),
-      afterSeq: external_exports.number().int().default(-1)
-    })).output(eventIterator(AgentSessionEventVOSchema))
-  }
-};
 var LocaleSchema = external_exports.enum({
   defaultLocale: "en",
   locales: [
@@ -22159,8 +22373,10 @@ var fieldTypeSchema = external_exports.enum([
   "markdown",
   "html",
   "attachment",
+  "drive",
   "relation",
   "member",
+  "appUser",
   "number",
   "date",
   "checkbox",
@@ -22242,7 +22458,7 @@ var fieldOptionsSchema = external_exports.object({
     currency: external_exports.string().regex(/^[A-Z]{3}$/).optional()
   }).optional(),
   inverseFieldId: external_exports.string().optional(),
-  reverseOfFieldId: external_exports.string().optional().describe("Relation fields only. Makes this a read-only reverse column of the relation field with this id on the target Base, which must point back at this Base. Its value is computed from that field's links; edit the forward field instead."),
+  reverseOfFieldId: external_exports.string().optional().describe("Relation fields only. Makes this the reverse column of the relation field with this id on the target Base, which must point back at this Base (a two-way relation). Its value is computed from that field's links. It is editable on record updates: the change is written to the forward field on the linked records, as a separate change request on the target Base. Record creates may only pass an empty value."),
   lookup: external_exports.object({
     relationFieldSlug: external_exports.string().min(1).describe("Slug of a `relation` field on THIS Base \u2014 the hop to follow."),
     targetFieldSlug: external_exports.string().min(1).describe("Slug of the field on the related Base whose values are pulled over."),
@@ -22279,7 +22495,14 @@ var baseSchema = external_exports.object({
     requiredApprovals: external_exports.number()
   }),
   createdAt: external_exports.string(),
-  fields: external_exports.array(baseFieldSchema)
+  archivedAt: external_exports.string().nullable().optional(),
+  fields: external_exports.array(baseFieldSchema),
+  viewerPermissionLevel: external_exports.enum([
+    "read",
+    "changeRequest",
+    "write",
+    "manage"
+  ]).optional().describe("The caller's effective permission level on this Base's node. Returned by `bases.get` only; omitted elsewhere.")
 });
 var createBaseInputSchema = external_exports.object({
   parentNodeId: external_exports.string().optional().describe("Parent node id. Must be a folder or the space root; container-incapable node types (Base, Doc, AirApp, etc.) cannot hold children."),
@@ -22294,6 +22517,11 @@ var createBaseInputSchema = external_exports.object({
     options: fieldOptionsSchema.optional().default({})
   })).default([]),
   defaultView: external_exports.boolean().optional().describe('Whether the new Base gets its default "Grid view" (a table view showing every record and field). Defaults to true. Pass false only when you add your own views right away \u2014 a Base must always keep at least one view, and the leftmost one is what it opens on.'),
+  visibility: external_exports.enum([
+    "private",
+    "workspace",
+    "public"
+  ]).optional().describe('Who can see the new Base: "private" hides it from members who have not been granted access, "workspace" shows it to every member, "public" currently behaves as "workspace". Omit to follow the space default and the parent folder (a node is never more open than its strictest parent). On the review-first path the change request carries it and it applies when the request merges.'),
   autoMerge: external_exports.boolean().optional()
 });
 var createBaseFieldInputSchema = external_exports.object({
@@ -22301,7 +22529,10 @@ var createBaseFieldInputSchema = external_exports.object({
   slug: external_exports.string().min(1).regex(/^[a-z0-9_-]+$/),
   type: fieldTypeSchema.default("text"),
   required: external_exports.boolean().optional().default(false),
-  options: fieldOptionsSchema.optional().default({})
+  options: fieldOptionsSchema.optional().default({}),
+  originViewId: external_exports.string().min(1).optional().describe("Reveal the new field in this active view of the same Base when the field is merged."),
+  reverse: external_exports.object({ name: external_exports.string().trim().min(1).max(200) }).optional().describe("Relation fields only. Create the corresponding editable field on the target Base in the same atomic Change Request."),
+  requestId: external_exports.string().min(1).max(200).optional().describe("Idempotency key for this field creation, scoped to the current actor, space and Base. Reusing it with different field settings is a conflict.")
 });
 var fieldAutoMergeSchema = external_exports.boolean().optional().describe("Whether to approve and merge this field change immediately. Omitted defaults to merging immediately if the actor has write access on the Base's node, otherwise falling back to a pending Change Request; pass explicit false to force review even with write access.");
 var createFieldChangeRequestInputSchema = createBaseFieldInputSchema.extend({
@@ -22369,6 +22600,7 @@ var previewFieldConversionOutputSchema = external_exports.object({
   }))
 });
 var convertFieldChangeRequestInputSchema = external_exports.object({
+  name: fieldNameSchema.optional(),
   fieldId: external_exports.string().min(1),
   newType: fieldTypeSchema,
   selectChoiceMode: external_exports.enum(["auto_create", "null_on_missing"]).default("null_on_missing"),
@@ -22620,7 +22852,11 @@ var folderNodeType = {
     hasDetail: true,
     publicAccess: "detail"
   },
-  operations: []
+  operations: [{
+    kind: "folder_update",
+    label: "Update folder",
+    tone: "border-blue-200 bg-blue-50 text-blue-800"
+  }]
 };
 var formNodeType = {
   type: "form",
@@ -22766,6 +23002,7 @@ Object.fromEntries(ALL_OPERATIONS.map((operation) => [operation.kind, {
   label: operation.label,
   tone: operation.tone
 }]));
+var NodeSlugSchema = external_exports.string().min(1).regex(/^[a-z0-9-]+$/);
 var NodeIconSchema = external_exports.discriminatedUnion("type", [external_exports.object({
   type: external_exports.literal("emoji"),
   value: external_exports.string()
@@ -23004,6 +23241,7 @@ var nodeSchema = external_exports.lazy(() => external_exports.object({
   position: external_exports.number(),
   createdAt: external_exports.string(),
   updatedAt: external_exports.string(),
+  archivedAt: external_exports.string().nullable().optional(),
   baseId: external_exports.string().nullable(),
   children: external_exports.array(nodeSchema),
   hasChildren: external_exports.boolean().optional(),
@@ -23034,6 +23272,7 @@ var nodeShareSchema = external_exports.object({
   scope: external_exports.enum(["none", "public"]),
   capability: external_exports.enum(["read", "submit"]),
   hasPassword: external_exports.boolean(),
+  password: external_exports.string().nullable(),
   expiresAt: external_exports.string().nullable(),
   updatedAt: external_exports.string()
 });
@@ -23107,7 +23346,8 @@ var nodeSettingsSchema = external_exports.strictObject({
   airappEngine: external_exports.enum([
     "browser",
     "local",
-    "remote"
+    "remote",
+    "site"
   ]).nullish()
 });
 var updateNodeSettingsInputSchema = external_exports.object({
@@ -23343,15 +23583,25 @@ var changeRequestSchema = external_exports.object({
   operations: external_exports.array(operationSchema),
   primaryOperation: operationSchema.nullable(),
   operationCount: external_exports.number(),
-  reviews: external_exports.array(reviewSchema)
+  reviews: external_exports.array(reviewSchema),
+  viewerCanApprove: external_exports.boolean().optional().describe("Whether the caller may approve, request changes on, or merge this change request. Returned by `changeRequests.get` only; omitted elsewhere."),
+  viewerCanClose: external_exports.boolean().optional().describe("Whether the caller may close this request. This includes a submitter withdrawing their own pending request. Returned by `changeRequests.get` only; omitted elsewhere.")
 });
 var pendingChangeRequestSchema = changeRequestSchema.extend({ materialized: external_exports.literal(false) });
 var agentTaskSchema = external_exports.object({
+  id: external_exports.string().optional().describe("The change request id (same as `changeRequest.id`). Pass the last task's `id` as `cursor` to read the next page."),
   changeRequest: changeRequestSchema,
   trigger: external_exports.enum(["changes_requested", "ai_mention"]),
   reviewReason: external_exports.string().nullable(),
-  aiComments: external_exports.array(commentSchema)
+  aiComments: external_exports.array(commentSchema),
+  truncated: external_exports.boolean().optional().describe("True when `changeRequest` leaves something out: operations beyond the first 20 (see `omittedOperationCount`), or field values over 4 KB, which read as `[long text omitted from the list view - open the change request to view]`. Read `changeRequestPath` for every operation with full values before revising \u2014 never send a placeholder back as a field value."),
+  omittedOperationCount: external_exports.number().int().nonnegative().optional().describe("How many of the change request's operations are not in `changeRequest.operations` (`changeRequest.operationCount` is the true total)."),
+  changeRequestPath: external_exports.string().optional().describe("API path of the complete change request, e.g. `/api/v1/change-requests/cr_\u2026` (`GET`, every operation with full field values).")
 });
+var listAgentTasksInputSchema = external_exports.object({
+  limit: external_exports.coerce.number().int().min(1).max(100).optional().describe("Page size, 1-100. Omit for at most 100 tasks (the historical call, now bounded) \u2014 page with `cursor` for the rest."),
+  cursor: external_exports.string().min(1).optional().describe("`id` of the last task on the previous page. Tasks come oldest first.")
+}).optional();
 var searchResultSchema = external_exports.object({
   id: external_exports.string(),
   /**
@@ -23389,8 +23639,12 @@ var searchResponseSchema = external_exports.object({
   hasMore: external_exports.boolean(),
   results: external_exports.array(searchResultSchema),
   /**
-  * True when at least one in-scope node's content was indexed only up to the
-  * projection cap, so this search could not see all of it.
+  * True when this search could not see everything in scope: at least one
+  * in-scope node's content was indexed only up to the projection cap, the
+  * file scan ran out of budget, more record values matched than one search
+  * ranks (it ranks the newest, or the oldest for ascending sorts), or the time
+  * ran out after matches were found: relevance ordering fell back to update
+  * order, or only the first rows could be built.
   *
   * Exists so an empty result can be reported honestly: without it, "no
   * results" is ambiguous between "the workspace does not contain this" and
@@ -23505,7 +23759,7 @@ var nodeOperationInputSchema = external_exports.discriminatedUnion("kind", [
     parentNodeId: external_exports.string().optional(),
     parentNodeRef: external_exports.string().min(1).optional().describe("Parent this node under a node an EARLIER operation in the same change request created (matched by its ref). Mutually exclusive with parentNodeId."),
     nodeType: external_exports.enum(CREATABLE_NODE_TYPES),
-    slug: external_exports.string().min(1).regex(/^[a-z0-9-]+$/),
+    slug: NodeSlugSchema,
     name: external_exports.string().min(1),
     description: external_exports.string().optional().default(""),
     metadata: external_exports.record(external_exports.string(), external_exports.unknown()).optional().default({}),
@@ -23769,6 +24023,541 @@ var authInfoSchema = external_exports.object({
     "manage"
   ]).optional()
 });
+var AGENT_PROMPT_CONTEXT_LIMITS = {
+  maxEnvelopeBytes: 1048576,
+  maxLabelChars: 512,
+  maxIdentifierChars: 256,
+  maxSegments: 4,
+  maxContexts: 20,
+  maxTotalTextBytes: 2097152
+};
+var agentPromptUtf8Bytes = (text) => new TextEncoder().encode(text).length;
+var identifier = external_exports.string().min(1).max(AGENT_PROMPT_CONTEXT_LIMITS.maxIdentifierChars);
+var label = external_exports.string().min(1).max(AGENT_PROMPT_CONTEXT_LIMITS.maxLabelChars);
+var AgentPromptSegmentSchema = external_exports.object({
+  kind: external_exports.enum([
+    "target",
+    "task",
+    "footer",
+    "connection"
+  ]),
+  text: external_exports.string().min(1).max(AGENT_PROMPT_CONTEXT_LIMITS.maxEnvelopeBytes)
+}).strict();
+var joinAgentPromptSegments = (segments) => segments.map((segment) => segment.text).join("\n\n");
+var AgentPromptSourceSchema = external_exports.object({
+  origin: external_exports.string().max(2048).refine((value2) => {
+    try {
+      const url2 = new URL(value2);
+      return ["http:", "https:"].includes(url2.protocol) && url2.origin === value2;
+    } catch {
+      return false;
+    }
+  }, "Expected an HTTP(S) origin"),
+  edition: external_exports.enum(["desktop", "cloud"]),
+  spaceId: identifier.optional()
+}).strict().refine((source) => source.edition !== "cloud" || Boolean(source.spaceId), { message: "Cloud prompt context requires a space id" });
+var AgentPromptEnvelopeSchema = external_exports.object({
+  version: external_exports.literal(1),
+  kind: external_exports.literal("busabase-agent-prompt"),
+  scenario: external_exports.object({
+    id: identifier,
+    title: label
+  }).strict(),
+  target: external_exports.object({
+    nodeId: identifier,
+    nodeName: label,
+    nodeType: identifier
+  }).strict(),
+  source: AgentPromptSourceSchema,
+  segments: external_exports.array(AgentPromptSegmentSchema).min(1).max(AGENT_PROMPT_CONTEXT_LIMITS.maxSegments)
+}).strict().refine((value2) => agentPromptUtf8Bytes(JSON.stringify(value2)) <= AGENT_PROMPT_CONTEXT_LIMITS.maxEnvelopeBytes, { message: "Agent prompt envelope exceeds 1 MiB" });
+var PromptResourceContextInputSchema = external_exports.object({
+  id: identifier,
+  name: external_exports.string().min(1).max(AGENT_PROMPT_CONTEXT_LIMITS.maxLabelChars * 2 + 3),
+  uri: external_exports.string().min(1).max(2048),
+  mimeType: external_exports.literal("text/plain"),
+  text: external_exports.string().min(1).max(AGENT_PROMPT_CONTEXT_LIMITS.maxTotalTextBytes),
+  metadata: external_exports.object({ "busabase.agentPrompt": AgentPromptEnvelopeSchema }).strict()
+}).strict().refine((value2) => value2.text === joinAgentPromptSegments(value2.metadata["busabase.agentPrompt"].segments), { message: "Prompt context text must exactly match its envelope segments" });
+var PromptResourceContextListSchema = external_exports.array(PromptResourceContextInputSchema).max(AGENT_PROMPT_CONTEXT_LIMITS.maxContexts).refine((values) => values.reduce((sum, value2) => sum + agentPromptUtf8Bytes(value2.text), 0) <= AGENT_PROMPT_CONTEXT_LIMITS.maxTotalTextBytes, { message: "Total prompt context text exceeds 2 MiB" });
+external_exports.object({ redirectUrl: external_exports.string() });
+external_exports.object({
+  grantId: external_exports.string(),
+  acprouterSpaceName: external_exports.string()
+});
+var RouterGrantVOSchema = external_exports.object({
+  grantId: external_exports.string(),
+  spaceName: external_exports.string()
+});
+var RouterEnrollmentInputSchema = external_exports.object({
+  grantId: external_exports.string().min(1),
+  enrollmentId: external_exports.string().min(1)
+});
+var RouterEnrollmentMintInputSchema = external_exports.object({
+  grantId: external_exports.string().min(1),
+  agentSlug: external_exports.enum(["claude-acp", "codex-acp"])
+});
+var RouterEnrollmentMintVOSchema = external_exports.object({
+  enrollmentId: external_exports.string(),
+  command: external_exports.string(),
+  expiresAt: external_exports.string()
+});
+var RouterEnrollmentStatusVOSchema = external_exports.object({
+  state: external_exports.enum([
+    "not_redeemed",
+    "redeemed_offline",
+    "online",
+    "failed"
+  ]),
+  machineId: external_exports.string().optional()
+});
+var RouterEnrollmentCompleteInputSchema = RouterEnrollmentInputSchema.extend({ agentSlug: external_exports.enum(["claude-acp", "codex-acp"]) });
+var RouterEnrollmentConnectionVOSchema = external_exports.object({
+  connectionSlug: external_exports.string(),
+  agentSlug: external_exports.string()
+});
+var AgentTransportSchema = external_exports.enum(["local-subprocess", "remote-websocket"]);
+var AgentCatalogEntryVOSchema = external_exports.object({
+  /** Stable slug. For registry agents this is the official ACP registry id. */
+  slug: external_exports.string(),
+  name: external_exports.string(),
+  description: external_exports.string().default(""),
+  transport: AgentTransportSchema,
+  /** Present for registry-sourced entries; absent for built-ins like Buda. */
+  version: external_exports.string().nullable().default(null),
+  /** Whether this entry can be launched right now (binary present / URL configured). */
+  available: external_exports.boolean().default(false),
+  /** Whether this integration is listed for discovery but not available yet. */
+  comingSoon: external_exports.boolean().default(false),
+  /** Human-readable reason when `available` is false — never a bare "failed". */
+  unavailableReason: external_exports.string().nullable().default(null),
+  connectionRequired: external_exports.boolean().default(false),
+  connectedAgentName: external_exports.string().nullable().default(null),
+  connectedAgents: external_exports.array(external_exports.object({
+    slug: external_exports.string(),
+    name: external_exports.string()
+  })).default([])
+});
+var AgentSessionStatusSchema = external_exports.enum([
+  "connecting",
+  "idle",
+  "busy",
+  "waiting_permission",
+  "ended",
+  "failed"
+]);
+var AgentSessionObservationVOSchema = external_exports.discriminatedUnion("state", [external_exports.object({ state: external_exports.literal("absent") }), external_exports.object({
+  state: external_exports.literal("present"),
+  sessionId: external_exports.string().min(1),
+  status: AgentSessionStatusSchema,
+  transport: AgentTransportSchema,
+  head: external_exports.number().int().min(0).max(Number.MAX_SAFE_INTEGER),
+  reliability: AgentSessionReliabilityVOSchema.optional()
+})]);
+var AgentPermissionOptionVOSchema = external_exports.object({
+  optionId: external_exports.string(),
+  name: external_exports.string(),
+  kind: external_exports.string().optional()
+});
+var AgentPermissionRequestVOSchema = external_exports.object({
+  requestId: external_exports.string(),
+  title: external_exports.string().optional(),
+  description: external_exports.string().optional(),
+  options: external_exports.array(AgentPermissionOptionVOSchema),
+  /** Exact proposed operation, inspectable before a decision is sent. */
+  toolCall: external_exports.record(external_exports.string(), external_exports.unknown()).optional()
+});
+var AgentInputRequestVOSchema = external_exports.object({
+  requestId: external_exports.string(),
+  message: external_exports.string(),
+  requestedSchema: external_exports.record(external_exports.string(), external_exports.unknown()),
+  toolCallId: external_exports.string().optional()
+});
+var AgentInputResponseSchema = external_exports.object({
+  action: external_exports.enum([
+    "accept",
+    "decline",
+    "cancel"
+  ]),
+  content: external_exports.record(external_exports.string(), external_exports.unknown()).optional()
+});
+var AgentResourceVOSchema = external_exports.object({
+  id: external_exports.string(),
+  uri: external_exports.string(),
+  name: external_exports.string(),
+  mimeType: external_exports.string().optional(),
+  description: external_exports.string().optional(),
+  size: external_exports.number().nonnegative().optional(),
+  previewUri: external_exports.string().optional(),
+  status: external_exports.string().optional(),
+  _meta: external_exports.record(external_exports.string(), external_exports.unknown()).optional()
+});
+var AgentSessionSnapshotVOSchema = external_exports.object({
+  version: external_exports.literal(1),
+  agentId: external_exports.string(),
+  sessionId: external_exports.string(),
+  runtime: external_exports.object({
+    runner: external_exports.string(),
+    model: external_exports.string(),
+    workdir: external_exports.string()
+  }),
+  provenance: external_exports.object({
+    source: external_exports.string().optional(),
+    authorId: external_exports.string().optional(),
+    authorName: external_exports.string().optional()
+  }).optional(),
+  context: external_exports.object({
+    promptMode: external_exports.string().optional(),
+    workdir: external_exports.string().optional(),
+    channelLabel: external_exports.string().optional()
+  }).optional(),
+  views: external_exports.array(external_exports.object({
+    kind: external_exports.enum(["browser", "terminal"]),
+    status: external_exports.enum(["available", "unavailable"]),
+    resource: AgentResourceVOSchema.optional(),
+    message: external_exports.string().optional()
+  }))
+});
+var AgentSessionConfigSelectVOSchema = external_exports.object({
+  /** The ACP `configId` to send back on `session/set_config_option`. */
+  id: external_exports.string(),
+  name: external_exports.string(),
+  currentValue: external_exports.string(),
+  options: external_exports.array(external_exports.object({
+    value: external_exports.string(),
+    name: external_exports.string()
+  })),
+  contextWindowTokens: external_exports.number().int().positive().optional(),
+  maxOutputTokens: external_exports.number().int().positive().optional()
+});
+var AgentSessionModelOptionVOSchema = AgentSessionConfigSelectVOSchema.extend({ options: external_exports.array(external_exports.object({
+  value: external_exports.string(),
+  name: external_exports.string(),
+  contextWindowTokens: external_exports.number().int().positive().optional(),
+  maxOutputTokens: external_exports.number().int().positive().optional(),
+  /** Agent-advertised capabilities/defaults, never a confirmed session selection. */
+  thinking: AgentSessionConfigSelectVOSchema.optional()
+})) });
+var AgentSessionModeOptionVOSchema = AgentSessionConfigSelectVOSchema.extend({
+  source: external_exports.enum(["config", "legacy"]),
+  description: external_exports.string().optional(),
+  options: external_exports.array(external_exports.object({
+    value: external_exports.string(),
+    name: external_exports.string(),
+    description: external_exports.string().optional()
+  }))
+});
+var AgentSessionVOSchema = external_exports.object({
+  /** Busabase's own id for the session; not the agent's ACP sessionId. */
+  id: external_exports.string(),
+  slug: external_exports.string(),
+  agentName: external_exports.string(),
+  transport: AgentTransportSchema,
+  status: AgentSessionStatusSchema,
+  /** ISO 8601 — never a Date at the transport boundary. */
+  createdAt: external_exports.string(),
+  lastActivityAt: external_exports.string(),
+  /** Set when status is "failed"; surfaced verbatim to the user. */
+  error: external_exports.string().nullable().default(null),
+  /**
+  * Present only while the agent's `session/new` (or a later
+  * `config_option_update`) has advertised a `category: "model"` select.
+  * `null` for agents that offer no model choice, and for every session
+  * loaded from history — a finished process cannot take a config change,
+  * so there is nothing to render a picker for.
+  */
+  modelOption: AgentSessionModelOptionVOSchema.nullable().default(null),
+  /** Model-dependent `category: "thought_level"` choices, confirmed by ACP. */
+  thinkingOption: AgentSessionConfigSelectVOSchema.nullable().optional(),
+  /** Confirmed only for this session; never a connection-wide preview. */
+  modeOption: AgentSessionModeOptionVOSchema.nullable().optional(),
+  /** Present only for opted-in supervised sessions. */
+  reliability: AgentSessionReliabilityVOSchema.optional(),
+  pendingCommands: AgentSessionCommandReceiptVOSchema.array().optional(),
+  recoverySnapshot: AgentSessionRecoverySnapshotVOSchema.optional()
+});
+var ListAgentSessionsPagedInputSchema = external_exports.object({
+  slug: external_exports.string().min(1),
+  limit: external_exports.number().int().min(1).max(50).default(20),
+  cursor: external_exports.string().min(1).optional()
+});
+var AgentSessionsPageVOSchema = external_exports.object({
+  items: AgentSessionVOSchema.array(),
+  nextCursor: external_exports.string().nullable()
+});
+var AgentConnectionVOSchema = external_exports.object({
+  slug: external_exports.string(),
+  agentName: external_exports.string(),
+  providerAgentSlug: external_exports.string().min(1).optional(),
+  transport: AgentTransportSchema,
+  sessionCount: external_exports.number().int().nonnegative(),
+  latest: AgentSessionVOSchema.nullable(),
+  /** Whether Busabase can start another conversation with this agent right now. */
+  connected: external_exports.boolean(),
+  connectionIssue: AgentConnectionIssueVOSchema.optional(),
+  connectionState: external_exports.enum([
+    "ready",
+    "activating",
+    "disconnecting"
+  ]).optional(),
+  /** Controls owner-only actions such as deleting the saved OAuth grant. */
+  ownedByCurrentUser: external_exports.boolean()
+});
+var AgentConnectionNameSchema = external_exports.string().trim().min(1).max(100);
+var AgentConnectionInputSchema = external_exports.object({ slug: external_exports.string().min(1) });
+var ConnectBudaAcpInputSchema = external_exports.object({
+  endpoint: external_exports.string().trim().min(1).max(2048),
+  agentId: external_exports.string().trim().min(1).max(256),
+  apiToken: external_exports.string().trim().min(1).max(8192).regex(/^[^\r\n]+$/)
+});
+var ConnectBudaAcpResultSchema = external_exports.object({ slug: external_exports.string().min(1) });
+var RenameAgentConnectionInputSchema = AgentConnectionInputSchema.extend({ name: AgentConnectionNameSchema });
+var AgentConnectionDetailVOSchema = external_exports.object({
+  slug: external_exports.string(),
+  agentName: external_exports.string(),
+  provider: external_exports.enum(["buda", "acprouter"]),
+  providerAgentName: external_exports.string(),
+  agentId: external_exports.string(),
+  transport: AgentTransportSchema,
+  status: external_exports.enum([
+    "saved",
+    "activating",
+    "disconnecting",
+    "revoked"
+  ]),
+  connectionIssue: AgentConnectionIssueVOSchema.optional(),
+  ownedByCurrentUser: external_exports.boolean(),
+  /**
+  * The person who actually holds this saved connection — resolved from the
+  * persisted owner (Buda vault row's `userId`, or the ACPRouter grant's
+  * `busabaseActorId`), never inferred from the current viewer. Null when
+  * that identity cannot be resolved to a known user; render a localized
+  * "Unknown connector" fallback rather than substituting the viewer.
+  */
+  connectedBy: userRefSchema.nullable().optional().default(null),
+  routerWorkspaceName: external_exports.string().optional(),
+  routerWorkspaceId: external_exports.string().optional(),
+  deviceId: external_exports.string().optional()
+});
+var AgentSessionEventVOSchema = external_exports.object({
+  sessionId: external_exports.string(),
+  commandId: AgentSessionCommandIdSchema.optional(),
+  /** Monotonic per session, so a reconnecting client can tell what it missed. */
+  seq: external_exports.number().int(),
+  kind: external_exports.enum([
+    "acpUpdate",
+    "acpExtension",
+    "status",
+    "error",
+    "permissionRequest",
+    "permissionResolved",
+    "inputRequest",
+    "inputResolved"
+  ]),
+  acpUpdate: external_exports.unknown().optional(),
+  /** Preserve extension envelopes even when this client cannot render them yet. */
+  acpExtension: external_exports.object({
+    method: external_exports.string(),
+    params: external_exports.unknown()
+  }).optional(),
+  status: AgentSessionStatusSchema.optional(),
+  message: external_exports.string().optional(),
+  connectionIssue: AgentConnectionIssueVOSchema.optional(),
+  permissionRequest: AgentPermissionRequestVOSchema.optional(),
+  /** Present on a `permissionResolved` event — which request, and what the user picked. */
+  permissionRequestId: external_exports.string().optional(),
+  permissionOptionId: external_exports.string().optional(),
+  inputRequest: AgentInputRequestVOSchema.optional(),
+  inputRequestId: external_exports.string().optional(),
+  inputResponse: AgentInputResponseSchema.optional(),
+  at: external_exports.string()
+});
+var AgentConnectionScopeSchema = external_exports.enum(["mine", "space"]);
+var ListAgentConnectionsInputSchema = external_exports.object({ scope: AgentConnectionScopeSchema.default("mine") });
+var CreateAgentSessionInputSchema = external_exports.object({
+  /** Must name a catalog entry. Deliberately NOT a command line — see below. */
+  slug: external_exports.string().min(1),
+  commandId: AgentSessionCommandIdSchema.optional()
+});
+var RespondToAgentInputSchema = external_exports.object({
+  sessionId: external_exports.string().min(1),
+  commandId: AgentSessionCommandIdSchema.optional(),
+  requestId: external_exports.string().min(1),
+  response: AgentInputResponseSchema
+});
+var ResolveAgentResourceInputSchema = external_exports.object({
+  sessionId: external_exports.string().min(1),
+  resource: AgentResourceVOSchema
+});
+var DisconnectAgentInputSchema = external_exports.object({
+  /** The exact connected-agent slug shown by the sessions/catalog surfaces. */
+  slug: external_exports.string().min(1)
+});
+var DeleteAgentHistoryInputSchema = external_exports.object({
+  /** Deletes only the current actor's sessions for this agent in the active space. */
+  slug: external_exports.string().min(1)
+});
+var PromptAttachmentInputSchema = external_exports.object({
+  kind: external_exports.enum([
+    "image",
+    "audio",
+    "file"
+  ]),
+  data: external_exports.string().min(1).max(2e7),
+  mimeType: external_exports.string().min(1),
+  /** The original filename, carried for `file` so the agent and the transcript can name it. */
+  filename: external_exports.string().max(255).optional()
+});
+var AgentPromptPresentationSchema = external_exports.object({
+  version: external_exports.literal(1),
+  source: external_exports.literal("node-context"),
+  /** Empty for an attachment-only message; absence means legacy full-text display. */
+  text: external_exports.string()
+});
+var AgentContextReferenceInputSchema = external_exports.object({
+  nodeId: external_exports.string().min(1),
+  kind: external_exports.enum(["reference", "invocation"]).optional()
+});
+external_exports.object({
+  nodeId: external_exports.string(),
+  nodeType: external_exports.string(),
+  name: external_exports.string(),
+  slug: external_exports.string(),
+  icon: NodeIconSchema.nullable().optional(),
+  /** Mirrors the request's `AgentContextReferenceInput.kind`; absent means `"reference"`. */
+  kind: external_exports.enum(["reference", "invocation"]).optional(),
+  truncated: external_exports.boolean(),
+  uri: external_exports.string(),
+  mimeType: external_exports.string(),
+  text: external_exports.string(),
+  annotations: external_exports.object({
+    audience: external_exports.array(external_exports.enum(["user", "assistant"])),
+    lastModified: external_exports.string().optional()
+  })
+});
+var PromptAgentSessionInputSchema = external_exports.object({
+  sessionId: external_exports.string().min(1),
+  commandId: AgentSessionCommandIdSchema.optional(),
+  text: external_exports.string(),
+  attachments: external_exports.array(PromptAttachmentInputSchema).optional(),
+  presentation: AgentPromptPresentationSchema.optional(),
+  contextReferences: external_exports.array(AgentContextReferenceInputSchema).max(10).optional(),
+  resourceContext: PromptResourceContextListSchema.optional()
+}).refine((value2) => {
+  const hasContext = (value2.attachments?.length ?? 0) > 0 || (value2.contextReferences?.length ?? 0) > 0 || (value2.resourceContext?.length ?? 0) > 0;
+  return (value2.text.trim().length > 0 || hasContext) && ((value2.presentation?.text ?? value2.text).trim().length > 0 || hasContext);
+}, { message: "A prompt needs text, an attachment, or context." });
+var AgentSessionIdInputSchema = external_exports.object({
+  sessionId: external_exports.string().min(1),
+  commandId: AgentSessionCommandIdSchema.optional()
+});
+var RespondToAgentPermissionInputSchema = external_exports.object({
+  sessionId: external_exports.string().min(1),
+  commandId: AgentSessionCommandIdSchema.optional(),
+  requestId: external_exports.string().min(1),
+  optionId: external_exports.string().min(1)
+});
+var SetAgentSessionConfigOptionInputSchema = external_exports.object({
+  sessionId: external_exports.string().min(1),
+  commandId: AgentSessionCommandIdSchema.optional(),
+  configId: external_exports.string().min(1),
+  value: external_exports.string().min(1),
+  /** Omitted by older clients, which always use session/set_config_option. */
+  source: external_exports.enum(["config", "legacy"]).optional()
+});
+var agentProcedure = oc.errors({
+  AGENT_CONNECTION_RECONNECT_REQUIRED: {
+    status: 412,
+    data: AgentConnectionIssueVOSchema
+  },
+  AGENT_CONNECTION_ACCESS_DENIED: {
+    status: 403,
+    data: AgentConnectionIssueVOSchema
+  },
+  AGENT_CONNECTION_UNAVAILABLE: {
+    status: 503,
+    data: AgentConnectionIssueVOSchema
+  }
+});
+var agentsContract = {
+  routerEnrollment: {
+    grants: agentProcedure.output(RouterGrantVOSchema.array()),
+    mint: agentProcedure.input(RouterEnrollmentMintInputSchema).output(RouterEnrollmentMintVOSchema),
+    status: agentProcedure.input(RouterEnrollmentInputSchema).output(RouterEnrollmentStatusVOSchema),
+    complete: agentProcedure.input(RouterEnrollmentCompleteInputSchema).output(RouterEnrollmentConnectionVOSchema),
+    cancel: agentProcedure.input(RouterEnrollmentInputSchema).output(external_exports.object({ ok: external_exports.boolean() }))
+  },
+  /** Connectable backends. Availability is resolved per request, not cached in the client. */
+  catalog: agentProcedure.output(AgentCatalogEntryVOSchema.array()),
+  disconnect: agentProcedure.input(DisconnectAgentInputSchema).output(external_exports.object({
+    ok: external_exports.boolean(),
+    endedSessionCount: external_exports.number().int().nonnegative()
+  })),
+  deleteHistory: agentProcedure.input(DeleteAgentHistoryInputSchema).output(external_exports.object({
+    ok: external_exports.boolean(),
+    deletedSessionCount: external_exports.number().int().nonnegative()
+  })),
+  connections: {
+    /** Verify and save a Buda API-token connection; credentials are never returned. */
+    connectBuda: agentProcedure.input(ConnectBudaAcpInputSchema).output(ConnectBudaAcpResultSchema),
+    /** Connected backends in the current user's personal or active-space scope. */
+    list: agentProcedure.input(ListAgentConnectionsInputSchema).output(AgentConnectionVOSchema.array()),
+    detail: agentProcedure.input(AgentConnectionInputSchema).output(AgentConnectionDetailVOSchema),
+    rename: agentProcedure.input(RenameAgentConnectionInputSchema).output(AgentConnectionDetailVOSchema)
+  },
+  sessions: {
+    list: agentProcedure.output(AgentSessionVOSchema.array()),
+    listPaged: agentProcedure.input(ListAgentSessionsPagedInputSchema).output(AgentSessionsPageVOSchema),
+    /** Confirm stream termination without loading transcript or command history. */
+    observation: agentProcedure.input(AgentSessionIdInputSchema).output(AgentSessionObservationVOSchema),
+    create: agentProcedure.input(CreateAgentSessionInputSchema).output(AgentSessionVOSchema),
+    /**
+    * Accept a message for asynchronous execution. `accepted: true` means the
+    * prompt is durable and the turn slot is owned; progress and completion
+    * arrive through `subscribe`, so this RPC never spans the whole agent run.
+    * A terminal session returns `accepted: false` instead of relying on error
+    * text; `promptRecorded` tells the caller whether automatic continuation
+    * can resend without duplicating a server echo.
+    */
+    prompt: agentProcedure.input(PromptAgentSessionInputSchema).output(external_exports.discriminatedUnion("accepted", [external_exports.object({
+      accepted: external_exports.literal(true),
+      sessionId: external_exports.string(),
+      receipt: AgentSessionCommandReceiptVOSchema.optional()
+    }), external_exports.object({
+      accepted: external_exports.literal(false),
+      sessionId: external_exports.string(),
+      status: AgentSessionStatusSchema.extract(["ended", "failed"]),
+      promptRecorded: external_exports.boolean(),
+      message: external_exports.string()
+    })])),
+    cancel: agentProcedure.input(AgentSessionIdInputSchema).output(external_exports.object({ ok: external_exports.boolean() })),
+    close: agentProcedure.input(AgentSessionIdInputSchema).output(external_exports.object({ ok: external_exports.boolean() })),
+    /**
+    * Answer a pending `session/request_permission`. There is no auto-approve
+    * and no "remember this choice" in this pass (deliberate, see spec) — every
+    * request blocks the turn until a human calls this.
+    */
+    respondToPermission: agentProcedure.input(RespondToAgentPermissionInputSchema).output(external_exports.object({ ok: external_exports.boolean() })),
+    respondToInput: agentProcedure.input(RespondToAgentInputSchema).output(external_exports.object({ ok: external_exports.boolean() })),
+    resolveResource: agentProcedure.input(ResolveAgentResourceInputSchema).output(AgentResourceVOSchema),
+    snapshot: agentProcedure.input(AgentSessionIdInputSchema).output(AgentSessionSnapshotVOSchema),
+    /**
+    * Change the session's advertised model via ACP `session/set_config_option`.
+    * `value` is validated against the session's currently advertised options
+    * server-side — this is not a passthrough to the agent.
+    */
+    setConfigOption: agentProcedure.input(SetAgentSessionConfigOptionInputSchema).output(AgentSessionVOSchema),
+    /**
+    * Live event stream for one session. Replays buffered events from `afterSeq`
+    * first so a client that reconnects mid-turn does not lose the tokens it
+    * missed, then follows live.
+    */
+    subscribe: agentProcedure.input(external_exports.object({
+      sessionId: external_exports.string().min(1),
+      afterSeq: external_exports.number().int().default(-1)
+    })).output(eventIterator(AgentSessionEventVOSchema))
+  }
+};
 var fileTreeFileSchema = external_exports.object({
   path: external_exports.string(),
   name: external_exports.string(),
@@ -23776,7 +24565,8 @@ var fileTreeFileSchema = external_exports.object({
   updatedAt: external_exports.string().nullable(),
   mimeType: external_exports.string().nullable(),
   assetId: external_exports.string(),
-  displayName: external_exports.string().nullable()
+  displayName: external_exports.string().nullable(),
+  contentHash: external_exports.string().nullable().optional().describe("Upload/write-time recorded content hash, normalized to `sha256:<hex>`. Direct file-tree writes compute it server-side; S3/R2 direct uploads may record an uploader-supplied hash without server-side byte verification. Null means no stored hash; absent on older servers. Listing does not read file bytes or verify integrity.")
 });
 var baseContentHashSchema = external_exports.string().regex(/^sha256:[a-f0-9]{64}$/, "must be sha256:<64 lowercase hex characters>").optional().describe("Optimistic-concurrency baseline hash of the file's current content, formatted exactly as `sha256:<64 lowercase hex characters>` (matches the `contentHash` on the file's backing Asset). Omit to skip the conflict check.");
 var assetFileInputSchema = external_exports.object({
@@ -23815,6 +24605,14 @@ var fileTreeNodeSchema = external_exports.object({
   ]),
   version: external_exports.string(),
   files: external_exports.array(fileTreeFileSchema),
+  /**
+  * Total files on the node. `files` stops at the server's inline limit; read
+  * the rest with `GET /file-trees/{nodeId}/files?limit=&after=`. Absent on
+  * older servers, which never truncated — fall back to `files.length`.
+  */
+  fileCount: external_exports.number().int().nonnegative().optional(),
+  /** True when `files` is only the first page of `fileCount`. Absent means complete. */
+  filesTruncated: external_exports.boolean().optional(),
   skippedGitignorePaths: external_exports.array(external_exports.string()).optional().default([])
 });
 var createFileTreeInputSchema = external_exports.object({
@@ -23928,6 +24726,29 @@ var fileTreeRefSchema = external_exports.object({
   nodeId: external_exports.string().describe("A node id OR a slug. A slug is only unique WITHIN a type, so pass `type` alongside one; a node id needs no hint."),
   type: fileTreeNodeTypeSchema.optional().describe("Disambiguates a slug. Unnecessary \u2014 and ignored \u2014 when `nodeId` is an id.")
 });
+var fileTreeFolderEntrySchema = external_exports.object({
+  /** Full folder path from the node root, no trailing slash (`docs/guides`). */
+  path: external_exports.string(),
+  /** Last segment of `path`. */
+  name: external_exports.string()
+});
+var fileTreeEntriesSchema = external_exports.object({
+  /** The folder that was listed; `""` is the node root. */
+  folder: external_exports.string(),
+  /** Direct subfolders, ordered by name. */
+  folders: external_exports.array(fileTreeFolderEntrySchema),
+  /** True when the folder has more subfolders than one response carries. */
+  foldersTruncated: external_exports.boolean(),
+  /**
+  * Pass as `foldersAfter` to read the next page of `folders`; `null` when there
+  * is none. Non-null only while `foldersTruncated` is true.
+  */
+  foldersNextCursor: external_exports.string().nullable(),
+  /** One page of the folder's direct files (not files in subfolders), ordered by path. */
+  files: external_exports.array(fileTreeFileSchema),
+  /** Pass as `after` to read the next page of `files`; `null` when there is none. */
+  nextCursor: external_exports.string().nullable()
+});
 var materializedFileTreeNodeSchema = fileTreeNodeSchema.extend({ materialized: external_exports.literal(true) });
 var fileTreeContract = {
   previewConfig: oc.route({
@@ -23960,8 +24781,24 @@ var fileTreeContract = {
     path: "/file-trees/{nodeId}/files",
     tags: ["File Trees"],
     summary: "List file-tree files",
-    successDescription: "Asset-backed files mounted under the node."
-  }).input(fileTreeRefSchema).output(external_exports.array(fileTreeFileSchema)),
+    successDescription: "One page of asset-backed files mounted under the node, ordered by path. A page shorter than `limit` is the last one."
+  }).input(fileTreeRefSchema.extend({
+    limit: external_exports.coerce.number().int().min(1).max(5e3).optional().describe("Files per page (1-5000). Omitted means 5000, not the whole list. To read everything, pass the last `path` of each page as `after` until a short page arrives."),
+    after: external_exports.string().optional().describe("Cursor: return files whose path sorts after this one. Use the last `path` of the previous page. Takes precedence over `offset`."),
+    offset: external_exports.coerce.number().int().min(0).optional().describe("Files to skip, ordered by path. Kept for compatibility; slower than `after` on large nodes.")
+  })).output(external_exports.array(fileTreeFileSchema)),
+  listEntries: oc.route({
+    method: "GET",
+    path: "/file-trees/{nodeId}/entries",
+    tags: ["File Trees"],
+    summary: "List one folder of a file tree",
+    successDescription: "The folder's direct subfolders and one page of its direct files. Browse a large Drive one folder at a time instead of listing every file."
+  }).input(fileTreeRefSchema.extend({
+    folder: external_exports.string().optional().describe("Folder path relative to the node root, e.g. `docs/guides`. Omit or pass an empty string for the root."),
+    limit: external_exports.coerce.number().int().min(1).max(5e3).optional().describe("Files per page (1-5000, default 1000)."),
+    after: external_exports.string().optional().describe("Cursor from the previous page's `nextCursor` (files)."),
+    foldersAfter: external_exports.string().optional().describe("Cursor from the previous page's `foldersNextCursor` (subfolders). A `foldersAfter` request returns subfolders only; an `after` request returns files only.")
+  })).output(fileTreeEntriesSchema),
   readFile: oc.route({
     method: "GET",
     path: "/file-trees/{nodeId}/files/{+filePath}",
@@ -24036,9 +24873,458 @@ var airAppStopLocalOutputSchema = external_exports.object({
   /** `false` when nothing was running — stopping twice is not an error. */
   stopped: external_exports.boolean()
 });
+var airAppPreviewEngineSchema = external_exports.enum(["local", "remote"]);
+var airAppPreviewStatusSchema = external_exports.enum([
+  "stopped",
+  "installing",
+  "starting",
+  "running",
+  "exited",
+  "failed"
+]);
+var airAppPreviewStateSchema = external_exports.object({
+  status: airAppPreviewStatusSchema,
+  engine: airAppPreviewEngineSchema.nullable(),
+  /** Set only once the runtime reports ready; null after it stops or fails. */
+  previewUrl: external_exports.string().nullable(),
+  /** The bounded tail of this caller's preview output. */
+  logs: external_exports.array(external_exports.string()),
+  error: external_exports.string().nullable(),
+  exitCode: external_exports.number().nullable()
+});
+var airAppPreviewStartInputSchema = external_exports.object({
+  nodeId: external_exports.string(),
+  /** Explicit because local runs execute the AirApp's code on this Busabase host. */
+  engine: airAppPreviewEngineSchema
+});
+var airAppSiteBlockerSchema = external_exports.discriminatedUnion("code", [
+  external_exports.object({ code: external_exports.literal("not-a-site-app") }),
+  external_exports.object({
+    code: external_exports.literal("invalid-manifest"),
+    detail: external_exports.string()
+  }),
+  external_exports.object({ code: external_exports.literal("python-runtime") }),
+  external_exports.object({
+    code: external_exports.literal("unsafe-path"),
+    path: external_exports.string()
+  }),
+  external_exports.object({
+    code: external_exports.literal("entry-missing"),
+    path: external_exports.string()
+  }),
+  external_exports.object({
+    code: external_exports.literal("entry-not-javascript"),
+    path: external_exports.string()
+  }),
+  external_exports.object({
+    code: external_exports.literal("entry-syntax-error"),
+    path: external_exports.string(),
+    detail: external_exports.string()
+  }),
+  external_exports.object({
+    code: external_exports.literal("entry-no-default-export"),
+    path: external_exports.string()
+  }),
+  external_exports.object({
+    code: external_exports.literal("unsupported-import"),
+    path: external_exports.string(),
+    specifier: external_exports.string()
+  }),
+  external_exports.object({
+    code: external_exports.literal("no-index-page"),
+    path: external_exports.string()
+  }),
+  external_exports.object({
+    code: external_exports.literal("asset-too-large"),
+    path: external_exports.string(),
+    size: external_exports.number()
+  }),
+  external_exports.object({
+    code: external_exports.literal("too-many-assets"),
+    count: external_exports.number()
+  })
+]);
+var airAppSitePublicationSchema = external_exports.enum([
+  "not-live",
+  "live",
+  "live-with-changes"
+]);
+var airAppSitePublicationLockSchema = external_exports.object({ planLabel: external_exports.string() });
+var airAppSiteEnvironmentDeploymentLockSchema = external_exports.object({ reason: external_exports.literal("SPACE_VAULT_MANAGE_REQUIRED") });
+var airAppSiteStateSchema = external_exports.object({
+  /** Asked again on every call, so a lapsed plan or removed config shows at once. */
+  engine: external_exports.enum([
+    "available",
+    "locked",
+    "not-configured",
+    "not-offered"
+  ]),
+  /** Preview can be available while public publishing requires this upgrade. Absent on older hosts. */
+  publicationLock: airAppSitePublicationLockSchema.nullable().optional(),
+  /** Consuming saved Space Vault bindings requires a manager and manage-capable credential. */
+  environmentDeploymentLock: airAppSiteEnvironmentDeploymentLockSchema.nullable().optional(),
+  /** Where the site is served once live. `null` where the engine is not offered. */
+  address: external_exports.string().nullable(),
+  publication: airAppSitePublicationSchema,
+  /** The public switch: whether the address serves the live version at all. */
+  isPublic: external_exports.boolean(),
+  /** Same-origin, members-only. `null` until a preview exists. */
+  previewUrl: external_exports.string().nullable(),
+  /** Version-scoped sharing capability. Older/local hosts can omit it. */
+  previewShareUrl: external_exports.string().nullable().optional(),
+  previewVersion: external_exports.string().nullable(),
+  liveVersion: external_exports.string().nullable(),
+  /** What the app's files would deploy as now. `null` while `blockers` stand in the way. */
+  currentVersion: external_exports.string().nullable(),
+  /** The files changed since the preview, so Go live would not publish what they say. */
+  previewStale: external_exports.boolean(),
+  /** Saved bindings or selected Vault items changed since the preview. */
+  previewEnvironmentStale: external_exports.boolean().optional(),
+  /** The live Worker does not have the current Vault bindings and values yet. */
+  liveEnvironmentStale: external_exports.boolean().optional(),
+  previewDeployedAt: external_exports.string().nullable(),
+  liveDeployedAt: external_exports.string().nullable(),
+  blockers: external_exports.array(airAppSiteBlockerSchema)
+});
+var airAppSiteActionOutputSchema = external_exports.object({
+  outcome: external_exports.enum([
+    "ok",
+    "blocked",
+    "preview-stale",
+    "no-preview"
+  ]),
+  state: airAppSiteStateSchema
+});
+var airAppSiteInputSchema = external_exports.object({ nodeId: external_exports.string() });
+var RESERVED_SITE_ENV_NAMES = /* @__PURE__ */ new Set([
+  "ASSETS",
+  "AGENT_KEY",
+  "BASH_ENV",
+  "ENV",
+  "LD_LIBRARY_PATH",
+  "LD_PRELOAD",
+  "NODE_OPTIONS",
+  "NODE_PATH",
+  "PATH",
+  "PNPM_HOME"
+]);
+var RESERVED_SITE_ENV_PREFIXES = [
+  "BUSABASE_",
+  "BUDA_",
+  "SANDBOX_",
+  "SANDOCK_",
+  "CLOUDFLARE_"
+];
+var airAppSiteEnvironmentNameSchema = external_exports.string().trim().min(1).max(128).regex(/^[A-Za-z_][A-Za-z0-9_]*$/, "Use letters, digits, and underscores; start with a letter or underscore.").refine((name) => {
+  const upper = name.toUpperCase();
+  return !RESERVED_SITE_ENV_NAMES.has(upper) && !RESERVED_SITE_ENV_PREFIXES.some((prefix) => upper.startsWith(prefix));
+}, { message: "This environment variable name is reserved by the platform." });
+var airAppSiteEnvironmentBindingSchema = external_exports.object({
+  envName: airAppSiteEnvironmentNameSchema,
+  vaultItemId: external_exports.string().min(1).max(256)
+});
+var airAppSiteEnvironmentBindingsSchema = external_exports.array(airAppSiteEnvironmentBindingSchema).max(100).superRefine((bindings, context) => {
+  const names = /* @__PURE__ */ new Set();
+  bindings.forEach(({ envName }, index) => {
+    if (names.has(envName)) context.addIssue({
+      code: "custom",
+      path: [index, "envName"],
+      message: "Each environment variable name must be unique."
+    });
+    names.add(envName);
+  });
+});
+var airAppSiteDirectValueInputSchema = external_exports.object({
+  vaultItemId: external_exports.string().min(1).max(256).optional(),
+  envName: airAppSiteEnvironmentNameSchema.refine((name) => /^[A-Z_][A-Z0-9_]*$/.test(name), { message: "Direct Vault names must use uppercase letters, digits, and underscores." }),
+  kind: external_exports.enum(["secret", "variable"]),
+  value: external_exports.string().max(8192).optional()
+}).strict().superRefine((entry, context) => {
+  if (!entry.vaultItemId && entry.value === void 0) context.addIssue({
+    code: "custom",
+    path: ["value"],
+    message: "Enter or explicitly clear the new value."
+  });
+});
+var airAppSiteDirectValuesInputSchema = external_exports.array(airAppSiteDirectValueInputSchema).max(100);
+var airAppSiteSaveEnvironmentInputSchema = airAppSiteInputSchema.extend({
+  bindings: airAppSiteEnvironmentBindingsSchema,
+  directValues: airAppSiteDirectValuesInputSchema.optional()
+}).superRefine(({ bindings, directValues }, context) => {
+  const names = new Set(bindings.map((entry) => entry.envName));
+  const ids = /* @__PURE__ */ new Set();
+  for (const [index, entry] of (directValues ?? []).entries()) {
+    if (names.has(entry.envName)) context.addIssue({
+      code: "custom",
+      path: [
+        "directValues",
+        index,
+        "envName"
+      ],
+      message: "Each environment variable name must be unique."
+    });
+    if (entry.vaultItemId && ids.has(entry.vaultItemId)) context.addIssue({
+      code: "custom",
+      path: [
+        "directValues",
+        index,
+        "vaultItemId"
+      ],
+      message: "Each direct value must identify a distinct Vault item."
+    });
+    names.add(entry.envName);
+    if (entry.vaultItemId) ids.add(entry.vaultItemId);
+  }
+  if (bindings.length + (directValues?.length ?? 0) > 100) context.addIssue({
+    code: "custom",
+    path: ["directValues"],
+    message: "A website supports at most 100 environment variables."
+  });
+});
+var airAppSiteDirectValueSchema = external_exports.object({
+  vaultItemId: external_exports.string(),
+  envName: external_exports.string().max(128),
+  kind: external_exports.enum(["secret", "variable"]),
+  hasValue: external_exports.boolean(),
+  status: external_exports.enum([
+    "ready",
+    "missing",
+    "runtime-disabled"
+  ])
+});
+var airAppSiteEnvironmentSourceSchema = external_exports.object({
+  id: external_exports.string(),
+  key: external_exports.string(),
+  kind: external_exports.enum(["secret", "variable"])
+});
+var airAppSiteEnvironmentSchema = external_exports.object({
+  available: external_exports.boolean(),
+  sources: external_exports.array(airAppSiteEnvironmentSourceSchema),
+  bindings: external_exports.array(airAppSiteEnvironmentBindingSchema.extend({
+    sourceKey: external_exports.string().nullable(),
+    kind: external_exports.enum(["secret", "variable"]).nullable(),
+    status: external_exports.enum([
+      "ready",
+      "missing",
+      "runtime-disabled"
+    ])
+  })),
+  /** Presence signals direct-input support. Stored values are never returned. */
+  directValues: external_exports.array(airAppSiteDirectValueSchema).optional(),
+  /** Saved in this Site's configuration Vault, but not selected for deployment. */
+  unboundDirectValues: external_exports.array(airAppSiteDirectValueSchema).optional(),
+  vaultLinks: external_exports.object({
+    space: external_exports.string(),
+    apiKey: external_exports.string().optional()
+  }).optional()
+});
+var airAppSiteReleaseSchema = external_exports.object({
+  version: external_exports.string(),
+  releaseNumber: external_exports.number().int().nonnegative(),
+  createdAt: external_exports.string().datetime(),
+  createdBy: external_exports.string().nullable(),
+  isCurrent: external_exports.boolean(),
+  canRollback: external_exports.boolean()
+});
+var airAppSiteReleaseEventSchema = external_exports.object({
+  id: external_exports.string(),
+  releaseNumber: external_exports.number().int().nonnegative(),
+  kind: external_exports.enum(["publish", "rollback"]),
+  version: external_exports.string(),
+  createdAt: external_exports.string().datetime(),
+  createdBy: external_exports.string().nullable()
+});
+var airAppSiteReleasesSchema = external_exports.object({
+  available: external_exports.boolean(),
+  versions: external_exports.array(airAppSiteReleaseSchema),
+  history: external_exports.array(airAppSiteReleaseEventSchema),
+  status: external_exports.enum([
+    "idle",
+    "deploying",
+    "failed"
+  ]),
+  lastError: external_exports.string().nullable()
+});
+var airAppSiteRollbackInputSchema = airAppSiteInputSchema.extend({ version: external_exports.string().min(1).max(64) });
+var airAppSiteLogsInputSchema = airAppSiteRollbackInputSchema;
+var airAppSiteLogContentHiddenReasonSchema = external_exports.enum(["VAULT_REDACTION_CONTEXT_UNAVAILABLE"]);
+var airAppSiteLogEntrySchema = external_exports.object({
+  id: external_exports.string(),
+  timestamp: external_exports.string().datetime(),
+  level: external_exports.enum([
+    "debug",
+    "info",
+    "log",
+    "warn",
+    "error"
+  ]),
+  message: external_exports.string().max(8e3),
+  method: external_exports.string().nullable(),
+  path: external_exports.string().nullable(),
+  status: external_exports.number().int().min(100).max(599).nullable(),
+  contentHiddenReason: airAppSiteLogContentHiddenReasonSchema.optional()
+});
+var airAppSiteLogsSchema = external_exports.object({
+  available: external_exports.boolean(),
+  version: external_exports.string(),
+  from: external_exports.string().datetime(),
+  to: external_exports.string().datetime(),
+  entries: external_exports.array(airAppSiteLogEntrySchema).max(100),
+  truncated: external_exports.boolean(),
+  /** The event metadata remains available while application-authored content is withheld. */
+  contentHiddenReason: airAppSiteLogContentHiddenReasonSchema.optional()
+});
+var airAppSiteHostnameSchema = external_exports.string().trim().toLowerCase().max(253).regex(/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/, "Enter a hostname such as shop.company.com, without https:// or a path.");
+var airAppSiteDomainInputSchema = airAppSiteInputSchema.extend({ hostname: airAppSiteHostnameSchema });
+var airAppSitePrimaryDomainInputSchema = airAppSiteInputSchema.extend({ hostname: airAppSiteHostnameSchema.nullable() });
+var airAppSiteDomainIssueSchema = external_exports.enum([
+  "target-missing",
+  "route-unverified",
+  "check-failed"
+]);
+var airAppSiteDomainSchema = external_exports.object({
+  hostname: external_exports.string(),
+  url: external_exports.string(),
+  status: external_exports.enum([
+    "pending",
+    "active",
+    "error"
+  ]),
+  hostnameStatus: external_exports.string().nullable(),
+  sslStatus: external_exports.string().nullable(),
+  dnsRecords: external_exports.array(external_exports.object({
+    type: external_exports.string(),
+    name: external_exports.string(),
+    value: external_exports.string()
+  })),
+  /** The hosting provider's own messages, verbatim (not translated). */
+  errors: external_exports.array(external_exports.string()),
+  issues: external_exports.array(airAppSiteDomainIssueSchema).default([]),
+  /** This domain serves the site; every other custom domain redirects here. */
+  isPrimary: external_exports.boolean().default(false),
+  /** The primary hostname this domain answers 308 to, keeping path and query; null for the primary or when there is none. */
+  redirectsTo: external_exports.string().nullable().default(null)
+});
+var airAppSiteDomainsSchema = external_exports.object({
+  available: external_exports.boolean(),
+  cnameTarget: external_exports.string().nullable(),
+  bindings: external_exports.array(airAppSiteDomainSchema),
+  /** The custom domain the others redirect to; null means every domain serves the site directly. */
+  primaryHostname: external_exports.string().nullable().default(null),
+  /** False when this deployment's website host cannot redirect to a primary domain yet. */
+  primarySupported: external_exports.boolean().default(false)
+});
+var SITE_TAGS = ["Websites"];
 var airappRuntimeContract = {
   runLocal: oc.input(airAppRunLocalInputSchema).output(eventIterator(airAppRuntimeEventSchema)),
-  stopLocal: oc.input(airAppStopLocalInputSchema).output(airAppStopLocalOutputSchema)
+  stopLocal: oc.input(airAppStopLocalInputSchema).output(airAppStopLocalOutputSchema),
+  previewStart: oc.route({
+    method: "POST",
+    path: "/airapps/{nodeId}/preview/start",
+    tags: ["AirApp Previews"],
+    summary: "Start or attach to this caller's AirApp preview",
+    successDescription: "Starts the AirApp's saved files on the explicitly selected local or remote engine, or attaches to this caller's existing run. Returns a finite snapshot immediately; poll previewState until status is running and previewUrl is available. Installing or starting is not ready. Closing the request keeps the run alive until stopped or idle expiry. The browser engine runs inside a tab and cannot be started here. Needs node write access and an engine offered by this deployment and plan. Does not publish a website."
+  }).input(airAppPreviewStartInputSchema).output(airAppPreviewStateSchema),
+  previewState: oc.route({
+    method: "GET",
+    path: "/airapps/{nodeId}/preview",
+    tags: ["AirApp Previews"],
+    summary: "Get this caller's AirApp preview status, address, and logs",
+    successDescription: "Reads only this caller's preview without starting or restarting it. Returns stopped when no session exists, a bounded log tail, and a previewUrl only after readiness while the run remains available. On Cloud, fetch that URL with the same Bearer credential and x-busabase-space header; API-key preview inspection supports GET and HEAD only. A failed or exited run keeps its diagnostic output briefly; previewStart retries it. Needs node read access. Website previews use siteState and siteDeployPreview instead."
+  }).input(airAppStopLocalInputSchema).output(airAppPreviewStateSchema),
+  previewStop: oc.route({
+    method: "POST",
+    path: "/airapps/{nodeId}/preview/stop",
+    tags: ["AirApp Previews"],
+    summary: "Stop this caller's AirApp preview",
+    successDescription: "Stops only this caller's local or remote preview and releases its runtime. Returns stopped: false if no session exists, so repeating Stop is safe. Needs node write access. Does not take a published website offline; use siteUnpublish for that."
+  }).input(airAppStopLocalInputSchema).output(airAppStopLocalOutputSchema),
+  siteState: oc.route({
+    method: "GET",
+    path: "/airapps/{nodeId}/site",
+    tags: SITE_TAGS,
+    summary: "Get an AirApp website's state",
+    successDescription: "Whether the Website preview engine is available here (`engine`), an independent `publicationLock` naming the upgrade required to publish publicly (private preview remains available), the public `address`, `publication` (not live / live / live with unpublished changes), the public switch (`isPublic`), the preview and live versions, `currentVersion` (what the files would deploy as now), `previewStale` (files changed since the preview), and `blockers` that stop the files from deploying."
+  }).input(airAppSiteInputSchema).output(airAppSiteStateSchema),
+  siteReleases: oc.input(airAppSiteInputSchema).output(airAppSiteReleasesSchema),
+  siteEnvironment: oc.route({
+    method: "GET",
+    path: "/airapps/{nodeId}/site/environment",
+    tags: SITE_TAGS,
+    summary: "List a website's Space Vault references",
+    successDescription: "Returns saved environment bindings and eligible Space Vault item metadata without values. Requires node and workspace write access. Unsupported hosts return available: false."
+  }).input(airAppSiteInputSchema).output(airAppSiteEnvironmentSchema),
+  siteSaveEnvironment: oc.route({
+    method: "PUT",
+    path: "/airapps/{nodeId}/site/environment",
+    tags: SITE_TAGS,
+    summary: "Save a website's Space Vault references",
+    successDescription: "Replaces the website's environment binding references. Saving does not change a running Worker: preview and Go live resolve the latest Space Vault values on deployment. Never accepts or returns plaintext values."
+  }).input(airAppSiteSaveEnvironmentInputSchema).output(airAppSiteEnvironmentSchema),
+  siteLogs: oc.input(airAppSiteLogsInputSchema).output(airAppSiteLogsSchema),
+  siteRollback: oc.input(airAppSiteRollbackInputSchema).output(airAppSiteActionOutputSchema),
+  /** Uploads the current files as the members-only preview, unless they already are it. */
+  siteDeployPreview: oc.route({
+    method: "POST",
+    path: "/airapps/{nodeId}/site/preview",
+    tags: SITE_TAGS,
+    summary: "Deploy the website preview (Restart)",
+    successDescription: "Uploads the AirApp's current files as the members-only preview (the dashboard's Restart), unless the preview already is this version. On Cloud, Free spaces can preview privately; `state.publicationLock` applies only to public publishing. `outcome: blocked` means the files cannot deploy; `state.blockers` says why. Nothing public changes."
+  }).input(airAppSiteInputSchema).output(airAppSiteActionOutputSchema),
+  /** Promotes the previewed files with the latest saved Vault environment. */
+  siteGoLive: oc.route({
+    method: "POST",
+    path: "/airapps/{nodeId}/site/go-live",
+    tags: SITE_TAGS,
+    summary: "Publish the previewed version (Go live)",
+    successDescription: "Puts the previewed files on the public address with the latest saved Space Vault bindings and values, even if those changed after preview. `outcome: preview-stale` means the files changed after the preview, so nothing was published: deploy the preview again first. `outcome: no-preview` means there is no preview yet. Anyone with the address can use a public site."
+  }).input(airAppSiteInputSchema).output(airAppSiteActionOutputSchema),
+  /** Turns the public switch back on for the version already live. */
+  siteRepublish: oc.route({
+    method: "POST",
+    path: "/airapps/{nodeId}/site/republish",
+    tags: SITE_TAGS,
+    summary: "Turn the public address back on",
+    successDescription: "Serves the version that was already live again after an unpublish. Publishes nothing new; `outcome: no-preview` means nothing has ever gone live."
+  }).input(airAppSiteInputSchema).output(airAppSiteActionOutputSchema),
+  /** Turns the public switch off. Available whatever the plan, so a site can always come down. */
+  siteUnpublish: oc.route({
+    method: "POST",
+    path: "/airapps/{nodeId}/site/unpublish",
+    tags: SITE_TAGS,
+    summary: "Take the website offline",
+    successDescription: "Turns the public switch off: every website address answers not found until it is republished. Works whatever the plan, so a site can always come down."
+  }).input(airAppSiteInputSchema).output(airAppSiteActionOutputSchema),
+  /** Fresh domain status and DNS instructions; remains readable after a plan lapses. */
+  siteDomains: oc.route({
+    method: "GET",
+    path: "/airapps/{nodeId}/site/domains",
+    tags: SITE_TAGS,
+    summary: "List a website's custom domains",
+    successDescription: "Each bound domain's fresh status (`pending`, `active`, `error`), the DNS records to add (`dnsRecords`), this deployment's findings as codes (`issues`) and the provider's own messages (`errors`), plus the CNAME target (`cnameTarget`) a new domain should point to. Checks again on every call."
+  }).input(airAppSiteInputSchema).output(airAppSiteDomainsSchema),
+  siteBindDomain: oc.route({
+    method: "POST",
+    path: "/airapps/{nodeId}/site/domains",
+    tags: SITE_TAGS,
+    summary: "Add a custom domain to a website",
+    successDescription: "Binds a hostname the space owns (`shop.company.com`, no scheme or path) to a website that has gone live, and returns the domains with the DNS records to add at the DNS provider. The domain serves the site once DNS and HTTPS are ready."
+  }).input(airAppSiteDomainInputSchema).output(airAppSiteDomainsSchema),
+  /** Removal remains possible after a plan lapses. */
+  siteUnbindDomain: oc.route({
+    method: "DELETE",
+    path: "/airapps/{nodeId}/site/domains/{hostname}",
+    tags: SITE_TAGS,
+    summary: "Remove a custom domain from a website",
+    successDescription: "The hostname stops serving this website; its generated address keeps working. Possible after a plan lapses."
+  }).input(airAppSiteDomainInputSchema).output(airAppSiteDomainsSchema),
+  siteSetPrimaryDomain: oc.route({
+    method: "POST",
+    path: "/airapps/{nodeId}/site/domains/primary",
+    tags: SITE_TAGS,
+    summary: "Choose a website's primary custom domain",
+    successDescription: "Makes one bound hostname the primary: every other custom domain of the website answers a permanent redirect (308) to it, keeping the path and query. `hostname: null` clears the primary so every domain serves the site directly. The generated address never redirects. The first domain bound becomes primary automatically."
+  }).input(airAppSitePrimaryDomainInputSchema).output(airAppSiteDomainsSchema)
 };
 var AttachmentMetadataSchema = external_exports.record(external_exports.string(), external_exports.unknown());
 external_exports.object({
@@ -24092,6 +25378,38 @@ var ConfirmUploadVOSchema = external_exports.object({
   storageKey: external_exports.string(),
   publicUrl: external_exports.string()
 });
+var CreateMultipartUploadInputSchema = RequestUploadUrlInputSchema;
+var CreateMultipartUploadVOSchema = external_exports.object({
+  storageKey: external_exports.string(),
+  publicUrl: external_exports.string(),
+  /** Empty when `duplicate` is true (nothing to upload). */
+  uploadId: external_exports.string(),
+  /** Size of every part except the last (which may be smaller). */
+  partSize: external_exports.number().int().nonnegative(),
+  partCount: external_exports.number().int().nonnegative(),
+  /** Lifetime (seconds) of each part URL returned by `signParts`. */
+  expiresIn: external_exports.number(),
+  /** Identical bytes already stored in this scope — skip the upload entirely. */
+  duplicate: external_exports.boolean().optional(),
+  attachmentId: external_exports.string().optional(),
+  assetId: external_exports.string().optional()
+});
+var MultipartUploadRefSchema = external_exports.object({
+  storageKey: external_exports.string().min(1),
+  uploadId: external_exports.string().min(1).max(1024),
+  spaceId: external_exports.string().optional()
+});
+var SignMultipartPartsInputSchema = MultipartUploadRefSchema.extend({ partNumbers: external_exports.array(external_exports.number().int().min(1).max(1e4)).min(1).max(100) });
+var SignMultipartPartsVOSchema = external_exports.object({
+  parts: external_exports.array(external_exports.object({
+    partNumber: external_exports.number().int(),
+    uploadUrl: external_exports.string()
+  })),
+  expiresIn: external_exports.number()
+});
+var CompleteMultipartUploadInputSchema = ConfirmUploadInputSchema.extend({ uploadId: external_exports.string().min(1).max(1024) });
+var AbortMultipartUploadInputSchema = MultipartUploadRefSchema;
+var AbortMultipartUploadVOSchema = external_exports.object({ success: external_exports.boolean() });
 var AssetTextStatusSchema = external_exports.enum([
   "missing",
   "present",
@@ -24116,7 +25434,7 @@ var AssetVOSchema = external_exports.object({
   createdAt: external_exports.string()
 });
 var ListAssetsInputSchema = external_exports.object({
-  limit: external_exports.coerce.number().int().min(1).max(200).optional().describe("Page size, 1-200. Omit to return every asset (the historical behaviour)."),
+  limit: external_exports.coerce.number().int().min(1).max(200).optional().describe("Page size, 1-200. Omit for at most 1,000 assets (the historical call, now bounded) \u2014 page with `cursor` for the rest."),
   cursor: external_exports.string().optional().describe("Asset id of the last row of the previous page. Requires `limit`.")
 }).optional();
 var AssetUsageVOSchema = external_exports.object({
@@ -24304,12 +25622,16 @@ var assetsContract = {
     summary: "Confirm asset upload",
     successDescription: "Recorded the file and ensured its Busabase Asset library entry."
   }).input(ConfirmUploadInputSchema).output(ConfirmUploadVOSchema),
+  createMultipartUpload: oc.input(CreateMultipartUploadInputSchema).output(CreateMultipartUploadVOSchema),
+  signMultipartParts: oc.input(SignMultipartPartsInputSchema).output(SignMultipartPartsVOSchema),
+  completeMultipartUpload: oc.input(CompleteMultipartUploadInputSchema).output(ConfirmUploadVOSchema),
+  abortMultipartUpload: oc.input(AbortMultipartUploadInputSchema).output(AbortMultipartUploadVOSchema),
   list: oc.route({
     method: "GET",
     path: "/assets",
     tags: ["Assets"],
     summary: "List assets",
-    successDescription: "Assets in the space, newest first, with file metadata and usage counts. Every asset when `limit` is omitted; otherwise one page, where `cursor` is the previous page's last asset id and a short page means the end."
+    successDescription: "Assets in the space, newest first, with file metadata and usage counts. At most 1,000 when `limit` is omitted; otherwise one page, where `cursor` is the previous page's last asset id and a short page means the end."
   }).input(ListAssetsInputSchema).output(external_exports.array(AssetVOSchema)),
   get: oc.route({
     method: "GET",
@@ -24368,6 +25690,24 @@ var assetsContract = {
     successDescription: 'Applied the string-replace edits (coding-agent Edit-tool semantics: unique-match or replaceAll) to the asset\'s current mounted Drive/Skill file content and recorded the result as a ChangeRequest \u2014 merged immediately when the actor has write access on the mounting node, left "in_review" otherwise or when `autoMerge: false` is passed. Reuses the existing filetree update-via-CR pipeline end to end, including baseContentHash optimistic-concurrency conflict protection at merge time. Requires the asset to be mounted in exactly one editable Drive/Skill location.'
   }).input(EditAssetContentInputSchema).output(changeRequestSchema)
 };
+var GRID_ROW_HEIGHT_PRESETS = [
+  "short",
+  "medium",
+  "tall",
+  "extra-tall"
+];
+var VIEW_SUMMARY_FUNCTIONS = [
+  "sum",
+  "avg",
+  "min",
+  "max",
+  "filled",
+  "empty",
+  "percent_filled",
+  "checked",
+  "unchecked",
+  "percent_checked"
+];
 var viewFilterOperatorSchema = external_exports.enum([
   "contains",
   "equals",
@@ -24418,12 +25758,27 @@ var galleryCardSizeSchema = external_exports.enum([
   "medium",
   "large"
 ]);
+var gridRowHeightSchema = external_exports.enum(GRID_ROW_HEIGHT_PRESETS);
+var viewGroupBySchema = external_exports.object({
+  fieldSlug: external_exports.string().min(1),
+  fieldId: external_exports.string().optional(),
+  direction: external_exports.enum(["asc", "desc"]).default("asc").describe("Group order. A select follows its choice order (desc reverses it) with the no-value group last; a checkbox puts unchecked first (desc reverses it).")
+});
+var viewGroupByListSchema = external_exports.array(viewGroupBySchema).max(1).describe(`Table-only grouping, at most 1 level. Each entry names a select or checkbox field of the Base; an empty array removes the grouping.`);
+var viewSummaryFunctionSchema = external_exports.enum(VIEW_SUMMARY_FUNCTIONS);
+var viewFieldSummariesSchema = external_exports.record(external_exports.string().min(1), viewSummaryFunctionSchema).describe("Table-only footer summary per column, keyed by field slug. sum/avg/min/max need a number or auto_number field. checked/unchecked/percent_checked are for checkbox fields only (they count what the is_true filter keeps), and a checkbox takes no other summary. filled/empty/percent_filled count values the way the not_empty filter does, on every other field except the always-set ones (created/updated time and by, auto number). Omit a column to show no summary.");
 var viewConfigSchema = external_exports.object({
   filters: viewFiltersSchema.default([]),
   filterConjunction: viewFilterConjunctionSchema.optional(),
   sorts: external_exports.array(viewSortSchema).default([]),
   visibleFieldSlugs: external_exports.array(external_exports.string()).nullable().optional(),
+  fieldOrderSlugs: external_exports.array(external_exports.string()).optional(),
+  hiddenFieldSlugs: external_exports.array(external_exports.string()).optional(),
+  autoShowNewFields: external_exports.boolean().optional(),
   fieldWidths: external_exports.record(external_exports.string().min(1), external_exports.number().int().min(92).max(640)).optional(),
+  rowHeight: gridRowHeightSchema.optional(),
+  groupBy: viewGroupByListSchema.optional(),
+  fieldSummaries: viewFieldSummariesSchema.optional(),
   coverFieldSlug: external_exports.string().nullable().optional(),
   coverFit: galleryCoverFitSchema.optional(),
   cardSize: galleryCardSizeSchema.optional(),
@@ -24565,8 +25920,8 @@ var listRecordsFilterSchema = external_exports.object({
   value: external_exports.unknown().optional()
 });
 var listRecordsSortSchema = external_exports.object({
-  fieldSlug: external_exports.string(),
-  fieldType: external_exports.string().optional(),
+  fieldSlug: external_exports.string().describe("The field to sort by. A slug the Base does not have is a 400."),
+  fieldType: external_exports.string().optional().describe("Optional: omit it and the server reads the field's type from the Base's schema (`records.list` needs `baseId` for that). Pass it only to override that type \u2014 e.g. `number` for a formula whose results are numbers."),
   direction: external_exports.enum(["asc", "desc"]).optional().default("asc")
 });
 var listRecordsValueFilterSchema = external_exports.object({
@@ -24609,7 +25964,7 @@ var listRecordsInputSchema = external_exports.object({
   * given); an entry may be a disjunction, making the list a CNF.
   */
   valueFilters: external_exports.array(listRecordsValueFilterNodeSchema).optional().describe("EXACT value comparisons, unlike `filters` which are a best-effort superset. The returned rows are exactly those that match, so `limit` can be trusted alongside them. Entries are ANDed; an entry may instead be `{ any: [...] }` to OR its comparisons, which makes the list a CNF and can express any boolean combination. Requires `baseId`. Compares number, date, checkbox and text-like fields (text and select support eq/ne only); anything else is a 400 rather than a silently dropped condition."),
-  sort: listRecordsSortSchema.optional().describe("Sort by one field. Only number and date fields sort authoritatively (their typed value column matches a client's own ordering); any other field type is returned in the default order and left for the caller to sort.")
+  sort: listRecordsSortSchema.optional().describe("Sort by one field. Only number and date fields sort authoritatively (their typed value column matches a client's own ordering); any other field type is returned in the default order and left for the caller to sort. The field's type comes from the Base's schema unless `fieldType` overrides it; an unknown field is a 400. Without `baseId`, `fieldType` is required.")
 }).optional().default({
   limit: 50,
   status: "active"
@@ -24618,8 +25973,16 @@ var listRecordsResponseSchema = external_exports.object({
   records: external_exports.array(recordSchema),
   nextCursor: external_exports.string().nullable()
 });
+var RECORD_EXACT_COUNT_LIMIT = 1e6;
+var RECORD_LIST_PAGE_SIZE_MAX = 1e3;
+var recordFindInputSchema = external_exports.object({
+  query: external_exports.string().trim().min(1).max(500),
+  fieldId: external_exports.string().min(1).optional()
+});
 var listRecordsPageInputSchema = external_exports.object({
   baseId: external_exports.string().min(1).describe("Required here, unlike `records.list` where omitting it spans the whole space."),
+  find: recordFindInputSchema.optional().describe("Temporary, literal case-insensitive find within this Base and saved View. Matches complete current values before counting and paging. Omit fieldId to search the common text/label fields the saved View shows (all of them without viewId); pass a stable field id for one supported field, including a hidden one. Does not update the saved View."),
+  listMode: external_exports.enum(["full", "table"]).optional().default("full").describe("`full` returns complete record payloads. `table` is the explicit compact mode for Table/Grid views: values larger than 4 KB are replaced with omission markers while the Base schema and computed lookup metadata stay available for cell rendering. Use records.get to read a selected record's complete content."),
   viewId: external_exports.string().min(1).optional().describe("Show only what this saved View would: its filters and its sort."),
   /**
   * Extra conditions ANDed with the View's own filters — "this View, further
@@ -24654,6 +26017,11 @@ var listRecordsPageInputSchema = external_exports.object({
     gte: external_exports.string().describe("Inclusive lower bound, ISO 8601 UTC instant."),
     lt: external_exports.string().describe("EXCLUSIVE upper bound, ISO 8601 UTC instant.")
   }).optional().describe("Scope the page to a `date`/`created_time`/`updated_time` field falling in `[gte, lt)` \u2014 a half-open range of absolute UTC instants, not a `filters` condition. Resolve the bounds yourself: a day or a month only means something in a timezone, and the server does not know the viewer's."),
+  dateRanges: external_exports.array(external_exports.object({
+    fieldSlug: external_exports.string().min(1),
+    gte: external_exports.string().optional().describe("Inclusive lower bound, ISO 8601 UTC instant."),
+    lt: external_exports.string().optional().describe("EXCLUSIVE upper bound, ISO 8601 UTC instant.")
+  }).refine((range) => range.gte !== void 0 || range.lt !== void 0, { message: "A date range needs `gte`, `lt` or both." })).max(4).optional().describe("Like `dateRange`, on several date fields at once, each bound optional; a record must satisfy all of them. A timeline asks for the records whose span overlaps a period `[from, to)` as `[{ fieldSlug: start, lt: to }, { fieldSlug: end, gte: from }]`."),
   /**
   * The same one-field sort `records.list` takes, with the same semantics —
   * so an app can jump straight to page N of "newest follow-up first" without
@@ -24663,16 +26031,19 @@ var listRecordsPageInputSchema = external_exports.object({
   * still apply). Ties on the value are broken by record id, so consecutive
   * pages never overlap or skip a record.
   */
-  sort: listRecordsSortSchema.optional().describe("Sort by one field. Only number and date fields sort authoritatively (their typed value column matches a client's own ordering); any other field type is returned in the default order and left for the caller to sort. Replaces the saved View's sort when `viewId` is also given (the View's filters still apply). Empty values sort last; ties are broken by record id, so pages never overlap."),
+  sort: listRecordsSortSchema.optional().describe("Sort by one field. Only number and date fields sort authoritatively (their typed value column matches a client's own ordering); any other field type is returned in the default order and left for the caller to sort. The field's type comes from the Base's schema unless `fieldType` overrides it; an unknown field is a 400. Replaces the saved View's sort when `viewId` is also given (the View's filters still apply). Empty values sort last; ties are broken by record id, so pages never overlap."),
   page: external_exports.coerce.number().int().min(1).optional().default(1).describe("1-indexed, not 0-indexed."),
-  pageSize: external_exports.coerce.number().int().min(1).max(100).optional().default(50).describe("Records per page. Capped at 100.")
+  pageSize: external_exports.coerce.number().int().min(1).max(RECORD_LIST_PAGE_SIZE_MAX).optional().default(50).describe("Records per page. Capped at 1000."),
+  totalLimit: external_exports.coerce.number().int().min(1).max(RECORD_EXACT_COUNT_LIMIT).optional().describe("Count `total` only up to this many matching records (default and maximum 1,000,000). Counting is the part of a page that grows with the Base, so a caller that only needs to know whether there is a next page \u2014 a Kanban column \u2014 passes `page * pageSize + 1`. Past the limit, `total` is the limit and `totalCapped` is true.")
 });
 var listRecordsPageResponseSchema = external_exports.object({
   records: external_exports.array(recordSchema),
-  total: external_exports.number().int().nonnegative(),
-  totalPages: external_exports.number().int().nonnegative(),
+  total: external_exports.number().int().nonnegative().describe("Exact up to 1,000,000; past that it is 1,000,000 and `totalCapped` is true."),
+  totalPages: external_exports.number().int().nonnegative().describe("Pages reachable by number: at most the first 100,000 records (see `pagesCapped`)."),
   page: external_exports.number().int().min(1),
-  pageSize: external_exports.number().int().min(1).max(100)
+  pageSize: external_exports.number().int().min(1).max(RECORD_LIST_PAGE_SIZE_MAX),
+  totalCapped: external_exports.boolean().optional().describe("True when more than 1,000,000 records match: `total` is a lower bound. Use `records.count` for an exact number."),
+  pagesCapped: external_exports.boolean().optional().describe("True when more records match than the first 100,000 that page numbers reach. Narrow with a filter or a sort, or read everything through `records.list`, which pages by cursor.")
 });
 var countRecordsInputSchema = external_exports.object({
   baseId: external_exports.string().optional().describe("Restrict to one Base \u2014 its id or slug; an unknown one is a 404, not a 0. Omitting it counts every record in the space. Required as soon as `viewId`, `filters` or `valueFilters` is given \u2014 a field slug only means something within one Base."),
@@ -24725,7 +26096,9 @@ var recordAggregateSchema = external_exports.object({
     "avg",
     "min",
     "max",
-    "count"
+    "count",
+    "filled",
+    "checked"
   ]),
   fieldSlug: external_exports.string().min(1)
 });
@@ -24766,8 +26139,9 @@ var groupRecordsInputSchema = external_exports.object({
   * `"<fn>:<fieldSlug>"`. Without this the response is counts only, exactly as
   * before.
   */
-  aggregates: external_exports.array(recordAggregateSchema).optional().describe('Numeric aggregates evaluated per group, keyed in the response as `"<fn>:<fieldSlug>"`. Only number-shaped fields can be aggregated; anything else is a 400. `sum`/`avg`/`min`/`max` of a group holding no values are NULL rather than 0, and `count` over a FIELD counts present values \u2014 which is not the same as the group\'s own `count`, which counts records.'),
+  aggregates: external_exports.array(recordAggregateSchema).optional().describe('Aggregates evaluated per group, keyed in the response as `"<fn>:<fieldSlug>"`. `sum`/`avg`/`min`/`max`/`count` need a number-shaped field; anything else is a 400. `sum`/`avg`/`min`/`max` of a group holding no values are NULL rather than 0, and `count` over a FIELD counts present values \u2014 which is not the same as the group\'s own `count`, which counts records. `filled` works on any field type and counts the records the `not_empty` view filter keeps; `checked` works only on a checkbox field (anything else is a 400) and counts the records the `is_true` filter keeps. Both are evaluated by reading every candidate row server-side, so they cost like an unprovable filter rather than one GROUP BY.'),
   viewId: external_exports.string().min(1).optional().describe("Group only what this saved View would display. Its filters apply; its sort is ignored."),
+  find: recordFindInputSchema.optional().describe("The same temporary find as `records.listPage`'s, applied with the same semantics, so counts match the rows a searching grid shows. Evaluated by reading every candidate row server-side rather than in one GROUP BY."),
   filters: external_exports.array(listRecordsFilterSchema).optional().describe("Ad-hoc conditions, ANDed with the View's own when both are given. The grouping is exact either way, but a condition whose exactness cannot be proven makes the server read every candidate row instead of running one GROUP BY."),
   /**
   * Exact value comparisons, ANDed with everything above. Always exact, so a
@@ -24863,10 +26237,59 @@ var recordFieldGetInputSchema = external_exports.object({
   valueText: external_exports.string().min(1).describe("Field selector: exact text value. Requires baseId and fieldSlug.")
 });
 var recordGetInputSchema = external_exports.union([external_exports.object({ recordId: external_exports.string().min(1).describe("Record id selector. Use alone; do not combine with field selector fields.") }).strict(), recordFieldGetInputSchema.strict()]);
+var recordGetManyInputSchema = external_exports.object({ recordIds: external_exports.array(external_exports.string().min(1)).min(1).max(100) }).strict();
+var recordGetManyResponseSchema = external_exports.object({
+  records: external_exports.array(recordSchema),
+  missingIds: external_exports.array(external_exports.string())
+});
 var restoreRecordInputSchema = external_exports.object({
   message: external_exports.string().optional(),
   submittedBy: external_exports.string().optional().default("local-editor"),
   autoMerge: destructiveAutoMerge('Restoring is itself the undo of an archive, and is undone again by `operation: "delete"`.')
+});
+var toBeforeChangeRequestIdSchema = external_exports.string().min(1).describe("A merged change request from this record's history (`records.listChangeRequests`). The record returns to its state just before it: that change request and every later merged change request that touched this record are undone, newest first. Other records they touched are left alone.");
+var revertRecordInputSchema = external_exports.object({
+  toBeforeChangeRequestId: toBeforeChangeRequestIdSchema,
+  message: external_exports.string().optional().describe("Explanation shown to the human reviewer. Omit for a generated `Revert to before \u2026` message."),
+  submittedBy: external_exports.string().optional().default("local-editor"),
+  autoMerge: destructiveAutoMerge("A revert is an ordinary change request: it appears in the record's history and can itself be reverted."),
+  expectedPlanFingerprint: external_exports.string().min(1).optional().describe("The `planFingerprint` from `records.revertPreview`. Send it to submit exactly the plan that was shown: if the record or its history changed since, the revert is refused with 409 `plan_changed` and nothing is written \u2014 preview again.")
+});
+var recordRevertPreviewInputSchema = external_exports.object({
+  recordId: external_exports.string().min(1),
+  toBeforeChangeRequestId: toBeforeChangeRequestIdSchema
+});
+var recordRevertChangeRequestSummarySchema = external_exports.object({
+  id: external_exports.string(),
+  status: external_exports.string(),
+  submittedBy: external_exports.string(),
+  submittedByUser: userRefSchema.nullable(),
+  message: external_exports.string().describe("The change request's own commit message for this record."),
+  operations: external_exports.array(external_exports.string()).describe("What it did to this record: `record_create`, `record_update`, \u2026"),
+  createdAt: external_exports.string(),
+  mergedAt: external_exports.string().nullable()
+});
+var recordRevertPreviewSchema = external_exports.object({
+  recordId: external_exports.string(),
+  baseId: external_exports.string(),
+  toBeforeChangeRequestId: external_exports.string(),
+  action: external_exports.enum([
+    "update",
+    "delete",
+    "restore"
+  ]).describe("What the revert change request will do: `update` sets fields back, `delete` moves the record to the Trash (reverting its creation), `restore` brings it back from the Trash (reverting its deletion)."),
+  undoneChangeRequests: external_exports.array(recordRevertChangeRequestSummarySchema).describe("Every merged change request the revert undoes, newest first."),
+  currentFields: external_exports.record(external_exports.string(), external_exports.unknown()).describe("The record's fields right now."),
+  fields: external_exports.record(external_exports.string(), external_exports.unknown()).describe("The field values the revert writes. Empty unless `action` is `update`."),
+  fieldChanges: external_exports.array(external_exports.object({
+    slug: external_exports.string(),
+    beforeValue: external_exports.unknown().describe("The current value."),
+    afterValue: external_exports.unknown().describe("The value after the revert.")
+  })).describe("Each field the revert changes, current \u2192 reverted value."),
+  pendingChangeRequests: external_exports.array(recordRevertChangeRequestSummarySchema).describe("Unmerged change requests touching this record. They are not part of its current state and the revert leaves them as they are."),
+  viewerCanRevert: external_exports.boolean().describe("Whether the caller may submit this revert (the same access as editing the record)."),
+  willAutoMerge: external_exports.boolean().describe("Whether submitting it without `autoMerge: false` lands immediately (write access) instead of waiting for review."),
+  planFingerprint: external_exports.string().describe("Identifies this exact plan. Pass it as `expectedPlanFingerprint` when submitting, so a record that changed in between is refused instead of reverting something not shown here.")
 });
 var withRecordId = { recordId: external_exports.string().min(1) };
 var recordChangeRequestInputSchema = external_exports.discriminatedUnion("operation", [
@@ -24881,6 +26304,10 @@ var recordChangeRequestInputSchema = external_exports.discriminatedUnion("operat
   }),
   restoreRecordInputSchema.extend({
     operation: external_exports.literal("restore"),
+    ...withRecordId
+  }),
+  revertRecordInputSchema.extend({
+    operation: external_exports.literal("revert"),
     ...withRecordId
   })
 ]);
@@ -24999,7 +26426,8 @@ var recordContract = {
     path: "/records/page",
     tags: ["Records"],
     summary: "List a numbered record page",
-    successDescription: "A random-access page of active records. When viewId is supplied, the saved view is authoritatively filtered and sorted before total and page slicing are calculated. An explicit `sort` (same shape as `records.list`'s) replaces the View's sort, so page N of a number- or date-sorted list is one request. `dateRange` additionally scopes to a `[gte, lt)` UTC instant window on a date/created_time/updated_time field."
+    successDescription: "A random-access page of active records. When viewId is supplied, the saved view is authoritatively filtered and sorted before total and page slicing are calculated. An explicit `sort` (same shape as `records.list`'s) replaces the View's sort, so page N of a number- or date-sorted list is one request. `dateRange` additionally scopes to a `[gte, lt)` UTC instant window on a date/created_time/updated_time field.",
+    description: 'Use `listMode: "table"` for compact Table/Grid rows. It keeps pagination, totals, filtering and sorting semantics identical while replacing detail-sized field values with omission markers; `records.get` remains the full-record read.'
   }).input(listRecordsPageInputSchema).output(listRecordsPageResponseSchema),
   count: oc.route({
     method: "GET",
@@ -25014,7 +26442,7 @@ var recordContract = {
     path: "/records/group-by",
     tags: ["Records"],
     summary: "Count records per group",
-    description: "One SQL GROUP BY returning every bucket's exact count \u2014 the split a board column header or a summary tile needs, without reading the records themselves. `fieldSlug` must name a `select` or `checkbox` field: their stored value IS the grouping key, so the buckets are exactly the ones a client would build. Grouping by a text, number or date field is rejected rather than approximated (text keys are truncated at the projection limit; date keys would bucket by the server's timezone, not the viewer's). `viewId` and `filters` narrow the set first, with the same exactness rules as `records.count`: provably-exact conditions stay a cheap SQL aggregate, anything else falls back to evaluating every matching row server-side \u2014 exact, but not free on a large Base. Groups come back keyed by raw choice id (or `\"true\"`/`\"false\"`), with `null` for records that have no value; labels are the client's to render.",
+    description: "One SQL GROUP BY returning every bucket's exact count \u2014 the split a board column header or a summary tile needs, without reading the records themselves. `fieldSlug` must name a `select` or `checkbox` field: their stored value IS the grouping key, so the buckets are exactly the ones a client would build. Grouping by a text, number or date field is rejected rather than approximated (text keys are truncated at the projection limit; date keys would bucket by the server's timezone, not the viewer's). `viewId` and `filters` narrow the set first, with the same exactness rules as `records.count`: provably-exact conditions stay a cheap SQL aggregate, anything else falls back to evaluating every matching row server-side \u2014 exact, but not free on a large Base. A `find` (the grid's record search), a `filled` aggregate (records the `not_empty` filter would keep, any field type) or a `checked` aggregate (records the `is_true` filter would keep, checkbox fields only) always takes that evaluating path. Groups come back keyed by raw choice id (or `\"true\"`/`\"false\"`), with `null` for records that have no value; labels are the client's to render.",
     successDescription: "Every group's exact count, plus the total across all groups. Groups with zero records are omitted \u2014 a Base's full choice list lives in its field definition, so the client already knows which buckets to render empty."
   }).errors({
     BAD_REQUEST: {
@@ -25043,6 +26471,7 @@ var recordContract = {
       message: "Record not found"
     }
   }).input(recordGetInputSchema).output(recordSchema),
+  getMany: oc.input(recordGetManyInputSchema).output(recordGetManyResponseSchema),
   search: oc.route({
     method: "GET",
     path: "/records/search",
@@ -25055,8 +26484,16 @@ var recordContract = {
     path: "/records/{recordId}/change-requests",
     tags: ["Records", "Change Requests"],
     summary: "Create record change request",
-    successDescription: "Creates a record change request selected by `operation`. All three operations are permission-aware: they merge immediately when the actor has write access on the Base's node, and land as a pending Change Request otherwise or when `autoMerge: false` is passed."
+    successDescription: "Creates a record change request selected by `operation`. Every operation is permission-aware: it merges immediately when the actor has write access on the Base's node, and lands as a pending Change Request otherwise or when `autoMerge: false` is passed. `revert` returns the record to its state just before a change request from its history by undoing that change request and every later one \u2014 preview it first with `records.revertPreview`."
   }).input(recordChangeRequestInputSchema).output(external_exports.union([materializedRecordSchema, pendingChangeRequestSchema])),
+  revertPreview: oc.route({
+    method: "GET",
+    path: "/records/{recordId}/revert-preview",
+    tags: ["Records", "Change Requests"],
+    summary: "Preview record revert",
+    description: 'Read-only. Shows what `records.changeRequest` with `operation: "revert"` would do: the change requests it undoes, each field it sets back, and pending change requests it leaves alone. A field deleted or converted to another type since then makes the revert impossible; that is a 409 naming the field. Pass the returned `planFingerprint` as `expectedPlanFingerprint` when submitting so the revert lands exactly as previewed.',
+    successDescription: "What rolling the record back to before the change request would do."
+  }).input(recordRevertPreviewInputSchema).output(recordRevertPreviewSchema),
   listChangeRequests: oc.route({
     method: "GET",
     path: "/records/{recordId}/change-requests",
@@ -25096,6 +26533,11 @@ var createDocInputSchema = external_exports.object({
   name: external_exports.string().min(1),
   description: external_exports.string().optional().default(""),
   body: external_exports.string().optional().default(""),
+  visibility: external_exports.enum([
+    "private",
+    "workspace",
+    "public"
+  ]).optional().describe('Who can see the new Doc: "private" hides it from members who have not been granted access, "workspace" shows it to every member, "public" currently behaves as "workspace". Omit to follow the space default and the parent folder (a node is never more open than its strictest parent). On the review-first path the change request carries it and it applies when the request merges.'),
   autoMerge: external_exports.boolean().optional()
 });
 var materializedDocSchema = docSchema.extend({ materialized: external_exports.literal(true) });
@@ -25114,9 +26556,19 @@ var ReadNodeLinesInputSchema = external_exports.object({
 var DumpTableSchema = external_exports.enum([
   "nodes",
   "nodePrincipals",
+  "nodeShares",
+  "favorites",
+  "nodeSubscriptions",
+  "spaceInstructions",
+  "spaceWelcome",
+  "embedLinks",
   "bases",
   "baseFields",
   "views",
+  "forms",
+  "commits",
+  "changeRequests",
+  "operations",
   "records",
   "fieldValues",
   "recordLinks",
@@ -25124,12 +26576,19 @@ var DumpTableSchema = external_exports.enum([
   "assets",
   "assetUsages",
   "assetTexts",
-  "commits",
-  "changeRequests",
-  "operations",
   "comments",
+  "commentMentions",
   "reviews",
-  "auditEvents"
+  "auditEvents",
+  "workflowRuns",
+  "workflowTriggers",
+  "webhookRules",
+  "webhookDeliveries",
+  "agentSessions",
+  "agentSessionEvents",
+  "agentSessionCommands",
+  "routerGrants",
+  "routerConnections"
 ]);
 var ExportTablesInputSchema = external_exports.object({
   table: DumpTableSchema,
@@ -25141,6 +26600,75 @@ var ExportTablesInputSchema = external_exports.object({
 var ExportTablesVOSchema = external_exports.object({
   rows: external_exports.array(external_exports.record(external_exports.string(), external_exports.unknown())),
   nextCursor: external_exports.string().nullable()
+});
+var ExportSnapshotInputSchema = external_exports.object({ limit: external_exports.number().int().positive().max(2e3).optional().default(500) }).strict();
+var ExportAssetAttachmentInputSchema = external_exports.object({ assetId: external_exports.string().min(1) }).strict();
+var ExportAssetAttachmentVOSchema = external_exports.object({
+  assetId: external_exports.string().min(1),
+  attachmentId: external_exports.string().min(1),
+  /** Signed from the captured key with a requested 24-hour lifetime; bytes are not pinned. */
+  downloadUrl: external_exports.string().min(1),
+  materializedAttachment: external_exports.object({
+    id: external_exports.string().min(1),
+    spaceId: external_exports.string().min(1),
+    storageKey: external_exports.string().min(1),
+    fileName: external_exports.string(),
+    mimeType: external_exports.string(),
+    sizeBytes: external_exports.number().int().nonnegative(),
+    contentHash: external_exports.string().nullable(),
+    context: external_exports.literal("busabase-backup-dependency"),
+    userId: external_exports.string(),
+    metadata: external_exports.object({ busabaseBackupDependency: external_exports.object({
+      version: external_exports.literal(1),
+      sourceAssetId: external_exports.string().min(1),
+      sourceAttachmentId: external_exports.string().min(1),
+      sourceSpaceId: external_exports.string().min(1),
+      projection: external_exports.literal("readable-asset-content"),
+      originalAttachmentOwnershipOmitted: external_exports.literal(true)
+    }).strict() }).strict(),
+    createdAt: external_exports.string().datetime(),
+    updatedAt: external_exports.string().datetime()
+  }).strict()
+}).strict();
+var ExportSnapshotEventVOSchema = external_exports.discriminatedUnion("type", [
+  external_exports.object({
+    type: external_exports.literal("start"),
+    version: external_exports.literal(1),
+    spaceId: external_exports.string().min(1),
+    startedAt: external_exports.string().datetime(),
+    tables: external_exports.array(DumpTableSchema),
+    columns: external_exports.record(DumpTableSchema, external_exports.array(external_exports.string().min(1)))
+  }).strict(),
+  external_exports.object({
+    type: external_exports.literal("rows"),
+    table: DumpTableSchema,
+    /** Opaque JSON array: generic RPC object sanitizers must not discard legal user keys. */
+    rowsJson: external_exports.string().min(2),
+    count: external_exports.number().int().positive()
+  }).strict(),
+  external_exports.object({
+    type: external_exports.literal("tableEnd"),
+    table: DumpTableSchema,
+    count: external_exports.number().int().nonnegative()
+  }).strict(),
+  external_exports.object({
+    type: external_exports.literal("attachmentDependency"),
+    dependency: ExportAssetAttachmentVOSchema
+  }).strict(),
+  external_exports.object({
+    type: external_exports.literal("complete"),
+    tables: external_exports.record(DumpTableSchema, external_exports.number().int().nonnegative()),
+    attachmentDependencies: external_exports.number().int().nonnegative()
+  }).strict()
+]);
+var ExportAttachmentInputSchema = external_exports.object({ attachmentId: external_exports.string().min(1) });
+var ExportAttachmentVOSchema = external_exports.object({
+  attachmentId: external_exports.string(),
+  storageKey: external_exports.string(),
+  downloadUrl: external_exports.string(),
+  mimeType: external_exports.string(),
+  contentHash: external_exports.string().nullable(),
+  sizeBytes: external_exports.number().nonnegative()
 });
 var ExportAssetTextInputSchema = external_exports.object({ assetId: external_exports.string() });
 var ExportAssetTextVOSchema = external_exports.object({
@@ -25163,19 +26691,47 @@ var ExportAssetTextVOSchema = external_exports.object({
 });
 var ExportDocBodiesInputSchema = external_exports.object({ nodeIds: external_exports.array(external_exports.string()).min(1).max(25) });
 var ExportDocBodiesVOSchema = external_exports.object({
+  /** Absent on older servers, which cannot distinguish a missing rich object from unsupported coverage. */
+  supportedRichNodeTypes: external_exports.array(external_exports.enum([
+    "html",
+    "whiteboard",
+    "workflow"
+  ])).optional(),
   /**
-  * One entry per requested node that is a Doc in this space. A node id that
-  * does not resolve is simply absent (not an error): the caller asked for a
-  * batch, and one bad id must not cost it the other 24. A Doc that exists but
-  * has no body object yet yields `markdown: ""`, matching what a read through
-  * the Doc domain would return.
+  * One entry per requested supported node with stored content in this space. A node
+  * id that does not resolve is simply absent (not an error): the caller asked
+  * for a batch, and one bad id must not cost it the other 24. A Doc that
+  * exists but has no body object yet yields `markdown: ""`, matching what a
+  * read through the Doc domain would return. A folder with no readme object
+  * is absent instead — most folders never have one, and archiving `""` for
+  * each would restore an empty object where none existed. The same absence
+  * rule applies to a rich node with no object: its renderer's default document
+  * is not source content and must not be archived as though it were.
+  *
+  * `bodyFormat: "html"` marks a folder whose readme is HTML (`…/readme.html`);
+  * `markdown` then carries the raw HTML source. It is absent for everything
+  * else, so a Doc entry and a Markdown readme look exactly as they always
+  * have. The same field on a `docBodies` import row restores the HTML object.
   */
   bodies: external_exports.array(external_exports.object({
     nodeId: external_exports.string(),
-    markdown: external_exports.string()
+    markdown: external_exports.string(),
+    bodyFormat: external_exports.literal("html").optional(),
+    /** Raw stored rich document; markdown retains the exact UTF-8 source, including JSON whitespace. */
+    nodeType: external_exports.enum([
+      "html",
+      "whiteboard",
+      "workflow"
+    ]).optional()
   }))
 });
 var ImportBeginInputSchema = external_exports.object({
+  /** Verified manifest checksum; mandatory for exact replay of interrupted imports. */
+  sourceArchiveChecksum: external_exports.string().regex(/^[a-f0-9]{64}$/).optional(),
+  /** Archive SQL inventory including materialized dependencies; omitted tables mean zero. */
+  expectedTables: external_exports.partialRecord(DumpTableSchema, external_exports.number().int().nonnegative()).optional(),
+  /** Modern SQL snapshots retain exact view positions/configuration; legacy imports keep migration defaults. */
+  preserveViewMetadata: external_exports.boolean().optional().default(false),
   /**
   * The space id the archive was ORIGINALLY exported from (`manifest.spaceId`
   * in the `.bbdump`, already integrity-verified before this is called).
@@ -25199,37 +26755,64 @@ var ImportBeginInputSchema = external_exports.object({
   * archive's rows had landed, and every subsequent attempt is refused
   * ("requires an empty target space") with no way forward except wiping it.
   *
-  * In this mode the empty-space guard is skipped and inserts become
-  * `ON CONFLICT DO NOTHING`, so replaying the same archive re-lands only what
-  * is missing. Blobs and doc bodies are content-addressed writes to object
-  * storage and were already idempotent.
-  *
-  * DANGEROUS if pointed at the wrong space: rows that collide are silently
-  * skipped rather than reported, so restoring archive A into a space holding
-  * archive B's data would interleave the two instead of refusing. Only pass
-  * it to continue the SAME archive into the SAME space.
+  * Requires archive identity and inventory. Before replaying any object or
+  * row, validateOnly batches and a validationComplete acknowledgement for
+  * every SQL table must establish exact values and identity coverage.
   */
   resume: external_exports.boolean().optional().default(false)
 });
-var ImportBeginVOSchema = external_exports.object({ sessionId: external_exports.string() });
+var ImportBeginVOSchema = external_exports.object({
+  sessionId: external_exports.string(),
+  /** Never send validateOnly to older servers that could silently write it. */
+  exactReplayProtocol: external_exports.literal(1).optional(),
+  /** Large blobs may be sent as bounded, session-scoped multipart chunks only when this capability is present. */
+  blobChunkProtocol: external_exports.literal(1).optional()
+});
 var ImportTablesInputSchema = external_exports.object({
   sessionId: external_exports.string(),
+  /** Read-only SQL preflight; requires exactReplayProtocol:1. */
+  validateOnly: external_exports.boolean().optional().default(false),
+  /** End a table with rows:[]; empty tables also require this acknowledgement. */
+  validationComplete: external_exports.boolean().optional().default(false),
   table: external_exports.union([
     DumpTableSchema,
     external_exports.literal("docBodies"),
     external_exports.literal("attachmentBlobs"),
     external_exports.literal("assetTextBlobs")
   ]),
-  rows: external_exports.array(external_exports.record(external_exports.string(), external_exports.unknown()))
+  /** Opaque JSON avoids RPC serialization dropping legal nested keys such as __proto__. SQL tables only. */
+  rowsJson: external_exports.string().optional(),
+  rows: external_exports.array(external_exports.record(external_exports.string(), external_exports.unknown())).optional().default([])
 });
-var ImportTablesVOSchema = external_exports.object({ inserted: external_exports.number().int().nonnegative() });
+var ImportTablesVOSchema = external_exports.object({
+  inserted: external_exports.number().int().nonnegative(),
+  validated: external_exports.literal(true).optional(),
+  validationComplete: external_exports.boolean().optional(),
+  validatedRows: external_exports.number().int().nonnegative().optional()
+});
 var ImportSessionInputSchema = external_exports.object({ sessionId: external_exports.string() });
 var ImportCommitVOSchema = external_exports.object({
   ok: external_exports.boolean(),
-  warnings: external_exports.array(external_exports.string())
+  warnings: external_exports.array(external_exports.string()),
+  /** Expected safe credential exclusions/reconnect steps, separate from integrity failures. */
+  notices: external_exports.array(external_exports.string()).optional()
 });
 var ImportAbortVOSchema = external_exports.object({ ok: external_exports.boolean() });
 var dumpContract = {
+  exportSnapshot: oc.route({
+    method: "POST",
+    path: "/dump/export/snapshot",
+    tags: ["Dump"],
+    summary: "Stream all workspace SQL rows from one consistent read-only snapshot",
+    successDescription: "SSE start/rows/tableEnd/attachmentDependency/complete events. All 35 scoped SQL tables and readable-Asset dependency anchors share one READ ONLY REPEATABLE READ transaction. Only complete marks success. No source writes are blocked on PostgreSQL; object storage bytes and mutable documents are not an atomic storage snapshot. Dependency URLs request 24 hours and missing or changed bytes must fail the backup."
+  }).input(ExportSnapshotInputSchema).output(eventIterator(ExportSnapshotEventVOSchema)),
+  exportAssetAttachment: oc.route({
+    method: "POST",
+    path: "/dump/export/asset-attachment",
+    tags: ["Dump"],
+    summary: "Capture a readable Asset's content-only backup dependency",
+    successDescription: "Manager-only and subject to ordinary Asset read permission. Returns an explicitly materialized own-Asset content projection and a signed origin URL, never the foreign attachment's private ownership, timestamps or metadata. Raw foreign attachment reads remain forbidden. Snapshot exports anchor these dependencies in their own SQL transaction."
+  }).input(ExportAssetAttachmentInputSchema).output(ExportAssetAttachmentVOSchema),
   exportTables: oc.route({
     method: "POST",
     path: "/dump/export/tables",
@@ -25237,6 +26820,13 @@ var dumpContract = {
     summary: "Export raw rows for one table (cursor-paginated)",
     successDescription: "A page of raw rows for the requested table (id-ordered), plus an opaque nextCursor (null at the end). Vault items and webhook secrets are never exportable through this endpoint."
   }).input(ExportTablesInputSchema).output(ExportTablesVOSchema),
+  exportAttachment: oc.route({
+    method: "GET",
+    path: "/dump/export/attachments/{attachmentId}/content",
+    tags: ["Dump"],
+    summary: "Resolve original physical attachment bytes for a full backup",
+    successDescription: "A direct storage download URL and original metadata for a physical attachment owned by this space or referenced by one of its Assets. Includes attachments with no Asset and legacy attachment rows with a null space id. Does not use the public CDN URL, whose response may rewrite content."
+  }).input(ExportAttachmentInputSchema).output(ExportAttachmentVOSchema),
   exportAssetText: oc.route({
     method: "GET",
     path: "/dump/export/asset-texts/{assetId}/content",
@@ -25248,8 +26838,8 @@ var dumpContract = {
     method: "POST",
     path: "/dump/export/doc-bodies",
     tags: ["Dump"],
-    summary: "Read the raw markdown for a batch of Doc nodes",
-    successDescription: "The raw body behind each requested Doc, read straight from object storage \u2014 archived Docs included, which the ordinary `nodes.get` deliberately refuses. Ids that do not resolve to a Doc in this space are omitted rather than failing the batch."
+    summary: "Read stored node documents and folder readmes",
+    successDescription: `The raw stored document behind each requested Doc, HTML, whiteboard or workflow \u2014 archived nodes included \u2014 and each folder's optional readme. Rich documents carry nodeType and their exact source in markdown; an HTML folder readme carries bodyFormat: "html". Ids that do not resolve to a Doc, folder, HTML, whiteboard or workflow in this space are omitted rather than failing the batch, and so is a folder that has no readme.`
   }).input(ExportDocBodiesInputSchema).output(ExportDocBodiesVOSchema),
   importBegin: oc.route({
     method: "POST",
@@ -25263,7 +26853,7 @@ var dumpContract = {
     path: "/dump/import/tables",
     tags: ["Dump"],
     summary: "Import a batch of raw rows into an open session",
-    successDescription: "Inserted rows preserving their original ids. `docBodies` ({nodeId, markdown}[]), `attachmentBlobs` ({storageKey, mimeType, base64}[]) and `assetTextBlobs` ({textStorageKey, base64}[]) are pseudo-tables written directly to object storage (none of them are DB rows)."
+    successDescription: 'Inserted rows preserving their original ids. `docBodies` ({nodeId, markdown}[]), `attachmentBlobs` ({storageKey, mimeType, base64}[]) and `assetTextBlobs` ({textStorageKey, base64}[]) are pseudo-tables written directly to object storage (none of them are DB rows). A `docBodies` row is a Doc body or a folder readme, decided by the restored node\'s type; a folder row with `bodyFormat: "html"` restores an HTML readme. A row naming a node that is not a Doc or folder in this space, or an HTML row for a Doc, is a 400.'
   }).input(ImportTablesInputSchema).output(ImportTablesVOSchema),
   importCommit: oc.route({
     method: "POST",
@@ -25291,6 +26881,11 @@ var createFileNodeInputSchema = external_exports.object({
   name: external_exports.string().min(1),
   description: external_exports.string().optional().default(""),
   assetId: external_exports.string().min(1),
+  visibility: external_exports.enum([
+    "private",
+    "workspace",
+    "public"
+  ]).optional().describe('Who can see the new File node: "private" hides it from members who have not been granted access, "workspace" shows it to every member, "public" currently behaves as "workspace". Omit to follow the space default and the parent folder (a node is never more open than its strictest parent). On the review-first path the change request carries it and it applies when the request merges.'),
   autoMerge: external_exports.boolean().optional()
 });
 var materializedFileNodeSchema = FileNodeVOSchema.extend({ materialized: external_exports.literal(true) });
@@ -25312,16 +26907,31 @@ var FormBoundFieldSchema = external_exports.object({
   slug: external_exports.string(),
   name: fieldNameSchema,
   type: fieldTypeSchema,
+  required: external_exports.boolean().optional(),
   help: fieldHelpSchema.optional(),
   choices: external_exports.array(external_exports.object({
     id: external_exports.string(),
-    name: external_exports.string()
+    name: external_exports.string(),
+    color: external_exports.string().optional()
   })).default([]),
   /** A `date` field's time settings (see the Base field `options.date`). */
   date: external_exports.object({
     includeTime: external_exports.boolean().optional(),
     timezone: external_exports.string().optional()
-  }).optional()
+  }).optional(),
+  /** Attachment limits from the bound Base field. */
+  attachment: external_exports.object({
+    maxFiles: external_exports.number().int().positive().optional(),
+    allowedMimeTypes: external_exports.array(external_exports.string()).optional(),
+    maxFileSize: external_exports.number().positive().optional()
+  }).optional(),
+  /** The target and cardinality of a linked-record field. */
+  relation: external_exports.object({
+    targetBaseId: external_exports.string().min(1),
+    multiple: external_exports.boolean().optional()
+  }).optional(),
+  /** A member field's cardinality. The member directory is loaded separately. */
+  member: external_exports.object({ multiple: external_exports.boolean().optional() }).optional()
 });
 var FormThemeSchema = external_exports.object({
   logoUrl: external_exports.string().optional(),
@@ -25333,12 +26943,29 @@ var FormPageSourceSchema = external_exports.object({
   code: external_exports.string().optional(),
   theme: FormThemeSchema.optional()
 });
+var MAX_FORM_SUBMISSIONS = 3e4;
 var FormShareSchema = external_exports.object({
   isPublic: external_exports.boolean().default(false),
   anonymousSubmit: external_exports.boolean().default(false),
-  submitLimit: external_exports.number().int().positive().optional(),
+  /** Missing on existing forms means public responses are saved immediately. */
+  submissionMode: external_exports.enum(["direct", "review"]).optional(),
+  /** Missing on existing forms means the success page offers no restart action. */
+  showSubmitAnother: external_exports.boolean().optional(),
+  /** Read existing configurations without applying today's input limit to stored data. */
+  submitLimit: external_exports.number().int().positive().max(2147483647).optional(),
   requireCaptcha: external_exports.boolean().optional()
 });
+var FormShareVOSchema = FormShareSchema.extend({
+  /**
+  * Full no-login address of the Form, e.g.
+  * `https://busabase.com/dashboard/<spaceId>/form/<nodeSlug>`. Present only
+  * while `isPublic` is true AND the Form node's public link is published, i.e.
+  * when an anonymous visitor can actually open it. Absent otherwise, and when
+  * the server has no configured web origin to build it from.
+  */
+  publicUrl: external_exports.string().optional()
+});
+var FormShareInputSchema = FormShareSchema.extend({ submitLimit: external_exports.number().int().positive().max(MAX_FORM_SUBMISSIONS).optional() });
 var FormVOSchema = external_exports.object({
   id: external_exports.string(),
   nodeId: external_exports.string(),
@@ -25348,8 +26975,10 @@ var FormVOSchema = external_exports.object({
   description: external_exports.string(),
   bindings: external_exports.array(FormFieldBindingSchema),
   boundFields: external_exports.array(FormBoundFieldSchema).default([]),
+  /** Configuration blockers without disclosing unbound Base field definitions. */
+  configurationIssues: external_exports.array(external_exports.enum(["whiteboard_binding", "required_whiteboard"])).optional(),
   page: FormPageSourceSchema,
-  share: FormShareSchema,
+  share: FormShareVOSchema,
   /** Accepted submissions so far — backs server-side `share.submitLimit`. */
   submissionCount: external_exports.number().int().nonnegative().default(0),
   status: external_exports.enum(["active", "archived"]),
@@ -25373,7 +27002,7 @@ var CreateFormInputSchema = external_exports.object({
   description: external_exports.string().optional().default(""),
   bindings: external_exports.array(FormFieldBindingSchema).optional().default([]),
   page: FormPageSourceSchema.optional().default({}),
-  share: FormShareSchema.optional().default({
+  share: FormShareInputSchema.optional().default({
     isPublic: false,
     anonymousSubmit: false
   })
@@ -25383,11 +27012,38 @@ var UpdateFormInputSchema = external_exports.object({
   description: external_exports.string().optional(),
   bindings: external_exports.array(FormFieldBindingSchema).optional(),
   page: FormPageSourceSchema.optional(),
-  share: FormShareSchema.optional()
+  share: FormShareInputSchema.optional()
 });
+var FormOptionsInputSchema = external_exports.object({
+  nodeId: external_exports.string().min(1),
+  fieldSlug: external_exports.string().min(1),
+  query: external_exports.string().optional().default(""),
+  page: external_exports.number().int().min(1).optional().default(1),
+  pageSize: external_exports.number().int().min(1).max(100).optional().default(50)
+});
+var FormOptionsVOSchema = external_exports.discriminatedUnion("kind", [external_exports.object({
+  kind: external_exports.literal("relation"),
+  records: external_exports.array(external_exports.object({
+    id: external_exports.string(),
+    title: external_exports.string()
+  })),
+  page: external_exports.number().int().min(1),
+  totalPages: external_exports.number().int().nonnegative()
+}), external_exports.object({
+  kind: external_exports.literal("member"),
+  members: external_exports.array(external_exports.object({
+    id: external_exports.string(),
+    name: external_exports.string().nullable(),
+    email: external_exports.string().nullable(),
+    image: external_exports.string().nullable(),
+    role: external_exports.string().nullable().optional()
+  }))
+})]);
 var SubmitFormInputSchema = external_exports.object({
   values: external_exports.record(external_exports.string(), external_exports.unknown()),
-  captchaToken: external_exports.string().optional()
+  captchaToken: external_exports.string().optional(),
+  /** Reuse for an uncertain retry; start a new key for an intentional new response. */
+  idempotencyKey: external_exports.string().min(1).max(128).optional()
 });
 var FormSubmitResultSchema = external_exports.object({
   changeRequestId: external_exports.string(),
@@ -25410,6 +27066,7 @@ var formContract = {
     summary: "Get a form by its node id",
     successDescription: "The form bound to this node, or 404."
   }).input(external_exports.object({ nodeId: external_exports.string() })).output(FormVOSchema),
+  options: oc.input(FormOptionsInputSchema).output(FormOptionsVOSchema),
   create: oc.route({
     method: "POST",
     path: "/forms",
@@ -25422,6 +27079,7 @@ var formContract = {
     path: "/forms/{nodeId}",
     tags: ["Forms"],
     summary: "Update a form's config (owner-managed, not a change request)",
+    description: "Setting `share.isPublic` to true also publishes the form node's public link (accepting submissions when the node had no link yet), so anonymous visitors can open it. While the form is reachable, the response carries `share.publicUrl`: the full no-login address, `<origin>/dashboard/<spaceId>/form/<nodeSlug>`.",
     successDescription: "The updated form."
   }).input(UpdateFormInputSchema.extend({ nodeId: external_exports.string() })).output(FormVOSchema),
   submit: oc.route({
@@ -25429,7 +27087,7 @@ var formContract = {
     path: "/forms/{nodeId}/submit",
     tags: ["Forms"],
     summary: "Submit a filled-in form",
-    successDescription: 'Creates a record-create ChangeRequest on the target Base. Merged in the same call when the submitter holds write access on that Base (`status: "merged"`); otherwise it waits for a reviewer (`status: "pending_review"`). A visitor arriving through the form\'s public link is capped at read and therefore always waits.'
+    successDescription: 'Creates a record-create ChangeRequest on the target Base. Public responses are saved immediately by default (`status: "merged"`); forms configured for review return `status: "pending_review"`. Member submissions follow their write access on the target Base. Public responses never grant access to that Base.'
   }).input(SubmitFormInputSchema.extend({ nodeId: external_exports.string() })).output(FormSubmitResultSchema)
 };
 var GuideKindSchema = external_exports.enum(["reference", "walkthrough"]);
@@ -25466,6 +27124,14 @@ var guidesContract = {
     successDescription: "The full markdown document, plus the other topics served here. Read `workspace` before proposing changes and `airapp` before writing any AirApp file."
   }).input(ReadGuideInputSchema).output(GuideVOSchema)
 };
+var InstallNewFolderDTOSchema = external_exports.object({
+  name: external_exports.string().trim().min(1).optional(),
+  slug: NodeSlugSchema.optional()
+});
+var InstallNewFolderVOSchema = external_exports.object({
+  name: external_exports.string(),
+  slug: NodeSlugSchema
+});
 var InstallPlanNodeTypeSchema = external_exports.enum([
   "folder",
   "doc",
@@ -25476,7 +27142,10 @@ var InstallPlanNodeTypeSchema = external_exports.enum([
   "file"
 ]);
 var InstallPlanNodeVOSchema = external_exports.object({
-  /** Package-relative path, e.g. `guides/faq`. Unique within a plan. */
+  /**
+  * Package-relative path, e.g. `guides/faq`. Unique per `type`, not across the
+  * plan: the root skill takes the package slug, which an app can share.
+  */
   path: external_exports.string(),
   slug: external_exports.string(),
   name: external_exports.string(),
@@ -25532,6 +27201,8 @@ var InstallPlanVOSchema = external_exports.object({
     subdir: external_exports.string().optional()
   }),
   targetFolderSlug: external_exports.string(),
+  /** A new, independent installation target. Its slug is echoed on install. */
+  newFolder: InstallNewFolderVOSchema.optional(),
   nodes: external_exports.array(InstallPlanNodeVOSchema).default([]),
   counts: InstallPlanCountsVOSchema,
   collisions: external_exports.array(InstallCollisionVOSchema).default([]),
@@ -25577,6 +27248,7 @@ var InstallCreatedCountsVOSchema = external_exports.object({
 });
 var InstallResultVOSchema = external_exports.object({
   targetFolderSlug: external_exports.string(),
+  targetFolderName: external_exports.string().optional(),
   targetFolderNodeId: external_exports.string(),
   created: InstallCreatedCountsVOSchema,
   /**
@@ -25604,11 +27276,12 @@ external_exports.object({
   pendingChangeRequests: external_exports.number().int().min(0)
 });
 var repoUrlField = external_exports.string().min(1).describe("GitHub repo URL: https://github.com/<owner>/<repo>[/tree/<ref>[/<subdir>]]. Only GitHub hosts are accepted.");
-var intoFolderField = external_exports.string().optional().describe("Slug of the folder to install into. Defaults to the package manifest's name.");
+var intoFolderField = NodeSlugSchema.optional().describe("Slug of the folder to install into. Defaults to the package manifest's name.");
 var renameField = external_exports.boolean().optional().describe("Resolve slug collisions by suffixing (-2, -3, \u2026) instead of refusing. Never overwrites anything.");
 var InstallPlanFromGithubDTOSchema = external_exports.object({
   repoUrl: repoUrlField,
   intoFolder: intoFolderField,
+  newFolder: InstallNewFolderDTOSchema.optional(),
   rename: renameField,
   /**
   * Plan as if installing with auto-merge. Only affects the returned
@@ -25621,12 +27294,19 @@ var InstallPlanFromGithubDTOSchema = external_exports.object({
   * Omitted means "plan without auto-merge" (applied in the logic layer).
   */
   autoMerge: external_exports.boolean().optional()
+}).refine((input2) => input2.intoFolder === void 0 || input2.newFolder === void 0, {
+  path: ["newFolder"],
+  message: "Choose either a new folder or an existing target slug, not both."
 });
 var InstallFromGithubDTOSchema = external_exports.object({
   repoUrl: repoUrlField,
   intoFolder: intoFolderField,
+  newFolder: InstallNewFolderDTOSchema.optional(),
   rename: renameField,
   autoMerge: external_exports.boolean().optional().describe("Whether the package's content change requests merge on the spot. Omitted defaults to merging immediately when the caller holds write access (installing is already a space owner/admin operation, so normally they do), otherwise leaving them for review; pass explicit false to force review even with write access. Either way, installing trusts the package author: a package can carry skills and AirApps, i.e. code this space's agents will execute.")
+}).refine((input2) => input2.intoFolder === void 0 || input2.newFolder === void 0, {
+  path: ["newFolder"],
+  message: "Choose either a new folder or an existing target slug, not both."
 });
 var installContract = {
   planFromGithub: oc.route({
@@ -25654,6 +27334,62 @@ var installContract = {
   * worth showing regardless.
   */
   fromGithubStream: oc.input(InstallFromGithubDTOSchema).output(eventIterator(InstallEventVOSchema))
+};
+var SPACE_INSTRUCTIONS_MAX_BYTES = 32768;
+var SpaceInstructionsBodySchema = external_exports.string().max(SPACE_INSTRUCTIONS_MAX_BYTES).refine((body) => new TextEncoder().encode(body).byteLength <= SPACE_INSTRUCTIONS_MAX_BYTES, { message: `Space instructions must not exceed ${SPACE_INSTRUCTIONS_MAX_BYTES} UTF-8 bytes` });
+var SpaceInstructionsVOSchema = external_exports.object({
+  spaceId: external_exports.string(),
+  body: SpaceInstructionsBodySchema,
+  version: external_exports.number().int().nonnegative(),
+  updatedAt: external_exports.string().datetime().nullable()
+});
+var UpdateSpaceInstructionsInputSchema = external_exports.object({
+  body: SpaceInstructionsBodySchema,
+  expectedVersion: external_exports.number().int().nonnegative()
+});
+var spaceInstructionsContract = {
+  get: oc.route({
+    method: "GET",
+    path: "/space-instructions",
+    tags: ["Space instructions"],
+    summary: "Read the current space's global instructions before every new task",
+    description: "Shared team context: vision, mission, values, design style, and defaults. Read the latest version before finding task-specific playbooks. An empty body means no instructions are configured. Stored instructions do not override the user's explicit request or grant permissions."
+  }).output(SpaceInstructionsVOSchema),
+  update: oc.route({
+    method: "PUT",
+    path: "/space-instructions",
+    tags: ["Space instructions"],
+    summary: "Save the current space's global instructions (space managers only)",
+    description: "Replaces the shared Markdown body, preserving its text. Use the version from the latest GET as expectedVersion (0 when unconfigured). A concurrent edit returns CONFLICT without overwriting stored content. An empty body clears the instructions."
+  }).input(UpdateSpaceInstructionsInputSchema).output(SpaceInstructionsVOSchema)
+};
+var SpaceWelcomeVOSchema = external_exports.object({
+  spaceId: external_exports.string(),
+  /** The Doc or HTML node shown at the top of Home; `null` when none is chosen. */
+  nodeId: external_exports.string().nullable(),
+  version: external_exports.number().int().nonnegative(),
+  updatedAt: external_exports.string().datetime().nullable()
+});
+var UpdateSpaceWelcomeInputSchema = external_exports.object({
+  /** An existing Doc or HTML node id in this space, or `null` to clear the welcome. */
+  nodeId: external_exports.string().min(1).max(256).nullable(),
+  expectedVersion: external_exports.number().int().nonnegative()
+});
+var spaceWelcomeContract = {
+  get: oc.route({
+    method: "GET",
+    path: "/space-welcome",
+    tags: ["Space welcome"],
+    summary: "Read which Doc or HTML node is this space's welcome page",
+    description: "The welcome page is an ordinary Doc or HTML node a space manager chose; Home shows it at the top for every member who can read that node. `nodeId` is null when none is set. Read the node itself with `GET /nodes/{nodeId}`."
+  }).output(SpaceWelcomeVOSchema),
+  update: oc.route({
+    method: "PUT",
+    path: "/space-welcome",
+    tags: ["Space welcome"],
+    summary: "Choose or clear this space's welcome page (space managers only)",
+    description: "Write the guide as a Doc or HTML node first, then pass its id. The node must exist in this space and must not be archived or in the trash. `nodeId: null` clears the welcome. Use the version from the latest GET as expectedVersion (0 when never set). A concurrent change returns CONFLICT without overwriting it."
+  }).input(UpdateSpaceWelcomeInputSchema).output(SpaceWelcomeVOSchema)
 };
 var TemplateStatsVOSchema = external_exports.object({
   folders: external_exports.number().int(),
@@ -25794,7 +27530,11 @@ var VaultItemInputSchema = external_exports.object({
     share: false
   })
 });
-var UpdateVaultSettingsInputSchema = external_exports.object({ items: external_exports.array(VaultItemInputSchema).max(200) });
+var UpdateVaultSettingsInputSchema = external_exports.object({
+  items: external_exports.array(VaultItemInputSchema).max(200),
+  /** Cloud: explicit acknowledgement of the current Site deletion impact. */
+  confirmationToken: external_exports.string().max(4096).optional()
+});
 var UpdatePreviewFileCredentialInputSchema = external_exports.object({ apiKey: VaultItemValueSchema.trim().min(1).nullable() });
 var VaultItemVOSchema = VaultItemInputSchema.extend({
   id: external_exports.string(),
@@ -26011,6 +27751,213 @@ var webhookContract = {
     successDescription: "The delivery record produced by firing this rule right now with a synthetic payload \u2014 runs regardless of the rule's enabled state or its real trigger."
   }).input(external_exports.object({ id: external_exports.string() })).output(WebhookDeliveryVOSchema)
 };
+var WORKFLOW_DATA_FRESHNESS = "snapshot-steps-plus-explicit-reread";
+var WorkflowRecordSnapshotSchema = external_exports.object({
+  recordId: external_exports.string(),
+  baseId: external_exports.string(),
+  headCommitId: external_exports.string(),
+  fields: external_exports.record(external_exports.string(), external_exports.unknown())
+});
+var WorkflowStepOutputSchema = external_exports.object({
+  kind: external_exports.string(),
+  /** When this step finished. The record below, if any, is the head at this instant. */
+  capturedAt: external_exports.string(),
+  /**
+  * 0-based execution order within the run. Two steps can finish in the same
+  * millisecond, and Postgres jsonb does not keep key order, so neither the
+  * timestamp nor the key order of `outputs` can say which ran first.
+  */
+  sequence: external_exports.number().int().min(0).optional(),
+  record: WorkflowRecordSnapshotSchema.nullable(),
+  data: external_exports.record(external_exports.string(), external_exports.unknown())
+});
+var WorkflowPauseSchema = external_exports.object({
+  /** `sandbox`: a Function step's code is running on a sandbox machine. */
+  kind: external_exports.enum([
+    "wait",
+    "approval",
+    "sandbox"
+  ]),
+  nodeId: external_exports.string(),
+  /** ISO time the wait may resume, or a sandbox is next checked. Null for an approval pause. */
+  resumeAt: external_exports.string().nullable(),
+  /** For a sandbox pause: the machine running the code. */
+  sandboxId: external_exports.string().optional(),
+  /** For a sandbox pause: when the code is stopped if it has not finished. */
+  deadlineAt: external_exports.string().optional()
+});
+var WorkflowRunStatusSchema = external_exports.enum([
+  "queued",
+  "running",
+  "waiting",
+  "waiting_approval",
+  "completed",
+  "failed",
+  "cancelled"
+]);
+var WorkflowRunStartedViaSchema = external_exports.object({
+  apiKeyId: external_exports.string().nullable(),
+  apiKeyName: external_exports.string().nullable(),
+  channel: external_exports.string().nullable()
+});
+var WorkflowRunSchema = external_exports.object({
+  id: external_exports.string(),
+  spaceId: external_exports.string(),
+  workflowNodeId: external_exports.string(),
+  status: WorkflowRunStatusSchema,
+  /** How the run began. `event` runs were queued by a record event. */
+  trigger: external_exports.enum(["manual", "event"]),
+  /**
+  * Whose permissions the run uses when nobody is calling: the person who
+  * started it, or for an event run the person who last saved the workflow in
+  * event mode. A Wait that elapses resumes as this actor.
+  */
+  startedBy: external_exports.string(),
+  /** Set when an agent started the run rather than a person in the app. */
+  startedVia: WorkflowRunStartedViaSchema.nullable().default(null),
+  /** Who cancelled the run, when `status` is `cancelled`. */
+  cancelledBy: external_exports.string().nullable().default(null),
+  cursorNodeId: external_exports.string().nullable(),
+  previousNodeId: external_exports.string().nullable(),
+  outputs: external_exports.record(external_exports.string(), WorkflowStepOutputSchema),
+  recordId: external_exports.string().nullable(),
+  payload: external_exports.record(external_exports.string(), external_exports.unknown()),
+  pause: WorkflowPauseSchema.nullable(),
+  error: external_exports.string().nullable(),
+  freshness: external_exports.literal(WORKFLOW_DATA_FRESHNESS),
+  startedAt: external_exports.string(),
+  updatedAt: external_exports.string()
+});
+var StartWorkflowRunInputSchema = external_exports.object({
+  nodeId: external_exports.string().min(1),
+  /** Bound record. The trigger snapshots it immediately; later read_record steps re-read it. */
+  recordId: external_exports.string().min(1).optional(),
+  /** Extra trigger data. Stored on the trigger step and never refreshed. */
+  payload: external_exports.record(external_exports.string(), external_exports.unknown()).optional(),
+  /** When set, start at the trigger whose eventName matches. Otherwise the first trigger. */
+  eventName: external_exports.string().max(160).optional()
+});
+var ListWorkflowRunsInputSchema = external_exports.object({
+  nodeId: external_exports.string().min(1),
+  limit: external_exports.coerce.number().int().min(1).max(50).optional().describe("How many runs to return. Default 20, at most 50."),
+  cursor: external_exports.string().min(1).optional().describe("`nextCursor` from the previous page."),
+  runId: external_exports.string().min(1).optional().describe("Answer for this one run instead of a page, with what the caller may do to it.")
+});
+var ListWorkflowRunsOutputSchema = external_exports.object({
+  /** Newest first. */
+  runs: external_exports.array(WorkflowRunSchema),
+  /**
+  * Whether the caller may start, continue, or decide runs of this workflow
+  * (write on the workflow node). Reading runs only needs read, so a viewer
+  * gets the list with `canRun: false` and the UI hides those actions.
+  */
+  canRun: external_exports.boolean(),
+  /**
+  * Runs in this page that wait for an approval the caller may decide: one of
+  * the step's named approvers (or a space manager), or anyone with write when
+  * the step names nobody.
+  */
+  decidableRunIds: external_exports.array(external_exports.string()),
+  /**
+  * Runs in this page that stopped on a step which can run again: failed, still
+  * in the workflow, not retried yet, and the caller may write. See
+  * `workflows.retry`.
+  */
+  retryableRunIds: external_exports.array(external_exports.string()).default([]),
+  /** Opaque cursor for older runs, or null on the last page. */
+  nextCursor: external_exports.string().nullable(),
+  /** Queued runs of this workflow, on any page: what "cancel all queued" would stop. */
+  queuedCount: external_exports.number().int().min(0),
+  /** Display names for the `startedBy` and `cancelledBy` ids in this page. */
+  actorNames: external_exports.record(external_exports.string(), external_exports.string())
+});
+var CancelWorkflowRunInputSchema = external_exports.object({ runId: external_exports.string().min(1) });
+var ListWaitingWorkflowRunsInputSchema = external_exports.object({ limit: external_exports.number().int().min(1).max(100).optional().describe("At most this many. Default 50.") }).strict();
+var WaitingWorkflowRunSchema = external_exports.object({
+  run: WorkflowRunSchema,
+  /** The workflow's name, so the run can be listed without opening the workflow. */
+  workflowName: external_exports.string(),
+  /** The approval step it is waiting on. */
+  stepLabel: external_exports.string()
+});
+var ListWaitingWorkflowRunsOutputSchema = external_exports.object({
+  /** Newest first. Only runs the caller may decide now. */
+  items: external_exports.array(WaitingWorkflowRunSchema),
+  /** Display names for the `startedBy` ids in `items`. */
+  actorNames: external_exports.record(external_exports.string(), external_exports.string())
+});
+var RetryWorkflowRunInputSchema = external_exports.object({ runId: external_exports.string().min(1) });
+var CancelQueuedWorkflowRunsInputSchema = external_exports.object({ nodeId: external_exports.string().min(1) }).strict();
+var CancelQueuedWorkflowRunsOutputSchema = external_exports.object({ cancelled: external_exports.number().int().min(0) });
+var GetWorkflowRunInputSchema = external_exports.object({ runId: external_exports.string().min(1) });
+var ResumeWorkflowRunInputSchema = external_exports.object({
+  runId: external_exports.string().min(1),
+  /**
+  * Continue before the wait duration has elapsed. Without this, resume
+  * succeeds only once `resumeAt` is in the past.
+  */
+  force: external_exports.boolean().optional()
+}).strict();
+var DecideWorkflowRunInputSchema = external_exports.object({
+  runId: external_exports.string().min(1),
+  decision: external_exports.enum(["approved", "rejected"])
+});
+var ResumeElapsedWorkflowRunsOutputSchema = external_exports.object({
+  runs: external_exports.array(WorkflowRunSchema),
+  /** Runs that could not be continued. One bad run does not stop the others. */
+  failed: external_exports.array(external_exports.object({
+    runId: external_exports.string(),
+    message: external_exports.string()
+  }))
+});
+var workflowRuntimeContract = {
+  start: oc.route({
+    method: "POST",
+    path: "/workflows/{nodeId}/runs",
+    tags: ["Workflows"],
+    summary: "Start a workflow run",
+    successDescription: "The run as it stands after its first steps: completed, failed, or paused on a Wait or an approval. Needs write on the workflow, with a write-level key. It keeps acting as the key's owner, capped by the key."
+  }).input(StartWorkflowRunInputSchema).output(WorkflowRunSchema),
+  get: oc.route({
+    method: "GET",
+    path: "/workflow-runs/{runId}",
+    tags: ["Workflows"],
+    summary: "Get a workflow run",
+    successDescription: "One run, with every finished step's snapshot."
+  }).input(GetWorkflowRunInputSchema).output(WorkflowRunSchema),
+  list: oc.route({
+    method: "GET",
+    path: "/workflows/{nodeId}/runs",
+    tags: ["Workflows"],
+    summary: "List workflow runs",
+    successDescription: "A page of runs, newest first, with `nextCursor`, the runs the caller may decide, and how many are queued."
+  }).input(ListWorkflowRunsInputSchema).output(ListWorkflowRunsOutputSchema),
+  waiting: oc.input(ListWaitingWorkflowRunsInputSchema).output(ListWaitingWorkflowRunsOutputSchema),
+  resume: oc.input(ResumeWorkflowRunInputSchema).output(WorkflowRunSchema),
+  decide: oc.route({
+    method: "POST",
+    path: "/workflow-runs/{runId}/decide",
+    tags: ["Workflows"],
+    summary: "Approve or reject a paused workflow run",
+    successDescription: "The run after the decision. An agent may decide only a step with `allowAgents` on, with a write-level key, and only if the key's owner meets the step's approver rule. Otherwise 403: the decision belongs to a person."
+  }).input(DecideWorkflowRunInputSchema).output(WorkflowRunSchema),
+  cancel: oc.route({
+    method: "POST",
+    path: "/workflow-runs/{runId}/cancel",
+    tags: ["Workflows"],
+    summary: "Cancel a workflow run",
+    successDescription: "The cancelled run. A run executing a step answers 409, because a step already sent cannot be taken back."
+  }).input(CancelWorkflowRunInputSchema).output(WorkflowRunSchema),
+  retry: oc.route({
+    method: "POST",
+    path: "/workflow-runs/{runId}/retry",
+    tags: ["Workflows"],
+    summary: "Retry a failed workflow run from the step it stopped at",
+    successDescription: "A new run that carries the failed run's earlier steps unchanged and runs again from the step that failed, with that step's current settings. The step runs again, so a request it already sent is sent again. Needs write on the workflow, with a write-level key; 400 when the run did not fail or stopped on a step that is gone, 409 when it was already retried. The failed run is left as it was and says which run retried it."
+  }).input(RetryWorkflowRunInputSchema).output(WorkflowRunSchema),
+  cancelQueued: oc.input(CancelQueuedWorkflowRunsInputSchema).output(CancelQueuedWorkflowRunsOutputSchema),
+  resumeElapsed: oc.input(external_exports.object({}).strict()).output(ResumeElapsedWorkflowRunsOutputSchema)
+};
 var activityItemSchema = external_exports.discriminatedUnion("kind", [
   external_exports.object({
     kind: external_exports.literal("change_request"),
@@ -26056,7 +28003,7 @@ var listRecordActivityPagedInputSchema = external_exports.object({
   limit: external_exports.coerce.number().int().min(1).max(100).optional().default(50).describe("Items per page. Defaults to 50 and is capped at 100."),
   cursor: external_exports.string().optional().describe("Opaque page cursor: pass back the `nextCursor` from the previous response. Do not construct or parse it.")
 });
-var EMBED_LINK_MAX_MINUTES = 1440;
+var EMBED_LINK_MAX_MINUTES = 10080;
 var EmbedNodeTypeSchema = external_exports.enum([
   "base",
   "doc",
@@ -26183,6 +28130,7 @@ var UnifiedGrepFilesScopeSchema = external_exports.object({
 });
 var SearchableNodeTypeSchema = external_exports.enum([
   "doc",
+  "folder",
   "html",
   "whiteboard",
   "workflow"
@@ -26212,7 +28160,10 @@ var UnifiedGrepInputSchema = external_exports.object({
   * Shared across every scanned source. Each requested source is guaranteed a
   * floor of `floor(maxMatches / sources)` (at least 1); budget a source does
   * not use rolls forward to the next one (files → nodes → records → prompts).
-  * One wall-clock deadline covers the whole call.
+  * One wall-clock deadline covers the whole call. Files and nodes (object
+  * storage) run side by side with prompts and records (Postgres); within each
+  * pair a source gets an even slice of the time left, and time it does not
+  * use rolls forward too.
   */
   maxMatches: external_exports.coerce.number().int().min(1).max(GREP_HARD_MAX_MATCHES).optional().default(100),
   contextLines: external_exports.coerce.number().int().min(0).max(10).optional().default(0)
@@ -26239,8 +28190,8 @@ var UnifiedGrepFileMatchVOSchema = external_exports.object({
 var UnifiedGrepNodeMatchVOSchema = external_exports.object({
   source: external_exports.literal("nodes"),
   /**
-  * Which node type matched. Also tells you how to read `line`: for `doc` and
-  * `html` it is a real source line; for `whiteboard` and `workflow` the stored
+  * Which node type matched. Also tells you how to read `line`: for `doc`,
+  * `folder` and `html` it is a real source line; for `whiteboard` and `workflow` the stored
   * object is JSON, so it indexes the EXTRACTED text (one line per authored
   * string, document order) and is not a position to open the file at.
   */
@@ -26328,6 +28279,7 @@ var UnifiedGrepResultVOSchema = external_exports.object({
   /** True when any source truncated, or any source has `notReached > 0`. */
   truncated: external_exports.boolean()
 });
+var FolderBodyFormatSchema = external_exports.enum(["markdown", "html"]);
 var positionSchema = external_exports.object({
   x: external_exports.number().finite(),
   y: external_exports.number().finite()
@@ -26343,11 +28295,56 @@ var workflowNodeBase = {
   label: external_exports.string().min(1).max(120),
   description: external_exports.string().max(500).default("")
 };
+var WorkflowScheduleSchema = external_exports.object({
+  unit: external_exports.enum([
+    "minutes",
+    "hours",
+    "days",
+    "weeks"
+  ]).default("days"),
+  /** For minutes and hours: every this many. */
+  every: external_exports.number().int().min(1).max(1e3).default(1),
+  /** For days and weeks: the time of day, 24-hour "HH:MM". */
+  at: external_exports.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).default("09:00"),
+  /** For weeks: 0 is Sunday, 6 is Saturday. */
+  weekday: external_exports.number().int().min(0).max(6).default(1),
+  /** The IANA time zone `at` is in, such as "Asia/Shanghai". */
+  timezone: external_exports.string().min(1).max(64).default("UTC")
+});
+var WorkflowWebhookHeaderSchema = external_exports.object({
+  name: external_exports.string().max(200),
+  value: external_exports.string().max(4e3)
+});
 var WorkflowNodeSchema = external_exports.discriminatedUnion("kind", [
   external_exports.object({
     ...workflowNodeBase,
     kind: external_exports.literal("trigger"),
-    eventName: external_exports.string().max(160).default("manual")
+    eventName: external_exports.string().max(160).default("manual"),
+    /**
+    * For `record.created` / `record.updated` in event mode: only records in
+    * this Base start a run. Empty means any Base in the space.
+    */
+    baseId: external_exports.string().max(160).default(""),
+    /**
+    * For record events: start a run only when this field (by slug) gets a
+    * different value. Empty means any change. A new record counts as changing
+    * every field it fills.
+    */
+    fieldSlug: external_exports.string().max(160).optional(),
+    /**
+    * With `fieldSlug`: only when the field changes to this value, so editing a
+    * record that already has it starts nothing. A select field's value is the
+    * choice id. Empty means any new value.
+    */
+    toValue: external_exports.string().max(500).optional(),
+    /** For the `schedule` event in event mode. */
+    schedule: WorkflowScheduleSchema.optional(),
+    /**
+    * For the `webhook` event: the secret part of this trigger's URL,
+    * `/api/workflow-hooks/<workflow id>/<hookToken>`. Anyone who has the URL
+    * can start a run, so it is long and random; change it to revoke the URL.
+    */
+    hookToken: external_exports.string().min(16).max(100).optional()
   }),
   external_exports.object({
     ...workflowNodeBase,
@@ -26359,13 +28356,43 @@ var WorkflowNodeSchema = external_exports.discriminatedUnion("kind", [
       "PATCH",
       "DELETE"
     ]).default("POST"),
-    url: external_exports.string().max(2e3).default("")
+    url: external_exports.string().max(2e3).default(""),
+    /**
+    * Sent with the request, such as `Authorization`. Stored in the workflow,
+    * so anyone who can open it can read them.
+    */
+    headers: external_exports.array(WorkflowWebhookHeaderSchema).max(20).optional(),
+    /**
+    * When set, every request carries `X-Busabase-Signature:
+    * t=<unix seconds>,v1=<hex HMAC-SHA256 of "<t>.<body>" with this secret>`,
+    * so the receiver can tell the request came from this step. Stored in the
+    * workflow, so anyone who can open it can read it; change it to retire the
+    * old one.
+    */
+    signingSecret: external_exports.string().min(16).max(100).optional()
   }),
   external_exports.object({
     ...workflowNodeBase,
     kind: external_exports.literal("function"),
     webhookRuleId: external_exports.string().max(160).default(""),
-    functionName: external_exports.string().max(160).default("")
+    functionName: external_exports.string().max(160).default(""),
+    /**
+    * JavaScript written in the step itself. When present it runs instead of a
+    * saved rule: `input` is the run's data, `fetch` reaches public URLs, and
+    * the returned value is the step's output.
+    */
+    code: external_exports.string().max(5e4).optional(),
+    /**
+    * Where `code` runs. `server` (the default) is the app's own sandbox: fast,
+    * JavaScript only, no packages. `sandbox` is a machine provisioned for the
+    * run: JavaScript or Python, packages installed first, minutes of time, and
+    * the run waits for it like a Wait.
+    */
+    runIn: external_exports.enum(["server", "sandbox"]).optional(),
+    /** For `runIn: "sandbox"`: the language `code` is written in. Default JavaScript. */
+    language: external_exports.enum(["javascript", "python"]).optional(),
+    /** For `runIn: "sandbox"`: npm or pip packages to install first, separated by spaces or commas. */
+    packages: external_exports.string().max(1e3).optional()
   }),
   external_exports.object({
     ...workflowNodeBase,
@@ -26385,12 +28412,40 @@ var WorkflowNodeSchema = external_exports.discriminatedUnion("kind", [
   external_exports.object({
     ...workflowNodeBase,
     kind: external_exports.literal("approval"),
-    approver: external_exports.string().max(160).default("")
+    approver: external_exports.string().max(160).default(""),
+    /**
+    * Off by default: an approval is a checkpoint for a person. On, an agent
+    * (API key, MCP, CLI) that also meets the step's approver rule may decide.
+    */
+    allowAgents: external_exports.boolean().default(false)
   }),
   external_exports.object({
     ...workflowNodeBase,
     kind: external_exports.literal("action"),
-    actionName: external_exports.string().max(160).default("")
+    actionName: external_exports.string().max(160).default(""),
+    /**
+    * For `update_record`: the fields to set on the run's record. A string value
+    * starting with `=` is a formula over earlier steps (`=steps.score.score`);
+    * `==` stores a literal that starts with `=`. Also the new record's fields
+    * for `create_record`. Ignored by other actions.
+    */
+    fields: external_exports.record(external_exports.string().min(1).max(160), external_exports.unknown()).default({}),
+    /**
+    * For `update_record` and `delete_record`: which record. Empty means the
+    * run's own record; otherwise a record id or an `=formula` that gives one.
+    */
+    targetRecordId: external_exports.string().max(500).default(""),
+    /** For `create_record`: the Base the new record goes in. For `find_records`: the Base to search. */
+    baseId: external_exports.string().max(160).default(""),
+    /** For `find_records`: only the records this View shows, in its order. Empty means every record. */
+    viewId: external_exports.string().max(160).optional(),
+    /** For `find_records`: the most records it returns. Default 50. */
+    limit: external_exports.number().int().min(1).max(200).optional(),
+    /**
+    * For `find_records`: run the steps after it once per record found, each in
+    * its own run about that record, instead of once with the whole list.
+    */
+    forEach: external_exports.boolean().optional()
   }),
   external_exports.object({
     ...workflowNodeBase,
@@ -26432,6 +28487,11 @@ var NODE_CONTENT_VARIANTS = {
     kind: external_exports.literal("doc"),
     body: external_exports.string()
   }),
+  folder: external_exports.object({
+    kind: external_exports.literal("folder"),
+    body: external_exports.string(),
+    bodyFormat: FolderBodyFormatSchema.optional().describe('How `body` is written: "markdown" (default) or "html". An HTML readme replaces a Markdown one and vice versa \u2014 a folder keeps one readme.')
+  }),
   whiteboard: external_exports.object({
     kind: external_exports.literal("whiteboard"),
     document: WhiteboardDocumentSchema
@@ -26447,6 +28507,7 @@ var NODE_CONTENT_VARIANTS = {
 };
 var nodeContentInputSchema = external_exports.discriminatedUnion("kind", [
   NODE_CONTENT_VARIANTS.doc,
+  NODE_CONTENT_VARIANTS.folder,
   NODE_CONTENT_VARIANTS.whiteboard,
   NODE_CONTENT_VARIANTS.workflow,
   NODE_CONTENT_VARIANTS.html
@@ -26460,28 +28521,64 @@ var updateNodeContentInputSchema = external_exports.object({
 });
 var folderSchema = external_exports.object({
   node: nodeSchema,
-  children: external_exports.array(nodeSchema)
+  children: external_exports.array(nodeSchema),
+  storagePrefix: external_exports.string(),
+  /** Directory readme. Empty string when no object has been written yet. */
+  body: external_exports.string(),
+  /** `markdown` or `html` — which readme object holds `body`. `markdown` when there is none. */
+  bodyFormat: FolderBodyFormatSchema
 });
+var attributionFields = { attribution: external_exports.object({
+  createdBy: external_exports.string().nullable(),
+  createdByUser: userRefSchema.nullable(),
+  updatedBy: external_exports.string().nullable(),
+  updatedByUser: userRefSchema.nullable()
+}).optional() };
 var genericNodeDetailSchema = (type) => external_exports.object({
+  ...attributionFields,
   type: external_exports.literal(type),
   node: nodeSchema
 });
 var richNodeDetailSchema = (type, documentSchema) => external_exports.object({
+  ...attributionFields,
   type: external_exports.literal(type),
   node: nodeSchema,
   document: documentSchema
 });
 var NODE_DETAIL_VARIANTS = {
-  folder: folderSchema.extend({ type: external_exports.literal("folder") }),
-  doc: docSchema.extend({ type: external_exports.literal("doc") }),
-  file: FileNodeVOSchema.extend({ type: external_exports.literal("file") }),
-  skill: fileTreeNodeSchema.extend({ type: external_exports.literal("skill") }),
-  drive: fileTreeNodeSchema.extend({ type: external_exports.literal("drive") }),
-  airapp: fileTreeNodeSchema.extend({ type: external_exports.literal("airapp") }),
+  folder: folderSchema.extend({
+    ...attributionFields,
+    type: external_exports.literal("folder")
+  }),
+  doc: docSchema.extend({
+    ...attributionFields,
+    type: external_exports.literal("doc")
+  }),
+  file: FileNodeVOSchema.extend({
+    ...attributionFields,
+    type: external_exports.literal("file")
+  }),
+  skill: fileTreeNodeSchema.extend({
+    ...attributionFields,
+    type: external_exports.literal("skill")
+  }),
+  drive: fileTreeNodeSchema.extend({
+    ...attributionFields,
+    type: external_exports.literal("drive")
+  }),
+  airapp: fileTreeNodeSchema.extend({
+    ...attributionFields,
+    type: external_exports.literal("airapp")
+  }),
   base: genericNodeDetailSchema("base"),
   form: genericNodeDetailSchema("form"),
   whiteboard: richNodeDetailSchema("whiteboard", WhiteboardDocumentSchema),
-  workflow: richNodeDetailSchema("workflow", WorkflowDocumentSchema),
+  workflow: richNodeDetailSchema("workflow", WorkflowDocumentSchema).extend({ viewerPermissionLevel: external_exports.enum([
+    "read",
+    "changeRequest",
+    "write",
+    "manage"
+  ]).optional() }),
   html: richNodeDetailSchema("html", HtmlDocumentSchema)
 };
 var NodeDetailVOSchema = external_exports.discriminatedUnion("type", [
@@ -26497,7 +28594,16 @@ var NodeDetailVOSchema = external_exports.discriminatedUnion("type", [
   NODE_DETAIL_VARIANTS.workflow,
   NODE_DETAIL_VARIANTS.html
 ]);
-var nodeAncestorsVOSchema = external_exports.object({ ancestorIds: external_exports.array(external_exports.string()) });
+var nodeAncestorSummarySchema = external_exports.object({
+  id: external_exports.string(),
+  name: external_exports.string(),
+  slug: external_exports.string(),
+  type: external_exports.enum(NODE_TYPES)
+});
+var nodeAncestorsVOSchema = external_exports.object({
+  ancestorIds: external_exports.array(external_exports.string()),
+  ancestors: external_exports.array(nodeAncestorSummarySchema)
+});
 var getNodeInputSchema = external_exports.object({
   nodeId: external_exports.string().describe("Node id, or a slug that is unique within its type."),
   type: external_exports.enum(NODE_TYPES).optional().describe("Optional disambiguation hint, only needed when `nodeId` is a slug that exists under more than one node type.")
@@ -26630,7 +28736,7 @@ var busabaseContractRoutes = {
     path: "/grep",
     tags: ["Search"],
     summary: "Search files, node content, Base records, and custom prompts with one pattern (unified grep)",
-    successDescription: "Use when you need every exact occurrence of a string or regex, with line and column; for a ranked browse use `search`, and to find a skill or prompt for a job use playbooks search. Streaming regex/literal matches across every in-scope source \u2014 Drive/Skill files (each file match carries `owner`: the node it belongs to, e.g. which skill a SKILL.md hit is in, with its folder path), node content (Doc/HTML/whiteboard/workflow), Base records (canonical headCommit.payload, never the truncated search projection), and custom agent prompts (`prompts`: label and body in every locale; a match names nodeId, key, locale, field). Omitted `sources` scans all four. One shared maxMatches budget and one deadline for the whole call: each requested source gets a floor of floor(maxMatches / sources) and unused budget rolls forward, in the fixed order files \u2192 nodes \u2192 records \u2192 prompts. Per-source honest coverage (files keeps missing/stale/unsearchable/errored/notReached; nodes, records and prompts report scanned/errored/notReached). truncated is set when any source truncated or has notReached > 0 \u2014 then narrow with `sources`, `scope.records.baseSlugs`, or `scope.files.drivePath` rather than raising maxMatches."
+    successDescription: "Use when you need every exact occurrence of a string or regex, with line and column; for a ranked browse use `search`, and to find a skill or prompt for a job use playbooks search. Streaming regex/literal matches across every in-scope source \u2014 Drive/Skill files (each file match carries `owner`: the node it belongs to, e.g. which skill a SKILL.md hit is in, with its folder path), node content (Doc, folder readme, HTML, whiteboard, workflow), Base records (canonical headCommit.payload, never the truncated search projection), and custom agent prompts (`prompts`: label and body in every locale; a match names nodeId, key, locale, field). Omitted `sources` scans all four. One shared maxMatches budget and one deadline for the whole call: each requested source gets a floor of floor(maxMatches / sources) and unused budget rolls forward, in the fixed order files \u2192 nodes \u2192 records \u2192 prompts. Per-source honest coverage (files keeps missing/stale/unsearchable/errored/notReached; nodes, records and prompts report scanned/errored/notReached). truncated is set when any source truncated or has notReached > 0 \u2014 then narrow with `sources`, `scope.records.baseSlugs`, or `scope.files.drivePath` rather than raising maxMatches."
   }).input(UnifiedGrepInputSchema).output(UnifiedGrepResultVOSchema),
   embedLinks: {
     create: oc.route({
@@ -26689,8 +28795,8 @@ var busabaseContractRoutes = {
       method: "GET",
       path: "/nodes/{nodeId}/ancestors",
       tags: ["Nodes"],
-      summary: "List a node's ancestor ids",
-      successDescription: "The node's ancestor ids, root-first, excluding the node itself (`[]` directly under the workspace root). `nodeId` accepts an id or a slug, same as `nodes.get`; pass `type` when a slug exists under more than one type. Lets a depth-bounded, lazily-expanded tree open straight to a deep node on a cold load (a refresh, a bookmark, a shared link) without one round trip per level."
+      summary: "List a node's ancestor folders",
+      successDescription: "The node's ancestors, root-first, excluding the node itself and the workspace root (`[]` directly under the workspace root). `ancestorIds` is every id on that chain; `ancestors` repeats the same chain with name, slug and type for the rows this caller can see, which is what the header breadcrumb renders. `nodeId` accepts an id or a slug, same as `nodes.get`; pass `type` when a slug exists under more than one type. Lets a depth-bounded, lazily-expanded tree open straight to a deep node on a cold load (a refresh, a bookmark, a shared link) without one round trip per level."
     }).input(getNodeInputSchema).output(nodeAncestorsVOSchema),
     resolveRouteState: oc.route({
       method: "GET",
@@ -26746,22 +28852,32 @@ var busabaseContractRoutes = {
       path: "/nodes/{nodeId}/content",
       tags: ["Nodes", "Change Requests"],
       summary: "Update node content",
-      successDescription: "ChangeRequest carrying the proposed content. Merged immediately when the actor holds write access on the node and `autoMerge` was not explicitly `false`; otherwise left `in_review` for a human. Accepts doc, whiteboard, workflow, and html nodes \u2014 the types that own exactly one document. `nodeId` takes an id or a slug (looked up among nodes of `content.kind`), same as `nodes.get`."
+      successDescription: 'ChangeRequest carrying the proposed content. Merged immediately when the actor holds write access on the node and `autoMerge` was not explicitly `false`; otherwise left `in_review` for a human. Accepts doc, folder, whiteboard, workflow, and html nodes \u2014 the types that own exactly one document. A folder write is `{ kind: "folder", body, bodyFormat? }`: Markdown (the default) lands at `busabase/nodes/{id}/folder/readme.md`, `bodyFormat: "html"` at `\u2026/folder/readme.html`, and writing one format removes the other, so a folder keeps one readme (missing readme reads as an empty string; it does not change `description` or children). `nodeId` takes an id or a slug (looked up among nodes of `content.kind`), same as `nodes.get`.'
     }).input(updateNodeContentInputSchema).output(changeRequestSchema),
     readLines: oc.route({
       method: "GET",
       path: "/nodes/{nodeId}/lines",
       tags: ["Nodes"],
       summary: "Read an exact line range from a node's content",
-      successDescription: 'Lines [startLine, endLine] (range capped at 2000 lines / ~2MB response) from any node type that stores content \u2014 doc, html, whiteboard, workflow. The follow-up to a Unified Grep match with `source: "nodes"`, so an agent can read just the lines around a match instead of `nodes.get`\'s entire document. Line numbers mean whatever they mean for that node type: real source lines for doc/html, positions within the extracted text for the JSON-backed types. `nodeId` takes an id or a slug. A node of another type (a Skill, Drive or AirApp file tree, a Base, a folder) is a 400 that names the endpoint to read it with instead. Replaces `GET /docs/{nodeId}/lines`, which resolved doc nodes only.'
+      successDescription: 'Lines [startLine, endLine] (range capped at 2000 lines / ~2MB response) from any node type that stores content \u2014 doc, folder, html, whiteboard, workflow. The follow-up to a Unified Grep match with `source: "nodes"`, so an agent can read just the lines around a match instead of `nodes.get`\'s entire document. Line numbers mean whatever they mean for that node type: real source lines for doc/folder/html, positions within the extracted text for the JSON-backed types. A folder with no readme object reads as zero lines. `nodeId` takes an id or a slug. A node of another type (a Skill, Drive or AirApp file tree, a Base) is a 400 that names the endpoint to read it with instead. Replaces `GET /docs/{nodeId}/lines`, which resolved doc nodes only.'
     }).input(ReadNodeLinesInputSchema).output(ReadLinesVOSchema),
-    purge: oc.route({
-      method: "DELETE",
-      path: "/nodes/{nodeId}",
-      tags: ["Nodes"],
-      summary: "Permanently delete an archived node",
-      successDescription: "Irreversibly removed an archived folder/doc/skill (and its subtree). Refused unless archived and refused if the subtree contains a Base."
-    }).input(external_exports.object({ nodeId: external_exports.string() })).output(external_exports.object({ purged: external_exports.boolean() })),
+    /**
+    * Permanently delete an already-archived node (and its subtree, Bases
+    * included) — the Trash page's "Delete forever". RPC-only on purpose:
+    * emptying a Trash item can never be undone, so only a person clicking
+    * through the UI's confirm dialog may do it, never an API key or an agent.
+    * Archiving (`node_archive` / `bases.lifecycleChangeRequest`) stays public
+    * — it is a reviewable, restorable change request; purge is neither.
+    *
+    * The `.route(...)` below is commented out rather than deleted so it is
+    * obvious what was here: without a route the procedure is left out of the
+    * OpenAPI spec, the Python SDK, every MCP tool catalog, and the CLI's
+    * generated commands. The dashboard calls it over `/api/rpc` and is
+    * unaffected. Each `/api/v1` router also drops it by hand (see the
+    * `_rpcOnlyNodePurge` lines), because a route-less procedure is otherwise
+    * still SERVED at the path oRPC infers.
+    */
+    purge: oc.input(external_exports.object({ nodeId: external_exports.string() })).output(external_exports.object({ purged: external_exports.boolean() })),
     updateVisibility: oc.route({
       method: "POST",
       path: "/nodes/{nodeId}/visibility",
@@ -26852,26 +28968,26 @@ var busabaseContractRoutes = {
         path: "/node-shares",
         tags: ["Nodes", "Sharing"],
         summary: "List every node in the space carrying its own live public share",
-        successDescription: 'One row per node that someone explicitly published and that is still live \u2014 `scope: "public"` and unexpired \u2014 joined to just enough of the node (name, slug, type, icon) to render and open it. Rows the caller cannot see are omitted (same node-visibility ACL as `nodes.list`), and the stored share password is never returned, only a `hasPassword` flag. Deliberately does NOT include nodes that are merely reachable because an ANCESTOR is shared: this is the list of grants a person made, each revocable on its own with `nodes.share.disable`, which is the same set the workbench sidebar marks with a globe (`NodeVO.shared`).'
+        successDescription: 'One row per node that someone explicitly published and that is still live \u2014 `scope: "public"` and unexpired \u2014 joined to just enough of the node (name, slug, type, icon) to render and open it. Rows the caller cannot see are omitted (same node-visibility ACL as `nodes.list`), and no share password is returned in any form, only a `hasPassword` flag (a node manager reads the password of one node through `nodes.share.get`). Deliberately does NOT include nodes that are merely reachable because an ANCESTOR is shared: this is the list of grants a person made, each revocable on its own with `nodes.share.disable`, which is the same set the workbench sidebar marks with a globe (`NodeVO.shared`).'
       }).output(external_exports.array(sharedNodeSchema)),
       get: oc.route({
         method: "GET",
         path: "/nodes/{nodeId}/share",
         tags: ["Nodes", "Sharing"],
         summary: "Read a node's public link-sharing settings",
-        successDescription: "The node's public-share settings, or null when the node was never shared. The stored password is never returned \u2014 only a `hasPassword` flag. No URL is returned: the shared node keeps its own canonical address, and only the caller knows which origin its reader should use (see `nodeWebUrl` in busabase-sdk)."
+        successDescription: "The node's public-share settings, or null when the node was never shared. `hasPassword` says whether the link is password-protected. `password` carries that password in plaintext ONLY when the caller has `manage` level on the node, so the link and its password can be sent together; it is null for every other caller, when there is no password, and when the password was set before passwords became retrievable (change it to make it readable again). The stored hash is never returned. No URL is returned: the shared node keeps its own canonical address, and only the caller knows which origin its reader should use (see `nodeWebUrl` in busabase-sdk)."
       }).input(external_exports.object({ nodeId: external_exports.string() })).output(nodeShareSchema.nullable()),
       set: oc.route({
         method: "POST",
         path: "/nodes/{nodeId}/share",
         tags: ["Nodes", "Sharing"],
         summary: "Enable or update a node's public link sharing",
-        successDescription: "Turned public sharing on (or updated its capability/password/expiry) and re-materialized the effective public scope down the subtree. Requires `manage` level on the node."
+        successDescription: "Turned public sharing on (or updated its capability/password/expiry) and re-materialized the effective public scope down the subtree. Requires `manage` level on the node. `password` is 4\u201364 characters; `null` removes it and omitting it keeps the current one. Changing the password signs out every visitor who unlocked the old one. The response carries the password in plaintext (see `nodes.share.get`)."
       }).input(external_exports.object({
         nodeId: external_exports.string(),
         scope: external_exports.enum(["none", "public"]),
         capability: external_exports.enum(["read", "submit"]).optional(),
-        password: external_exports.string().nullable().optional(),
+        password: external_exports.string().min(4).max(64).nullable().optional(),
         expiresAt: external_exports.string().datetime().nullable().optional()
       })).output(nodeShareSchema.nullable()),
       disable: oc.route({
@@ -26987,8 +29103,8 @@ var busabaseContractRoutes = {
     path: "/agent/tasks",
     tags: ["Agent"],
     summary: "List agent revision tasks",
-    successDescription: "Change requests awaiting an external agent (request-changes or @ai mentions)."
-  }).output(external_exports.array(agentTaskSchema)) },
+    successDescription: "Change requests awaiting an external agent (request-changes or @ai mentions), oldest first. At most 100 when `limit` is omitted; otherwise one page, where `cursor` is the previous page's last task `id` and a short page means the end. Each change request is a preview (at most 20 operations, field values over 4 KB replaced by a marker): when `truncated` is true, read `changeRequestPath` before revising."
+  }).input(listAgentTasksInputSchema).output(external_exports.array(agentTaskSchema)) },
   spaces: {
     /**
     * The member roster of the space this request is scoped to — the people a
@@ -27006,10 +29122,13 @@ var busabaseContractRoutes = {
   bases: baseContract,
   fileTrees: fileTreeContract,
   airapps: airappRuntimeContract,
+  workflows: workflowRuntimeContract,
   files: fileContract,
   docs: docContract,
   forms: formContract,
   assets: assetsContract,
+  spaceInstructions: spaceInstructionsContract,
+  spaceWelcome: spaceWelcomeContract,
   vault: vaultContract,
   agents: agentsContract,
   webhooks: webhookContract,
@@ -27125,6 +29244,79 @@ var AgentTaskListItemSchema = external_exports.object({
   completedAt: external_exports.string().nullable()
 });
 var AgentTaskDetailSchema = AgentTaskListItemSchema.extend({ result: external_exports.string().nullable() });
+var MemberGrantRoleSchema = external_exports.enum(["member", "admin"]);
+var InviteMemberRequestSchema = external_exports.object({
+  email: external_exports.string().email(),
+  role: MemberGrantRoleSchema.default("member")
+});
+var MemberInvitationResultSchema = external_exports.object({
+  id: external_exports.string(),
+  email: external_exports.string(),
+  role: external_exports.string().nullable(),
+  status: external_exports.string(),
+  resent: external_exports.boolean().optional()
+});
+var PendingMemberInvitationSchema = external_exports.object({
+  id: external_exports.string(),
+  email: external_exports.string(),
+  role: external_exports.string().nullable(),
+  status: external_exports.string(),
+  expiresAt: external_exports.string(),
+  createdAt: external_exports.string(),
+  inviterName: external_exports.string()
+});
+var MemberInvitationIdRequestSchema = external_exports.object({ invitationId: external_exports.string() });
+var MemberSuccessSchema = external_exports.object({ success: external_exports.boolean() });
+var CreateMemberInviteLinkRequestSchema = external_exports.object({
+  role: MemberGrantRoleSchema.default("member"),
+  teamId: external_exports.string().nullish(),
+  requiresApproval: external_exports.boolean().default(false),
+  /** ISO datetime; null/omitted = never expires. */
+  expiresAt: external_exports.string().datetime().nullish(),
+  /** Positive cap on successful joins; null/omitted = unlimited. */
+  maxUses: external_exports.number().int().positive().nullish()
+});
+var MemberInviteLinkSchema = external_exports.object({
+  id: external_exports.string(),
+  /** The join URL to share — what the web's Copy button copies. */
+  url: external_exports.string(),
+  role: external_exports.string(),
+  teamId: external_exports.string().nullable(),
+  teamName: external_exports.string().nullable(),
+  requiresApproval: external_exports.boolean(),
+  expiresAt: external_exports.string().nullable(),
+  maxUses: external_exports.number().nullable(),
+  useCount: external_exports.number(),
+  createdByUserId: external_exports.string(),
+  createdByName: external_exports.string(),
+  createdByImage: external_exports.string().nullable(),
+  revokedAt: external_exports.string().nullable(),
+  createdAt: external_exports.string()
+});
+var MemberInviteLinkIdRequestSchema = external_exports.object({ inviteLinkId: external_exports.string() });
+var MemberJoinRequestSchema = external_exports.object({
+  id: external_exports.string(),
+  userId: external_exports.string(),
+  userName: external_exports.string(),
+  userEmail: external_exports.string(),
+  userImage: external_exports.string().nullable(),
+  source: external_exports.string(),
+  role: external_exports.string(),
+  status: external_exports.string(),
+  createdAt: external_exports.string()
+});
+var ReviewMemberJoinRequestRequestSchema = external_exports.object({
+  joinRequestId: external_exports.string(),
+  decision: external_exports.enum(["approve", "reject"])
+});
+var ReviewMemberJoinRequestResultSchema = external_exports.object({
+  success: external_exports.boolean(),
+  status: external_exports.enum([
+    "pending",
+    "approved",
+    "rejected"
+  ])
+});
 var authenticatedErrors = { UNAUTHORIZED: {
   status: 401,
   message: "Unauthorized",
@@ -27135,6 +29327,131 @@ var notFoundErrors = { NOT_FOUND: {
   message: "Not Found",
   data: ErrorResponseSchema
 } };
+var forbiddenErrors = { FORBIDDEN: {
+  status: 403,
+  message: "Forbidden",
+  data: ErrorResponseSchema
+} };
+var securedOperation = (operation) => ({
+  ...operation,
+  security: [{ bearerAuth: [] }]
+});
+var MEMBERS_PERMISSION_NOTE = "The person behind the credential must be an owner or admin of the space. A `write`-level API key may grant the `member` role; granting `admin` needs a `manage`-level key.";
+var cloudMembersRoutes = {
+  invite: oc.route({
+    method: "POST",
+    path: "/members/invitations",
+    tags: ["Members"],
+    summary: "Invite someone to the space by email",
+    description: `Sends the invitation email right away; it is valid for 7 days. Inviting an address that already has a pending invitation re-sends it. ${MEMBERS_PERMISSION_NOTE}`,
+    successDescription: "Invite one person to this space by email. Sends the invitation email immediately.",
+    spec: securedOperation
+  }).errors({
+    ...authenticatedErrors,
+    ...forbiddenErrors,
+    CONFLICT: {
+      status: 409,
+      message: "Conflict",
+      data: ErrorResponseSchema
+    }
+  }).input(InviteMemberRequestSchema).output(MemberInvitationResultSchema),
+  listInvitations: oc.route({
+    method: "GET",
+    path: "/members/invitations",
+    tags: ["Members"],
+    summary: "List pending email invitations",
+    description: MEMBERS_PERMISSION_NOTE,
+    successDescription: "Pending email invitations for this space.",
+    spec: securedOperation
+  }).errors({
+    ...authenticatedErrors,
+    ...forbiddenErrors
+  }).output(external_exports.array(PendingMemberInvitationSchema)),
+  cancelInvitation: oc.route({
+    method: "DELETE",
+    path: "/members/invitations/{invitationId}",
+    tags: ["Members"],
+    summary: "Cancel an email invitation",
+    description: MEMBERS_PERMISSION_NOTE,
+    successDescription: "Cancel a pending email invitation so its link stops working.",
+    spec: securedOperation
+  }).errors({
+    ...authenticatedErrors,
+    ...forbiddenErrors
+  }).input(MemberInvitationIdRequestSchema).output(MemberSuccessSchema),
+  listInviteLinks: oc.route({
+    method: "GET",
+    path: "/members/invite-links",
+    tags: ["Members"],
+    summary: "List active invite links",
+    description: MEMBERS_PERMISSION_NOTE,
+    successDescription: "Invite links of this space that have not been revoked, each with its `url`.",
+    spec: securedOperation
+  }).errors({
+    ...authenticatedErrors,
+    ...forbiddenErrors
+  }).output(external_exports.array(MemberInviteLinkSchema)),
+  createInviteLink: oc.route({
+    method: "POST",
+    path: "/members/invite-links",
+    tags: ["Members"],
+    summary: "Create an invite link",
+    description: `Defaults match the web: role \`member\`, never expires, unlimited uses, no approval. With \`requiresApproval\`, people who open it file a join request instead of joining. ${MEMBERS_PERMISSION_NOTE}`,
+    successDescription: "Create a shareable invite link for this space; share the returned `url` with the people who should join.",
+    spec: securedOperation
+  }).errors({
+    ...authenticatedErrors,
+    ...forbiddenErrors,
+    BAD_REQUEST: {
+      status: 400,
+      message: "Bad Request",
+      data: ErrorResponseSchema
+    }
+  }).input(CreateMemberInviteLinkRequestSchema).output(MemberInviteLinkSchema),
+  revokeInviteLink: oc.route({
+    method: "DELETE",
+    path: "/members/invite-links/{inviteLinkId}",
+    tags: ["Members"],
+    summary: "Revoke an invite link",
+    description: `People who already joined through it stay members. ${MEMBERS_PERMISSION_NOTE}`,
+    successDescription: "Revoke an invite link so nobody new can join through it.",
+    spec: securedOperation
+  }).errors({
+    ...authenticatedErrors,
+    ...forbiddenErrors,
+    ...notFoundErrors
+  }).input(MemberInviteLinkIdRequestSchema).output(MemberSuccessSchema),
+  listJoinRequests: oc.route({
+    method: "GET",
+    path: "/members/join-requests",
+    tags: ["Members"],
+    summary: "List pending join requests",
+    description: MEMBERS_PERMISSION_NOTE,
+    successDescription: "Pending join requests from invite links that require approval, with the role each would get.",
+    spec: securedOperation
+  }).errors({
+    ...authenticatedErrors,
+    ...forbiddenErrors
+  }).output(external_exports.array(MemberJoinRequestSchema)),
+  reviewJoinRequest: oc.route({
+    method: "POST",
+    path: "/members/join-requests/{joinRequestId}/review",
+    tags: ["Members"],
+    summary: "Approve or reject a join request",
+    description: `Approving adds the requester with the role their invite link grants; approving an \`admin\` request needs a \`manage\`-level key. ${MEMBERS_PERMISSION_NOTE}`,
+    successDescription: "Approve or reject a pending join request.",
+    spec: securedOperation
+  }).errors({
+    ...authenticatedErrors,
+    ...forbiddenErrors,
+    ...notFoundErrors,
+    BAD_REQUEST: {
+      status: 400,
+      message: "Bad Request",
+      data: ErrorResponseSchema
+    }
+  }).input(ReviewMemberJoinRequestRequestSchema).output(ReviewMemberJoinRequestResultSchema)
+};
 var { embedLinks: _embedLinksAlreadyPublishedAtRoot, vault: _localVault, ...cloudWorkbenchRoutes } = busabaseContractRoutes;
 var cloudExtraRoutes = {
   system: {
@@ -27200,7 +29517,9 @@ var cloudExtraRoutes = {
       ...notFoundErrors
     }).input(external_exports.object({ params: external_exports.object({ id: external_exports.string() }) })).output(AgentTaskDetailSchema)
   },
-  embedLinks: busabaseContractRoutes.embedLinks
+  embedLinks: busabaseContractRoutes.embedLinks,
+  members: cloudMembersRoutes,
+  appUsers: cloudAppUsersRoutes
 };
 var cloudContract = oc.prefix("/api/v1").router({
   ...cloudWorkbenchRoutes,
@@ -27239,10 +29558,12 @@ var decodeBusabaseError = (deserializedBody, response) => {
     }).join("; ");
     message = `${message} \u2014 ${details}`;
   }
+  const { error: _error, code: _code, data: _data, ...rest } = body;
+  const data = body.data !== void 0 ? body.data : Object.keys(rest).length ? rest : void 0;
   return new ORPCError(code, {
     status: response.status,
     message,
-    data: body.data
+    data
   });
 };
 function createBusabaseClient(config2 = {}) {
@@ -27406,6 +29727,16 @@ var Busabase = class {
     return this.client.embedLinks;
   }
   /**
+  * App users — the end users of an app built on Busabase (a shop's buyers):
+  * email-code sign-in, sessions, and the signed-in user's own records (cloud
+  * only). For the app's SERVER: pair it with `getAppUserSessionToken(request)`
+  * and `appUserSessionCookie(token)` to keep the session in a cookie on the
+  * app's own domain.
+  */
+  get appUsers() {
+    return createAppUsersClient(this.client);
+  }
+  /**
   * Playbooks — the skills and custom node prompts this space already defines
   * for a job. Call `search` first on every instruction with 2–5 phrasings of
   * the intent (the user's language and English); open a hit with `get` and
@@ -27537,11 +29868,19 @@ var Busabase = class {
   }
 };
 export {
+  APP_USERS_ERROR_CODES,
+  APP_USER_SESSION_HEADER,
+  APP_USER_SESSION_MAX_AGE_SECONDS,
   Busabase,
   CREATABLE_NODE_TYPES,
+  DEFAULT_APP_USER_SESSION_COOKIE,
   DEFAULT_BASE_URL,
+  appUserSessionCookie,
+  clearAppUserSessionCookie,
   cloudContract,
+  createAppUsersClient,
   createBusabaseClient,
+  getAppUserSessionToken,
   getRecordByField,
   grepAssets,
   hashBytes,

@@ -9,7 +9,7 @@
     "en": "Firm-level radar over anonymized casebase analytics: practice-area mix, case-quality indicators, lawyer capability profiles, brand proof points, and management insights ready to hand to leadership or the brand team",
     "zh-CN": "基于脱敏案例库分析的律所级雷达台：业务领域构成、案件质量指标、律师能力画像、品牌佐证素材，以及可直接交给管理层或品牌团队的经营洞察。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "legal",

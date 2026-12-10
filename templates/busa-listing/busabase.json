@@ -9,7 +9,7 @@
     "en": "Listing factory: a product library, listing drafts for each platform, compliance checks for banned words and claims, and a registry of the claims you can use",
     "zh-CN": "商品详情页生产台：商品库、各平台详情页草稿、禁用词与卖点合规检查，以及可放心使用的卖点主张库。"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "tags": [
     "ecommerce",
