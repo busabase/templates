@@ -1420,7 +1420,7 @@
       },
       "description": {
         "en": "Every growth experiment from idea to decision: an analytics agent reads the numbers in each arm, the app works out the lift and whether it is real, and every result becomes a learning the next idea can check against.",
-        "zh-CN": "每个增长实验从想法到结论：分析 Agent 读取两组的数据，应用按同一条规则算出提升幅度和是否显著，样本够了提醒下结论，每个结果都沉淀成经验，下一个想法可以先查一查。"
+        "zh-CN": "每个增长实验从想法到结论：分析 Agent 读取两组的数据，应用按同一规则算出提升幅度和是否显著，样本够了提醒下结论，每个结果都沉淀成经验，下一个想法可以先查一查。"
       },
       "category": "marketing",
       "risk": "gated-write",
@@ -1439,6 +1439,17 @@
         "assets/screenshots/learnings.webp",
         "assets/screenshots/growth-review.webp"
       ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/experiment-zh-CN.webp",
+            "assets/screenshots/learnings-zh-CN.webp",
+            "assets/screenshots/growth-review-zh-CN.webp"
+          ]
+        }
+      },
       "agentPrompts": [
         "What should we decide this week?",
         "What should we test next?",
