@@ -36,6 +36,17 @@
       "assets/screenshots/update-request.webp",
       "assets/screenshots/wiki-review.webp"
     ],
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/page-zh-CN.webp",
+          "assets/screenshots/update-request-zh-CN.webp",
+          "assets/screenshots/wiki-review-zh-CN.webp"
+        ]
+      }
+    },
     "agentPrompts": [
       "Which pages can we not trust right now?",
       "What do people ask that no page answers?",
