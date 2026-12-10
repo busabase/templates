@@ -48,7 +48,15 @@ test('budget pace carries this month’s spend to month end', () => {
   assert.equal(spendPace(byName('Inbound lead researcher'), TODAY), Math.round((1130 / 23) * 30));
   assert.equal(isOverPace(byName('Inbound lead researcher'), TODAY), true, '~$1,474 against $1,200');
   assert.equal(isOverPace(byName('Meeting notes agent'), TODAY), false, '~$391 against $400');
-  assert.equal(spendPace(agent({ 'spend-mtd': 100 }), '2026-02-14'), 200, 'February has 28 days');
+  assert.equal(spendPace(agent({ 'spend-mtd': 100, 'spend-as-of': '2026-02-14' }), '2026-02-14'), 200, 'February has 28 days');
+});
+
+test('budget pace is measured to the day the spend was counted, and only within that month', () => {
+  const row = agent({ status: 'active', 'monthly-budget': 3000, 'spend-mtd': 2050, 'spend-as-of': '2026-11-23' });
+  assert.equal(spendPace(row, '2026-11-27'), Math.round((2050 / 23) * 30), 'a late sync does not lower the rate');
+  assert.equal(spendPace(row, '2026-12-10'), null, 'November spend says nothing about December');
+  assert.equal(isOverPace(row, '2026-12-10'), false);
+  assert.equal(spendPace(agent({ 'spend-mtd': 2050 }), '2026-12-10'), null, 'undated spend is not projected');
 });
 
 test('reviews are due every 30 days, every 14 for agents that act outside, and never-reviewed is due', () => {

@@ -47,15 +47,21 @@ export function createContext({ locale, messages, records, asOf, route, totals }
     if (!value || !/^https?:\/\//.test(value)) return '-';
     return `<a class="rel-link" href="${esc(value)}" target="_blank" rel="noopener noreferrer">${esc(value.replace(/^https?:\/\//, ''))}</a>`;
   };
+  // The month-end projection, or why there is none.
+  const paceText = (row) => {
+    const pace = spendPace(row, asOf);
+    if (pace != null) return t.paceOf(money(pace), money(row.fields['monthly-budget']));
+    return row.fields['spend-as-of'] ? t.spendAsOf(date(row.fields['spend-as-of'])) : t.spendUndated;
+  };
   // Spend against budget: the bar is this month's pace, red once past the budget.
   const spendCell = (row) => {
     const budget = Number(row.fields['monthly-budget']) || 0;
     const spend = Number(row.fields['spend-mtd']) || 0;
     if (!budget && !spend) return '<span class="muted">-</span>';
-    const pace = spendPace(row, asOf) ?? 0;
-    const width = budget ? Math.min(100, (pace / budget) * 100) : 0;
+    const pace = spendPace(row, asOf);
+    const width = budget ? Math.min(100, ((pace ?? spend) / budget) * 100) : 0;
     const over = isOverPace(row, asOf);
-    return `<span class="ar-spend" title="${esc(t.paceOf(money(pace), money(budget)))}"><span class="ar-bar${over ? ' over' : ''}"><span style="width:${width.toFixed(1)}%"></span></span><span class="ar-money${over ? ' over' : ''}">${esc(money(spend))} / ${esc(money(budget))}</span></span>`;
+    return `<span class="ar-spend" title="${esc(paceText(row))}"><span class="ar-bar${over ? ' over' : ''}"><span style="width:${width.toFixed(1)}%"></span></span><span class="ar-money${over ? ' over' : ''}">${esc(money(spend))} / ${esc(money(budget))}</span></span>`;
   };
   const successCell = (row) => {
     const value = row.fields['success-rate'];
@@ -84,7 +90,7 @@ export function createContext({ locale, messages, records, asOf, route, totals }
     if (declared.type === 'markdown') return esc(markdownText(value).slice(0, 140) || '-');
     return esc(safeDisplay(value));
   };
-  return { locale, t, local, records, index, asOf, route, totals, title, peekUrl, date, number, money, spendCell, successCell, reviewText, reviewCell, choiceText, badge, relationLinks, relationText, urlLink, cell };
+  return { locale, t, local, records, index, asOf, route, totals, title, peekUrl, date, number, money, paceText, spendCell, successCell, reviewText, reviewCell, choiceText, badge, relationLinks, relationText, urlLink, cell };
 }
 
 const reasonTone = (reason) => ({ incident: 'danger', failing: 'danger', 'over-pace': 'warning', 'review-due': 'warning', unapproved: 'danger', draft: 'active' })[reason] || '';
@@ -95,7 +101,7 @@ export function overviewHtml(ctx) {
   const metrics = overviewMetrics(records, asOf);
   const tile = (label, value, detail = '', tone = '') => `<div class="${tone}"><span title="${esc(label)}">${esc(label)}</span><strong>${esc(value)}</strong>${detail ? `<small>${esc(detail)}</small>` : ''}</div>`;
   const band = [
-    tile(t.spend, ctx.money(metrics.spend), t.ofBudget(ctx.money(metrics.budget)), metrics.pace > metrics.budget ? 'tile-danger' : ''),
+    tile(t.spend, ctx.money(metrics.spend), [t.ofBudget(ctx.money(metrics.budget)), metrics.spendAsOf && t.spendAsOf(ctx.date(metrics.spendAsOf))].filter(Boolean).join(' · '), metrics.pace > metrics.budget ? 'tile-danger' : ''),
     tile(t.success, metrics.successRate == null ? '-' : `${ctx.number.format(metrics.successRate)}%`, t.runsDetail(ctx.number.format(metrics.runs)), metrics.successRate != null && metrics.successRate < appConfig.successFloor ? 'tile-danger' : 'tile-positive'),
     tile(t.running, metrics.live, t.ofTotal(metrics.live, metrics.total), ''),
     tile(t.issues, metrics.openIncidents + metrics.failing, t.issuesDetail(metrics.openIncidents, metrics.failing), metrics.openIncidents || metrics.failing ? 'tile-danger' : ''),
@@ -172,7 +178,7 @@ export function tableHtml(ctx, baseKey, rows) {
 
 // ── Detail ─────────────────────────────────────────────────────────────────
 // Shown once in the agent's headline, not again as facts.
-const HEADLINE_FIELDS = ['owner', 'monthly-budget', 'spend-mtd', 'runs-7d', 'success-rate', 'last-review', 'reviewer', 'access-level', 'access-scopes', 'open-incidents'];
+const HEADLINE_FIELDS = ['owner', 'monthly-budget', 'spend-mtd', 'spend-as-of', 'runs-7d', 'success-rate', 'last-review', 'reviewer', 'access-level', 'access-scopes', 'open-incidents'];
 
 export function detailHtml(ctx, row, attentionReason) {
   const base = baseByKey(row.baseKey);
@@ -215,7 +221,7 @@ function agentHeadline(ctx, row) {
   const base = baseByKey('agents');
   const runs = Number(f['runs-7d']) || 0;
   const cards = [
-    `<div class="ar-card${isOverPace(row, ctx.asOf) ? ' bad' : ''}"><span class="muted">${esc(t.spend)}</span><strong>${esc(ctx.money(f['spend-mtd']))}</strong>${ctx.spendCell(row)}<small>${esc(t.paceOf(ctx.money(spendPace(row, ctx.asOf)), ctx.money(f['monthly-budget'])))}</small></div>`,
+    `<div class="ar-card${isOverPace(row, ctx.asOf) ? ' bad' : ''}"><span class="muted">${esc(t.spend)}</span><strong>${esc(ctx.money(f['spend-mtd']))}</strong>${ctx.spendCell(row)}<small>${esc(ctx.paceText(row))}</small></div>`,
     `<div class="ar-card${isFailing(row) ? ' bad' : ''}"><span class="muted">${esc(t.success)}</span><strong>${f['success-rate'] == null ? '-' : `${esc(ctx.number.format(Number(f['success-rate'])))}%`}</strong><small>${esc(runs ? t.runs(ctx.number.format(runs)) : t.noRuns)}</small></div>`,
     `<div class="ar-card${isReviewDue(row, ctx.asOf) ? ' warn' : ''}"><span class="muted">${esc(t.reviewCol)}</span><strong>${esc(ctx.reviewText(row))}</strong><small>${esc([f.reviewer, t.reviewEvery(reviewWindow(row))].filter(Boolean).join(' · '))}</small></div>`,
   ].join('');

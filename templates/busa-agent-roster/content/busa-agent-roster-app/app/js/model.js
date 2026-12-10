@@ -84,11 +84,19 @@ export const isLive = (agent) => ['active', 'trial'].includes(agent.fields.statu
 export const isFailing = (agent, rules = RULES) => isLive(agent) && num(agent.fields['success-rate']) != null && num(agent.fields['success-rate']) < rules.successFloor;
 
 const daysInMonth = (iso) => new Date(Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)), 0)).getUTCDate();
-/** This month's spend carried to month end at the rate so far. */
+/** Whether `spend-mtd` was counted in the month of `today`. */
+export const isSpendCurrent = (agent, today) => {
+  const counted = String(agent.fields['spend-as-of'] || '');
+  return counted.slice(0, 7) === today.slice(0, 7) && counted <= today;
+};
+/**
+ * This month's spend carried to month end at the rate up to `spend-as-of`.
+ * Spend from another month, or with no date, says nothing about this one.
+ */
 export const spendPace = (agent, today) => {
   const spend = num(agent.fields['spend-mtd']);
-  if (spend == null) return null;
-  return Math.round((spend / Number(today.slice(8, 10))) * daysInMonth(today));
+  if (spend == null || !isSpendCurrent(agent, today)) return null;
+  return Math.round((spend / Number(agent.fields['spend-as-of'].slice(8, 10))) * daysInMonth(today));
 };
 /** Heading past its monthly budget at this month's rate. */
 export const isOverPace = (agent, today) => isLive(agent) && num(agent.fields['monthly-budget']) != null && (spendPace(agent, today) ?? 0) > num(agent.fields['monthly-budget']);
@@ -154,6 +162,8 @@ export function overviewMetrics(records, today, rules = RULES) {
     live: live.length,
     spend: sum(live, 'spend-mtd'),
     budget: sum(live, 'monthly-budget'),
+    // Set when some of that spend is from an earlier sync month: the latest such date.
+    spendAsOf: live.filter((row) => !isSpendCurrent(row, today)).map((row) => row.fields['spend-as-of']).filter(Boolean).sort().at(-1) || null,
     pace: live.reduce((total, row) => total + (spendPace(row, today) ?? 0), 0),
     runs,
     // Success weighted by runs: a busy agent's failures count for more.

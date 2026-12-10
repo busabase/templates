@@ -77,7 +77,8 @@ rosters are installed, ask which one before writing.
   `writes-internal` (changes internal systems), `acts-external` (sends, pays or changes something
   outside the company). `access-scopes` — the access in detail, system by system.
 - `status` — `trial`, `active`, `paused`, `retired`. Trial and active agents are **running**.
-- `monthly-budget` and `spend-mtd` — dollars this calendar month.
+- `monthly-budget` and `spend-mtd` — dollars this calendar month. `spend-as-of` — the date
+  `spend-mtd` was counted through; set the two together.
 - `runs-7d` and `success-rate` — runs over the last seven days and the share, in %, that finished
   without an error or a human correction. Leave `success-rate` empty when there were no runs.
 - `open-incidents` — its incidents that are `open` or `investigating`.
@@ -108,7 +109,8 @@ amounts; for `model`, the model names.
 ```txt
 running       = status is active or trial         (paused and retired agents raise nothing)
 failing       = running and success-rate < 90      (no runs, no verdict)
-spend pace    = spend-mtd ÷ day of the month × days in the month
+spend pace    = spend-mtd ÷ day of spend-as-of × days in the month
+                (none when spend-as-of is empty or from another month)
 over pace     = running and spend pace > monthly-budget
 review window = 14 days if access-level is acts-external, otherwise 30 days
 review due    = running and no review inside its window, or never reviewed
@@ -128,7 +130,7 @@ flag that disagrees with the records is visible at once.
 ### Sync run logs and billing (daily, ops agent)
 
 1. For each running agent, read its platform's run log and its billing for this month.
-2. Update only `runs-7d`, `success-rate`, `spend-mtd`, `last-run`. If you cannot reach a source,
+2. Update only `runs-7d`, `success-rate`, `spend-mtd`, `spend-as-of`, `last-run`. If you cannot reach a source,
    leave the field and say so — never carry an old number forward as if it were new.
 3. If a run log shows something a person must know — a wrong action, a runaway loop, a cost
    spike — add an `incidents` row and update `open-incidents`.

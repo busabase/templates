@@ -41,7 +41,7 @@ const OPEN = { 'ag-refund': 1, 'ag-ci-fixer': 1, 'ag-lead-researcher': 1 };
 const agents = AGENTS.map(([key, name, team, owner, job, platform, model, access, scopes, status, budget, spend, runs, success, lastRun, lastReview, reviewer, summary]) => {
   const fields = {
     name, team, owner, job, platform, model, 'access-level': access, 'access-scopes': scopes, status,
-    'monthly-budget': budget, 'spend-mtd': spend, 'runs-7d': runs, 'open-incidents': OPEN[key] || 0, 'last-run': lastRun, summary,
+    'monthly-budget': budget, 'spend-mtd': spend, 'spend-as-of': status === 'retired' ? '2026-10-31' : '2026-11-23', 'runs-7d': runs, 'open-incidents': OPEN[key] || 0, 'last-run': lastRun, summary,
   };
   if (success != null) fields['success-rate'] = success;
   if (lastReview) fields['last-review'] = lastReview;

@@ -23,8 +23,8 @@
         "zh-CN": "跑今天的 Agent 同步"
       },
       "body": {
-        "en": "Read the `busa-agent-roster` skill in this folder and follow it. From each platform’s run logs and the billing dashboards, update every agent’s `runs-7d`, `success-rate`, `spend-mtd` and `last-run`. Log anything that looks like an incident. Never change an agent’s prompt, model, access or budget yourself; list what you would propose.",
-        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。从各平台的运行日志和账单后台，更新每个 Agent 的 `runs-7d`、`success-rate`、`spend-mtd` 和 `last-run`。看起来像事故的都记一条。不要自己修改任何 Agent 的提示词、模型、权限或预算；把你的建议列出来。"
+        "en": "Read the `busa-agent-roster` skill in this folder and follow it. From each platform’s run logs and the billing dashboards, update every agent’s `runs-7d`, `success-rate`, `spend-mtd`, `spend-as-of` and `last-run`. Log anything that looks like an incident. Never change an agent’s prompt, model, access or budget yourself; list what you would propose.",
+        "zh-CN": "先阅读本文件夹里的 `busa-agent-roster` Skill，按它的规则做。从各平台的运行日志和账单后台，更新每个 Agent 的 `runs-7d`、`success-rate`、`spend-mtd`、`spend-as-of` 和 `last-run`。看起来像事故的都记一条。不要自己修改任何 Agent 的提示词、模型、权限或预算；把你的建议列出来。"
       },
       "intent": "change"
     },

@@ -197,11 +197,19 @@
       "options": {}
     },
     {
+      "slug": "spend-as-of",
+      "name": "Spend counted through",
+      "type": "date",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
       "slug": "runs-7d",
       "name": "Runs, last 7 days",
       "type": "number",
       "required": false,
-      "position": 11,
+      "position": 12,
       "options": {}
     },
     {
@@ -209,7 +217,7 @@
       "name": "Success rate, last 7 days (%)",
       "type": "number",
       "required": false,
-      "position": 12,
+      "position": 13,
       "options": {}
     },
     {
@@ -217,7 +225,7 @@
       "name": "Open incidents",
       "type": "number",
       "required": false,
-      "position": 13,
+      "position": 14,
       "options": {}
     },
     {
@@ -225,7 +233,7 @@
       "name": "Last run",
       "type": "date",
       "required": false,
-      "position": 14,
+      "position": 15,
       "options": {}
     },
     {
@@ -233,7 +241,7 @@
       "name": "Last reviewed",
       "type": "date",
       "required": false,
-      "position": 15,
+      "position": 16,
       "options": {}
     },
     {
@@ -241,7 +249,7 @@
       "name": "Reviewed by",
       "type": "text",
       "required": false,
-      "position": 16,
+      "position": 17,
       "options": {}
     },
     {
@@ -249,7 +257,7 @@
       "name": "Latest word",
       "type": "longtext",
       "required": false,
-      "position": 17,
+      "position": 18,
       "options": {}
     }
   ],
