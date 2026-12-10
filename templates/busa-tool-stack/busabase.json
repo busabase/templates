@@ -36,6 +36,17 @@
       "assets/screenshots/charges.webp",
       "assets/screenshots/stack-review.webp"
     ],
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/tool-zh-CN.webp",
+          "assets/screenshots/charges-zh-CN.webp",
+          "assets/screenshots/stack-review-zh-CN.webp"
+        ]
+      }
+    },
     "agentPrompts": [
       "Where are we wasting money on tools?",
       "What can we cancel this month?",
