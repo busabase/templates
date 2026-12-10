@@ -9,7 +9,7 @@
     "en": "One shared space for an investment team: a single record per company, every meeting, filed document and post-investment update linked to it, follow-ups with owners, and a weekly leadership digest — kept current by each person's own agent.",
     "zh-CN": "投资团队的共享空间：一家公司一条项目记录，所有会议、资料和投后进展都关联到它，待跟进有负责人，管理层每周一份周报——由每个人自己的智能体随手维护。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "venture-capital",

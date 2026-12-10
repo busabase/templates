@@ -9,7 +9,7 @@
     "en": "Agents read IT tickets, paperwork, training, 1:1s and pulse surveys for every new hire, score each by one rule, and flag who is stuck or starts without a laptop.",
     "zh-CN": "Agent 读取每位新员工的 IT 工单、入职手续、培训、1:1 和脉搏问卷，按同一条规则打分，及早标出谁卡住了、谁下周一入职还没拿到电脑——每个卡住的人都有跟进措施，每周一自动出入职周报。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "onboarding",

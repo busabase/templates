@@ -13,7 +13,9 @@ import {
   listDriveFiles,
   listRecordsPage,
   resolveDrive,
+  resolveOwnInstall,
 } from "../insure-client.js?v=0.1.0";
+import { runtime } from "../runtime.js";
 import {
   metadataFields,
   needsGovernance,
@@ -120,12 +122,17 @@ async function readSnapshot() {
   const warnings = [];
   const limit = appConfig.readLimit || 50;
 
+  // This install's own resources first (by ownership stamp); the declared
+  // slugs only when the install cannot be identified — see resolveOwnInstall.
+  const install = await resolveOwnInstall(appConfig.appId, runtime.nodeId).catch(() => null);
   const [driveResult, allBases] = await Promise.all([
-    settle("drive", resolveDrive("", drive.slug), warnings),
+    settle("drive", install?.drive ? resolveDrive(install.drive.id) : resolveDrive("", drive.slug), warnings),
     settle("bases", listBases(), warnings),
   ]);
   const findBase = (key) => {
     const declared = baseByKey(key);
+    const stamped = install?.basesByKey?.[key];
+    if (stamped) return (allBases || []).find((base) => base.id === stamped.baseId) || null;
     return (allBases || []).find((base) => base.slug === declared.slug) || null;
   };
   const featuredBase = findBase("featured");

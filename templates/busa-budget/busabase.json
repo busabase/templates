@@ -9,7 +9,7 @@
     "en": "Agents read the ledger, the forecast, headcount, purchase orders and contract renewals for every cost center, score each by one rule, and flag the departments heading over budget while there is still time to act.",
     "zh-CN": "Agent 读取每个部门的总账实际数、全年预测、编制、采购单和续费合同，按同一条规则打分，在还来得及调整的时候标出预计超支的部门——每个有风险的部门都有措施，每周一自动出预算周报。"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "tags": [
     "budget",

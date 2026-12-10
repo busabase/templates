@@ -68,6 +68,40 @@ export async function listNodes() {
   return Array.isArray(nodes) ? nodes : [];
 }
 
+/**
+ * This copy's own install: its Folder, and the Bases and Drive stamped as this
+ * app's inside it (`metadata.appId` + `resourceKey`, written by the installer).
+ *
+ * Slugs cannot find it. A Template Center install names the Folder
+ * `f-<uuid>`, prefixes its Base slugs with that, and renames a Drive whose slug
+ * is taken (`kelly-insure-data-files-2`); a Space may also hold two installs.
+ * The Folder is the parent of the running AirApp node when the host names it,
+ * otherwise the only stamped install there is. `null` when neither applies —
+ * the caller falls back to the declared slugs, as before.
+ */
+export async function resolveOwnInstall(appId, runningNodeId = null) {
+  const flat = [];
+  const stack = [...(await listNodes())];
+  while (stack.length) {
+    const node = stack.shift();
+    flat.push(node);
+    if (Array.isArray(node?.children)) stack.push(...node.children);
+  }
+  const owned = (node) => node?.metadata?.appId === appId;
+  const roots = flat.filter((node) => node?.type === "folder" && owned(node) && node.metadata?.resourceKey === "app-root");
+  const running = runningNodeId ? flat.find((node) => node?.id === runningNodeId) : null;
+  const root = roots.find((node) => node.id === running?.parentId) || (roots.length === 1 ? roots[0] : null);
+  if (!root) return null;
+  const children = (root.children || []).filter(owned);
+  return {
+    folder: root,
+    basesByKey: Object.fromEntries(
+      children.filter((node) => node.type === "base" && node.baseId).map((node) => [node.metadata.resourceKey, node]),
+    ),
+    drive: children.find((node) => node.type === "drive") || null,
+  };
+}
+
 export async function resolveBase(id = "", slug = "") {
   if (!id && !slug) return null;
   const bases = await listBases();

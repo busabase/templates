@@ -30,6 +30,9 @@ const normalize = (body) => {
     // the browser, which is where these 66 copies were.
     hosted: body.hosted === true,
     determined: true,
+    // The AirApp node the host is running (newer Busabase only). It is how this
+    // copy finds its OWN install when a Space holds more than one.
+    nodeId: typeof body.nodeId === "string" && body.nodeId ? body.nodeId : null,
   };
 };
 
