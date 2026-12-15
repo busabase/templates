@@ -1,0 +1,219 @@
+{
+  "name": "Workflows 工作事项",
+  "description": "One row per piece of work the company does again and again, timed from request to finished: how many days and how many hands-on hours it took before AI, how many it takes now, and what the AI on it costs a month. 公司反复在做的每一件事：用 AI 以前要几天、几小时，现在要几天、几小时，这件事上每月花多少 AI 钱。",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "explain",
+      "label": {
+        "en": "Why is this work not getting faster?",
+        "zh-CN": "这件事为什么没变快"
+      },
+      "body": {
+        "en": "Read the `busa-ai-payback` skill in this folder and follow it. For the work I name, show days and hands-on hours before and now, how much of the time is waiting, the verdict by the skill’s rule, and the one or two things it waits for. Suggest one fix. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-ai-payback` Skill，按它的规则做。针对我说的这件事，列出以前和现在的天数、动手小时，算出有多少时间在等，按 Skill 的规则给结论，说清楚它在等什么，并给一条改进建议。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "add-work",
+      "label": {
+        "en": "Add a piece of work to time",
+        "zh-CN": "加一件要计时的事"
+      },
+      "body": {
+        "en": "Read the `busa-ai-payback` skill in this folder and follow it. Add the work I describe: name, department, owner, where counting starts and ends, times a month. Ask me how long it took before AI; if nobody knows, leave it empty and add a fix to measure it. Never guess a number.",
+        "zh-CN": "先阅读本文件夹里的 `busa-ai-payback` Skill，按它的规则做。把我说的这件事加进来：名称、部门、负责人、从哪算到哪、每月几次。问我用 AI 以前要多久；没人知道就空着，并加一条「先测一下」的改进项。不要猜数字。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Work 事项",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "department",
+      "name": "Department 部门",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "owner",
+      "name": "Owner 负责人",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "from-to",
+      "name": "Counted from → to 从哪算到哪",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "before-days",
+      "name": "Before: days 以前：天数",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "before-hours",
+      "name": "Before: hands-on hours 以前：动手小时",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "now-days",
+      "name": "Now: days 现在：天数",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "now-hours",
+      "name": "Now: hands-on hours 现在：动手小时",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "measured-on",
+      "name": "Last timed 最近计时",
+      "type": "date",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "jobs-per-month",
+      "name": "Times a month 每月次数",
+      "type": "number",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "hour-cost",
+      "name": "Cost of one staff hour 每小时人工成本",
+      "type": "number",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "ai-cost",
+      "name": "AI cost a month 每月 AI 花费",
+      "type": "number",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "ai-mode",
+      "name": "How AI is used AI 用法",
+      "type": "select",
+      "required": false,
+      "position": 12,
+      "options": {
+        "choices": [
+          {
+            "id": "solo",
+            "name": "Each on their own 各用各的",
+            "color": "amber"
+          },
+          {
+            "id": "shared",
+            "name": "Team shares one 团队共用",
+            "color": "cyan"
+          },
+          {
+            "id": "connected",
+            "name": "Wired into the work 接进流程",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "note",
+      "name": "What is going on 现状",
+      "type": "longtext",
+      "required": false,
+      "position": 13,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "All work 全部事项",
+      "description": "Every workflow, before and now",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "ai-cost",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "department",
+          "before-days",
+          "now-days",
+          "before-hours",
+          "now-hours",
+          "ai-cost",
+          "ai-mode"
+        ]
+      }
+    },
+    {
+      "slug": "solo",
+      "name": "Each on their own 各用各的",
+      "description": "Work where everyone uses AI alone",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "ai-mode",
+            "operator": "equals",
+            "value": "solo"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "ai-cost",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "department",
+          "owner",
+          "before-days",
+          "now-days",
+          "ai-cost"
+        ]
+      }
+    }
+  ]
+}

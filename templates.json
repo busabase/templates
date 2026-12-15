@@ -383,6 +383,62 @@
       }
     },
     {
+      "subdir": "templates/busa-ai-payback",
+      "name": "busa-ai-payback",
+      "displayName": {
+        "en": "AI Payback",
+        "zh-CN": "AI 提效账本"
+      },
+      "description": {
+        "en": "Every employee has AI, so why is the company no faster? Time each piece of work from request to finished, before AI and now, see how much of it is waiting, and set it against what the AI costs.",
+        "zh-CN": "给每个员工都配了 AI，公司怎么还没变快？给每件事从提出到办完计时，看清哪些真的快了、哪些只是人快了事还在等、哪些钱白花了，再一件件把卡住的地方改掉。"
+      },
+      "category": "operations",
+      "risk": "gated-write",
+      "tags": [
+        "ai-adoption",
+        "business-owner",
+        "productivity",
+        "ai-spend",
+        "risk:gated-write",
+        "multi-agent"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/work.webp",
+        "assets/screenshots/fixes.webp",
+        "assets/screenshots/bills.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/work-zh-CN.webp",
+            "assets/screenshots/fixes-zh-CN.webp",
+            "assets/screenshots/bills-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "We pay for AI every month. Is it working?",
+        "What should we stop paying for?",
+        "Run this month's AI check-up."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 59,
+        "files": 30,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-audit",
       "name": "busa-audit",
       "displayName": {
