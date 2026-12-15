@@ -1,0 +1,6 @@
+{"key":"lm-discount","fields":{"title":"批发折扣","decides-now":"沈国栋（老板）","asked":148,"approved":148,"wait-days":4.1,"status":"suggested","counted-on":"2026-12-11","reason":"148 次全批了。等的时候有两个客户去了别家。","could-decide":"徐岚","limit":"8% 以内"}}
+{"key":"lm-pay-small","fields":{"title":"已对上账的供应商付款","decides-now":"沈国栋（老板）","asked":212,"approved":212,"wait-days":2.6,"status":"suggested","counted-on":"2026-12-11","reason":"财务已经把送货、发票、订单对上了，从来没改过一笔。","could-decide":"陈锐","limit":"5 万以内"}}
+{"key":"lm-launch","fields":{"title":"新品上不上","decides-now":"沈国栋（老板）","asked":46,"approved":45,"wait-days":5.8,"status":"suggested","counted-on":"2026-12-11","reason":"只否过一款，那款评分 3.1。","could-decide":"林晓","limit":"毛利 40% 以上、样品 4 分以上"}}
+{"key":"lm-refund","fields":{"title":"符合规则的退款","decides-now":"周敏","asked":1930,"approved":1930,"wait-days":0.1,"status":"handed-over","counted-on":"2026-12-11","reason":"十月起交给客服 Agent 直接处理。","could-decide":"周敏","limit":"200 元以内"}}
+{"key":"lm-pay-large","fields":{"title":"5 万以上的付款","decides-now":"沈国栋（老板）","asked":37,"approved":33,"wait-days":2.9,"status":"keep","counted-on":"2026-12-11","reason":"退回过 4 笔，都有道理。"}}
+{"key":"lm-lease","fields":{"title":"门店租约","decides-now":"沈国栋（老板）","asked":3,"approved":2,"wait-days":8.5,"status":"keep","counted-on":"2026-12-11","reason":"次数少、金额大、一签五年。"}}

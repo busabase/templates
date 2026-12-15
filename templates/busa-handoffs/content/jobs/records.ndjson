@@ -1,0 +1,17 @@
+{"key":"jb-lease","fields":{"title":"苏州新店租约","kind":"contract","status":"moving","owner":"吴迪","started-on":"2026-12-03","due-date":"2026-12-18","value":2400000,"note":"海港城商场，五年。房东只把铺位留到周五。"}}
+{"key":"jb-sofa","fields":{"title":"「云朵」沙发上新","kind":"launch","status":"moving","owner":"林晓","started-on":"2026-12-01","due-date":"2026-12-16","value":900000,"note":"元旦主推款，广告 12 月 20 日就开始投。"}}
+{"key":"jb-chenghai","fields":{"title":"澄海经销商年度报价","kind":"quote","status":"moving","owner":"徐岚","started-on":"2026-12-07","due-date":"2026-12-11","value":640000,"note":"去年拿了 58 万的货，今年同时问了另外两家。"}}
+{"key":"jb-jinhe","fields":{"title":"锦禾家具尾款","kind":"payment","status":"moving","owner":"梅婷","started-on":"2026-12-08","due-date":"2026-12-12","value":372000,"note":"这笔不付，一月的货他们不发。"}}
+{"key":"jb-nanning","fields":{"title":"南宁家居卖场报价","kind":"quote","status":"moving","owner":"徐岚","started-on":"2026-12-09","due-date":"2026-12-15","value":210000,"note":"这家第一次下单。"}}
+{"key":"jb-hotel","fields":{"title":"晨曦酒店 220 间客房软装","kind":"order","status":"moving","owner":"徐岚","started-on":"2026-11-26","due-date":"2026-12-20","value":1860000,"note":"酒店 1 月 18 日开业，生产要 25 天。"}}
+{"key":"jb-freight","fields":{"title":"11 月物流月结","kind":"payment","status":"moving","owner":"梅婷","started-on":"2026-12-09","due-date":"2026-12-18","value":118000}}
+{"key":"jb-clerk","fields":{"title":"深圳北店长","kind":"hire","status":"moving","owner":"吴迪","started-on":"2026-12-01","due-date":"2026-12-22","note":"现任店长 12 月 31 日走。"}}
+{"key":"jb-claim","fields":{"title":"平台扣款申诉","kind":"other","status":"moving","owner":"周敏","started-on":"2026-12-08","due-date":"2026-12-16","value":86000,"note":"平台周三晚上关闭申诉入口。"}}
+{"key":"jb-rattan","fields":{"title":"藤编收纳盒上新","kind":"launch","status":"moving","owner":"林晓","started-on":"2026-12-10","due-date":"2026-12-24","value":480000}}
+{"key":"jb-creator","fields":{"title":"五位达人年度合作","kind":"contract","status":"moving","owner":"高远","started-on":"2026-12-10","due-date":"2026-12-23","value":300000}}
+{"key":"jb-overseas","fields":{"title":"海外仓补货","kind":"order","status":"moving","owner":"林晓","started-on":"2026-12-11","due-date":"2026-12-28","value":760000}}
+{"key":"jb-newyear","fields":{"title":"元旦促销","kind":"other","status":"moving","owner":"高远","started-on":"2026-12-07","due-date":"2026-12-20","value":150000}}
+{"key":"jb-giftbox","fields":{"title":"企业团购礼盒","kind":"order","status":"moving","owner":"徐岚","started-on":"2026-12-13","due-date":"2026-12-26","value":95000}}
+{"key":"jb-wuhan","fields":{"title":"武汉装修公司报价","kind":"quote","status":"done","owner":"徐岚","started-on":"2026-12-01","due-date":"2026-12-05","value":88000,"done-on":"2026-12-08","note":"等了六天批下来才签。"}}
+{"key":"jb-lamp","fields":{"title":"「港湾」台灯上新","kind":"launch","status":"done","owner":"林晓","started-on":"2026-11-25","due-date":"2026-12-04","value":260000,"done-on":"2026-12-09"}}
+{"key":"jb-packaging","fields":{"title":"包材供应商付款","kind":"payment","status":"done","owner":"梅婷","started-on":"2026-12-03","due-date":"2026-12-08","value":46000,"done-on":"2026-12-09"}}

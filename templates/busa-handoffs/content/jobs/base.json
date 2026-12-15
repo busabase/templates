@@ -1,0 +1,192 @@
+{
+  "name": "Jobs 在办的事",
+  "description": "Everything in hand that more than one department has to touch: an order, a quote, a launch, a payment, a contract, a hire. 正在办、要过不止一个部门的事：订单、报价、上新、付款、合同、招人。",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "where-is-it",
+      "label": {
+        "en": "Where is this job, and what does it wait for?",
+        "zh-CN": "这件事现在到谁那了，在等什么"
+      },
+      "body": {
+        "en": "Read the `busa-handoffs` skill in this folder and follow it. For the job I name, say whose hands it is in, since when, what it waits for, every stop it made with the days at each, and what would move it today. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-handoffs` Skill，按它的规则做。针对我说的这件事，说清楚现在在谁手里、从哪天开始、在等什么，列出每一站各停了几天，以及今天做什么能让它往下走。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "start-job",
+      "label": {
+        "en": "Start tracking a job",
+        "zh-CN": "把一件事放上来盯着"
+      },
+      "body": {
+        "en": "Read the `busa-handoffs` skill in this folder and follow it. Add the job I describe and its first handoff: who has it now and since when. Ask me for the date it was promised and the money at stake if I did not say.",
+        "zh-CN": "先阅读本文件夹里的 `busa-handoffs` Skill，按它的规则做。把我说的事加进来，并记第一次交接：现在在谁手里、从哪天开始。没说答应哪天、涉及多少钱的话就问我。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Job 事情",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind 类型",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "order",
+            "name": "Order 订单",
+            "color": "cyan"
+          },
+          {
+            "id": "quote",
+            "name": "Quote 报价",
+            "color": "slate"
+          },
+          {
+            "id": "launch",
+            "name": "Launch 上新",
+            "color": "slate"
+          },
+          {
+            "id": "payment",
+            "name": "Payment 付款",
+            "color": "slate"
+          },
+          {
+            "id": "contract",
+            "name": "Contract 合同",
+            "color": "slate"
+          },
+          {
+            "id": "hire",
+            "name": "Hire 招人",
+            "color": "slate"
+          },
+          {
+            "id": "other",
+            "name": "Other 其他",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "moving",
+            "name": "In hand 在办",
+            "color": "slate"
+          },
+          {
+            "id": "done",
+            "name": "Done 办完",
+            "color": "emerald"
+          },
+          {
+            "id": "dropped",
+            "name": "Dropped 不办了",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "owner",
+      "name": "Who wants it done 谁在推",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "value",
+      "name": "Money at stake 涉及金额",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "started-on",
+      "name": "Started 开始",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "due-date",
+      "name": "Promised by 答应哪天",
+      "type": "date",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "done-on",
+      "name": "Done on 办完日期",
+      "type": "date",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "note",
+      "name": "What it is about 情况",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "in-hand",
+      "name": "In hand 在办",
+      "description": "Everything not finished yet",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "moving"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "due-date",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "kind",
+          "owner",
+          "value",
+          "started-on",
+          "due-date"
+        ]
+      }
+    }
+  ]
+}

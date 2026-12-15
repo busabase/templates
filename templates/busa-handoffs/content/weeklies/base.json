@@ -1,0 +1,135 @@
+{
+  "name": "Weekly Notes 每周一页",
+  "description": "One page a week for the owner: what got finished, what is stuck and in whose hands, and the one change that would free the most. 每周给老板的一页纸：办完了什么、卡着什么、在谁手里，改哪一处能放开最多事。",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write-week",
+      "label": {
+        "en": "Write this week’s page",
+        "zh-CN": "写这周的一页纸"
+      },
+      "body": {
+        "en": "Read the `busa-handoffs` skill in this folder and follow it. Write one page for the owner: jobs finished, jobs stuck with whose hands they are in and the money, what waits for the owner personally, and the one change that would free the most. Plain words, under 200 words, saved as a draft.",
+        "zh-CN": "先阅读本文件夹里的 `busa-handoffs` Skill，按它的规则做。给老板写一页纸：办完几件，卡着几件、在谁手里、压多少钱，哪些在等老板自己，改哪一处能放开最多事。大白话，300 字以内，存成草稿。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "compare",
+      "label": {
+        "en": "Is it getting better?",
+        "zh-CN": "有没有好转"
+      },
+      "body": {
+        "en": "Read the `busa-handoffs` skill in this folder and follow it. Compare the last four weekly pages: jobs finished, jobs stuck, money stuck, and whose hands they sat in. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-handoffs` Skill，按它的规则做。对比最近四周：办完几件、卡住几件、压着多少钱、卡在谁手里。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Week 周",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft 草稿",
+            "color": "amber"
+          },
+          {
+            "id": "final",
+            "name": "Final 定稿",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "week-end",
+      "name": "Week ending 截至",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "finished",
+      "name": "Jobs finished 办完几件",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "stuck",
+      "name": "Jobs stuck 卡住几件",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "money-stuck",
+      "name": "Money stuck 压着多少钱",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by 写入者",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Page 正文",
+      "type": "markdown",
+      "required": false,
+      "position": 7,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every week, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "week-end",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "week-end",
+          "finished",
+          "stuck",
+          "money-stuck"
+        ]
+      }
+    }
+  ]
+}

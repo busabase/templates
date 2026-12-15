@@ -1,0 +1,71 @@
+// Every visible string, in both languages. Screens look keys up here; none
+// hard-code copy, so a third locale is one more block.
+const common = {
+  en: {
+    views: 'Views', language: 'Language', guide: 'Help & settings', loading: 'Reading the latest page of each table…', refresh: 'Refresh', retry: 'Retry', close: 'Close', back: 'Back', open: 'Open navigation',
+    openFull: 'Open full page', select: 'Select a row to see it here.', notLoaded: 'Not in the loaded rows', empty: 'Nothing here yet.', matches: 'No loaded rows match.', clear: 'Clear filters', more: 'Load more', all: 'All', allOwners: 'Everyone',
+    search: 'Filter loaded rows', partial: 'Some tables could not be read; their numbers are missing, not zero.', stale: 'This data is more than 15 minutes old. Refresh to see the latest.',
+    attention: 'Look at these first', needsYou: 'Look at these first', seeAll: (count) => `See all ${count}`, item: 'Item', table: 'Table', whyHere: 'Why it is here', owner: 'Owner', statusFilter: 'Status', ownerFilter: 'Owner',
+    askTitle: 'What you can ask your agent', boundaryTitle: 'What this app does not do', runtimeTitle: 'Connection', guideTitle: 'How this works', loopTitle: 'In four steps', provider: 'Data source', runtime: 'Runtime',
+    hintHosted: 'Running inside Busabase with your own session. Check that this folder was installed whole and that you can read it.', hintStandalone: 'Running standalone. Connect to Busabase from the setup screen, or open the app inside Busabase.',
+    hintDevProxy: 'Running standalone with a server-side credential. Check its Space and permissions.', hintUnknown: 'Could not tell where this app is running. Reload, or open it from Busabase.',
+    permission: 'This account cannot read this desk.', setup: 'This desk is not installed completely.', error: 'The data could not be read.',
+  },
+  'zh-CN': {
+    views: '视图', language: '语言', guide: '帮助与设置', loading: '正在读取每张表最新的一页…', refresh: '刷新', retry: '重试', close: '关闭', back: '返回', open: '打开导航',
+    openFull: '打开完整页面', select: '选择一行在这里查看。', notLoaded: '不在已加载的记录中', empty: '这里还没有内容。', matches: '已加载的记录中没有匹配项。', clear: '清除筛选', more: '加载更多', all: '全部', allOwners: '所有人',
+    search: '筛选已加载的记录', partial: '部分表读取失败，相关数字是缺失而不是零。', stale: '数据已超过 15 分钟，刷新查看最新内容。',
+    attention: '先看这几件', needsYou: '先看这几件', seeAll: (count) => `查看全部 ${count} 项`, item: '事项', table: '所在表', whyHere: '为什么在这里', owner: '负责人', statusFilter: '状态', ownerFilter: '负责人',
+    askTitle: '你可以对 Agent 说', boundaryTitle: '这个应用不做什么', runtimeTitle: '连接', guideTitle: '这个怎么用', loopTitle: '四步', provider: '数据来源', runtime: '运行环境',
+    hintHosted: '正在 Busabase 内以你的账号运行。请确认这个文件夹是完整安装的，并且你有读取权限。', hintStandalone: '正在独立运行。请在设置页连接 Busabase，或在 Busabase 里打开这个应用。',
+    hintDevProxy: '正在独立运行并使用服务端凭据。请检查它的空间和权限。', hintUnknown: '无法判断应用运行在哪里。请刷新，或从 Busabase 中打开。',
+    permission: '这个账号没有读取权限。', setup: '没有完整安装。', error: '数据读取失败。',
+  },
+};
+
+export const messages = {
+  en: {
+    ...common.en,
+    overview: 'In whose hands', reasonSummary: 'What waits for a decision or sat too long', allOwners: 'Everyone', ownerFilter: 'In whose hands', owner: 'In whose hands',
+    heroContext: (date, count) => `${date} · ${count} jobs in hand`,
+    hero: (moving, stuck, money, who, count) => (stuck ? `<b>${stuck}</b> of ${moving} jobs are stuck, holding up <b>${money}</b>. Most of them, <b>${count}</b>, are with <b>${who}</b>.` : `${moving} jobs in hand, and none of them is stuck.`),
+    stuckTile: 'Stuck', outOf: (count, total) => `${count} / ${total}`, stuckDetail: 'sat past their day', moneyTile: 'Money held up', moneyDetail: 'in the stuck jobs', decideValue: (count) => String(count), decideTile: 'Wait for a decision', decideDetail: 'a yes or no moves them', waitTile: 'Lost waiting for a yes', waitDetail: (count) => `in 90 days, ${count} kinds of approval`,
+    daysValue: (days) => (String(days) === '1' ? '1 day' : `${days} days`), sameDay: 'same day',
+    mainTitle: 'Every job in hand, by whose hands it is in', holding: (count, money, value) => `${count} stuck${value ? `, ${money}` : ''}`, onTime: 'nothing stuck',
+    askFirst: 'Ask your agent: “Update where everything is”.', nothingWaiting: 'Nothing is waiting for a decision and nothing has sat too long.',
+    reason: { decide: 'Decide', stuck: 'Stuck', late: 'Past its date', 'hand-over': 'Could hand over' },
+    jobAndStep: (job, step) => `${job}: ${step}`, held: (days) => (days === 1 ? '1 day' : `${days} days`), lateBy: (days) => `${days} days late`, adviceShort: (text) => `Agent: ${text}`, askedYes: (asked, approved) => `asked ${asked}, yes ${approved}`,
+    limitsTitle: 'What you may not need to approve', handOverLine: (asked, approved, days) => `Asked ${asked} times in 90 days, approved ${approved}. People waited ${days} days each time.`, giveTo: (who) => `Could be decided by ${who}`, nothingToHandOver: 'No kind of decision is approved often enough to hand over.', canGive: (who, days) => `If ${who} could decide, nobody would have waited those ${days} days.`,
+    jobLabel: 'Job', handsLabel: 'In whose hands', heldLabel: 'For', shareLabel: 'Approved',
+    nowWith: (who, days, what) => `Now with ${who} for ${days === 1 ? '1 day' : `${days} days`}: ${what.charAt(0).toLowerCase()}${what.slice(1)}.`, doneIn: (days) => `Finished in ${days} days.`, heldLong: (who, days) => `With ${who} for ${days === 1 ? '1 day' : `${days} days`}.`, tookDays: (who, days) => (days ? `${who} had it for ${days === 1 ? '1 day' : `${days} days`}.` : `${who} passed it on the same day.`),
+    relayTitle: 'Every stop so far', briefTitle: 'What to know before deciding', adviceIs: 'Agent’s advice:', otherStops: 'Other stops of this job',
+    loop: [
+      'Put up any job that has to pass through more than one department, and say who has it now.',
+      'An agent reads the order system, the approval chat and the shared folders, and moves each job to the next pair of hands as it goes.',
+      'When a job needs a decision, the agent writes down the one thing to know and what it would do. Answer yes, no, or ask first.',
+      'Every 90 days it counts what you were asked. What you approve nearly every time can be decided by somebody closer, up to a limit you set.',
+    ],
+  },
+  'zh-CN': {
+    ...common['zh-CN'],
+    overview: '在谁手里', reasonSummary: '等拍板的、压太久的', allOwners: '所有人', ownerFilter: '在谁手里', owner: '在谁手里',
+    heroContext: (date, count) => `${date} · 在办 ${count} 件`,
+    hero: (moving, stuck, money, who, count) => (stuck ? `在办 ${moving} 件，卡住 <b>${stuck}</b> 件，压着 <b>${money}</b>。卡得最多的，在<b>${who}</b>手里：${count} 件。` : `在办 ${moving} 件，一件都没卡。`),
+    stuckTile: '卡住', outOf: (count, total) => `${count} / ${total} 件`, stuckDetail: '停得太久了', moneyTile: '压着的钱', moneyDetail: '卡住的这几件', decideValue: (count) => `${count} 件`, decideTile: '等拍板', decideDetail: '一句行不行就能走', waitTile: '白等一声「行」', waitDetail: (count) => `90 天累计，${count} 类审批`,
+    daysValue: (days) => `${days} 天`, sameDay: '当天',
+    mainTitle: '每件事现在在谁手里', holding: (count, money, value) => `卡住 ${count} 件${value ? `，${money}` : ''}`, onTime: '没有卡住的',
+    askFirst: '对 Agent 说：「更新一下每件事到哪了」。', nothingWaiting: '没有在等拍板的，也没有压太久的。',
+    reason: { decide: '等拍板', stuck: '卡住', late: '过了日子', 'hand-over': '可以放权' },
+    jobAndStep: (job, step) => `${job}：${step}`, held: (days) => `压了 ${days} 天`, lateBy: (days) => `晚了 ${days} 天`, adviceShort: (text) => `Agent：${text}`, askedYes: (asked, approved) => `问了 ${asked} 次，批了 ${approved} 次`,
+    limitsTitle: '这几类，可以不用您亲自批', handOverLine: (asked, approved, days) => `90 天问了 ${asked} 次，批了 ${approved} 次，每次平均等 ${days} 天。`, giveTo: (who) => `可以交给 ${who} 定`, nothingToHandOver: '还没有哪类审批稳定到可以放出去。', canGive: (who, days) => `早点交给 ${who}，能少等 ${days} 天。`,
+    jobLabel: '事情', handsLabel: '在谁手里', heldLabel: '停了', shareLabel: '批了几成',
+    nowWith: (who, days, what) => `压在${who}手里 ${days} 天了，等的是：${what}。`, doneIn: (days) => `${days} 天办完。`, heldLong: (who, days) => `压在${who}手里 ${days} 天了。`, tookDays: (who, days) => (days ? `在${who}手里停了 ${days} 天。` : `${who}当天就交出去了。`),
+    relayTitle: '走过的每一站', briefTitle: '拍板前要知道的', adviceIs: 'Agent 建议：', otherStops: '这件事的其他站',
+    loop: [
+      '凡是要过不止一个部门的事，都放上来，写清现在在谁手里。',
+      'Agent 读订单系统、审批群和共享文件夹，事情走到哪，就更新到谁手里。',
+      '要拍板的，Agent 先写好最该知道的一点和它的建议。您只回：行、不行、先问清。',
+      '每 90 天数一遍都来问了您什么。几乎每次都批的，划一条线，交给离事情更近的人定。',
+    ],
+  },
+};

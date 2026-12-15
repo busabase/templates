@@ -1,0 +1,206 @@
+{
+  "name": "Handoffs 交接记录",
+  "description": "One row each time a job lands on somebody: who, since when, what they have to do, and when it left them. A row with no finish date is where the job is now. 事情每到一个人手里记一行：谁、从哪天、要做什么、哪天交出去。没有交出日期的那一行，就是它现在停的地方。",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "my-decisions",
+      "label": {
+        "en": "What is waiting for my decision?",
+        "zh-CN": "有哪些在等我拍板"
+      },
+      "body": {
+        "en": "Read the `busa-handoffs` skill in this folder and follow it. List every open handoff that needs my decision, longest wait first: what it is, the money, the one thing to know, and your advice with the reason. I will answer yes, no or ask. Record only what I answer.",
+        "zh-CN": "先阅读本文件夹里的 `busa-handoffs` Skill，按它的规则做。列出所有在等我拍板的，等得最久的在前：是什么事、多少钱、最该知道的一点、你的建议和理由。我会回「行、不行、先问」。只记我回的。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "pass-on",
+      "label": {
+        "en": "I have done my part; pass it on",
+        "zh-CN": "我这边好了，往下交"
+      },
+      "body": {
+        "en": "Read the `busa-handoffs` skill in this folder and follow it. Close the handoff I name with today’s date and open the next one: who gets it, what they have to do, whether it needs a decision, work or information. If it needs a decision, write the brief and your advice.",
+        "zh-CN": "先阅读本文件夹里的 `busa-handoffs` Skill，按它的规则做。把我说的这一站用今天的日期关掉，再开下一站：交给谁、要做什么、需要拍板、干活还是给资料。需要拍板的，写好要点和建议。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "What they have to do 要做什么",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "job",
+      "name": "Job 事情",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "jobs",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "department",
+      "name": "Department 部门",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "person",
+      "name": "In whose hands 在谁手里",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "need",
+      "name": "What it needs 需要什么",
+      "type": "select",
+      "required": false,
+      "position": 4,
+      "options": {
+        "choices": [
+          {
+            "id": "decision",
+            "name": "A decision 拍板",
+            "color": "rose"
+          },
+          {
+            "id": "work",
+            "name": "Work 干活",
+            "color": "slate"
+          },
+          {
+            "id": "information",
+            "name": "Information 给资料",
+            "color": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "received-on",
+      "name": "Received 收到",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "finished-on",
+      "name": "Passed on 交出",
+      "type": "date",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "brief",
+      "name": "What to know before deciding 拍板前要知道的",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "advice",
+      "name": "Agent’s advice Agent 建议",
+      "type": "select",
+      "required": false,
+      "position": 8,
+      "options": {
+        "choices": [
+          {
+            "id": "approve",
+            "name": "Approve 可以批",
+            "color": "emerald"
+          },
+          {
+            "id": "ask",
+            "name": "Ask first 先问清",
+            "color": "amber"
+          },
+          {
+            "id": "reject",
+            "name": "Do not approve 别批",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by 写入者",
+      "type": "text",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every handoff, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "received-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "job",
+          "person",
+          "need",
+          "received-on",
+          "finished-on"
+        ]
+      }
+    },
+    {
+      "slug": "decisions",
+      "name": "Decisions 要拍板的",
+      "description": "Every handoff that needed a decision",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "need",
+            "operator": "equals",
+            "value": "decision"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "received-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "job",
+          "person",
+          "received-on",
+          "finished-on",
+          "advice"
+        ]
+      }
+    }
+  ]
+}
