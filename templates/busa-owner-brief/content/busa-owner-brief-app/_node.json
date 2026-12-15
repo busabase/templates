@@ -1,0 +1,56 @@
+{
+  "type": "airapp",
+  "name": "Owner’s Brief",
+  "description": "Every department’s numbers in one place, what does not match between them, and what only the owner can decide. 各部门的数放一起，只看对不上的和要老板定的。",
+  "position": 4,
+  "agentPrompts": [
+    {
+      "key": "morning",
+      "label": {
+        "en": "What do I need to know this morning?",
+        "zh-CN": "今天早上我该知道什么"
+      },
+      "body": {
+        "en": "Read the `busa-owner-brief` skill in this folder and follow it. Answer the owner in under a minute of reading: yesterday’s front-page numbers, what does not match between departments and the money in it, then the questions only the owner can answer, one line each. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-owner-brief` Skill，按它的规则做。一分钟能看完地回答老板：昨天那几个必看的数；各部门哪里对不上、涉及多少钱；然后是只有老板能定的，一件一行。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "morning-run",
+      "label": {
+        "en": "Run the morning round",
+        "zh-CN": "跑一遍早上的流程"
+      },
+      "body": {
+        "en": "Read the `busa-owner-brief` skill in this folder and follow it. Have every department’s numbers reported, compare the pairs that should agree and the plans that depend on each other, open a conflict for each gap with what you found, then write this morning’s brief. Say who did not report.",
+        "zh-CN": "先阅读本文件夹里的 `busa-owner-brief` Skill，按它的规则做。让每个部门把数报上来；把该一致的数两两对一遍，把互相依赖的计划对一遍；每个缺口开一条，写清查到了什么；然后写今天的晨报。谁没报要点出来。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "ask-anything",
+      "label": {
+        "en": "Ask about any number",
+        "zh-CN": "随便问一个数"
+      },
+      "body": {
+        "en": "Read the `busa-owner-brief` skill in this folder and follow it. Answer the question I ask from the numbers and daily reports here, say which department reported it, when, and what it counts. If it is not here, say so; do not work it out from memory.",
+        "zh-CN": "先阅读本文件夹里的 `busa-owner-brief` Skill，按它的规则做。用这里的指标和每日报数回答我的问题，说明是哪个部门、哪天报的、口径是什么。这里没有就直说没有，不要凭印象算。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "who-agrees",
+      "label": {
+        "en": "Which departments keep disagreeing?",
+        "zh-CN": "哪两个部门老是对不上"
+      },
+      "body": {
+        "en": "Read the `busa-owner-brief` skill in this folder and follow it. Go through the conflicts of the last 90 days, count them by pair of departments and by cause, and suggest the one definition or handover to fix first. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-owner-brief` Skill，按它的规则做。翻近 90 天对不上的记录，按部门两两、按原因数一遍，建议先改哪一个口径或哪一处交接。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ]
+}
