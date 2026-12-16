@@ -5,7 +5,7 @@ import {
   isAirAppWriteQueued,
 } from "../../vendor/busabase-airapp.js";
 import { createRuntimeClient } from "../busabase-client.js";
-import { appConfig } from "../config.js?v=0.1.0";
+import { appConfig } from "../config.js?v=0.1.3";
 import {
   applyEvaluationVerdict,
   applyExampleVerdict,
@@ -13,7 +13,7 @@ import {
   baseExampleFields,
   buildSnapshot,
   parseJson,
-} from "../lab-model.js?v=0.1.0";
+} from "../lab-model.js?v=0.1.3";
 
 const allowedReads = new Set(appConfig.permissions.readProcedures);
 const allowedSetup = new Set(appConfig.permissions.setupProcedures);
@@ -140,6 +140,37 @@ const ID_FIELDS = {
   "model-registry": "model-id",
 };
 
+// An evaluation run is two rows, its baseline and its adapter, so one that is not on a
+// loaded page is asked for by run id. An older Busabase that rejects `valueFilters` gets
+// the same question as a contains-style `filters`; one that ignores it answers with other
+// runs' rows too, which are dropped here.
+async function findComparison(runId) {
+  if (!allowedReads.has("records.list")) return null;
+  const scan = async (query, cursor, rows = [], seen = new Set()) => {
+    const page = await sdkRecords().readPage({ baseId: base("evaluations").baseId, limit: 50, cursor, ...query });
+    for (const record of page.records) {
+      const row = {
+        ...normalizeFields(record.fields),
+        __recordId: record.id,
+        __headCommitId: record.headCommitId || record.headCommit?.id,
+      };
+      if (String(row.run_id ?? "").trim() === runId) rows.push(row);
+    }
+    const next = page.nextCursor;
+    if (!next) return rows;
+    if (seen.has(next)) throw new Error("Busabase returned the same page cursor twice");
+    return scan(query, next, rows, seen.add(next));
+  };
+  let rows;
+  try {
+    rows = await scan({ valueFilters: [{ fieldSlug: "run-id", operator: "eq", value: runId }] });
+  } catch (error) {
+    if (error?.status !== 400 && error?.code !== "BAD_REQUEST") throw error;
+    rows = await scan({ filters: [equals("run-id", runId)] });
+  }
+  return buildSnapshot({ evaluations: rows }).comparisons[0] || null;
+}
+
 async function updateRecord(key, item, fields, message) {
   if (!allowedWrites.has("records.changeRequest")) throw new Error("PROCEDURE_DENIED: records.changeRequest");
   if (!item.__recordId || !item.__headCommitId) throw new Error(`STALE_ITEM: ${key}`);
@@ -226,6 +257,10 @@ export const busabaseProvider = {
 
   // Returns the normalized record, or null when it does not exist or cannot be read.
   async findRecord(key, id) {
+    if (key === "evaluations" && id) {
+      await ensureResources();
+      return findComparison(id).catch(() => null);
+    }
     const fieldSlug = ID_FIELDS[key];
     if (!fieldSlug || !id || !allowedReads.has("records.get")) return null;
     await ensureResources();

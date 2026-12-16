@@ -40,7 +40,7 @@ import {
   verdictBadge,
   warnings,
 } from "../app.js";
-import { getProvider } from "./providers/index.js?v=0.1.0";
+import { getProvider } from "./providers/index.js?v=0.1.3";
 
 const cell = (html, title = "", className = "") =>
   `<td${className ? ` class="${className}"` : ""}${title ? ` title="${escapeHtml(title)}"` : ""}>${html}</td>`;
@@ -550,6 +550,18 @@ export function variantPicker(send, disabled) {
   `;
 }
 
+// Why the provider refused an approval, in the operator's language.
+const REFUSALS = {
+  RECIPIENT_SUPPRESSED: "approveSuppressed",
+  SUPPRESSION_UNCHECKED: "approveUnchecked",
+  RECIPIENTS_UNREADABLE: "approveUnreadable",
+};
+function decisionError(error) {
+  const key = REFUSALS[error?.code];
+  if (key) return t(key).replace("{addresses}", () => (error.addresses || []).join(", "));
+  return error instanceof Error ? error.message : `Decision failed: ${error}`;
+}
+
 export async function submitDecision(sendId, action, card) {
   if (state.settings?.demo) {
     state.notice = t("demoNotice");
@@ -564,7 +576,7 @@ export async function submitDecision(sendId, action, card) {
     const provider = await getProvider();
     result = await provider.applyDecision(sendId, { action, comment: note, body, chosen_variant: chosenVariant });
   } catch (error) {
-    state.notice = error instanceof Error ? error.message : `Decision failed: ${error}`;
+    state.notice = decisionError(error);
     render();
     return;
   }

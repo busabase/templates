@@ -1,24 +1,22 @@
 import {
   accountName,
-  accounts,
   bindOps,
   bindPlatformChips,
   bindWorkflowChips,
   byWorkflow,
-  calendar,
   channelBadges,
   crisis,
   date,
   dateTime,
   delta,
-  drafts,
   els,
-  engagement,
+  emptyList,
   enumLabel,
   escapeHtml,
   filteredPosts,
   gateBadge,
   gatePanel,
+  listRows,
   mediaIndicator,
   methodBadge,
   noticeBanner,
@@ -35,7 +33,6 @@ import {
   renderDetailChrome,
   reviewActions,
   reviewBadge,
-  shorts,
   sparkline,
   state,
   syncLog,
@@ -53,7 +50,7 @@ const tableHead = (columns) =>
 export function renderCalendarView() {
   els.viewTitle.textContent = t("contentCalendar");
   els.viewTitle.title = "";
-  const list = [...calendar()].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const list = [...listRows("calendar")].sort((a, b) => String(a.date).localeCompare(String(b.date)));
   els.viewCount.textContent = `${recordTotal("calendar", list.length)}`;
   els.viewFilters.hidden = true;
   els.viewFilters.innerHTML = "";
@@ -85,14 +82,14 @@ export function renderCalendarView() {
           .join("")}
       </tbody>
     </table>
-    ${paginationControl("calendar")}
   `
-    : `<div class="empty">${t("noItems")}</div>`;
+    : emptyList("calendar", t("noItems"));
+  els.listPanel.innerHTML += paginationControl("calendar");
 }
 
 // ── Compose (drafts queue; split detail) ────────────────────────────────────
 export function renderComposeView() {
-  const all = drafts();
+  const all = listRows("drafts");
   const list = byWorkflow(all);
   els.viewTitle.textContent = t("composerQueue");
   els.viewTitle.title = t("composerQueue");
@@ -117,10 +114,10 @@ export function renderComposeView() {
           )
           .join("")}
       </tbody>
-    </table>
-    ${paginationControl("drafts")}`
-        : `<div class="empty">${t("noItems")}</div>`
+    </table>`
+        : emptyList("drafts", t("noItems"))
     }
+    ${paginationControl("drafts")}
   `;
   bindWorkflowChips();
   const draft = renderDetailChrome(t("selectRecord"));
@@ -160,7 +157,7 @@ function draftCard(draft) {
 
 // ── Shorts (short-video scripts queue; split detail) ────────────────────────
 export function renderShortsView() {
-  const all = shorts();
+  const all = listRows("shorts");
   const list = byWorkflow(all);
   els.viewTitle.textContent = t("shortScripts");
   els.viewTitle.title = t("shortScripts");
@@ -185,10 +182,10 @@ export function renderShortsView() {
           )
           .join("")}
       </tbody>
-    </table>
-    ${paginationControl("shorts")}`
-        : `<div class="empty">${t("noItems")}</div>`
+    </table>`
+        : emptyList("shorts", t("noItems"))
     }
+    ${paginationControl("shorts")}
   `;
   bindWorkflowChips();
   const short = renderDetailChrome(t("selectRecord"));
@@ -231,7 +228,7 @@ function shortCard(short) {
 
 // ── Engagement (inbox queue; split detail) ──────────────────────────────────
 export function renderEngagementView() {
-  const all = engagement();
+  const all = listRows("engagement");
   const list = byWorkflow(all);
   els.viewTitle.textContent = t("engagementInbox");
   els.viewTitle.title = t("engagementInbox");
@@ -256,10 +253,10 @@ export function renderEngagementView() {
           )
           .join("")}
       </tbody>
-    </table>
-    ${paginationControl("engagement")}`
-        : `<div class="empty">${t("noItems")}</div>`
+    </table>`
+        : emptyList("engagement", t("noItems"))
     }
+    ${paginationControl("engagement")}
   `;
   bindWorkflowChips();
   const item = renderDetailChrome(t("selectRecord"));
@@ -347,7 +344,7 @@ export function renderTimelineView() {
   els.viewCount.textContent = `${recordTotal("posts", list.length)} ${t("posts")}`;
   els.viewFilters.hidden = false;
   els.viewFilters.innerHTML = platformChips();
-  els.listPanel.innerHTML = `${warnings()}${timelineTable(list)}${paginationControl("posts")}`;
+  els.listPanel.innerHTML = `${warnings()}${list.length ? timelineTable(list) : emptyList("posts", t("empty"))}${paginationControl("posts")}`;
   bindPlatformChips();
   const post = renderDetailChrome(t("selectRecord"));
   if (post) els.detailBody.innerHTML = postDetailContent(post);
@@ -443,7 +440,7 @@ function postDetailContent(post) {
 
 // ── Accounts (profiles; drawer detail) ──────────────────────────────────────
 export function renderAccountsView() {
-  const list = accounts();
+  const list = listRows("accounts");
   els.viewTitle.textContent = t("accounts");
   els.viewTitle.title = t("accounts");
   els.viewCount.textContent = `${recordTotal("accounts", list.length)} ${t("configured")}`;
@@ -480,9 +477,9 @@ export function renderAccountsView() {
           .join("")}
       </tbody>
     </table>
-    ${paginationControl("accounts")}
   `
-    : `<div class="empty">${t("empty")}</div>`;
+    : emptyList("accounts", t("empty"));
+  els.listPanel.innerHTML += paginationControl("accounts");
   const account = renderDetailChrome(t("selectRecord"));
   if (account) els.detailBody.innerHTML = accountDetailContent(account);
 }

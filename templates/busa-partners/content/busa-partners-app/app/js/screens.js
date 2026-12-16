@@ -18,7 +18,7 @@ const PERCENT_FIELDS = new Set(['commission-rate']);
 /** The partner manager of a row: the partner's own, or its partner's. */
 export const ownerOf = (records, row) => partnerOf(records, row)?.fields.manager || '';
 
-export function createContext({ locale, messages, records, asOf, route, totals }) {
+export function createContext({ locale, messages, records, asOf, route, totals, tables }) {
   const t = messages[locale];
   const local = (value) => (value && typeof value === 'object' ? value[locale] || value.en : value);
   const index = new Map(records.map((row) => [row.id, row]));
@@ -76,7 +76,7 @@ export function createContext({ locale, messages, records, asOf, route, totals }
     if (declared.type === 'markdown') return esc(markdownText(value).slice(0, 140) || '-');
     return esc(safeDisplay(value));
   };
-  return { locale, t, local, records, index, asOf, route, totals, title, peekUrl, date, number, money, tierCell, lastText, lastCell, owedCell, choiceText, badge, relationLinks, relationText, urlLink, cell };
+  return { locale, t, local, records, index, asOf, route, totals, tables, title, peekUrl, date, number, money, tierCell, lastText, lastCell, owedCell, choiceText, badge, relationLinks, relationText, urlLink, cell };
 }
 
 const reasonTone = (reason) => ({ 'late-payout': 'danger', 'tier-up': 'positive', 'tier-down': 'warning', dormant: 'warning', stuck: 'warning', draft: 'active' })[reason] || '';
@@ -84,7 +84,7 @@ const reasonTone = (reason) => ({ 'late-payout': 'danger', 'tier-up': 'positive'
 // ── Overview ───────────────────────────────────────────────────────────────
 export function overviewHtml(ctx) {
   const { t, records, asOf } = ctx;
-  const metrics = overviewMetrics(records, asOf);
+  const metrics = overviewMetrics(records, asOf, ctx.tables);
   const tile = (label, value, detail = '', tone = '') => `<div class="${tone}"><span title="${esc(label)}">${esc(label)}</span><strong>${esc(value)}</strong>${detail ? `<small title="${esc(detail)}">${esc(detail)}</small>` : ''}</div>`;
   const band = [
     tile(t.revenue, ctx.money(metrics.revenue), t.revenueDetail(appConfig.revenueWindowDays), 'tile-positive'),

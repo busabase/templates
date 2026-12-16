@@ -106,3 +106,63 @@ test('live provider refuses to guess when the install is incomplete', async () =
   const client = { nodes: { list: async () => [] } };
   await assert.rejects(createLiveProvider(client).getState(), /SETUP_CONFLICT|SCHEMA/);
 });
+
+// Past the first page, the overview asks the server to count and sum the whole table.
+{
+  globalThis.window ||= { location: { search: '' } };
+  const { appConfig: config } = await import('../app/js/config.js');
+  const { overviewMetrics: metricsFor } = await import('../app/js/model.js');
+  const { createLiveProvider: liveProvider } = await import('../app/js/providers/busabase-provider.js');
+  const today = config.asOf;
+  const loadedRows = {"stores":[{"name":"Loaded","status":"at-risk","revenue-30d":10}]};
+  const answers = {"stores":[{"value":"at-risk","count":7,"sums":{"revenue-30d":700}},{"value":"on-track","count":200,"sums":{"revenue-30d":5000}},{"value":"watch","count":40,"sums":{"revenue-30d":900}},{"value":null,"count":3,"sums":{"revenue-30d":null}}]};
+  const expected = {"total":250,"onTrack":200,"watch":40,"atRisk":7,"revenue":6600,"revenueAtRisk":700};
+  const metricsOf = (state) => metricsFor(state.records, today, config.auditWindowDays, state.tables);
+  const baseId = (key) => `bse-${key}`;
+  const keyOf = (id) => config.bases.find((base) => baseId(base.key) === id).key;
+  const open = async (groupBy, more = true) => {
+    const calls = [];
+    const client = {
+      nodes: {
+        list: async () => [{ id: 'root', type: 'folder', metadata: { appId: config.appId, resourceKey: 'app-root' } }],
+        get: async () => ({ node: { slug: 'desk' }, children: config.bases.map((base) => ({ type: 'base', baseId: baseId(base.key), slug: base.slug, metadata: { appId: config.appId, resourceKey: base.key } })) }),
+      },
+      records: {
+        list: async (input) => {
+          const rows = loadedRows[keyOf(input.baseId)] || [];
+          return { records: rows.map((fields, index) => ({ id: `${input.baseId}-${index}`, headCommit: { payload: fields } })), nextCursor: more && rows.length ? 'next' : null };
+        },
+        count: async () => ({ total: 500 }),
+        groupBy: async (input) => { calls.push(input); return groupBy(keyOf(input.baseId)); },
+      },
+    };
+    const inspect = async () => ({ folder: {}, missing: [], bases: config.bases.map((base) => ({ ...base, baseId: baseId(base.key) })) });
+    const state = await liveProvider(client, inspect).getState();
+    return { state, calls };
+  };
+  const summed = (key) => ({ groups: answers[key].map(({ value, count, sums }) => ({ value, count, aggregates: Object.fromEntries(Object.entries(sums).map(([slug, sum]) => [`sum:${slug}`, sum])) })) });
+
+  test('past the first page, the overview counts and sums the whole table on the server', async () => {
+    const { state, calls } = await open(summed);
+    assert.deepEqual(calls, config.totals.map((spec) => ({ baseId: baseId(spec.base), fieldSlug: spec.by, aggregates: spec.sums.map((fieldSlug) => ({ fn: 'sum', fieldSlug })) })));
+    assert.ok(config.permissions.readProcedures.includes('records.groupBy'));
+    const metrics = metricsOf(state);
+    assert.deepEqual(Object.fromEntries(Object.keys(expected).map((key) => [key, metrics[key]])), expected);
+  });
+
+  test('a server that cannot sum leaves the figures of the loaded rows in place', async () => {
+    const refused = () => { throw Object.assign(new Error('Bad request'), { code: 'BAD_REQUEST' }); };
+    const countsOnly = (key) => ({ groups: answers[key].map(({ value, count }) => ({ value, count })) });
+    for (const groupBy of [refused, countsOnly, () => ({ groups: [] })]) {
+      const { state } = await open(groupBy);
+      assert.deepEqual(state.tables, Object.fromEntries(config.totals.map((spec) => [spec.base, null])));
+      assert.deepEqual(metricsOf(state), metricsOf({ records: state.records }));
+    }
+  });
+
+  test('a table that fits in one page is not asked about', async () => {
+    const { state, calls } = await open(summed, false);
+    assert.deepEqual(state.tables, {});
+    assert.deepEqual(calls, []);
+  });
+}

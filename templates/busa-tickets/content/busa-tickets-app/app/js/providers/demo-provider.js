@@ -8,7 +8,7 @@
 // busabase-provider.js uses) instead of being a hand-set literal, so demo and
 // Busabase mode always share identical SLA math; and metrics are computed via
 // the shared computeMetrics() instead of a demo-local duplicate.
-import { computeMetrics, computeSlaState } from "../tickets-model.js?v=0.1.0";
+import { computeMetrics, computeSlaState } from "../tickets-model.js?v=0.1.3";
 
 const NOW = "2026-07-03T09:00:00.000Z";
 

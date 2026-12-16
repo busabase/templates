@@ -26,7 +26,7 @@ const root = process.cwd();
     return out;
   };
   const appFiles = (await walk(path.join(root, "app"))).filter((f) => !f.split(path.sep).includes("vendor"));
-  const LOGIC_BASENAMES = new Set(["app.js", "config.js", "busabase-client.js", "runtime.js"]);
+  const LOGIC_BASENAMES = new Set(["app.js", "config.js", "busabase-client.js"]);
   const isLogic = (f) =>
     LOGIC_BASENAMES.has(path.basename(f)) || f.endsWith(path.join("providers", "busabase-provider.js"));
   const isDownload = (f) => /\.(?:js|html)$/.test(f);
@@ -63,7 +63,6 @@ const required = [
   "app/js/connect-gate.js",
   "app/js/sales-outreach-model.js",
   "app/js/busabase-client.js",
-  "app/js/runtime.js",
   "app/js/providers/busabase-provider.js",
   "app/js/providers/demo-provider.js",
   "app/vendor/busabase-sdk.js",
@@ -115,11 +114,25 @@ if (
 if (/readLimit/.test(configSource) || /readLimit/.test(JSON.stringify(manifest))) {
   throw new Error("Busabase transport pagination must not be configured per Base");
 }
-if (!providerSource.includes("BUSABASE_RECORD_PAGE_SIZE") || !providerSource.includes("readAllPages")) {
-  throw new Error("Provider must own the page size and follow nextCursor to exhaustion");
+if (!providerSource.includes("BUSABASE_RECORD_PAGE_SIZE")) {
+  throw new Error("Provider must own the page size");
 }
-if (!providerSource.includes("PAGINATION_LOOP")) {
-  throw new Error("Pagination must guard against a repeating cursor");
+// Opening the desk, a write and the refresh timer must cost the same number of
+// requests on 50 companies and on 50,000: pages are read on request only, and
+// totals come from the server.
+if (/\bwhile\s*\(|readAllPages/.test(providerSource)) {
+  throw new Error("Provider must not follow nextCursor on its own; read one page per action");
+}
+if (!appSource.includes("data-load-more")) {
+  throw new Error("Rows past the first page need an explicit load-more action");
+}
+for (const procedure of ["records.get", "records.count", "records.groupBy"]) {
+  if (!appConfig.permissions.readProcedures.includes(procedure)) {
+    throw new Error(`readProcedures must allow ${procedure}`);
+  }
+}
+if (!appSource.includes("document.hidden") || !appSource.includes("visibilitychange")) {
+  throw new Error("The refresh timer must pause while the tab is hidden and catch up when it is shown");
 }
 if (/创建并审批|写入部署配置/.test(appSource)) {
   throw new Error("Setup UI must not delegate resource creation to the user");
@@ -135,7 +148,6 @@ const browserFiles = [
   "app/js/connect-gate.js",
   "app/js/sales-outreach-model.js",
   "app/js/busabase-client.js",
-  "app/js/runtime.js",
   "app/js/providers/busabase-provider.js",
   "app/js/providers/demo-provider.js",
 ];
@@ -167,7 +179,7 @@ const assertions = [
     // AirApp is served from localhost on Desktop/OSS, and a standalone run is
     // routinely reached over a LAN IP or a signed dev tunnel.
     ok:
-      source.includes("shouldUseLocalGateway(await initRuntime())") &&
+      source.includes("shouldUseLocalAirAppGateway(await detectAirAppRuntime())") &&
       source.includes("if (!demo && standaloneLocalRuntime)"),
     message: "OAuth connection UI must be gated on the injected runtime, not the URL",
   },

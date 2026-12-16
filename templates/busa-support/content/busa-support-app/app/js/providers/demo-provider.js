@@ -7,7 +7,7 @@
 // are no longer hardcoded/duplicated here — they come from the same ported
 // model functions (refreshTicketDerived/runQualityGate/recomputeMetrics) the
 // busabase provider uses, computed the same way for both.
-import { recomputeMetrics, refreshTicketDerived, runQualityGate } from "../support-model.js?v=0.1.0";
+import { recomputeMetrics, refreshTicketDerived, runQualityGate } from "../support-model.js?v=0.1.3";
 
 const NOW = "2026-07-06T09:00:00.000Z";
 

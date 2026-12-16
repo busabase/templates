@@ -1,12 +1,13 @@
 import {
+  airAppRecordFields,
   inspectProvisionedResources,
   provisionDeclaredResources,
   createAirAppRecords,
   isAirAppWriteQueued,
 } from "../../vendor/busabase-airapp.js";
 import { createRuntimeClient } from "../busabase-client.js";
-import { appConfig } from "../config.js?v=0.1.0";
-import { DECISION_ACTIONS, buildSnapshot, normalizeDraft, statusForAction } from "../writer-model.js?v=0.1.0";
+import { appConfig } from "../config.js?v=0.1.3";
+import { DECISION_ACTIONS, buildSnapshot, normalizeDraft, statusForAction } from "../writer-model.js?v=0.1.3";
 
 const allowedReads = new Set(appConfig.permissions.readProcedures);
 const allowedSetup = new Set(appConfig.permissions.setupProcedures);
@@ -68,6 +69,12 @@ const initialCursors = new Map();
 // it. The response says which happened; `isAirAppWriteQueued` reads it.
 const sdkRecords = () => createAirAppRecords(runtimeClient, { appId: appConfig.appId });
 
+const toRow = (record) => ({
+  ...normalizeFields(airAppRecordFields(record)),
+  __recordId: record.id,
+  __headCommitId: record.headCommitId || record.headCommit?.id,
+});
+
 async function readPage(key, cursor) {
   if (!allowedReads.has("records.list")) throw new Error("PROCEDURE_DENIED: records.list");
   const declared = base(key);
@@ -76,12 +83,7 @@ async function readPage(key, cursor) {
     limit: declared.readLimit,
     cursor,
   });
-  const rows = page.records.map((record) => ({
-    ...normalizeFields(record.fields),
-    __recordId: record.id,
-    __headCommitId: record.headCommitId || record.headCommit?.id,
-  }));
-  return { rows, nextCursor: page.nextCursor };
+  return { rows: page.records.map(toRow), nextCursor: page.nextCursor };
 }
 
 async function readPageRows(key) {
@@ -127,7 +129,16 @@ async function upsert(key, idFieldSlug, idValue, fields, message) {
 
 async function readSettingsRows() {
   const rows = await readPageRows("settings");
-  return new Map(rows.map((row) => [row.record_id || row.kind, row]));
+  const settings = new Map(rows.map((row) => [row.record_id || row.kind, row]));
+  // In a Settings Base longer than one page, the profile and the agent lock may be older than page 1.
+  if (initialCursors.get("settings")) {
+    const missing = ["busa-writer-profile", "busa-writer-lock"].filter((id) => !settings.has(id));
+    const records = await Promise.all(missing.map((id) => findRecord("settings", "record-id", id)));
+    records.forEach((record, index) => {
+      if (record) settings.set(missing[index], toRow(record));
+    });
+  }
+  return settings;
 }
 
 export const busabaseProvider = {
@@ -178,6 +189,21 @@ export const busabaseProvider = {
     await ensureResources();
     const page = await readPage(key, cursor);
     return { ...page, rows: page.rows.map(normalizeDraft) };
+  },
+
+  // Page `page` of a Base in one request, in fetchPage's order and row shape.
+  // With `query`, a page of the records that match it anywhere in the Base.
+  async listPage(key, { page = 1, pageSize, query = "" } = {}) {
+    if (!allowedReads.has("records.listPage")) throw new Error("PROCEDURE_DENIED: records.listPage");
+    if (!runtimeBases.has(key)) await ensureResources();
+    const declared = base(key);
+    const { records, ...result } = await runtimeClient.records.listPage({
+      baseId: declared.baseId,
+      page,
+      pageSize: pageSize || declared.readLimit,
+      ...(query ? { find: { query } } : {}),
+    });
+    return { ...result, rows: records.map((record) => normalizeDraft(toRow(record))) };
   },
 
   // A draft named by the URL (`/drafts/<id>` or `?peek=<id>`) but not on the

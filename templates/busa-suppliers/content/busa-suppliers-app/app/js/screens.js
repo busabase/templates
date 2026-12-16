@@ -20,7 +20,7 @@ const KIND_UNIT = { delivery: '%', quality: '%', price: '%', invoice: '%', respo
 /** The buyer a row belongs to: the supplier's own, or its supplier's. */
 export const buyerOf = (records, row) => supplierOf(records, row)?.fields.buyer || '';
 
-export function createContext({ locale, messages, records, asOf, route, totals }) {
+export function createContext({ locale, messages, records, asOf, route, totals, tables }) {
   const t = messages[locale];
   const local = (value) => (value && typeof value === 'object' ? value[locale] || value.en : value);
   const index = new Map(records.map((row) => [row.id, row]));
@@ -85,7 +85,7 @@ export function createContext({ locale, messages, records, asOf, route, totals }
     if (declared.type === 'markdown') return esc(markdownText(value).slice(0, 140) || '-');
     return esc(safeDisplay(value));
   };
-  return { locale, t, local, records, index, asOf, route, totals, title, peekUrl, date, money, number, bar, scoreCell, contractText, onTimeCell, choiceText, badge, light, relationLinks, relationText, urlLink, cell };
+  return { locale, t, local, records, index, asOf, route, totals, tables, title, peekUrl, date, money, number, bar, scoreCell, contractText, onTimeCell, choiceText, badge, light, relationLinks, relationText, urlLink, cell };
 }
 
 const reasonTone = (reason) => ({ 'at-risk': 'danger', contract: 'warning', overdue: 'danger', draft: 'active' })[reason] || '';
@@ -94,7 +94,7 @@ const reasonTone = (reason) => ({ 'at-risk': 'danger', contract: 'warning', over
 export function overviewHtml(ctx) {
   const { t, records, asOf } = ctx;
   const windowDays = appConfig.contractWindowDays;
-  const metrics = overviewMetrics(records, asOf, windowDays);
+  const metrics = overviewMetrics(records, asOf, windowDays, ctx.tables);
   const tile = (label, value, detail = '', tone = '') => `<div class="${tone}"><span title="${esc(label)}">${esc(label)}</span><strong>${esc(value)}</strong>${detail ? `<small>${esc(detail)}</small>` : ''}</div>`;
   const band = [
     tile(t.spendAtRisk, ctx.money(metrics.spendAtRisk), t.suppliersOf(metrics.atRisk, metrics.total), metrics.atRisk ? 'tile-danger' : ''),

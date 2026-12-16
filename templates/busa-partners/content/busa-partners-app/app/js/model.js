@@ -148,13 +148,22 @@ const STATUS_RANK = { active: 0, onboarding: 1, paused: 2, ended: 3 };
 export const byRevenue = (a, b) => (STATUS_RANK[a.fields.status] ?? 4) - (STATUS_RANK[b.fields.status] ?? 4)
   || (num(b.fields['revenue-90d']) ?? 0) - (num(a.fields['revenue-90d']) ?? 0);
 
+/** Counts and sums over a whole table, from its server-side groups: all of them, or only the named values. */
+export function wholeTable(groups) {
+  const pick = (values) => (values.length ? groups.filter((group) => values.includes(group.value)) : groups);
+  return {
+    count: (...values) => pick(values).reduce((total, group) => total + group.count, 0),
+    sum: (slug, ...values) => pick(values).reduce((total, group) => total + (group.sums[slug] ?? 0), 0),
+  };
+}
+
 /** The numbers on the overview band. */
-export function overviewMetrics(records, today) {
+export function overviewMetrics(records, today, tables = {}) {
   const partners = records.filter((row) => row.baseKey === 'partners');
   const referrals = records.filter((row) => row.baseKey === 'referrals');
   const sum = (rows, fn) => rows.reduce((total, row) => total + fn(row), 0);
   const late = referrals.filter((row) => isLatePayout(row, today));
-  return {
+  const loaded = {
     total: partners.length,
     active: partners.filter((row) => row.fields.status === 'active').length,
     dormant: partners.filter((row) => isDormant(row, today)).length,
@@ -167,6 +176,18 @@ export function overviewMetrics(records, today) {
     lateAmount: sum(late, (row) => num(row.fields.commission) ?? 0),
     tierChanges: partners.filter((row) => !isDormant(row, today) && tierChange(row)).length,
   };
+  // Past the first page, what depends only on a status or stage comes from the server. Who is
+  // dormant and which payouts were late depend on each row's dates, so those stay on the loaded rows.
+  const metrics = { ...loaded };
+  if (tables.partners) {
+    const whole = wholeTable(tables.partners);
+    Object.assign(metrics, { total: whole.count(), active: whole.count('active'), revenue: whole.sum('revenue-90d'), owed: whole.sum('commission-owed') });
+  }
+  if (tables.referrals) {
+    const whole = wholeTable(tables.referrals);
+    Object.assign(metrics, { pipeline: whole.sum('deal-value', 'lead', 'qualified'), openReferrals: whole.count('lead', 'qualified') });
+  }
+  return metrics;
 }
 
 /** The partner a row belongs to: itself, or the partner it links to. */

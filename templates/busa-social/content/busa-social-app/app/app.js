@@ -1,8 +1,8 @@
 import { messages } from "./i18n/messages.js";
-import { appConfig } from "./js/config.js?v=0.1.0";
-import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
-import { createPagination } from "./js/pagination.js?v=0.1.0";
-import { getProvider } from "./js/providers/index.js?v=0.1.0";
+import { appConfig } from "./js/config.js?v=0.1.3";
+import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.3";
+import { createPagination } from "./js/pagination.js?v=0.1.3";
+import { getProvider } from "./js/providers/index.js?v=0.1.3";
 import {
   renderAccountsView,
   renderCalendarView,
@@ -14,7 +14,7 @@ import {
   renderTimelineView,
   warnings,
 } from "./js/publishing-views.js";
-import { buildSnapshot } from "./js/social-model.js?v=0.1.0";
+import { buildSnapshot } from "./js/social-model.js?v=0.1.3";
 
 // Where each record view opens its record (see config.js `ui.detail_modes`
 // for the business reasoning). Calendar and crisis are not record views: a
@@ -36,7 +36,8 @@ export const state = {
   snapshot: null,
   settings: null,
   route: parseRoute(),
-  query: "",
+  // The text in the search box, per browsed Base: each list view searches its own.
+  queries: {},
   platformFilter: "",
   workflowFilter: "",
   lang: normalizeLang(
@@ -76,6 +77,7 @@ export const els = {
   settingsTitle: byId("settingsTitle"),
   settingsBody: byId("settingsBody"),
   search: byId("search"),
+  viewSearch: byId("viewSearch"),
   refresh: byId("refresh"),
   mobileRefresh: byId("mobileRefresh"),
   sidebarToggle: byId("sidebarToggle"),
@@ -107,11 +109,82 @@ const pagination = createPagination({
 });
 
 export function recordTotal(key, fallback = 0) {
-  return pagination.total(key, fallback);
+  return pagination.count(key, fallback);
 }
 
 export function paginationControl(key) {
   return pagination.control(key);
+}
+
+// The Base the search box searches: the current list's, else Posts.
+function searchKey(view = state.route.view) {
+  return view === "calendar" ? "calendar" : SNAPSHOT_KEY[view] || "posts";
+}
+
+function queryFor(key) {
+  return state.queries[key] || "";
+}
+
+function textMatches(values, query) {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return true;
+  return values.filter(Boolean).some((value) => String(value).toLowerCase().includes(needle));
+}
+
+// What a search matches in each list's rows while only loaded rows can be
+// searched. `joined` values come from another Base, so a server answer for the
+// list's own Base never covers them.
+const LISTS = {
+  accounts: {
+    loaded: () => accounts(),
+    id: (row) => row.account_id,
+    text: (row) => [row.account_id, row.handle, row.display_name, row.platform, row.status, row.notes],
+  },
+  posts: {
+    loaded: () => posts(),
+    id: (row) => row.post_id,
+    text: (row) => [row.text, row.platform, row.type, row.media, row.agent_notes],
+    joined: (row) => [accountName(row.account_id)],
+  },
+  calendar: {
+    loaded: () => calendar(),
+    id: (row) => row.entry_id,
+    text: (row) => [row.entry_id, row.title, row.channel, row.pillar, row.status, row.date, row.notes],
+  },
+  drafts: {
+    loaded: () => drafts(),
+    id: (row) => row.draft_id,
+    text: (row) => [row.draft_id, row.hook, row.body, row.pillar, row.cta, row.status, row.review_note, row.agent_notes],
+  },
+  shorts: {
+    loaded: () => shorts(),
+    id: (row) => row.short_id,
+    text: (row) => [row.short_id, row.title, row.hook, row.pillar, row.caption, row.status, row.review_note],
+  },
+  engagement: {
+    loaded: () => engagement(),
+    id: (row) => row.item_id,
+    text: (row) => [row.item_id, row.author_handle, row.incoming_text, row.draft_reply, row.platform, row.status],
+  },
+};
+
+// The rows a list shows: the loaded page, or, while its search box has text, the
+// records matching it anywhere in the Base.
+export function listRows(key) {
+  const { loaded, id, text, joined } = LISTS[key];
+  const query = queryFor(key);
+  return pagination.rows(key, loaded(), {
+    id,
+    matches: (row) => textMatches([...text(row), ...(joined?.(row) || [])], query),
+    also: joined ? (row) => textMatches(joined(row), query) && !textMatches(text(row), query) : null,
+  });
+}
+
+// What an empty list says. Nothing while the search is still running: the pager
+// line below it says so.
+export function emptyList(key, fallback) {
+  if (pagination.searching(key)) return "";
+  return `<div class="empty">${queryFor(key).trim() ? t("noMatches") : fallback}</div>`;
 }
 
 function isMobileLayout() {
@@ -269,12 +342,20 @@ export function closeDetail() {
   else location.hash = listUrl();
 }
 
+function syncSearchInputs() {
+  const query = queryFor(searchKey());
+  for (const input of [els.search, els.viewSearch]) {
+    if (input && input.value !== query) input.value = query;
+  }
+}
+
 export async function loadState() {
   const provider = await getProvider();
   const data = await provider.getState();
-  pagination.reset(data.pagination, data.totals);
+  await pagination.reload(data.pagination, data.totals, () => {
+    state.snapshot = data.snapshot;
+  });
   closeConnectGate();
-  state.snapshot = data.snapshot;
   state.settings = data;
   window.dispatchEvent(new CustomEvent("busa-social:state", { detail: data }));
   applyDemoRoute();
@@ -311,6 +392,7 @@ function applyI18n() {
     option.textContent = languageLabels[option.value] || option.textContent;
   }
   els.search.placeholder = t("search");
+  if (els.viewSearch) els.viewSearch.placeholder = t("search");
   els.refresh.textContent = t("refresh");
   if (els.mobileRefresh) els.mobileRefresh.title = t("refresh");
   els.crisisTitle.textContent = t("crisisPlaybook");
@@ -355,13 +437,13 @@ function shareOfVoice() {
   return state.snapshot?.share_of_voice || null;
 }
 
-// The record named by the current route, searched on the currently loaded
-// page only — no provider here exposes a by-id lookup for an off-page record.
+// The record named by the current route: on the loaded page, or among the
+// search results it was opened from.
 export function recordById(view, id) {
   if (!id) return null;
   const field = ID_FIELD[view];
   const rows = state.snapshot?.[SNAPSHOT_KEY[view]] || [];
-  return rows.find((item) => item[field] === id) || null;
+  return rows.find((item) => item[field] === id) || pagination.found(SNAPSHOT_KEY[view], (item) => item[field] === id);
 }
 
 // Items still waiting on a human decision (drives the attention counters).
@@ -383,7 +465,10 @@ async function applyOperation(op) {
     const data = await provider.applyOperation(op);
     if (data?.snapshot) {
       const { pending, change_request_id, ...fresh } = data;
-      state.snapshot = fresh.snapshot;
+      // The fresh snapshot holds first pages: a list the person had paged into stays on its page.
+      await pagination.reload(fresh.pagination, fresh.totals, () => {
+        state.snapshot = fresh.snapshot;
+      });
       state.settings = { ...state.settings, ...fresh };
       // Without write access the operation is a ChangeRequest and the item keeps
       // its old status until someone who has it approves: say so.
@@ -494,17 +579,13 @@ function metricsBand() {
 }
 
 export function filteredPosts(accountId = "") {
-  const query = state.query.trim().toLowerCase();
-  return posts()
-    .filter((post) => {
-      if (accountId && post.account_id !== accountId) return false;
-      if (state.platformFilter && !accountId && post.platform !== state.platformFilter) return false;
-      if (!query) return true;
-      return [post.text, post.platform, accountName(post.account_id), post.type, post.media, post.agent_notes]
-        .filter(Boolean)
-        .some((value) => String(value).toLowerCase().includes(query));
-    })
-    .sort((a, b) => new Date(b.posted_at) - new Date(a.posted_at));
+  const { text, joined } = LISTS.posts;
+  const rows = accountId
+    ? posts().filter(
+        (post) => post.account_id === accountId && textMatches([...text(post), ...joined(post)], queryFor("posts")),
+      )
+    : listRows("posts").filter((post) => !state.platformFilter || post.platform === state.platformFilter);
+  return [...rows].sort((a, b) => new Date(b.posted_at) - new Date(a.posted_at));
 }
 
 export function mediaIndicator(post) {
@@ -794,12 +875,14 @@ function render() {
   body.toggle("ws-detail-page", onRecordView && presentation === "page" && Boolean(selectedId));
   body.toggle("ws-detail-drawer", onRecordView && presentation === "drawer");
   body.toggle("ws-layout-split", onRecordView && DETAIL_MODES[view] === "split" && presentation !== "page");
-  body.toggle("ws-searching", (onRecordView || onPlainList) && Boolean(state.query));
+  body.toggle("ws-searching", (onRecordView || onPlainList) && Boolean(queryFor(searchKey())));
+  syncSearchInputs();
   els.overviewPage.hidden = !ready || view !== "overview";
   els.viewPage.hidden = !ready || !(onRecordView || onPlainList);
   els.crisisPage.hidden = !ready || view !== "crisis";
   els.settingsPage.hidden = !ready || view !== "settings";
   if (!ready) return;
+  if (onRecordView || onPlainList) pagination.sync(searchKey(), queryFor(searchKey()));
   if (view === "accounts") renderAccountsView();
   else if (view === "timeline") renderTimelineView();
   else if (view === "calendar") renderCalendarView();
@@ -860,10 +943,12 @@ window.addEventListener("resize", syncResponsiveShell);
 els.sidebarToggle?.addEventListener("click", toggleSidebar);
 els.mobileSidebarToggle?.addEventListener("click", () => setMobileSidebarOpen(true));
 els.sidebarScrim?.addEventListener("click", () => setMobileSidebarOpen(false));
-els.search.addEventListener("input", () => {
-  state.query = els.search.value;
-  render();
-});
+for (const input of [els.search, els.viewSearch]) {
+  input?.addEventListener("input", () => {
+    state.queries[searchKey()] = input.value;
+    render();
+  });
+}
 els.refresh.addEventListener("click", () => loadState());
 els.mobileRefresh?.addEventListener("click", () => loadState());
 els.language.value = state.lang;

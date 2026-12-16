@@ -35,8 +35,10 @@ const toBusabaseFields = (fields) =>
 async function readAll(client, declared) {
   /** @type {Array<Record<string, any>>} */
   const rows = [];
+  const seen = new Set();
   let cursor;
-  for (let page = 0; page < 20; page += 1) {
+  // To the last page: a suppression list read in part would let an unsubscribed address through.
+  do {
     const result = await client.records.list({
       baseId: declared.baseId,
       limit: declared.readLimit,
@@ -51,8 +53,9 @@ async function readAll(client, declared) {
       });
     }
     cursor = Array.isArray(result) ? null : result.nextCursor;
-    if (!cursor) break;
-  }
+    if (cursor && seen.has(cursor)) throw new Error("Busabase returned the same page cursor twice; nothing was handed off.");
+    if (cursor) seen.add(cursor);
+  } while (cursor);
   return rows;
 }
 

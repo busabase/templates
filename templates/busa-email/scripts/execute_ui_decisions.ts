@@ -3,6 +3,7 @@ import { ImapFlow } from "imapflow";
 import nodemailer from "nodemailer";
 import { clearAgentLock, loadConfig, loadDotenv, utcNow, writeAgentLock } from "../content/busa-email-app/lib/common.js";
 import { createProvider } from "../content/busa-email-app/app/js/data/index.js";
+import { decisionsFromBatch } from "../content/busa-email-app/app/js/data/provider-utils.js";
 
 // Shapes are documented in references/; these scripts only need names for them.
 type Batch = Record<string, any>;
@@ -381,6 +382,28 @@ async function writeReport(
   return String(result.path || result.record_id || JSON.stringify(result));
 }
 
+// Every email in the current review batch. `getBatch()` is one page of it, which is
+// what the app shows; a decision on a row further down still has to be executed.
+async function readWholeBatch(provider: ReturnType<typeof createProvider>): Promise<Batch> {
+  let page = await provider.getBatchPage();
+  const batch: Batch = { ...page.batch, items: [] };
+  const ids = new Set<string>();
+  const cursors = new Set<string>();
+  for (;;) {
+    for (const item of page.batch.items || []) {
+      // A row served twice must not become an email sent twice.
+      if (ids.has(String(item.id))) continue;
+      ids.add(String(item.id));
+      batch.items.push(item);
+    }
+    if (!page.nextCursor) return batch;
+    if (cursors.has(page.nextCursor))
+      throw new Error("Busabase returned the same page cursor twice; no mailbox was touched.");
+    cursors.add(page.nextCursor);
+    page = await provider.getBatchPage({ cursor: page.nextCursor, batchId: page.batchId });
+  }
+}
+
 async function updateBatchAfterExecution(batch: Batch, results: ExecResult[], blocked: ExecResult[]) {
   const byId = new Map((batch.items || []).map((item) => [String(item.id), item]));
   for (const result of results) {
@@ -426,7 +449,9 @@ async function updateBatchAfterExecution(batch: Batch, results: ExecResult[], bl
     item.status = "needs_review";
     item.proposed_action = "review";
   }
-  await createProvider().saveBatch(batch);
+  // Only the rows this run acted on; the rest of the batch is as it was read.
+  const itemIds = [...results, ...blocked].map((result) => String((result.item as ReviewItem)?.id));
+  await createProvider().saveBatch(batch, { itemIds });
 }
 
 async function main() {
@@ -439,10 +464,8 @@ async function main() {
   const provider = createProvider();
   const config = (await loadConfig()) as Config;
   const mailboxes = mailboxMap(config);
-  const batch = (await provider.getBatch()) as Batch;
-  const decisionsPayload = (await provider.getDecisions()) as DecisionsPayload;
-  if (decisionsPayload.batch_id !== batch.batch_id)
-    throw new Error("materialized decision batch_id does not match the current Busabase review batch");
+  const batch = await readWholeBatch(provider);
+  const decisionsPayload: DecisionsPayload = decisionsFromBatch(batch);
 
   const items = new Map<string, ReviewItem>((batch.items || []).map((item) => [String(item.id), item]));
   const groups = new Map<string, ExecEntry[]>();

@@ -34,6 +34,37 @@ function operationFor(item) {
   return { operation: "no_action" };
 }
 
+// Every approved launch item, however far down the Base it sits. An older Busabase that
+// rejects or ignores `valueFilters` is paged whole; the status check in main() drops
+// the other rows. All of it is read before the first row is written back.
+async function readApprovedRecords(client, base) {
+  const read = async (valueFilters) => {
+    const records = [];
+    const seen = new Set();
+    let cursor;
+    do {
+      const page = await client.records.list({
+        baseId: base.baseId,
+        limit: base.readLimit,
+        ...(cursor ? { cursor } : {}),
+        ...(valueFilters ? { valueFilters } : {}),
+      });
+      if (Array.isArray(page)) return page;
+      records.push(...(page.records || []));
+      cursor = page.nextCursor;
+      if (cursor && seen.has(cursor)) throw new Error("Busabase returned the same page cursor twice; nothing was handed off.");
+      if (cursor) seen.add(cursor);
+    } while (cursor);
+    return records;
+  };
+  try {
+    return await read([{ fieldSlug: "status", operator: "eq", value: "approved" }]);
+  } catch (error) {
+    if (error?.status !== 400 && error?.code !== "BAD_REQUEST") throw error;
+    return read();
+  }
+}
+
 async function main() {
   const args = new Set(process.argv.slice(2));
   if (args.has("--help") || args.has("-h")) return help();
@@ -52,8 +83,7 @@ async function main() {
     throw new Error("Busa Launch Busabase resources are not provisioned yet; run the AirApp setup first.");
   }
   const itemsBase = resources.bases.find((base) => base.key === "items");
-  const page = await client.records.list({ baseId: itemsBase.baseId, limit: itemsBase.readLimit });
-  const records = Array.isArray(page) ? page : page.records || [];
+  const records = await readApprovedRecords(client, itemsBase);
 
   const results = [];
   for (const record of records) {

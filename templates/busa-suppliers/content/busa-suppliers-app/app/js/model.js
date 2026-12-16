@@ -142,13 +142,22 @@ export const byConcern = (a, b) => (RANK[a.fields.rating] ?? 3) - (RANK[b.fields
   || (num(a.fields.score) ?? 101) - (num(b.fields.score) ?? 101)
   || (num(b.fields['annual-spend']) ?? 0) - (num(a.fields['annual-spend']) ?? 0);
 
+/** Counts and sums over a whole table, from its server-side groups: all of them, or only the named values. */
+export function wholeTable(groups) {
+  const pick = (values) => (values.length ? groups.filter((group) => values.includes(group.value)) : groups);
+  return {
+    count: (...values) => pick(values).reduce((total, group) => total + group.count, 0),
+    sum: (slug, ...values) => pick(values).reduce((total, group) => total + (group.sums[slug] ?? 0), 0),
+  };
+}
+
 /** The numbers on the overview band. */
-export function overviewMetrics(records, today, windowDays) {
+export function overviewMetrics(records, today, windowDays, tables = {}) {
   const suppliers = records.filter((row) => row.baseKey === 'suppliers');
   const spend = (rows) => rows.reduce((sum, row) => sum + (num(row.fields['annual-spend']) || 0), 0);
   const of = (rating) => suppliers.filter((row) => row.fields.rating === rating);
   const ending = suppliers.filter((row) => endsWithin(row, today, windowDays));
-  return {
+  const loaded = {
     total: suppliers.length,
     totalSpend: spend(suppliers),
     spendAtRisk: spend(of('at-risk')),
@@ -157,6 +166,14 @@ export function overviewMetrics(records, today, windowDays) {
     atRisk: of('at-risk').length,
     ending: ending.length,
     endingSpend: spend(ending),
+  };
+  // Past the first page, the rating counts and the spend come from the server. Which
+  // contracts end soon depends on each row's date, so that stays on the loaded rows.
+  if (!tables.suppliers) return loaded;
+  const whole = wholeTable(tables.suppliers);
+  return {
+    ...loaded, total: whole.count(), preferred: whole.count('preferred'), watch: whole.count('watch'), atRisk: whole.count('at-risk'),
+    totalSpend: whole.sum('annual-spend'), spendAtRisk: whole.sum('annual-spend', 'at-risk'),
   };
 }
 

@@ -540,6 +540,8 @@ export const appConfig = {
 			"nodes.get",
 			"bases.get",
 			"records.list",
+			"records.listPage",
+			"records.get",
 			"records.count",
 		],
 		setupProcedures: ["nodes.createChangeRequest", "nodes.updateMetadata"],

@@ -130,13 +130,22 @@ const sum = (rows, slug) => rows.reduce((total, row) => total + (num(row.fields[
 export const latestUpdate = (records) => records.filter((row) => row.baseKey === 'updates')
   .sort((a, b) => String(b.fields['period-end'] || '').localeCompare(String(a.fields['period-end'] || '')))[0] || null;
 
+/** Counts and sums over a whole table, from its server-side groups: all of them, or only the named values. */
+export function wholeTable(groups) {
+  const pick = (values) => (values.length ? groups.filter((group) => values.includes(group.value)) : groups);
+  return {
+    count: (...values) => pick(values).reduce((total, group) => total + group.count, 0),
+    sum: (slug, ...values) => pick(values).reduce((total, group) => total + (group.sums[slug] ?? 0), 0),
+  };
+}
+
 /** The numbers on the overview band. */
-export function overviewMetrics(records, today, windowDays) {
+export function overviewMetrics(records, today, windowDays, tables = {}) {
   const investors = records.filter((row) => row.baseKey === 'investors');
   const at = (stages) => investors.filter((row) => stages.includes(row.fields.stage));
   const overdue = investors.filter((row) => nextStepOverdue(row, today));
   const quiet = investors.filter((row) => !nextStepOverdue(row, today) && goneQuiet(row, today, windowDays));
-  return {
+  const loaded = {
     total: investors.length,
     active: at(ACTIVE_STAGES).length,
     // Committed is what investors have committed, not what they might write.
@@ -150,6 +159,15 @@ export function overviewMetrics(records, today, windowDays) {
     followUps: overdue.length + quiet.length,
     // The round target lives in the latest investor update, not in this app.
     target: num(latestUpdate(records)?.fields['round-target']),
+  };
+  // Past the first page, what depends only on the stage comes from the server. Who needs
+  // a follow-up depends on each row's dates, so that stays on the loaded rows.
+  if (!tables.investors) return loaded;
+  const whole = wholeTable(tables.investors);
+  return {
+    ...loaded, total: whole.count(), active: whole.count(...ACTIVE_STAGES), passed: whole.count('passed'),
+    committed: whole.sum('committed-amount', 'committed'), committedCount: whole.count('committed'),
+    late: whole.sum('check-size', ...LATE_STAGES), lateCount: whole.count(...LATE_STAGES),
   };
 }
 

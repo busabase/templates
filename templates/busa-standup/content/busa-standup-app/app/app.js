@@ -1,9 +1,9 @@
 import { messages } from "./i18n/messages.js";
-import { appConfig } from "./js/config.js?v=0.1.0";
-import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
-import { createPagination } from "./js/pagination.js?v=0.1.0";
-import { getProvider } from "./js/providers/index.js?v=0.1.0";
-import { computeMetrics } from "./js/standup-model.js?v=0.1.0";
+import { appConfig } from "./js/config.js?v=0.1.3";
+import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.3";
+import { createPagination } from "./js/pagination.js?v=0.1.3";
+import { getProvider } from "./js/providers/index.js?v=0.1.3";
+import { computeMetrics } from "./js/standup-model.js?v=0.1.3";
 import { renderOverview, renderRecordView, renderSettings, submitDecision } from "./js/team-views.js";
 
 // Where a record opens, per view — declared once in config.js `ui.detail_modes`:
@@ -86,12 +86,25 @@ const pagination = createPagination({
   },
 });
 
-export function recordTotal(key, fallback = 0) {
-  return pagination.total(key, fallback);
-}
-
 export function pagerControl(key) {
   return pagination.control(key);
+}
+
+// The number beside a list's title.
+export function listCount(view, items) {
+  if (!state.route.query) return pagination.total(view, items.length);
+  if (!pagination.answered(view)) return items.length;
+  const matched = pagination.count(view);
+  if (!STATUS_FILTERS[view] || state.route.status === "all") return matched;
+  // Only this page of the matches has been filtered by status.
+  return String(matched) === String(searchedRows(view).length) ? items.length : `${items.length}+`;
+}
+
+// What an empty list says. Nothing while the search is still running: the pager
+// line below it says so.
+export function emptyList(view) {
+  if (pagination.searching(view)) return "";
+  return `<div class="empty">${escapeHtml(state.route.query ? t("noMatches") : t("empty"))}</div>`;
 }
 
 function isMobileLayout() {
@@ -308,9 +321,10 @@ export function closeDetail() {
 export async function loadState() {
   const provider = await getProvider();
   const data = await provider.getState();
-  pagination.reset(data.pagination, data.totals);
+  await pagination.reload(data.pagination, data.totals, () => {
+    state.snapshot = data.snapshot;
+  });
   closeConnectGate();
-  state.snapshot = data.snapshot;
   state.settings = data;
   applyDemoRoute();
   window.dispatchEvent(new CustomEvent("busa-standup:state", { detail: data }));
@@ -406,47 +420,65 @@ function viewRows(view) {
 
 const ID_FIELD = { members: "member_id", blockers: "blocker_id", reminders: "id", history: "date" };
 
+// The record named by the route: on the loaded page, or one a search found.
 export function recordById(view, id) {
   if (!id) return null;
-  return viewRows(view).find((item) => item[ID_FIELD[view]] === id) || null;
+  const isRecord = (item) => item[ID_FIELD[view]] === id;
+  return viewRows(view).find(isRecord) || pagination.found(view, isRecord);
 }
 
 function matches(values, query) {
   return values.filter(Boolean).some((value) => String(value).toLowerCase().includes(query));
 }
 
-export function filteredMembers() {
+// What a search matches in each list's rows while only loaded rows can be
+// searched. `joined` values come from the Members Base, so a server answer for
+// the list's own Base never covers them.
+const SEARCHED = {
+  members: {
+    loaded: members,
+    text: (member) => [member.name, member.role, member.timezone, member.channel],
+  },
+  blockers: {
+    loaded: blockersList,
+    text: (blocker) => [blocker.text, blocker.severity, blocker.status, blocker.suggested_action],
+    joined: (blocker) => [memberName(blocker.member_id)],
+  },
+  reminders: {
+    loaded: reminders,
+    text: (reminder) => [reminder.title, reminder.reason, reminder.draft, reminder.status, reminder.channel],
+    joined: (reminder) => [memberName(reminder.member_id)],
+  },
+};
+
+// The loaded page, or, while the search box has text, a page of the records
+// matching it anywhere in the Base.
+function searchedRows(view) {
+  const { loaded, text, joined } = SEARCHED[view];
   const query = state.route.query.trim().toLowerCase();
-  if (!query) return members();
-  return members().filter((member) => matches([member.name, member.role, member.timezone, member.channel], query));
+  const inText = (row) => !query || matches(text(row), query);
+  const inJoined = (row) => Boolean(query && joined) && matches(joined(row), query);
+  return pagination.rows(view, loaded(), {
+    id: (row) => row[ID_FIELD[view]],
+    matches: (row) => inText(row) || inJoined(row),
+    also: joined ? (row) => inJoined(row) && !inText(row) : null,
+  });
+}
+
+export function filteredMembers() {
+  return searchedRows("members");
 }
 
 export function filteredBlockers() {
-  const query = state.route.query.trim().toLowerCase();
-  return blockersList()
-    .filter((blocker) => state.route.status === "all" || blocker.status === state.route.status)
-    .filter(
-      (blocker) =>
-        !query ||
-        matches(
-          [blocker.text, memberName(blocker.member_id), blocker.severity, blocker.status, blocker.suggested_action],
-          query,
-        ),
-    );
+  return searchedRows("blockers").filter(
+    (blocker) => state.route.status === "all" || blocker.status === state.route.status,
+  );
 }
 
 export function filteredReminders() {
-  const query = state.route.query.trim().toLowerCase();
-  return reminders()
-    .filter((reminder) => state.route.status === "all" || reminder.status === state.route.status)
-    .filter(
-      (reminder) =>
-        !query ||
-        matches(
-          [reminder.title, reminder.reason, reminder.draft, memberName(reminder.member_id), reminder.status, reminder.channel],
-          query,
-        ),
-    );
+  return searchedRows("reminders").filter(
+    (reminder) => state.route.status === "all" || reminder.status === state.route.status,
+  );
 }
 
 export function filteredHistory() {
@@ -690,8 +722,11 @@ export function render() {
   els.viewPage.hidden = !onRecordView;
   els.settingsPage.hidden = !ready || view !== "settings";
   if (!ready) return;
-  if (onRecordView) renderRecordView();
-  else if (view === "settings") renderSettings();
+  if (onRecordView) {
+    // History joins days with their check-ins in the browser, so it searches loaded days only.
+    if (view !== "history") pagination.sync(view, state.route.query);
+    renderRecordView();
+  } else if (view === "settings") renderSettings();
   else renderOverview();
 }
 

@@ -155,12 +155,12 @@ const applyFields = (target, fields) => {
   for (const [slug, value] of Object.entries(fields)) target.fields[slug.replaceAll("-", "_")] = value;
 };
 
+const of = (baseKey) => records.filter((item) => item.baseKey === baseKey);
+const withStatus = (status) => of("companies").filter((item) => item.fields.status === status).length;
+
 export const demoProvider = {
   name: "demo",
   async getReadinessState() {
-    return this.getState();
-  },
-  async getState() {
     return {
       provider: {
         ok: true,
@@ -169,8 +169,31 @@ export const demoProvider = {
         readOnly: true,
         asOf: "2026-08-12 14:00 CST",
       },
-      records,
-      pageInfo: {},
+      records: of("profile"),
+    };
+  },
+  // The whole fixture fits on one page, so every list is that page.
+  async listCompanies() {
+    return { records: of("companies"), next: null, mode: "all" };
+  },
+  async contactsFor(keys) {
+    return { records: of("leads").filter((item) => keys.includes(item.fields.company_key)), partial: new Set() };
+  },
+  async getCompany(recordId) {
+    return of("companies").find((item) => item.id === recordId) || null;
+  },
+  async getStats() {
+    const companies = of("companies");
+    return {
+      companies: {
+        all: companies.length,
+        draft: withStatus("draft"),
+        queued: withStatus("queued"),
+        sent: withStatus("sent"),
+        optedOut: withStatus("opted-out"),
+      },
+      avgMatch: Math.round(companies.reduce((sum, item) => sum + item.fields.match_score, 0) / companies.length),
+      highConfidenceLeads: of("leads").filter((item) => item.fields.confidence === "high").length,
     };
   },
   async saveProfile({ fields }) {

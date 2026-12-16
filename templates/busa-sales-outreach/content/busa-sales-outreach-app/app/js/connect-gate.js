@@ -8,15 +8,15 @@
 // successful connect stays in app.js — it is this app's own product step, not
 // part of the gate.
 import { createAirAppConnectGate } from "../vendor/busabase-airapp-gate.js";
-import { getProvider } from "./providers/index.js?v=0.3.0";
-import { initRuntime, shouldUseLocalGateway } from "./runtime.js?v=0.3.0";
+import { getProvider } from "./providers/index.js?v=0.5.0";
+import { detectAirAppRuntime, shouldUseLocalAirAppGateway } from "../vendor/busabase-airapp.js";
 
 const isDemo = () => new URLSearchParams(window.location.search).has("demo");
 
 const gate = createAirAppConnectGate({
   appName: "Busa Sales Outreach",
   demoHref: "?demo=1#/overview",
-  shouldGate: async () => !isDemo() && shouldUseLocalGateway(await initRuntime()),
+  shouldGate: async () => !isDemo() && shouldUseLocalAirAppGateway(await detectAirAppRuntime()),
   onProvision: async () => (await getProvider()).provisionResources(),
 });
 

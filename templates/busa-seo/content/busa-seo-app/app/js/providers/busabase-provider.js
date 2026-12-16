@@ -1,11 +1,12 @@
 import {
+  airAppRecordFields,
   inspectProvisionedResources,
   provisionDeclaredResources,
   createAirAppRecords,
   isAirAppWriteQueued,
 } from "../../vendor/busabase-airapp.js";
 import { createRuntimeClient } from "../busabase-client.js";
-import { appConfig } from "../config.js?v=0.1.0";
+import { appConfig } from "../config.js?v=0.1.3";
 import {
   DECISION_ACTIONS,
   buildConfigSummary,
@@ -18,12 +19,19 @@ import {
   normalizeSettingsRow,
   normalizeSiteRow,
   statusForVerdict,
-} from "../seo-model.js?v=0.1.0";
+} from "../seo-model.js?v=0.1.3";
 
 const allowedReads = new Set(appConfig.permissions.readProcedures);
 const allowedSetup = new Set(appConfig.permissions.setupProcedures);
 const allowedWrites = new Set(appConfig.permissions.writeProcedures);
 const BROWSED_KEYS = ["sites", "queries", "pages", "opportunities", "geo-opportunities"];
+const ROW_NORMALIZERS = {
+  sites: normalizeSiteRow,
+  queries: normalizeQueryRow,
+  pages: normalizePageRow,
+  opportunities: normalizeOpportunityRow,
+  "geo-opportunities": normalizeGeoOpportunityRow,
+};
 
 const normalizeFields = (fields) =>
   Object.fromEntries(Object.entries(fields || {}).map(([slug, value]) => [slug.replaceAll("-", "_"), value]));
@@ -70,6 +78,15 @@ const initialCursors = new Map();
 // it. The response says which happened; `isAirAppWriteQueued` reads it.
 const sdkRecords = () => createAirAppRecords(runtimeClient, { appId: appConfig.appId });
 
+const toRow = (record) => ({
+  ...normalizeFields(airAppRecordFields(record)),
+  __recordId: record.id,
+  __headCommitId: record.headCommitId || record.headCommit?.id,
+});
+
+// What the UI renders for a page of a browsed Base, however the page was read.
+const toViewRows = (key, rows) => (ROW_NORMALIZERS[key] ? rows.map(ROW_NORMALIZERS[key]) : rows);
+
 async function readPage(key, cursor) {
   if (!allowedReads.has("records.list")) throw new Error("PROCEDURE_DENIED: records.list");
   const declared = base(key);
@@ -78,12 +95,7 @@ async function readPage(key, cursor) {
     limit: declared.readLimit,
     cursor,
   });
-  const rows = page.records.map((record) => ({
-    ...normalizeFields(record.fields),
-    __recordId: record.id,
-    __headCommitId: record.headCommitId || record.headCommit?.id,
-  }));
-  return { rows, nextCursor: page.nextCursor };
+  return { rows: page.records.map(toRow), nextCursor: page.nextCursor };
 }
 
 async function readPageRows(key) {
@@ -106,6 +118,7 @@ async function countRecords(key, filters) {
 }
 
 async function findRecord(key, idFieldSlug, idValue) {
+  if (!allowedReads.has("records.get")) throw new Error("PROCEDURE_DENIED: records.get");
   const declared = base(key);
   return sdkRecords().findRecord({ baseId: declared.baseId, fieldSlug: idFieldSlug, valueText: idValue });
 }
@@ -127,7 +140,11 @@ async function upsert(key, idFieldSlug, idValue, fields, message) {
 
 async function readSettingsRow() {
   const rows = await readPageRows("settings");
-  return rows.find((row) => row.record_id === "config") || {};
+  const row = rows.find((candidate) => candidate.record_id === "config");
+  if (row || !initialCursors.get("settings")) return row || {};
+  // In a Settings Base longer than one page the config row may be older than page 1.
+  const record = await findRecord("settings", "record-id", "config");
+  return record ? toRow(record) : {};
 }
 
 export const busabaseProvider = {
@@ -282,14 +299,22 @@ export const busabaseProvider = {
   async fetchPage(key, cursor) {
     await ensureResources();
     const page = await readPage(key, cursor);
-    const normalize = {
-      sites: normalizeSiteRow,
-      queries: normalizeQueryRow,
-      pages: normalizePageRow,
-      opportunities: normalizeOpportunityRow,
-      "geo-opportunities": normalizeGeoOpportunityRow,
-    }[key];
-    return { ...page, rows: normalize ? page.rows.map(normalize) : page.rows };
+    return { ...page, rows: toViewRows(key, page.rows) };
+  },
+
+  // Page `page` of a Base in one request, in fetchPage's order and row shape.
+  // With `query`, a page of the records that match it anywhere in the Base.
+  async listPage(key, { page = 1, pageSize, query = "" } = {}) {
+    if (!allowedReads.has("records.listPage")) throw new Error("PROCEDURE_DENIED: records.listPage");
+    if (!runtimeBases.has(key)) await ensureResources();
+    const declared = base(key);
+    const { records, ...result } = await runtimeClient.records.listPage({
+      baseId: declared.baseId,
+      page,
+      pageSize: pageSize || declared.readLimit,
+      ...(query ? { find: { query } } : {}),
+    });
+    return { ...result, rows: toViewRows(key, records.map(toRow)) };
   },
 
   async provisionResources() {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 — 2026-12-16
+
+- The one-minute refresh pauses while the tab is hidden and runs once when it is shown again.
+
 ## 0.1.1 — 2026-11-24
 
 - Keep Vault runtime permission denials distinct from unsupported routes and missing SMTP configuration.

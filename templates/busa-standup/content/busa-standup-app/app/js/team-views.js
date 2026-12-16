@@ -12,6 +12,7 @@ import {
   detailUrl,
   digestPanel,
   els,
+  emptyList,
   enumLabel,
   escapeHtml,
   filteredBlockers,
@@ -20,6 +21,7 @@ import {
   filteredReminders,
   itemList,
   latestDay,
+  listCount,
   loadState,
   memberById,
   memberName,
@@ -28,7 +30,6 @@ import {
   pagerControl,
   participationBar,
   recordById,
-  recordTotal,
   recordUrl,
   render,
   reminders,
@@ -40,14 +41,13 @@ import {
   updateBlockerRows,
   warnings,
 } from "../app.js";
-import { getProvider } from "./providers/index.js?v=0.1.0";
+import { getProvider } from "./providers/index.js?v=0.1.3";
 
 const cell = (html, title = "", className = "") =>
   `<td${className ? ` class="${className}"` : ""}${title ? ` title="${escapeHtml(title)}"` : ""}>${html}</td>`;
 const tableHead = (columns) =>
   `<thead><tr>${columns.map(([label, className = ""]) => `<th${className ? ` class="${className}"` : ""}>${escapeHtml(label)}</th>`).join("")}</tr></thead>`;
 const rowOpen = (id) => `<tr data-id="${escapeHtml(id)}"${id === state.route.selectedId ? ' class="ws-selected"' : ""}>`;
-const emptyState = (title) => `<div class="empty">${escapeHtml(title)}</div>`;
 
 // ── Overview: the only page with the hero + metrics band ────────────────────
 // Three numbers the sidebar's "need attention" block does not already show
@@ -226,7 +226,7 @@ export function renderRecordView() {
         : view === "reminders"
           ? filteredReminders()
           : filteredHistory();
-  els.viewCount.textContent = String(state.route.query ? items.length : recordTotal(view, items.length));
+  els.viewCount.textContent = String(listCount(view, items));
   const table =
     view === "members"
       ? membersTable(items)
@@ -235,9 +235,8 @@ export function renderRecordView() {
         : view === "reminders"
           ? remindersTable(items)
           : historyTable(items);
-  const empty = emptyState(state.route.query ? t("noMatches") : t("empty"));
   const pager = view === "history" ? "" : pagerControl(view);
-  els.listPanel.innerHTML = items.length ? `${table}${pager}` : empty;
+  els.listPanel.innerHTML = `${items.length ? table : emptyList(view)}${pager}`;
   renderDetail();
 }
 

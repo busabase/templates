@@ -20,7 +20,7 @@ const KIND_UNIT = { budget: '', schedule: '', billing: '', scope: '', client: ''
 /** The account lead a row belongs to: the project's own, or its project's. */
 export const leadOf = (records, row) => projectOf(records, row)?.fields['account-lead'] || '';
 
-export function createContext({ locale, messages, records, asOf, route, totals }) {
+export function createContext({ locale, messages, records, asOf, route, totals, tables }) {
   const t = messages[locale];
   const local = (value) => (value && typeof value === 'object' ? value[locale] || value.en : value);
   const index = new Map(records.map((row) => [row.id, row]));
@@ -87,7 +87,7 @@ export function createContext({ locale, messages, records, asOf, route, totals }
     if (declared.type === 'markdown') return esc(markdownText(value).slice(0, 140) || '-');
     return esc(safeDisplay(value));
   };
-  return { locale, t, local, records, index, asOf, route, totals, title, peekUrl, date, number, money, bar, scoreCell, checkinText, checkinCell, valueCell, choiceText, badge, light, relationLinks, relationText, urlLink, cell };
+  return { locale, t, local, records, index, asOf, route, totals, tables, title, peekUrl, date, number, money, bar, scoreCell, checkinText, checkinCell, valueCell, choiceText, badge, light, relationLinks, relationText, urlLink, cell };
 }
 
 const reasonTone = (reason) => ({ 'at-risk': 'danger', 'checkin-overdue': 'warning', overdue: 'danger', draft: 'active' })[reason] || '';
@@ -96,7 +96,7 @@ const reasonTone = (reason) => ({ 'at-risk': 'danger', 'checkin-overdue': 'warni
 export function overviewHtml(ctx) {
   const { t, records, asOf } = ctx;
   const windowDays = appConfig.checkinWindowDays;
-  const metrics = overviewMetrics(records, asOf, windowDays);
+  const metrics = overviewMetrics(records, asOf, windowDays, ctx.tables);
   const tile = (label, value, detail = '', tone = '') => `<div class="${tone}"><span title="${esc(label)}">${esc(label)}</span><strong>${esc(value)}</strong>${detail ? `<small>${esc(detail)}</small>` : ''}</div>`;
   const band = [
     tile(t.valueAtRisk, ctx.money(metrics.valueAtRisk, true), t.ofValue(ctx.money(metrics.value, true)), metrics.valueAtRisk ? 'tile-danger' : 'tile-positive'),

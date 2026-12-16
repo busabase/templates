@@ -253,7 +253,12 @@ export const appConfig = {
     { key: 'decisions', base: 'decisions', limit: 50, sort: { fieldSlug: 'act-by', fieldType: 'date', direction: 'asc' } },
     { key: 'reviews', base: 'reviews', limit: 20, sort: { fieldSlug: 'period-end', fieldType: 'date', direction: 'desc' } },
   ],
-  permissions: { readProcedures: ['nodes.list', 'nodes.get', 'bases.get', 'records.list', 'records.count'], setupProcedures: [], change_request_procedures: [] },
+  // Overview counts and sums asked of the server once a table outgrows the loaded page.
+  totals: [
+    { base: 'tools', by: 'status', sums: ['monthly-cost'] },
+    { base: 'decisions', by: 'status', sums: ['saving-per-year'] },
+  ],
+  permissions: { readProcedures: ['nodes.list', 'nodes.get', 'bases.get', 'records.list', 'records.count', 'records.groupBy'], setupProcedures: [], change_request_procedures: [] },
   onboarding: { version: 0, fields: [], rationale: 'No integration or setup required; the installed Bases are the workflow.' },
   ui: {
     summary: loc('Every tool: a cost, an owner, a renewal date', '每个工具：有成本、有负责人、有续费日'),

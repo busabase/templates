@@ -607,12 +607,15 @@ function wire() {
     if (route.selectedId && route.presentation && route.presentation !== "page") closeDetail();
   });
   // Keeps the queue in step with the agent: one page-1 read every 5s, paused
-  // while typing and once the user has loaded more pages.
-  setInterval(() => {
+  // while typing, once the user has loaded more pages, and while the tab is
+  // hidden. A hidden tab catches up as soon as it is shown again.
+  const tick = () => {
     const active = document.activeElement;
-    if (active && ["TEXTAREA", "INPUT"].includes(active.tagName)) return;
+    if (document.hidden || (active && ["TEXTAREA", "INPUT"].includes(active.tagName))) return;
     if (!hasLoadedMore) loadState().catch(() => {});
-  }, 5000);
+  };
+  setInterval(tick, 5000);
+  document.addEventListener("visibilitychange", tick);
   window.addEventListener("hashchange", setRoute);
 }
 

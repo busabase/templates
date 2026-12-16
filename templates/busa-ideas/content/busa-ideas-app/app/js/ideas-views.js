@@ -23,11 +23,11 @@ import {
   viewLabel,
   warnings,
 } from "../app.js";
-import { DOC_KINDS, STAGES, documentReadiness } from "./ideas-model.js?v=0.2.2";
-import { hydrateDocumentVisuals, renderMarkdownDocument } from "./markdown-renderer.js?v=0.2.2";
-import { getProvider } from "./providers/index.js?v=0.2.2";
+import { DOC_KINDS, STAGES, documentReadiness } from "./ideas-model.js?v=0.2.7";
+import { hydrateDocumentVisuals, renderMarkdownDocument } from "./markdown-renderer.js?v=0.2.7";
+import { getProvider } from "./providers/index.js?v=0.2.7";
 
-import { applyRecheckedIdea, recheckIdea } from "./recheck-idea.js?v=0.2.2";
+import { applyRecheckedIdea, recheckIdea } from "./recheck-idea.js?v=0.2.7";
 
 const DOC_TABS = ["overview", "questions", ...DOC_KINDS];
 

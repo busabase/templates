@@ -122,10 +122,20 @@ async function bootstrap() {
   syncModeButtons();
   window.addEventListener("hashchange", () => applyRouteFromHash({ refreshData: true }));
   refresh({ preserveScroll: false }).catch((error) => toast(error.message));
-  store.lockTimer = setInterval(() => pollLock().catch((error) => toast(error.message)), 3000);
-  store.refreshTimer = setInterval(() => {
-    if (store.pagesLoaded === 1) refresh().catch((error) => toast(error.message));
-  }, 15000);
+  // Neither timer reads for a hidden tab. Both run once when the tab is shown
+  // again, so a lock taken or released in the meantime shows up at once.
+  const lockTick = () => {
+    if (!document.hidden) pollLock().catch((error) => toast(error.message));
+  };
+  const refreshTick = () => {
+    if (!document.hidden && store.pagesLoaded === 1) refresh().catch((error) => toast(error.message));
+  };
+  store.lockTimer = setInterval(lockTick, 3000);
+  store.refreshTimer = setInterval(refreshTick, 15000);
+  document.addEventListener("visibilitychange", () => {
+    lockTick();
+    refreshTick();
+  });
 }
 
 bootstrap().catch((error) => toast(error.message));

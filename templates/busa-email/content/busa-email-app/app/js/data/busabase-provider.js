@@ -252,10 +252,11 @@ export function createBusabaseProvider() {
       return readBatchPage(options);
     },
 
-    async saveBatch(batch) {
+    // `itemIds` limits which review rows are written; contacts are still counted over the whole batch.
+    async saveBatch(batch, { itemIds } = {}) {
       await this.init();
       const next = normalizeBatch({ ...batch, updated_at: utcNow() });
-      await writeReviewRows(next);
+      await writeReviewRows(next, itemIds);
       await writeContactRows(next);
       return next;
     },

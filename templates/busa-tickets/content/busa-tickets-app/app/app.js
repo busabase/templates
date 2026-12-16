@@ -1,9 +1,9 @@
 import { messages } from "./i18n/messages.js";
-import { appConfig } from "./js/config.js?v=0.1.0";
-import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
-import { getProvider } from "./js/providers/index.js?v=0.1.0";
+import { appConfig } from "./js/config.js?v=0.1.3";
+import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.3";
+import { getProvider } from "./js/providers/index.js?v=0.1.3";
 import { renderOverview, renderRecordView, renderSettings, submitDecision } from "./js/ticket-views.js";
-import { computeMetrics } from "./js/tickets-model.js?v=0.1.0";
+import { computeMetrics } from "./js/tickets-model.js?v=0.1.3";
 
 // Where a record opens, per view — declared once in config.js `ui.detail_modes`:
 //   intake   → drawer: a raw complaint is a fact scanned many of, classified

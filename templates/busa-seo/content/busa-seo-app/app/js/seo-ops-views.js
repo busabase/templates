@@ -6,10 +6,13 @@ import {
 	escapeHtml,
 	filteredOpportunities,
 	filteredSites,
+	findRow,
+	listMarkup,
 	loadState,
 	n,
 	noticeBanner,
 	opportunities,
+	pagerControl,
 	pct,
 	pos1,
 	recordMissingMarkup,
@@ -20,7 +23,7 @@ import {
 	statusBadge,
 	t,
 } from "../app.js";
-import { getProvider } from "./providers/index.js?v=0.1.0";
+import { getProvider } from "./providers/index.js?v=0.1.3";
 
 export function decisionStatus(action) {
 	if (action === "approve") return "approved";
@@ -70,7 +73,7 @@ function opportunitiesTable(items) {
 export function renderOpportunityList() {
 	const items = filteredOpportunities();
 	els.viewCount.textContent = `${recordTotal("opportunities", items.length)}`;
-	els.listPanel.innerHTML = opportunitiesTable(items);
+	els.listPanel.innerHTML = `${listMarkup("opportunities", items, opportunitiesTable)}${pagerControl("opportunities", { searchOnly: true })}`;
 }
 
 function opportunityDetailMarkup(item, locked) {
@@ -134,7 +137,9 @@ function opportunityDetailMarkup(item, locked) {
 }
 
 export function renderOpportunityDetail() {
-	const item = opportunities().find(
+	const item = findRow(
+		"opportunities",
+		opportunities(),
 		(entry) => entry.id === state.route.selectedId,
 	);
 	if (!item) {
@@ -222,11 +227,13 @@ function sitesTable(items) {
 export function renderSiteList() {
 	const items = filteredSites();
 	els.viewCount.textContent = `${recordTotal("sites", items.length)}`;
-	els.listPanel.innerHTML = sitesTable(items);
+	els.listPanel.innerHTML = `${listMarkup("sites", items, sitesTable)}${pagerControl("sites", { searchOnly: true })}`;
 }
 
 export function renderSiteDetail() {
-	const site = (state.snapshot?.sites || []).find(
+	const site = findRow(
+		"sites",
+		state.snapshot?.sites || [],
 		(item) => item.site_id === state.route.selectedId,
 	);
 	if (!site) {

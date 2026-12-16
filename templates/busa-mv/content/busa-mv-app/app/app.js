@@ -236,6 +236,7 @@ async function refresh() {
   }
 }
 async function pollLock() {
+  if (document.hidden) return;
   const active = document.activeElement;
   if (active && ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName)) return;
   if (state.data?.demo) return;
@@ -512,6 +513,9 @@ async function boot() {
     wireChrome();
     await loadState();
     setInterval(pollLock, 5000);
+    // The poll skips a hidden tab, so read once when it is shown: a lock taken
+    // or released in the meantime shows up at once.
+    document.addEventListener("visibilitychange", pollLock);
   } catch (error) {
     if (String(error?.message || error).startsWith("SETUP_")) {
       renderSetupRequired(error, boot);

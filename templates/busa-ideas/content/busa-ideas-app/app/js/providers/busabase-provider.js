@@ -8,14 +8,14 @@ import {
 import { reviewInboxUrl } from "../review-link.js";
 import { OPEN_REVIEW_STATUSES, questionReview, submitOrdinaryQuestion } from "../question-review.js";
 import { createRuntimeClient } from "../busabase-client.js";
-import { appConfig } from "../config.js?v=0.2.2";
+import { appConfig } from "../config.js?v=0.2.7";
 import {
   buildSnapshot,
   parseRequiredQuestionId,
   requiredQuestionId,
   REQUIRED_QUESTION_TEXT,
   REQUIRED_TO_LEAVE,
-} from "../ideas-model.js?v=0.2.2";
+} from "../ideas-model.js?v=0.2.7";
 
 const runtime = await detectAirAppRuntime();
 
@@ -234,6 +234,27 @@ async function readPage(key, cursor, valueFilters) {
     __headCommitId: record.headCommitId || record.headCommit?.id,
   }));
   return { rows, nextCursor: page.nextCursor };
+}
+
+// All of one Idea's questions, for the check in front of `advance`: an open one
+// still blocks when it sits past the Questions list's first page. An older Busabase
+// that rejects `valueFilters` is asked again without it, and one that ignores it
+// answers with other Ideas' rows too, which are dropped here.
+async function readQuestionsOf(ideaId) {
+  const scan = async (valueFilters, cursor, rows = [], seen = new Set()) => {
+    const page = await readPage("questions", cursor, valueFilters);
+    rows.push(...page.rows.filter((row) => row.idea_id === ideaId));
+    const next = page.nextCursor;
+    if (!next) return rows;
+    if (seen.has(next)) throw new Error("Busabase returned the same page cursor twice; the idea was not advanced.");
+    return scan(valueFilters, next, rows, seen.add(next));
+  };
+  try {
+    return await scan([{ fieldSlug: "idea-id", operator: "eq", value: ideaId }]);
+  } catch (error) {
+    if (error?.status !== 400 && error?.code !== "BAD_REQUEST") throw error;
+    return scan();
+  }
 }
 
 async function countRecords(key, filters) {
@@ -603,22 +624,24 @@ export const busabaseProvider = {
       };
     }
 
-    // Re-read review state as well as canonical rows before every advance.
-    const [ideasPage, questionsPage, pendingQuestionOperations, rejectedQuestions] = await Promise.all([
-      readPage("ideas"),
-      readPage("questions"),
+    // Re-read review state as well as canonical rows before every advance. The Idea
+    // and its questions are asked for by id: either can be past a list's first page.
+    const [ideaRecord, questionRows, pendingQuestionOperations, rejectedQuestions] = await Promise.all([
+      findRecord("ideas", "record-id", ideaId),
+      readQuestionsOf(ideaId),
       pendingChanges("questions"),
       readRejectedQuestionRequests(),
     ]);
+    if (!ideaRecord) throw new Error(`Unknown idea: ${ideaId}`);
+    const ideaRow = { ...normalizeFields(ideaRecord.fields || ideaRecord.headCommit?.payload || {}), __recordId: ideaRecord.id };
     const reviewQuestions = reviewBlockingQuestions(
-      ideasPage.rows, questionsPage.rows, pendingQuestionOperations, rejectedQuestions,
+      [ideaRow], questionRows, pendingQuestionOperations, rejectedQuestions,
     ).questions;
     const snapshot = buildSnapshot({
-      ideas: ideasPage.rows,
-      questions: [...questionsPage.rows, ...reviewQuestions],
+      ideas: [ideaRow],
+      questions: [...questionRows, ...reviewQuestions],
     });
-    const idea = snapshot.ideas.find((row) => row.record_id === ideaId);
-    if (!idea) throw new Error(`Unknown idea: ${ideaId}`);
+    const idea = snapshot.ideas[0];
     if (!idea.advance.canAdvance) {
       const blocked = idea.advance.missingFields.length
         ? `missing ${idea.advance.missingFields.join(", ")}`

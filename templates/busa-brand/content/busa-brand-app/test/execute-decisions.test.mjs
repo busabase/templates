@@ -1,0 +1,131 @@
+// scripts/execute_decisions.mjs has to act on every approved narrative item, including the ones
+// that are not on the first page of the Base. It runs for real here, against a fake Busabase.
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import http from "node:http";
+import { describe, test } from "node:test";
+import { promisify } from "node:util";
+import { appConfig } from "../app/js/config.js";
+
+const metadata = (resourceKey) => ({ appId: appConfig.appId, resourceKey, schemaVersion: appConfig.schemaVersion });
+const folder = {
+  node: { id: "folder-1", type: "folder", slug: appConfig.folder.slug, metadata: metadata("app-root") },
+  children: appConfig.bases.map((base) => ({
+    id: `node-${base.key}`,
+    type: "base",
+    slug: base.slug,
+    baseId: `base-${base.key}`,
+    metadata: metadata(base.key),
+  })),
+};
+
+// 130 rows, newest first. One approval is on the first page, one is far below it.
+const APPROVED = new Set([3, 127]);
+const seed = () =>
+  Array.from({ length: 130 }, (_, index) => ({
+    id: `rec-${index}`,
+    baseId: "base-items",
+    headCommitId: `commit-${index}`,
+    headCommit: {
+      id: `commit-${index}`,
+      payload: {
+        "item-id": `row-${index}`,
+        status: APPROVED.has(index) ? "approved" : "needs_review",
+      },
+    },
+  }));
+
+// `valueFilters`: what this Busabase does with the parameter.
+function fakeBusabase({ valueFilters = "applied", stuckCursor = false }) {
+  const records = seed();
+  const lists = [];
+  const listener = http.createServer(async (req, res) => {
+    const url = new URL(req.url, "http://busabase.test");
+    const route = url.pathname.replace(/^.*\/api\/v1/, "");
+    const query = url.searchParams;
+    const json = (body, status = 200) => {
+      res.writeHead(status, { "content-type": "application/json" });
+      res.end(JSON.stringify(body));
+    };
+    let raw = "";
+    for await (const chunk of req) raw += chunk;
+
+    if (req.method === "GET" && route === "/nodes") return json([{ ...folder.node, children: folder.children }]);
+    if (req.method === "GET" && route === "/nodes/folder-1") return json({ type: "folder", ...folder });
+    if (req.method === "GET" && route === "/records") {
+      lists.push(query);
+      const field = query.get("valueFilters[0][fieldSlug]");
+      if (field && valueFilters === "rejected") return json({ code: "BAD_REQUEST", status: 400, message: "Input validation failed" }, 400);
+      const matching =
+        field && valueFilters === "applied"
+          ? records.filter((record) => record.headCommit.payload[field] === query.get("valueFilters[0][value]"))
+          : records;
+      const limit = Number(query.get("limit") || 50);
+      if (stuckCursor) return json({ records: matching.slice(0, 1), nextCursor: "again" });
+      const offset = Number(query.get("cursor") || 0);
+      return json({ records: matching.slice(offset, offset + limit), nextCursor: offset + limit < matching.length ? String(offset + limit) : null });
+    }
+    const update = route.match(/^\/records\/([^/]+)\/change-requests$/);
+    if (req.method === "POST" && update) {
+      const record = records.find((item) => item.id === update[1]);
+      record.headCommit.payload = { ...record.headCommit.payload, ...JSON.parse(raw).fields };
+      return json({ id: `cr-${record.id}`, status: "merged", materialized: true });
+    }
+    res.writeHead(404, { "content-type": "text/plain" });
+    res.end("404 Not Found");
+  });
+  return { listener, records, lists };
+}
+
+async function run(options = {}) {
+  const server = fakeBusabase(options);
+  await new Promise((resolve) => server.listener.listen(0, "127.0.0.1", resolve));
+  try {
+    const script = new URL("../../../scripts/execute_decisions.mjs", import.meta.url).pathname;
+    const outcome = await promisify(execFile)(process.execPath, [script, "--apply"], {
+      env: { PATH: process.env.PATH, BUSABASE_BASE_URL: `http://127.0.0.1:${server.listener.address().port}` },
+      timeout: 30_000,
+    }).then(
+      (done) => ({ ...done, code: 0 }),
+      (error) => ({ stdout: error.stdout, stderr: error.stderr, code: error.code }),
+    );
+    return {
+      ...outcome,
+      ...server,
+      done: server.records.filter((record) => record.headCommit.payload.status === "done").map((record) => record.id),
+    };
+  } finally {
+    server.listener.close();
+  }
+}
+
+describe("acting on approved narrative items", () => {
+  test("reaches the ones past the first page, asking the server only for approved rows", async () => {
+    const result = await run();
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(result.done, ["rec-3", "rec-127"]);
+    assert.equal(JSON.parse(result.stdout).results.length, 2);
+    assert.equal(result.lists.length, 1);
+    assert.equal(result.lists[0].get("valueFilters[0][fieldSlug]"), "status");
+    assert.equal(result.lists[0].get("valueFilters[0][value]"), "approved");
+  });
+
+  test("still reaches them on a Busabase that ignores valueFilters", async () => {
+    const result = await run({ valueFilters: "ignored" });
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(result.done, ["rec-3", "rec-127"]);
+  });
+
+  test("still reaches them on a Busabase that rejects valueFilters", async () => {
+    const result = await run({ valueFilters: "rejected" });
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(result.done, ["rec-3", "rec-127"]);
+  });
+
+  test("writes nothing when the server keeps handing back the same cursor", async () => {
+    const result = await run({ stuckCursor: true });
+    assert.equal(result.code, 1);
+    assert.match(result.stderr, /same page cursor twice/);
+    assert.deepEqual(result.done, []);
+  });
+});

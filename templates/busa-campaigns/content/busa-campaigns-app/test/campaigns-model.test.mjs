@@ -35,6 +35,16 @@ test("deliverabilityInfo derives risk from auth/spam/inbox thresholds", () => {
   );
 });
 
+test("checkSuppression: an unsubscribed address blocks the send even when its row names the send's own segment", () => {
+  const entries = [{ entry_id: "sup-1", address: "Dana@Example.com", segment_id: "newsletter", reason: "unsubscribe" }];
+  const targeted = checkSuppression({ segment_id: "newsletter", target_addresses: ["dana@example.com"] }, entries);
+  assert.equal(targeted.blocked, true);
+  assert.equal(targeted.suppressed_count, 1);
+  const others = checkSuppression({ segment_id: "newsletter", target_addresses: ["sam@example.net"] }, entries);
+  assert.equal(others.blocked, false);
+  assert.equal(others.suppressed_count, 1);
+});
+
 test("checkSuppression: address-level entries are global, segment-level entries scope to the segment", () => {
   const entries = [
     { address: "unsub-1@example.com", reason: "unsubscribe" },
