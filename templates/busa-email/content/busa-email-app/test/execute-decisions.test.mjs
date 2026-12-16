@@ -41,11 +41,12 @@ const config = {
 
 // One batch of 130 emails, newest first: a "mark read" near the top and an approved
 // reply on what is the third page.
+const daysAgo = (days) => new Date(Date.now() - days * 86_400_000).toISOString();
 const decided = {
   2: { "decision-action": "mark_read" },
   120: { "decision-action": "send_reply", "draft-text": "Friday works for me.", sender: "client@example.test", subject: "Lunch" },
 };
-function seed() {
+function seed(decidedAt = {}) {
   const record = (baseKey, id, payload) => ({
     id,
     baseId: `base-${baseKey}`,
@@ -68,13 +69,15 @@ function seed() {
         status: "needs_review",
         "updated-at": new Date(Date.UTC(2026, 11, 16) - index * 60_000).toISOString(),
         ...decided[index],
+        // Approved just now, unless a test says otherwise (`undefined`: the row carries no date).
+        ...(decided[index] ? { "decided-at": index in decidedAt ? decidedAt[index] : daysAgo(0) } : {}),
       }),
     ),
   ];
 }
 
-function fakeBusabase({ stuckCursor = false }) {
-  const records = seed();
+function fakeBusabase({ stuckCursor = false, decidedAt = {} }) {
+  const records = seed(decidedAt);
   const updated = [];
   const listener = http.createServer(async (req, res) => {
     const url = new URL(req.url, "http://busabase.test");
@@ -208,6 +211,15 @@ describe("executing the decisions of a review batch", () => {
     assert.deepEqual(result.updated.sort(), ["m120", "m2"]);
   });
 
+  test("writes back only the people on the emails it acted on", async () => {
+    const result = await run();
+    assert.equal(result.code, 0, result.stderr);
+    const contacts = result.records
+      .filter((record) => record.baseId === "base-contacts")
+      .map((record) => record.headCommit.payload.email);
+    assert.deepEqual(contacts.sort(), ["client@example.test", "person2@example.test"]);
+  });
+
   test("a dry run plans both and touches no mailbox", async () => {
     const result = await run(["--dry-run"]);
     assert.equal(result.code, 0, result.stderr);
@@ -219,6 +231,65 @@ describe("executing the decisions of a review batch", () => {
     const result = await run([], { stuckCursor: true });
     assert.notEqual(result.code, 0);
     assert.match(result.stderr, /same page cursor twice/);
+    assert.deepEqual(result.mail, []);
+  });
+});
+
+describe("approvals that have been waiting", () => {
+  const waiting = (result) => (JSON.parse(result.stdout).needs_confirmation || []).map((entry) => entry.id);
+
+  test("a reply approved weeks ago is shown to the user and not sent", async () => {
+    const result = await run([], { decidedAt: { 120: daysAgo(40) } });
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(result.mail, ["mark read 3"]);
+    assert.deepEqual(result.updated, ["m2"]);
+    assert.equal(result.row("m120").status, "needs_review");
+    assert.deepEqual(JSON.parse(result.stdout).needs_confirmation, [
+      {
+        id: "m120",
+        action: "send_reply",
+        from: "client@example.test",
+        subject: "Lunch",
+        draft: "Friday works for me.",
+        approved_at: result.row("m120")["decided-at"],
+        days_ago: 40,
+      },
+    ]);
+    assert.match(result.stderr, /--confirm-old/);
+  });
+
+  test("so is one with no approval date", async () => {
+    const result = await run([], { decidedAt: { 120: undefined } });
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(result.mail, ["mark read 3"]);
+    assert.deepEqual(waiting(result), ["m120"]);
+  });
+
+  test("moving or marking mail waits too", async () => {
+    const result = await run([], { decidedAt: { 2: daysAgo(40) } });
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(result.mail, ["send to client@example.test: Friday works for me."]);
+    assert.deepEqual(waiting(result), ["m2"]);
+  });
+
+  test("one from six days ago does not wait", async () => {
+    const result = await run([], { decidedAt: { 120: daysAgo(6) } });
+    assert.deepEqual(result.mail, ["mark read 3", "send to client@example.test: Friday works for me."]);
+    assert.deepEqual(waiting(result), []);
+  });
+
+  test("--confirm-old releases only the ones it names", async () => {
+    const result = await run(["--confirm-old=m120"], { decidedAt: { 2: daysAgo(40), 120: daysAgo(40) } });
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(result.mail, ["send to client@example.test: Friday works for me."]);
+    assert.deepEqual(waiting(result), ["m2"]);
+  });
+
+  test("a dry run lists them as waiting too", async () => {
+    const result = await run(["--dry-run"], { decidedAt: { 120: daysAgo(40) } });
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(JSON.parse(result.stdout).dry_run_count, 1);
+    assert.deepEqual(waiting(result), ["m120"]);
     assert.deepEqual(result.mail, []);
   });
 });

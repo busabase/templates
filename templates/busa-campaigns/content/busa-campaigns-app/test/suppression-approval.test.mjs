@@ -261,3 +261,61 @@ describe("the hand-off script", () => {
     }
   });
 });
+
+describe("sends that have been waiting since they were approved", () => {
+  const daysAgo = (days) => new Date(Date.now() - days * 86_400_000).toISOString();
+  const approved = (id, decidedAt) => ({
+    ...send(id, ["sam@example.net"]),
+    status: "approved",
+    deliverability: JSON.stringify({ spf_pass: true, dkim_pass: true, dmarc_pass: true, spam_score: 1, inbox_readiness: 0.95 }),
+    ...(decidedAt ? { "decided-at": decidedAt } : {}),
+  });
+
+  async function handOff(...args) {
+    const listener = http.createServer(async (req, res) => {
+      let body = "";
+      for await (const chunk of req) body += chunk;
+      const response = await handle(
+        new Request(`http://127.0.0.1${req.url}`, {
+          method: req.method,
+          ...(body ? { body, headers: { "content-type": "application/json" } } : {}),
+        }),
+      );
+      res.writeHead(response.status, { "content-type": response.headers.get("content-type") });
+      res.end(await response.text());
+    });
+    await new Promise((resolve) => listener.listen(0, "127.0.0.1", resolve));
+    try {
+      const script = new URL("../../../scripts/execute_decisions.mjs", import.meta.url).pathname;
+      const { stdout, stderr } = await promisify(execFile)(process.execPath, [script, "--apply", ...args], {
+        env: { PATH: process.env.PATH, BUSABASE_BASE_URL: `http://127.0.0.1:${listener.address().port}` },
+      });
+      const report = JSON.parse(stdout.slice(stdout.indexOf("{"), stdout.lastIndexOf("}") + 1));
+      return { stderr, waiting: (report.needs_confirmation || []).map((entry) => entry.send_id) };
+    } finally {
+      listener.close();
+    }
+  }
+
+  beforeEach(() => {
+    reset();
+    seed("suppression", [dana]);
+    seed("sends", [approved("send-new", daysAgo(0)), approved("send-old", daysAgo(40)), approved("send-undated"), approved("send-week", daysAgo(6))]);
+  });
+
+  test("only the recent ones are handed off; the rest are listed", async () => {
+    const result = await handOff();
+    assert.deepEqual(result.waiting.sort(), ["send-old", "send-undated"]);
+    assert.match(result.stderr, /--confirm-old/);
+    assert.deepEqual(
+      ["send-new", "send-week", "send-old", "send-undated"].map(statusOf),
+      ["done", "done", "approved", "approved"],
+    );
+  });
+
+  test("--confirm-old releases only the ones it names", async () => {
+    const result = await handOff("--confirm-old=send-old");
+    assert.deepEqual(result.waiting, ["send-undated"]);
+    assert.deepEqual(["send-old", "send-undated"].map(statusOf), ["done", "approved"]);
+  });
+});

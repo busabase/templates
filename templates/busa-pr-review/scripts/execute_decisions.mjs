@@ -22,14 +22,18 @@ import { appConfig } from "../content/busa-pr-review-app/app/js/config.js";
 const execFile = promisify(execFileCallback);
 
 function help() {
-  console.log(`Usage: node scripts/execute_decisions.mjs [--apply]
+  console.log(`Usage: node scripts/execute_decisions.mjs [--apply] [--confirm-old=<id,...>]
 
 Reads review items with status "approved" from Busabase. Without --apply this
 is a dry run that only prints the "gh pr review" command that would run. With
 --apply it submits the real review through the gh CLI (approve / comment /
 request-changes) and writes execution-status "executed" + status "done" back
 onto the record. Never merges, closes, pushes, edits branches, or re-runs
-workflows.`);
+workflows.
+
+An approval given more than 7 days ago, or with no approval date, is not acted on. It is
+listed under "needs_confirmation"; re-run with --confirm-old=<id,...> naming the ones the
+user confirms they still want.`);
 }
 
 const REVIEW_ACTIONS = new Set(["approve", "comment", "request_changes", "no_action"]);
@@ -52,6 +56,34 @@ async function findByFieldSlug(client, baseId, fieldSlug, valueText) {
     throw error;
   }
 }
+
+// An approval older than this is listed for the user instead of acted on: it may have been
+// waiting for months, and what was right to do then may not be now. So is an approval with no
+// readable date. `--confirm-old=<id,id>` releases the ones the user says they still want.
+const CONFIRM_AFTER_DAYS = 7;
+
+function staleApproval(decidedAt) {
+  const time = Date.parse(String(decidedAt || ""));
+  if (Number.isNaN(time)) return { approved_at: null, days_ago: null };
+  const days = (Date.now() - time) / 86_400_000;
+  if (days <= CONFIRM_AFTER_DAYS) return null;
+  return { approved_at: new Date(time).toISOString(), days_ago: Math.floor(days) };
+}
+
+function confirmedIds(argv) {
+  const flag = "--confirm-old=";
+  return new Set(
+    argv
+      .filter((arg) => arg.startsWith(flag))
+      .flatMap((arg) => arg.slice(flag.length).split(","))
+      .map((id) => id.trim())
+      .filter(Boolean),
+  );
+}
+
+const confirmationNotice = (count) =>
+  `${count} approval(s) are more than ${CONFIRM_AFTER_DAYS} days old or have no approval date, so nothing was done with them. ` +
+  "Show needs_confirmation to the user, then re-run with --confirm-old=<id,...> naming only the ones they still want.";
 
 // Every approved review, however far down the Base it sits. An older Busabase that
 // rejects or ignores `valueFilters` is paged whole; the status check in main() drops
@@ -143,7 +175,9 @@ async function main() {
   const reviewsBase = resources.bases.find((base) => base.key === "reviews");
   const records = await readApprovedRecords(client, reviewsBase);
 
+  const confirmed = confirmedIds(process.argv.slice(2));
   const results = [];
+  const needsConfirmation = [];
   for (const record of records) {
     const fields = normalizeFields(record.headCommit?.payload || record.headCommit?.fields || record.fields);
     if (fields.status !== "approved") continue;
@@ -162,6 +196,21 @@ async function main() {
         number: fields.number,
         status: "skipped",
         reason: "Approval was revoked or already executed before this run reached it.",
+      });
+      continue;
+    }
+
+    // Checked on the row as it is now, and only for verdicts that post something to GitHub.
+    const id = String(freshFields.item_id || fresh.id);
+    const stale = freshFields.decision_action === "no_action" ? null : staleApproval(freshFields.decided_at);
+    if (stale && !confirmed.has(id)) {
+      needsConfirmation.push({
+        item_id: id,
+        repo: freshFields.repo,
+        number: freshFields.number,
+        action: freshFields.decision_action,
+        review_body: freshFields.review_body || freshFields.decision_note || "",
+        ...stale,
       });
       continue;
     }
@@ -199,7 +248,19 @@ async function main() {
     }
   }
 
-  console.log(JSON.stringify({ executed_at: new Date().toISOString(), dry_run: !apply, results }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        executed_at: new Date().toISOString(),
+        dry_run: !apply,
+        results,
+        ...(needsConfirmation.length ? { needs_confirmation: needsConfirmation } : {}),
+      },
+      null,
+      2,
+    ),
+  );
+  if (needsConfirmation.length) console.error(confirmationNotice(needsConfirmation.length));
 }
 
 main().catch((error) => {

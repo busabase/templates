@@ -159,6 +159,7 @@ stored.
    `node scripts/execute_decisions.mjs --apply` to re-read approved items
    from Busabase and submit the real `gh pr review` call for each, one item
    at a time. Omit `--apply` first to see the dry-run command list.
+   An approval more than 7 days old, or with no approval date, is not acted on: the script lists it under `needs_confirmation`. Show those to the user (repo and PR number, the verdict, the review text, when it was approved) and ask. Re-run with `--confirm-old=<id,...>` naming only the ones they confirm, and never add that flag on your own.
 
 ## Review Actions
 

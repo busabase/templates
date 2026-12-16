@@ -175,7 +175,7 @@ its own writes.
 2. When the operator feeds new material (product docs, positioning, a date): write RAMP items to Busabase with `phase`, per-item `readiness`, `proposed_action`, and an editable `draft` for assets/submissions. The readiness gate, phase progress, and channel status recompute automatically on every read.
 3. Give the operator the AirApp URL (or local preview URL) to review the checklist, the asset queue, and the launch-day runbook.
 4. For an item moved to `changes_requested`, re-draft it per the review comment and write it back to `needs_review`.
-5. On "execute" / "submit approved": run `node scripts/execute_decisions.mjs --apply` to re-read approved items from Busabase and mark them `done`, then perform the actual submissions/sends only through the corresponding skill (for example `$busa-email` for a press pitch or launch email), one item at a time.
+5. On "execute" / "submit approved": run `node scripts/execute_decisions.mjs --apply` to re-read approved items from Busabase and mark them `done`, then perform the actual submissions/sends only through the corresponding skill (for example `$busa-email` for a press pitch or launch email), one item at a time. An approval more than 7 days old, or with no approval date, is not acted on: the script lists it under `needs_confirmation`. Show those to the user (the item, where it would go, when it was approved) and ask. Re-run with `--confirm-old=<id,...>` naming only the ones they confirm, and never add that flag on your own.
 6. Never submit or send anything for an item without an explicit `approve` decision, and never re-submit an item already `done`. Do not let the launch go if the readiness gate is `BLOCK`.
 
 ## Safety Defaults

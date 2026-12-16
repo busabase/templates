@@ -37,25 +37,45 @@ interface ExecResult extends Record<string, unknown> {
 interface ExecArgs {
   dryRun: boolean;
   allowRiskApproved: boolean;
+  confirmOld: Set<string>;
   help?: boolean;
 }
 
 function parseArgs(argv: string[]): ExecArgs {
-  const args: ExecArgs = { dryRun: false, allowRiskApproved: false };
+  const args: ExecArgs = { dryRun: false, allowRiskApproved: false, confirmOld: new Set() };
   for (const arg of argv) {
     if (arg === "--help" || arg === "-h") args.help = true;
     else if (arg === "--dry-run") args.dryRun = true;
     else if (arg === "--allow-risk-approved") args.allowRiskApproved = true;
-    else throw new Error(`Unknown argument: ${arg}`);
+    else if (arg.startsWith("--confirm-old=")) {
+      for (const id of arg.slice("--confirm-old=".length).split(",")) if (id.trim()) args.confirmOld.add(id.trim());
+    } else throw new Error(`Unknown argument: ${arg}`);
   }
   return args;
 }
 
+// An approval older than this is listed for the user instead of acted on: it may have been
+// waiting for months, and a reply that was right then may not be now. So is an approval with
+// no readable date. `--confirm-old=<id,id>` releases the ones the user says they still want.
+const CONFIRM_AFTER_DAYS = 7;
+
+function staleApproval(decidedAt: unknown) {
+  const time = Date.parse(String(decidedAt || ""));
+  if (Number.isNaN(time)) return { approved_at: null, days_ago: null };
+  const days = (Date.now() - time) / 86_400_000;
+  if (days <= CONFIRM_AFTER_DAYS) return null;
+  return { approved_at: new Date(time).toISOString(), days_ago: Math.floor(days) };
+}
+
 function printHelp() {
-  console.log(`Usage: node scripts/execute_ui_decisions.ts [--dry-run] [--allow-risk-approved]
+  console.log(`Usage: node scripts/execute_ui_decisions.ts [--dry-run] [--allow-risk-approved] [--confirm-old=<id,...>]
 
 Execute explicit materialized decisions from the Busabase Email Reviews Base.
---dry-run validates actions and writes an execution report without touching mailboxes.`);
+--dry-run validates actions and writes an execution report without touching mailboxes.
+
+An approval given more than 7 days ago, or with no approval date, is not acted on. It is
+listed under "needs_confirmation"; re-run with --confirm-old=<id,...> naming the ones the
+user confirms they still want.`);
 }
 
 function configuredKeywords(config: Config, riskName: string): string[] {
@@ -471,6 +491,7 @@ async function main() {
   const groups = new Map<string, ExecEntry[]>();
   const sendEntries: ExecEntry[] = [];
   const blocked: ExecResult[] = [];
+  const needsConfirmation: Array<Record<string, unknown>> = [];
 
   for (const decisionRow of decisionsPayload.decisions || []) {
     const action = String(decisionRow.decision?.action || "");
@@ -488,6 +509,19 @@ async function main() {
     if (decisionRow.edited_draft !== undefined) item.draft = decisionRow.edited_draft;
     if (decisionRow.decision?.comment !== undefined) item.user_comment = decisionRow.decision.comment;
     if (item.status === "executed" || item.execution?.status === "executed") continue;
+
+    const stale = staleApproval(decisionRow.decision?.decided_at);
+    if (stale && !args.confirmOld.has(String(item.id))) {
+      needsConfirmation.push({
+        id: String(item.id),
+        action,
+        from: item.from,
+        subject: item.subject,
+        ...(action === "send_reply" ? { draft: item.draft } : {}),
+        ...stale,
+      });
+      continue;
+    }
 
     const reason = safetyBlockReason(item, action, config);
     if (reason && !(args.allowRiskApproved && ["archive", "mark_read"].includes(action))) {
@@ -559,11 +593,17 @@ async function main() {
         blocked: blocked.length,
         connector_status: "bundled",
         report_path: reportPath,
+        ...(needsConfirmation.length ? { needs_confirmation: needsConfirmation } : {}),
       },
       null,
       2,
     ),
   );
+  if (needsConfirmation.length)
+    console.error(
+      `${needsConfirmation.length} approval(s) are more than ${CONFIRM_AFTER_DAYS} days old or have no approval date, so nothing was done with them. ` +
+        "Show needs_confirmation to the user, then re-run with --confirm-old=<id,...> naming only the ones they still want.",
+    );
   return 0;
 }
 

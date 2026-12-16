@@ -17,20 +17,52 @@ import { buildSnapshot, checkSuppression } from "../content/busa-campaigns-app/a
 import { appConfig } from "../content/busa-campaigns-app/app/js/config.js";
 
 function help() {
-  console.log(`Usage: node scripts/execute_decisions.mjs [--apply]
+  console.log(`Usage: node scripts/execute_decisions.mjs [--apply] [--confirm-old=<id,...>]
 
 Reads sends with status "approved" from Busabase. Without --apply this is a
 dry run that only prints what would be handed off. With --apply it writes
 status "done" back onto each send that clears every safety gate — it still
 performs no ESP call, no send, and no list mutation itself. Real
 scheduling/sending happens through the configured ESP, a separate,
-explicitly authorized step.`);
+explicitly authorized step.
+
+An approval given more than 7 days ago, or with no approval date, is not acted on. It is
+listed under "needs_confirmation"; re-run with --confirm-old=<id,...> naming the ones the
+user confirms they still want.`);
 }
 
 const normalizeFields = (fields) =>
   Object.fromEntries(Object.entries(fields || {}).map(([slug, value]) => [slug.replaceAll("-", "_"), value]));
 const toBusabaseFields = (fields) =>
   Object.fromEntries(Object.entries(fields).map(([key, value]) => [key.replaceAll("_", "-"), value]));
+
+// An approval older than this is listed for the user instead of acted on: it may have been
+// waiting for months, and what was right to do then may not be now. So is an approval with no
+// readable date. `--confirm-old=<id,id>` releases the ones the user says they still want.
+const CONFIRM_AFTER_DAYS = 7;
+
+function staleApproval(decidedAt) {
+  const time = Date.parse(String(decidedAt || ""));
+  if (Number.isNaN(time)) return { approved_at: null, days_ago: null };
+  const days = (Date.now() - time) / 86_400_000;
+  if (days <= CONFIRM_AFTER_DAYS) return null;
+  return { approved_at: new Date(time).toISOString(), days_ago: Math.floor(days) };
+}
+
+function confirmedIds(argv) {
+  const flag = "--confirm-old=";
+  return new Set(
+    argv
+      .filter((arg) => arg.startsWith(flag))
+      .flatMap((arg) => arg.slice(flag.length).split(","))
+      .map((id) => id.trim())
+      .filter(Boolean),
+  );
+}
+
+const confirmationNotice = (count) =>
+  `${count} approval(s) are more than ${CONFIRM_AFTER_DAYS} days old or have no approval date, so nothing was done with them. ` +
+  "Show needs_confirmation to the user, then re-run with --confirm-old=<id,...> naming only the ones they still want.";
 
 async function readAll(client, declared) {
   /** @type {Array<Record<string, any>>} */
@@ -86,7 +118,9 @@ async function main() {
   const snapshot = buildSnapshot({ segments: segmentRows, sends: sendRows, suppression: suppressionRows });
 
   const now = new Date().toISOString();
+  const confirmed = confirmedIds(process.argv.slice(2));
   const results = [];
+  const needsConfirmation = [];
 
   for (const send of snapshot.sends) {
     if (send.status !== "approved") continue;
@@ -117,6 +151,21 @@ async function main() {
         suppressed_excluded: suppression.suppressed_count,
         reason: suppression.note || "A suppressed address is explicitly targeted; refusing to hand off.",
         executed_at: now,
+      });
+      continue;
+    }
+
+    const id = String(send.send_id);
+    const stale = staleApproval(send.decided_at);
+    if (stale && !confirmed.has(id)) {
+      needsConfirmation.push({
+        send_id: id,
+        ref: send.ref,
+        subject: send.subject,
+        segment_id: send.segment_id || "",
+        send_at: send.send_at || "",
+        reason: send.reason || "",
+        ...stale,
       });
       continue;
     }
@@ -155,11 +204,25 @@ async function main() {
     }
   }
 
-  if (!results.length) {
+  if (!results.length && !needsConfirmation.length) {
     console.log("No approved sends to hand off.");
     return;
   }
-  console.log(JSON.stringify({ executed_at: now, dry_run: !apply, source: "busa-campaigns", esp, results }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        executed_at: now,
+        dry_run: !apply,
+        source: "busa-campaigns",
+        esp,
+        results,
+        ...(needsConfirmation.length ? { needs_confirmation: needsConfirmation } : {}),
+      },
+      null,
+      2,
+    ),
+  );
+  if (needsConfirmation.length) console.error(confirmationNotice(needsConfirmation.length));
   if (!apply) console.log("Dry run only. Re-run with --apply to mark sends done in Busabase.");
   console.log("Real scheduling/sending must be performed by the ESP per SKILL.md.");
 }

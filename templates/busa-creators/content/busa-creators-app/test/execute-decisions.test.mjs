@@ -21,7 +21,9 @@ const folder = {
 
 // 130 rows, newest first. One approval is on the first page, one is far below it.
 const APPROVED = new Set([3, 127]);
-const seed = () =>
+const daysAgo = (days) => new Date(Date.now() - days * 86_400_000).toISOString();
+// Approved just now, unless a test says otherwise (`undefined`: the row carries no date).
+const seed = (decidedAt = {}) =>
   Array.from({ length: 130 }, (_, index) => ({
     id: `rec-${index}`,
     baseId: "base-creators",
@@ -32,13 +34,14 @@ const seed = () =>
         "creator-id": `row-${index}`,
         "proposed-action": "send_outreach",
         status: APPROVED.has(index) ? "approved" : "needs_review",
+        "decided-at": index in decidedAt ? decidedAt[index] : daysAgo(0),
       },
     },
   }));
 
 // `valueFilters`: what this Busabase does with the parameter.
-function fakeBusabase({ valueFilters = "applied", stuckCursor = false }) {
-  const records = seed();
+function fakeBusabase({ valueFilters = "applied", stuckCursor = false, decidedAt = {} }) {
+  const records = seed(decidedAt);
   const lists = [];
   const listener = http.createServer(async (req, res) => {
     const url = new URL(req.url, "http://busabase.test");
@@ -83,7 +86,7 @@ async function run(options = {}) {
   await new Promise((resolve) => server.listener.listen(0, "127.0.0.1", resolve));
   try {
     const script = new URL("../../../scripts/execute_decisions.mjs", import.meta.url).pathname;
-    const outcome = await promisify(execFile)(process.execPath, [script, "--apply"], {
+    const outcome = await promisify(execFile)(process.execPath, [script, "--apply", ...(options.args || [])], {
       env: { PATH: process.env.PATH, BUSABASE_BASE_URL: `http://127.0.0.1:${server.listener.address().port}` },
       timeout: 30_000,
     }).then(
@@ -128,5 +131,39 @@ describe("acting on approved creator engagements", () => {
     assert.equal(result.code, 1);
     assert.match(result.stderr, /same page cursor twice/);
     assert.deepEqual(result.done, []);
+  });
+});
+
+describe("approvals that have been waiting", () => {
+  const waiting = (result) => (JSON.parse(result.stdout).needs_confirmation || []).map((entry) => entry.creator_id);
+
+  test("one from weeks ago is listed for the user and left as it is", async () => {
+    const result = await run({ decidedAt: { 127: daysAgo(40) } });
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(result.done, ["rec-3"]);
+    assert.deepEqual(waiting(result), ["row-127"]);
+    assert.equal(JSON.parse(result.stdout).needs_confirmation[0].days_ago, 40);
+    assert.equal(JSON.parse(result.stdout).results.length, 1);
+    assert.match(result.stderr, /--confirm-old/);
+  });
+
+  test("so is one with no approval date", async () => {
+    const result = await run({ decidedAt: { 127: undefined } });
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(result.done, ["rec-3"]);
+    assert.deepEqual(waiting(result), ["row-127"]);
+  });
+
+  test("one from six days ago does not wait", async () => {
+    const result = await run({ decidedAt: { 127: daysAgo(6) } });
+    assert.deepEqual(result.done, ["rec-3", "rec-127"]);
+    assert.deepEqual(waiting(result), []);
+  });
+
+  test("--confirm-old releases only the ones it names", async () => {
+    const result = await run({ decidedAt: { 3: daysAgo(40), 127: daysAgo(40) }, args: ["--confirm-old=row-127"] });
+    assert.equal(result.code, 0, result.stderr);
+    assert.deepEqual(result.done, ["rec-127"]);
+    assert.deepEqual(waiting(result), ["row-3"]);
   });
 });

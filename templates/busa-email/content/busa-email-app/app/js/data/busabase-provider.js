@@ -177,10 +177,19 @@ export function createBusabaseProvider() {
     return Promise.all(writes);
   }
 
-  async function writeContactRows(batch) {
+  // With `itemIds`, only the people on those emails are written — still counted over the
+  // whole batch. A run that answered one email must not rewrite every contact in the batch.
+  async function writeContactRows(batch, itemIds) {
     const busabase = await client();
+    let rows = rowsFromContactsBatch(batch);
+    if (itemIds) {
+      const wanted = new Set(itemIds.map(String));
+      const items = (batch.items || []).filter((item) => wanted.has(String(item.id)));
+      const touched = new Set(rowsFromContactsBatch({ ...batch, items }).map((row) => row.record_id));
+      rows = rows.filter((row) => touched.has(row.record_id));
+    }
     return Promise.all(
-      rowsFromContactsBatch(batch).map((row) =>
+      rows.map((row) =>
         busabase.upsertContactRecord(row.record_id, row, `Email contact ${row.email}`),
       ),
     );
@@ -252,12 +261,12 @@ export function createBusabaseProvider() {
       return readBatchPage(options);
     },
 
-    // `itemIds` limits which review rows are written; contacts are still counted over the whole batch.
+    // `itemIds` limits the write to those review rows and the contacts on them.
     async saveBatch(batch, { itemIds } = {}) {
       await this.init();
       const next = normalizeBatch({ ...batch, updated_at: utcNow() });
       await writeReviewRows(next, itemIds);
-      await writeContactRows(next);
+      await writeContactRows(next, itemIds);
       return next;
     },
 
