@@ -4,7 +4,7 @@ import { renderIcons } from '../vendor/icons.js';
 import { appConfig } from './config.js';
 import { markdownText } from './markdown.js';
 import { messages } from './messages.js';
-import { attentionItems, mergeById, overviewMetrics } from './model.js';
+import { attentionItems, loadedShortOf, mergeById, overviewMetrics } from './model.js';
 import { getProvider } from './providers/index.js';
 import { connectionHintKey, runtimeLabel } from './runtime.js';
 import { baseByKey, createContext, ownerOf, detailHtml, esc, overviewHtml, tableHtml } from './screens.js';
@@ -116,6 +116,13 @@ function renderOverview() {
   const metrics = overviewMetrics(all(), asOf(), state.payload?.tables);
   $('overviewContext').textContent = tr('heroContext')(ctx.date(asOf()), metrics.active, metrics.openReferrals);
   if (Object.entries(state.payload?.tables || {}).some(([base, groups]) => !groups && moreAvailable(base))) $('overviewContext').textContent += ` · ${tr('loadedTotals')}`;
+  for (const [base, message] of [
+    ['partners', 'loadedOnly'],
+    ['referrals', 'loadedOnlyReferrals'],
+  ]) {
+    const short = loadedShortOf(all(), state.payload?.tables, base);
+    if (short) $('overviewContext').textContent += ` · ${tr(message)(short)}`;
+  }
   $('overviewTitle').textContent = local(appConfig.title);
   $('overviewSummary').textContent = local(appConfig.localizedDescription);
   $('refreshLabel').textContent = tr('refresh');

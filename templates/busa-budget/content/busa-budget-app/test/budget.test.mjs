@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { appConfig } from '../app/js/config.js';
 import { renderMarkdown } from '../app/js/markdown.js';
-import {
+import { loadedShortOf,
   attentionItems, departmentScore, forecastStale, overviewMetrics, relationIds, safeDisplay, scoreParts, statusFor, weakestPart,
 } from '../app/js/model.js';
 
@@ -179,3 +179,13 @@ test('live provider refuses to guess when the install is incomplete', async () =
     assert.deepEqual(calls, []);
   });
 }
+
+test('the overview knows when its row-by-row figures cover only part of the table', () => {
+  const rows = [{ baseKey: 'departments', fields: {} }, { baseKey: 'departments', fields: {} }, { baseKey: 'another', fields: {} }];
+  const holding = (count) => ({ 'departments': [{ value: 'a', count: count - 1, sums: {} }, { value: 'b', count: 1, sums: {} }] });
+  assert.equal(loadedShortOf(rows, holding(230), 'departments'), 2);
+  assert.equal(loadedShortOf(rows, holding(2), 'departments'), 0);
+  assert.equal(loadedShortOf(rows, { 'departments': null }, 'departments'), 0);
+  assert.equal(loadedShortOf(rows, {}, 'departments'), 0);
+  assert.equal(loadedShortOf(rows, undefined, 'departments'), 0);
+});

@@ -139,6 +139,17 @@ export function wholeTable(groups) {
   };
 }
 
+/**
+ * How many rows of `base` are loaded, when the table holds more than that (0 otherwise).
+ * Figures worked out row by row cover only these rows, and the overview says so.
+ */
+export function loadedShortOf(records, tables, base) {
+  const groups = tables?.[base];
+  if (!groups) return 0;
+  const loaded = records.filter((row) => row.baseKey === base).length;
+  return loaded < wholeTable(groups).count() ? loaded : 0;
+}
+
 /** The numbers on the overview band. */
 export function overviewMetrics(records, today, windowDays, tables = {}) {
   const investors = records.filter((row) => row.baseKey === 'investors');
@@ -172,11 +183,14 @@ export function overviewMetrics(records, today, windowDays, tables = {}) {
 }
 
 /** Investors per stage, in process order, with the checks they might write. */
-export function stageCounts(records) {
+export function stageCounts(records, tables = {}) {
   const investors = records.filter((row) => row.baseKey === 'investors');
+  const whole = tables?.investors ? wholeTable(tables.investors) : null;
   return [...STAGES, 'passed'].map((stage) => {
+    const slug = stage === 'committed' ? 'committed-amount' : 'check-size';
+    if (whole) return { stage, count: whole.count(stage), amount: whole.sum(slug, stage) };
     const rows = investors.filter((row) => row.fields.stage === stage);
-    return { stage, count: rows.length, amount: sum(rows, stage === 'committed' ? 'committed-amount' : 'check-size') };
+    return { stage, count: rows.length, amount: sum(rows, slug) };
   });
 }
 

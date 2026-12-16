@@ -126,7 +126,7 @@ export function overviewHtml(ctx) {
 
   const investors = records.filter((row) => row.baseKey === 'investors').sort(byPipeline);
   const strip = investors.length
-    ? `<div class="fr-strip" aria-label="${esc(t.stageStrip)}">${stageCounts(records).filter((entry) => entry.count).map((entry) => `<a class="fr-stage ${esc(entry.stage)}" href="#/investors?status=${encodeURIComponent(entry.stage)}"><span>${esc(ctx.choiceText(baseByKey('investors'), 'stage', entry.stage))}</span><strong>${entry.count}</strong><small>${esc(ctx.money(entry.amount, true))}</small></a>`).join('')}</div>`
+    ? `<div class="fr-strip" aria-label="${esc(t.stageStrip)}">${stageCounts(records, ctx.tables).filter((entry) => entry.count).map((entry) => `<a class="fr-stage ${esc(entry.stage)}" href="#/investors?status=${encodeURIComponent(entry.stage)}"><span>${esc(ctx.choiceText(baseByKey('investors'), 'stage', entry.stage))}</span><strong>${entry.count}</strong><small>${esc(ctx.money(entry.amount, true))}</small></a>`).join('')}</div>`
     : '';
   const investorRow = (row) => `<tr><td class="cell-primary"><a href="${ctx.peekUrl(row)}">${esc(ctx.title(row))}</a></td><td class="col-status">${ctx.stageBadge(row.fields.stage)}</td><td>${esc(safeDisplay(row.fields.partner))}</td><td>${esc(safeDisplay(row.fields.owner))}</td><td class="hc-start">${ctx.contactCell(row)}</td><td class="fr-next-col">${ctx.nextCell(row)}</td><td class="ws-col-num">${ctx.checkCell(row)}</td></tr>`;
   const investorTable = investors.length

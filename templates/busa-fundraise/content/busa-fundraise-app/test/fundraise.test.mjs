@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { appConfig } from '../app/js/config.js';
 import { renderMarkdown } from '../app/js/markdown.js';
-import {
+import { loadedShortOf,
   ACTIVE_STAGES, STAGES, attentionItems, byPipeline, goneQuiet, latestUpdate, nextStepOverdue, overviewMetrics, relationIds,
   safeDisplay, stageCounts,
 } from '../app/js/model.js';
@@ -188,3 +188,22 @@ test('live provider refuses to guess when the install is incomplete', async () =
     assert.deepEqual(calls, []);
   });
 }
+
+test('the overview knows when its row-by-row figures cover only part of the table', () => {
+  const rows = [{ baseKey: 'investors', fields: {} }, { baseKey: 'investors', fields: {} }, { baseKey: 'another', fields: {} }];
+  const holding = (count) => ({ 'investors': [{ value: 'a', count: count - 1, sums: {} }, { value: 'b', count: 1, sums: {} }] });
+  assert.equal(loadedShortOf(rows, holding(230), 'investors'), 2);
+  assert.equal(loadedShortOf(rows, holding(2), 'investors'), 0);
+  assert.equal(loadedShortOf(rows, { 'investors': null }, 'investors'), 0);
+  assert.equal(loadedShortOf(rows, {}, 'investors'), 0);
+  assert.equal(loadedShortOf(rows, undefined, 'investors'), 0);
+});
+
+test('the stage strip counts the whole table once the server has answered', () => {
+  const rows = [{ baseKey: 'investors', fields: { stage: 'committed', 'committed-amount': 5 } }];
+  const tables = { investors: [{ value: 'committed', count: 40, sums: { 'committed-amount': 4000, 'check-size': 9 } }] };
+  const at = (entries) => entries.find((entry) => entry.stage === 'committed');
+  assert.deepEqual(at(stageCounts(rows, tables)), { stage: 'committed', count: 40, amount: 4000 });
+  assert.deepEqual(at(stageCounts(rows)), { stage: 'committed', count: 1, amount: 5 });
+  assert.deepEqual(at(stageCounts(rows, { investors: null })), { stage: 'committed', count: 1, amount: 5 });
+});

@@ -157,6 +157,17 @@ export function wholeTable(groups) {
   };
 }
 
+/**
+ * How many rows of `base` are loaded, when the table holds more than that (0 otherwise).
+ * Figures worked out row by row cover only these rows, and the overview says so.
+ */
+export function loadedShortOf(records, tables, base) {
+  const groups = tables?.[base];
+  if (!groups) return 0;
+  const loaded = records.filter((row) => row.baseKey === base).length;
+  return loaded < wholeTable(groups).count() ? loaded : 0;
+}
+
 /** The numbers on the overview band. */
 export function overviewMetrics(records, today, windowDays, tables = {}) {
   const stores = records.filter((row) => row.baseKey === 'stores');
