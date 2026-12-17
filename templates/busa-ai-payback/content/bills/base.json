@@ -1,0 +1,141 @@
+{
+  "name": "AI Bills 账单",
+  "description": "What the company paid for AI in a month, by department and tool, with seats paid and seats used. 公司一个月在 AI 上付的钱，按部门和工具列，附买了几个席位、几个在用。",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "read-bills",
+      "label": {
+        "en": "Read last month’s AI bills",
+        "zh-CN": "读上个月的 AI 账单"
+      },
+      "body": {
+        "en": "Read the `busa-ai-payback` skill in this folder and follow it. From invoices, the company card and each tool’s admin page, write one bill per department and tool for last month, with seats paid and seats used in the last 30 days. Then say how much of the total no piece of work accounts for.",
+        "zh-CN": "先阅读本文件夹里的 `busa-ai-payback` Skill，按它的规则做。从发票、公司卡和各工具后台，给上个月按部门、按工具各写一条账单，附买了几个席位、近 30 天几个在用。然后说明总额里有多少对不上任何一件事。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "idle",
+      "label": {
+        "en": "Which AI seats is nobody using?",
+        "zh-CN": "哪些 AI 账号没人用"
+      },
+      "body": {
+        "en": "Read the `busa-ai-payback` skill in this folder and follow it. List departments by unused seats and what they cost a month. Count seats, never name people. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-ai-payback` Skill，按它的规则做。按部门列出没人用的席位和每月费用。只数席位，不点名。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Bill 账单",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "department",
+      "name": "Department 部门",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind 类型",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "seats",
+            "name": "Staff seats 员工账号",
+            "color": "cyan"
+          },
+          {
+            "id": "service",
+            "name": "Service 专项服务",
+            "color": "slate"
+          },
+          {
+            "id": "usage",
+            "name": "Pay as you go 按量付费",
+            "color": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "billed-on",
+      "name": "Month end 账单月末",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "amount",
+      "name": "Amount 金额",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "seats",
+      "name": "Seats paid 买了几个",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "seats-used",
+      "name": "Seats used 几个在用",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by 写入者",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest month 最新月份",
+      "description": "Bills, newest month first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "billed-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "department",
+          "kind",
+          "amount",
+          "seats",
+          "seats-used",
+          "billed-on"
+        ]
+      }
+    }
+  ]
+}

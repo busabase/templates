@@ -1,0 +1,83 @@
+// Every visible string, in both languages. Screens look keys up here; none
+// hard-code copy, so a third locale is one more block.
+const common = {
+  en: {
+    views: 'Views', language: 'Language', guide: 'Help & settings', loading: 'Reading the latest page of each table…', refresh: 'Refresh', retry: 'Retry', close: 'Close', back: 'Back', open: 'Open navigation',
+    openFull: 'Open full page', select: 'Select a row to see it here.', notLoaded: 'Not in the loaded rows', empty: 'Nothing here yet.', matches: 'No loaded rows match.', clear: 'Clear filters', more: 'Load more', all: 'All', allOwners: 'Everyone',
+    search: 'Filter loaded rows', partial: 'Some tables could not be read; their numbers are missing, not zero.', stale: 'This data is more than 15 minutes old. Refresh to see the latest.',
+    attention: 'Look at these first', needsYou: 'Look at these first', seeAll: (count) => `See all ${count}`, item: 'Item', table: 'Table', whyHere: 'Why it is here', owner: 'Owner', statusFilter: 'Status', ownerFilter: 'Owner',
+    askTitle: 'What you can ask your agent', boundaryTitle: 'What this app does not do', runtimeTitle: 'Connection', guideTitle: 'How this works', loopTitle: 'In four steps', provider: 'Data source', runtime: 'Runtime',
+    hintHosted: 'Running inside Busabase with your own session. Check that this folder was installed whole and that you can read it.', hintStandalone: 'Running standalone. Connect to Busabase from the setup screen, or open the app inside Busabase.',
+    hintDevProxy: 'Running standalone with a server-side credential. Check its Space and permissions.', hintUnknown: 'Could not tell where this app is running. Reload, or open it from Busabase.',
+    permission: 'This account cannot read this desk.', setup: 'This desk is not installed completely.', error: 'The data could not be read.',
+  },
+  'zh-CN': {
+    views: '视图', language: '语言', guide: '帮助与设置', loading: '正在读取每张表最新的一页…', refresh: '刷新', retry: '重试', close: '关闭', back: '返回', open: '打开导航',
+    openFull: '打开完整页面', select: '选择一行在这里查看。', notLoaded: '不在已加载的记录中', empty: '这里还没有内容。', matches: '已加载的记录中没有匹配项。', clear: '清除筛选', more: '加载更多', all: '全部', allOwners: '所有人',
+    search: '筛选已加载的记录', partial: '部分表读取失败，相关数字是缺失而不是零。', stale: '数据已超过 15 分钟，刷新查看最新内容。',
+    attention: '先看这几件', needsYou: '先看这几件', seeAll: (count) => `查看全部 ${count} 项`, item: '事项', table: '所在表', whyHere: '为什么在这里', owner: '负责人', statusFilter: '状态', ownerFilter: '负责人',
+    askTitle: '你可以对 Agent 说', boundaryTitle: '这个应用不做什么', runtimeTitle: '连接', guideTitle: '这个怎么用', loopTitle: '四步', provider: '数据来源', runtime: '运行环境',
+    hintHosted: '正在 Busabase 内以你的账号运行。请确认这个文件夹是完整安装的，并且你有读取权限。', hintStandalone: '正在独立运行。请在设置页连接 Busabase，或在 Busabase 里打开这个应用。',
+    hintDevProxy: '正在独立运行并使用服务端凭据。请检查它的空间和权限。', hintUnknown: '无法判断应用运行在哪里。请刷新，或从 Busabase 中打开。',
+    permission: '这个账号没有读取权限。', setup: '没有完整安装。', error: '数据读取失败。',
+  },
+};
+
+export const messages = {
+  en: {
+    ...common.en,
+    overview: 'The account', reasonSummary: 'Late fixes, busy work, work nobody timed',
+    heroContext: (date, count) => `AI bills to ${date} · ${count} pieces of work`,
+    hero: (spend, faster, busy, wait) => `AI cost <b>${spend}</b> last month. <b>${faster}</b> pieces of work are really finished sooner. In another <b>${busy}</b> people are faster but the work is not${wait ? `: <b>${wait}</b> of the time it just waits` : ''}.`,
+    spend: 'AI bill', spendDetail: (value) => `${value} tied to no work`, fasterTile: 'Really faster', fasterDetail: 'done 20%+ sooner', busyTile: 'Only people faster', busyDetail: (share) => `${share} waiting`,
+    outOf: (count, total) => `${count} / ${total}`, saved: 'Saved', hoursValue: (hours) => `${hours} h`, savedDetail: (value) => `a month, worth ${value}`,
+    mainTitle: 'Each piece of work, before AI and now', before: 'Before', now: 'Now', working: 'Somebody is working on it', waiting: 'It is waiting', days: (value) => `${value} d`, neverTimed: 'never timed',
+    hands: (from, to) => `${from} → ${to} hands-on hours`,
+    verdict: { faster: 'Really faster', busy: 'Only people faster', losing: 'Not worth it', unmeasured: 'Cannot tell' },
+    say: {
+      faster: (hands, share, net) => `${hands}; finished ${share} sooner. ${net} a month left after the AI bill.`,
+      busy: (hands, share) => `${hands}, but ${share} of the time nobody is working on it.`,
+      losing: (hands, lost) => `${hands}. The time saved is worth ${lost} a month less than the AI bill.`,
+      noBefore: 'Nobody knows how long it took before AI.', old: (date) => `Last timed on ${date}; too long ago to prove anything.`,
+    },
+    askFirst: 'Ask your agent: “Run this month’s AI check-up”.', nothingWaiting: 'No fix is late, and everything slow or losing money has somebody on it.',
+    reason: { 'late-fix': 'Fix is late', losing: 'Not worth it', busy: 'Nobody on it', unmeasured: 'Cannot tell' }, lateBy: (days) => `${days} days late`, noFix: 'no fix proposed', aCost: (value) => `AI ${value} a month`,
+    spendTitle: 'Who the AI money goes to', seats: (used, paid) => `${used} of ${paid} seats used`,
+    verdictLabel: 'Verdict', daysLabel: 'Days', hoursLabel: 'Hands-on hours', net: 'Left after AI bill', waitCard: 'Time spent waiting', waitNote: (wait, days) => `${wait} of ${days} days`, worthCard: 'Time saved is worth', worthNote: (hours, jobs) => `${hours} hours a month, ${jobs} jobs`,
+    fixes: 'Fixes', timings: 'Timings', sample: (count) => `${count} jobs`,
+    loop: [
+      'List the work the company does again and again, and where counting starts and stops. Count from “somebody asked” to “it is finished”, not from when a person opens the file.',
+      'An agent times each one from the systems that hold it: the days it took, and the hours somebody actually worked on it. The rest is waiting.',
+      'Set it against the AI bill. Finished 20% sooner and worth more than it costs: it works. Fewer hours but no sooner: only the people got faster. Worth less than it costs: stop or change it.',
+      'Where people are faster and the work is not, the fix is almost never another tool. It is a decision nobody is making, or two AIs that cannot read each other.',
+    ],
+  },
+  'zh-CN': {
+    ...common['zh-CN'],
+    overview: '总账', reasonSummary: '拖了的改进、没人管的、没量过的',
+    heroContext: (date, count) => `AI 账单截至 ${date} · 共 ${count} 件事`,
+    hero: (spend, faster, busy, wait) => `上个月 AI 花了 <b>${spend}</b>。<b>${faster}</b> 件事真的变快了；另外 <b>${busy}</b> 件，人快了、事没快${wait ? `——<b>${wait}</b> 的时间都在等` : ''}。`,
+    spend: 'AI 账单', spendDetail: (value) => `${value} 对不上事`, fasterTile: '真的快了', fasterDetail: '早办完两成以上', busyTile: '人快事没快', busyDetail: (share) => `${share} 在等`,
+    outOf: (count, total) => `${count} / ${total} 件`, saved: '省下', hoursValue: (hours) => `${hours} 小时`, savedDetail: (value) => `每月，值 ${value}`,
+    mainTitle: '每件事，以前和现在', before: '以前', now: '现在', working: '有人在干', waiting: '在等', days: (value) => `${value} 天`, neverTimed: '没量过',
+    hands: (from, to) => `动手 ${from} → ${to} 小时`,
+    verdict: { faster: '真的快了', busy: '人快事没快', losing: '不划算', unmeasured: '说不清' },
+    say: {
+      faster: (hands, share, net) => `${hands}，早办完 ${share}。扣掉 AI 花费，每月还剩 ${net}。`,
+      busy: (hands, share) => `${hands}，可是 ${share} 的时间没人在干，都在等。`,
+      losing: (hands, lost) => `${hands}。省下的时间不够付 AI 账单，每月倒贴 ${lost}。`,
+      noBefore: '没人知道用 AI 以前要多久。', old: (date) => `上次计时是 ${date}，太久了，说明不了问题。`,
+    },
+    askFirst: '对 Agent 说：「做一次本月 AI 体检」。', nothingWaiting: '没有拖延的改进；没变快和不划算的事都有人在管。',
+    reason: { 'late-fix': '改进拖了', losing: '不划算', busy: '没人管', unmeasured: '说不清' }, lateBy: (days) => `拖了 ${days} 天`, noFix: '还没有改法', aCost: (value) => `AI 每月 ${value}`,
+    spendTitle: 'AI 的钱花在哪个部门', seats: (used, paid) => `${paid} 个账号 ${used} 个在用`,
+    verdictLabel: '结论', daysLabel: '天数', hoursLabel: '动手小时', net: '扣掉 AI 还剩', waitCard: '花在等上的时间', waitNote: (wait, days) => `${days} 天里等了 ${wait} 天`, worthCard: '省下的时间值', worthNote: (hours, jobs) => `每月 ${hours} 小时，${jobs} 单`,
+    fixes: '改进事项', timings: '计时记录', sample: (count) => `抽样 ${count} 单`,
+    loop: [
+      '把公司反复在做的事列出来，定好从哪算到哪。要从「有人提出来」算到「事情办完」，不是从谁打开文件开始算。',
+      'Agent 从系统里给每件事计时：一共几天，真正有人动手几小时。剩下的都是在等。',
+      '和 AI 账单放在一起看。早办完两成以上、又比花的钱值：有用。小时少了、日子没少：只是人快了。省的还不够付账单：停掉或者改。',
+      '人快了事没快的，缺的几乎从来不是新工具，而是一个没人拍的板，或者两个互相看不见的 AI。',
+    ],
+  },
+};

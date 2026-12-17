@@ -1,0 +1,181 @@
+{
+  "name": "Fixes 改进事项",
+  "description": "What will be done about work that is not getting faster or is not worth its AI bill: what blocks it, the fix, who does it and by when. 没变快或不划算的事准备怎么改：卡在哪、怎么改、谁来做、哪天前做完。",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "propose-fix",
+      "label": {
+        "en": "Propose a fix for work that is stuck",
+        "zh-CN": "给一件没变快的事提个改法"
+      },
+      "body": {
+        "en": "Read the `busa-ai-payback` skill in this folder and follow it. For the work I name, find what it waits for, name one blocker, and add one fix a person can finish in two weeks, with an owner and a date. Prefer connecting what people already use over buying another tool.",
+        "zh-CN": "先阅读本文件夹里的 `busa-ai-payback` Skill，按它的规则做。针对我说的这件事，找出它在等什么，认定一个卡点，加一条两周内能做完的改进，写明负责人和日期。优先把大家已经在用的接起来，不要先想着再买工具。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "late-fixes",
+      "label": {
+        "en": "Which fixes are late?",
+        "zh-CN": "哪些改进拖了"
+      },
+      "body": {
+        "en": "Read the `busa-ai-payback` skill in this folder and follow it. List fixes not done past their due date, with the owner and what the delay costs a month. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-ai-payback` Skill，按它的规则做。列出过了截止日还没做完的改进，附负责人和每拖一个月的代价。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Fix 改进",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "workflow",
+      "name": "Work 事项",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "workflows",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "blocker",
+      "name": "What blocks it 卡在哪",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "approval",
+            "name": "Waiting for a decision 等人拍板",
+            "color": "rose"
+          },
+          {
+            "id": "disconnected",
+            "name": "AI not connected 各干各的",
+            "color": "amber"
+          },
+          {
+            "id": "rekeying",
+            "name": "Typed in twice 重复录入",
+            "color": "amber"
+          },
+          {
+            "id": "nobody-reads",
+            "name": "Nobody uses the result 做了没人看",
+            "color": "slate"
+          },
+          {
+            "id": "unused",
+            "name": "Paid, not used 买了没人用",
+            "color": "slate"
+          },
+          {
+            "id": "not-measured",
+            "name": "Never timed 没量过",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "open",
+            "name": "Open 待开始",
+            "color": "amber"
+          },
+          {
+            "id": "in-progress",
+            "name": "In progress 进行中",
+            "color": "cyan"
+          },
+          {
+            "id": "done",
+            "name": "Done 已完成",
+            "color": "emerald"
+          },
+          {
+            "id": "dropped",
+            "name": "Dropped 不做了",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "owner",
+      "name": "Owner 负责人",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "due-date",
+      "name": "Due 截止",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "proposed-by",
+      "name": "Proposed by 提出者",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "plan",
+      "name": "What to do 怎么做",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "by-due",
+      "name": "By due date 按截止日",
+      "description": "Every fix, soonest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "due-date",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "workflow",
+          "blocker",
+          "status",
+          "owner",
+          "due-date"
+        ]
+      }
+    }
+  ]
+}
