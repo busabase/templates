@@ -1,0 +1,157 @@
+{
+  "name": "Who May Decide 放权清单",
+  "description": "The kinds of decision that keep coming back: how often they were asked in 90 days, how often the answer was yes, how long people waited, and who could decide instead. 反复来问的那几类事：90 天问了几次、批了几次、平均等几天，可以交给谁定。",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "what-to-hand-over",
+      "label": {
+        "en": "What can I stop approving myself?",
+        "zh-CN": "哪些事我可以不用亲自批了"
+      },
+      "body": {
+        "en": "Read the `busa-handoffs` skill in this folder and follow it. From the decisions of the last 90 days, list the kinds that were nearly always approved, how many days each kept people waiting in total, who could decide and up to what limit. Suggest; I decide. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-handoffs` Skill，按它的规则做。从近 90 天的拍板记录里，列出几乎每次都批的那几类，各让大家总共等了多少天，可以交给谁、放到什么线。你只建议，我来定。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "hand-over",
+      "label": {
+        "en": "Hand this kind of decision over",
+        "zh-CN": "这类事就交给他定"
+      },
+      "body": {
+        "en": "Read the `busa-handoffs` skill in this folder and follow it. Mark the kind of decision I name as handed over, with who decides and the limit in my words. From then on route those handoffs to that person.",
+        "zh-CN": "先阅读本文件夹里的 `busa-handoffs` Skill，按它的规则做。把我说的这类事标成已放权，写清交给谁、放到什么线，用我的原话。以后这类交接直接发给那个人。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Kind of decision 哪类事",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "decides-now",
+      "name": "Decides now 现在谁定",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "could-decide",
+      "name": "Could decide 可以交给谁",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "limit",
+      "name": "Within what limit 放到什么线",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "asked",
+      "name": "Asked, 90 days 90 天问了几次",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "approved",
+      "name": "Approved 批了几次",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "wait-days",
+      "name": "Days waited on average 平均等几天",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 7,
+      "options": {
+        "choices": [
+          {
+            "id": "suggested",
+            "name": "Suggested 建议放",
+            "color": "amber"
+          },
+          {
+            "id": "handed-over",
+            "name": "Handed over 已放权",
+            "color": "emerald"
+          },
+          {
+            "id": "keep",
+            "name": "Keep 不放",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "counted-on",
+      "name": "Counted on 统计日期",
+      "type": "date",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "reason",
+      "name": "Why 理由",
+      "type": "longtext",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "All 全部",
+      "description": "Every kind of decision, most asked first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "asked",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "decides-now",
+          "could-decide",
+          "asked",
+          "approved",
+          "wait-days",
+          "status"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "type": "airapp",
+  "name": "Handoff Desk",
+  "description": "Every job in hand, whose hands it is in and since when, and the decisions that hold the rest up. 每件事在谁手里、压了几天，哪些在等拍板。",
+  "position": 4,
+  "agentPrompts": [
+    {
+      "key": "whats-stuck",
+      "label": {
+        "en": "What is stuck, and in whose hands?",
+        "zh-CN": "现在卡着哪些事，在谁手里"
+      },
+      "body": {
+        "en": "Read the `busa-handoffs` skill in this folder and follow it. Answer the owner in plain words on one screen: how many jobs are in hand and how many are stuck, the money they hold, then person by person what each is holding and for how long. Start with what waits for the owner. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-handoffs` Skill，按它的规则做。用大白话在一屏内回答老板：在办几件、卡住几件、压着多少钱；然后按人列出各自手里压着什么、压了几天。先说在等老板自己的。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "clear-mine",
+      "label": {
+        "en": "Let me clear what waits for me, one by one",
+        "zh-CN": "带我把等我的事一件件过掉"
+      },
+      "body": {
+        "en": "Read the `busa-handoffs` skill in this folder and follow it. Take the open handoffs that need my decision, longest wait first. Show one at a time: what, how much, the one thing to know, your advice. Record my answer, close that handoff, open the next one for whoever acts on it, then show me the next.",
+        "zh-CN": "先阅读本文件夹里的 `busa-handoffs` Skill，按它的规则做。把在等我拍板的，按等得最久的先来，一次给我看一件：什么事、多少钱、最该知道的一点、你的建议。记下我的回答，关掉这一站，给接手的人开下一站，再给我看下一件。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "daily-sweep",
+      "label": {
+        "en": "Update where everything is",
+        "zh-CN": "更新一下每件事到哪了"
+      },
+      "body": {
+        "en": "Read the `busa-handoffs` skill in this folder and follow it. Read the order system, the approval chat and the shared folders since yesterday. Close handoffs that moved, open the next ones with who and what, write a brief and advice for each new decision, and list jobs you could not place.",
+        "zh-CN": "先阅读本文件夹里的 `busa-handoffs` Skill，按它的规则做。读昨天以来的订单系统、审批群和共享文件夹。已经往下走的关掉，开出下一站，写清谁、做什么；新的拍板事项写好要点和建议；找不到下落的列出来。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "hand-over-list",
+      "label": {
+        "en": "What can I stop approving myself?",
+        "zh-CN": "哪些事我可以不用亲自批了"
+      },
+      "body": {
+        "en": "Read the `busa-handoffs` skill in this folder and follow it. List the kinds of decision nearly always approved in 90 days, the waiting they caused, and who could decide up to what limit. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-handoffs` Skill，按它的规则做。列出 90 天里几乎每次都批的几类事、造成的等待，以及可以交给谁、放到什么线。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ]
+}
