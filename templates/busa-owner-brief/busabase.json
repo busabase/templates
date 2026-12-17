@@ -1,0 +1,60 @@
+{
+  "format": "busabase-package@1",
+  "name": "busa-owner-brief",
+  "displayName": {
+    "en": "Owner’s Brief",
+    "zh-CN": "老板晨报"
+  },
+  "description": {
+    "en": "Sales says twelve orders, Finance says eight deposits. Where are the other four? Every department's agent reports into one place each morning; the owner reads only what does not match and what needs a decision.",
+    "zh-CN": "销售说签了 12 单，财务说只收到 8 单订金，剩下 4 单去哪了？每天早上各部门的 Agent 把数报到同一个地方，自动对数、查原因，老板一页纸只看两样：哪里对不上，哪几件要您定。"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "tags": [
+    "business-owner",
+    "morning-brief",
+    "cross-department",
+    "operations",
+    "risk:gated-write"
+  ],
+  "template": {
+    "category": "operations",
+    "schemaVersion": 1,
+    "airapp": "busa-owner-brief-app",
+    "tags": [
+      "business-owner",
+      "morning-brief",
+      "cross-department",
+      "multi-agent",
+      "operations"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/conflict.webp",
+      "assets/screenshots/numbers.webp",
+      "assets/screenshots/brief.webp"
+    ],
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/conflict-zh-CN.webp",
+          "assets/screenshots/numbers-zh-CN.webp",
+          "assets/screenshots/brief-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "What do I need to know this morning?",
+      "Where do the departments' numbers not match?",
+      "Run the morning round."
+    ],
+    "secrets": [],
+    "requires": {
+      "airapp": true
+    }
+  }
+}

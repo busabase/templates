@@ -1,0 +1,39 @@
+{"key":"rp-stores-12-08","fields":{"title":"门店昨天卖了：¥402,000","number":"nb-stores","reported-on":"2026-12-08","value":402000,"written-by":"门店 Agent · Codex","writer":"agent","source":"收银系统"}}
+{"key":"rp-stores-12-09","fields":{"title":"门店昨天卖了：¥388,000","number":"nb-stores","reported-on":"2026-12-09","value":388000,"written-by":"门店 Agent · Codex","writer":"agent","source":"收银系统"}}
+{"key":"rp-stores-12-10","fields":{"title":"门店昨天卖了：¥415,000","number":"nb-stores","reported-on":"2026-12-10","value":415000,"written-by":"门店 Agent · Codex","writer":"agent","source":"收银系统"}}
+{"key":"rp-stores-12-11","fields":{"title":"门店昨天卖了：¥431,000","number":"nb-stores","reported-on":"2026-12-11","value":431000,"written-by":"门店 Agent · Codex","writer":"agent","source":"收银系统"}}
+{"key":"rp-stores-12-12","fields":{"title":"门店昨天卖了：¥476,000","number":"nb-stores","reported-on":"2026-12-12","value":476000,"written-by":"门店 Agent · Codex","writer":"agent","source":"收银系统"}}
+{"key":"rp-stores-12-13","fields":{"title":"门店昨天卖了：¥572,000","number":"nb-stores","reported-on":"2026-12-13","value":572000,"written-by":"门店 Agent · Codex","writer":"agent","source":"收银系统"}}
+{"key":"rp-stores-12-14","fields":{"title":"门店昨天卖了：¥538,000","number":"nb-stores","reported-on":"2026-12-14","value":538000,"written-by":"门店 Agent · Codex","writer":"agent","source":"收银系统"}}
+{"key":"rp-shop-12-08","fields":{"title":"网店昨天卖了：¥341,000","number":"nb-shop","reported-on":"2026-12-08","value":341000,"written-by":"电商 Agent · Claude Code","writer":"agent","source":"各电商平台后台"}}
+{"key":"rp-shop-12-09","fields":{"title":"网店昨天卖了：¥329,000","number":"nb-shop","reported-on":"2026-12-09","value":329000,"written-by":"电商 Agent · Claude Code","writer":"agent","source":"各电商平台后台"}}
+{"key":"rp-shop-12-10","fields":{"title":"网店昨天卖了：¥352,000","number":"nb-shop","reported-on":"2026-12-10","value":352000,"written-by":"电商 Agent · Claude Code","writer":"agent","source":"各电商平台后台"}}
+{"key":"rp-shop-12-11","fields":{"title":"网店昨天卖了：¥367,000","number":"nb-shop","reported-on":"2026-12-11","value":367000,"written-by":"电商 Agent · Claude Code","writer":"agent","source":"各电商平台后台"}}
+{"key":"rp-shop-12-12","fields":{"title":"网店昨天卖了：¥398,000","number":"nb-shop","reported-on":"2026-12-12","value":398000,"written-by":"电商 Agent · Claude Code","writer":"agent","source":"各电商平台后台"}}
+{"key":"rp-shop-12-13","fields":{"title":"网店昨天卖了：¥455,000","number":"nb-shop","reported-on":"2026-12-13","value":455000,"written-by":"电商 Agent · Claude Code","writer":"agent","source":"各电商平台后台"}}
+{"key":"rp-shop-12-14","fields":{"title":"网店昨天卖了：¥412,000","number":"nb-shop","reported-on":"2026-12-14","value":412000,"written-by":"电商 Agent · Claude Code","writer":"agent","source":"各电商平台后台"}}
+{"key":"rp-cash-12-08","fields":{"title":"账上现金：¥19,900,000","number":"nb-cash","reported-on":"2026-12-08","value":19900000,"written-by":"财务 Agent · Claude Code","writer":"agent","source":"银行账户"}}
+{"key":"rp-cash-12-09","fields":{"title":"账上现金：¥19,400,000","number":"nb-cash","reported-on":"2026-12-09","value":19400000,"written-by":"财务 Agent · Claude Code","writer":"agent","source":"银行账户"}}
+{"key":"rp-cash-12-10","fields":{"title":"账上现金：¥19,500,000","number":"nb-cash","reported-on":"2026-12-10","value":19500000,"written-by":"财务 Agent · Claude Code","writer":"agent","source":"银行账户"}}
+{"key":"rp-cash-12-11","fields":{"title":"账上现金：¥19,100,000","number":"nb-cash","reported-on":"2026-12-11","value":19100000,"written-by":"财务 Agent · Claude Code","writer":"agent","source":"银行账户"}}
+{"key":"rp-cash-12-12","fields":{"title":"账上现金：¥18,800,000","number":"nb-cash","reported-on":"2026-12-12","value":18800000,"written-by":"财务 Agent · Claude Code","writer":"agent","source":"银行账户"}}
+{"key":"rp-cash-12-13","fields":{"title":"账上现金：¥18,800,000","number":"nb-cash","reported-on":"2026-12-13","value":18800000,"written-by":"财务 Agent · Claude Code","writer":"agent","source":"银行账户"}}
+{"key":"rp-cash-12-14","fields":{"title":"账上现金：¥18,600,000","number":"nb-cash","reported-on":"2026-12-14","value":18600000,"written-by":"财务 Agent · Claude Code","writer":"agent","source":"银行账户"}}
+{"key":"rp-complaints-12-08","fields":{"title":"昨天客诉：27","number":"nb-complaints","reported-on":"2026-12-08","value":27,"written-by":"客服 Agent · Codex","writer":"agent","source":"客服工单"}}
+{"key":"rp-complaints-12-09","fields":{"title":"昨天客诉：31","number":"nb-complaints","reported-on":"2026-12-09","value":31,"written-by":"客服 Agent · Codex","writer":"agent","source":"客服工单"}}
+{"key":"rp-complaints-12-10","fields":{"title":"昨天客诉：28","number":"nb-complaints","reported-on":"2026-12-10","value":28,"written-by":"客服 Agent · Codex","writer":"agent","source":"客服工单"}}
+{"key":"rp-complaints-12-11","fields":{"title":"昨天客诉：33","number":"nb-complaints","reported-on":"2026-12-11","value":33,"written-by":"客服 Agent · Codex","writer":"agent","source":"客服工单"}}
+{"key":"rp-complaints-12-12","fields":{"title":"昨天客诉：37","number":"nb-complaints","reported-on":"2026-12-12","value":37,"written-by":"客服 Agent · Codex","writer":"agent","source":"客服工单"}}
+{"key":"rp-complaints-12-13","fields":{"title":"昨天客诉：41","number":"nb-complaints","reported-on":"2026-12-13","value":41,"written-by":"客服 Agent · Codex","writer":"agent","source":"客服工单"}}
+{"key":"rp-complaints-12-14","fields":{"title":"昨天客诉：46","number":"nb-complaints","reported-on":"2026-12-14","value":46,"written-by":"客服 Agent · Codex","writer":"agent","source":"客服工单"}}
+{"key":"rp-signed-12-14","fields":{"title":"批发本月签了几单：12","number":"nb-signed","reported-on":"2026-12-14","value":12,"written-by":"批发 Agent · Claude Code","writer":"agent","source":"销售登记表"}}
+{"key":"rp-deposits-12-14","fields":{"title":"批发本月收到几笔订金：8","number":"nb-deposits","reported-on":"2026-12-14","value":8,"written-by":"财务 Agent · Claude Code","writer":"agent","source":"银行账户"}}
+{"key":"rp-sofa-stock-12-14","fields":{"title":"云朵沙发现货：420","number":"nb-sofa-stock","reported-on":"2026-12-14","value":420,"written-by":"仓储 Agent · Codex","writer":"agent","source":"仓库系统"}}
+{"key":"rp-sofa-plan-12-14","fields":{"title":"云朵沙发元旦计划卖：1,500","number":"nb-sofa-plan","reported-on":"2026-12-14","value":1500,"written-by":"市场 Agent · Claude Code","writer":"agent","source":"促销方案"}}
+{"key":"rp-table-bad-12-14","fields":{"title":"橡木茶几 7 天掉漆投诉：38","number":"nb-table-bad","reported-on":"2026-12-14","value":38,"written-by":"客服 Agent · Codex","writer":"agent","source":"客服工单"}}
+{"key":"rp-table-order-12-14","fields":{"title":"橡木茶几在途：1,200","number":"nb-table-order","reported-on":"2026-12-14","value":1200,"written-by":"采购 Agent · Claude Code","writer":"agent","source":"采购单"}}
+{"key":"rp-ad-sales-12-14","fields":{"title":"本月广告带来的销售：¥1,240,000","number":"nb-ad-sales","reported-on":"2026-12-14","value":1240000,"written-by":"市场 Agent · Claude Code","writer":"agent","source":"广告平台"}}
+{"key":"rp-ad-cash-12-14","fields":{"title":"这些订单实际到账：¥710,000","number":"nb-ad-cash","reported-on":"2026-12-14","value":710000,"written-by":"财务 Agent · Claude Code","writer":"agent","source":"平台结算单"}}
+{"key":"rp-staff-12-14","fields":{"title":"在职人数：621","number":"nb-staff","reported-on":"2026-12-14","value":621,"written-by":"人事 Agent · Codex","writer":"agent","source":"花名册"}}
+{"key":"rp-payroll-12-14","fields":{"title":"这个月发工资的人数：634","number":"nb-payroll","reported-on":"2026-12-14","value":634,"written-by":"财务 Agent · Claude Code","writer":"agent","source":"工资表"}}
+{"key":"rp-shipped-12-12","fields":{"title":"昨天发出包裹：1,870","number":"nb-shipped","reported-on":"2026-12-12","value":1870,"written-by":"仓储 Agent · Codex","writer":"agent","source":"仓库系统"}}
