@@ -36,6 +36,14 @@
       "assets/screenshots/touchpoints.webp",
       "assets/screenshots/investor-update.webp"
     ],
+    "video": "assets/recordings/busa-fundraise-intro.mp4",
+    "videos": [
+      {
+        "src": "assets/recordings/busa-fundraise-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/busa-fundraise-intro-poster.jpg"
+      }
+    ],
     "locales": {
       "zh-CN": {
         "screenshots": [

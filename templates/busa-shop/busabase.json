@@ -52,6 +52,14 @@
       "assets/screenshots/thanks.webp",
       "assets/screenshots/setup.webp"
     ],
+    "video": "assets/recordings/busa-shop-intro.mp4",
+    "videos": [
+      {
+        "src": "assets/recordings/busa-shop-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/busa-shop-intro-poster.jpg"
+      }
+    ],
     "agentPrompts": [
       "Import this product list into my shop's Products (Excel with pictures, or CSV with photos and certificates). Show me the preview first.",
       "Open my shop: check the products it will list, the settings, shipping costs, policy pages, PayPal and order emails, and tell me what I still have to do before I click Go live.",

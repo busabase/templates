@@ -36,6 +36,14 @@
       "assets/screenshots/learnings.webp",
       "assets/screenshots/growth-review.webp"
     ],
+    "video": "assets/recordings/busa-experiments-intro.mp4",
+    "videos": [
+      {
+        "src": "assets/recordings/busa-experiments-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/busa-experiments-intro-poster.jpg"
+      }
+    ],
     "locales": {
       "zh-CN": {
         "screenshots": [
