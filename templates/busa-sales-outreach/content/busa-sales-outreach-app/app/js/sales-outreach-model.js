@@ -134,7 +134,38 @@ export function pickBestLead(company, leads) {
   return [...leads].sort((left, right) => CONFIDENCE_RANK[right.confidence] - CONFIDENCE_RANK[left.confidence])[0];
 }
 
-export function createSalesOutreachDesk(records) {
+// Review order: strongest evidence, then best match, then name.
+export function compareCompanies(left, right) {
+  return (
+    (EVIDENCE_RANK[right.evidenceType] || 0) - (EVIDENCE_RANK[left.evidenceType] || 0) ||
+    right.matchScore - left.matchScore ||
+    left.name.localeCompare(right.name, "zh-CN")
+  );
+}
+
+// Which companies each list shows. The lists are one Base, told apart by status.
+export const VIEW_ACCEPTS = {
+  all: () => true,
+  "to-send": (company) => company.status === "draft",
+  sent: (company) => company.status === "sent",
+};
+
+const countByStatus = (companies) => {
+  const counts = { all: companies.length, "to-send": 0, sent: 0, queued: 0, "opted-out": 0 };
+  for (const company of companies) counts[company.status === "draft" ? "to-send" : company.status] += 1;
+  return counts;
+};
+
+/**
+ * `records` is what has been read so far. Without options it is the whole desk.
+ * The app passes:
+ *  - `lists`: per view, the ids read for it, in order, plus whether more pages exist
+ *  - `stats`: the server's exact numbers, where it could give them
+ *  - `contactsStateOf`: whether a company's contacts have all been read
+ * A number that only covers loaded rows comes back with `exact: false`.
+ */
+export function createSalesOutreachDesk(records, options = {}) {
+  const { lists = null, stats = null, contactsStateOf = () => "complete" } = options;
   const profile = normalizeProfile(recordsFor(records, "profile")[0]);
   const leads = recordsFor(records, "leads").map(normalizeLead);
   const leadsByCompany = new Map();
@@ -145,12 +176,7 @@ export function createSalesOutreachDesk(records) {
 
   const companies = recordsFor(records, "companies")
     .map(normalizeCompany)
-    .sort(
-      (left, right) =>
-        (EVIDENCE_RANK[right.evidenceType] || 0) - (EVIDENCE_RANK[left.evidenceType] || 0) ||
-        right.matchScore - left.matchScore ||
-        left.name.localeCompare(right.name, "zh-CN"),
-    )
+    .sort(compareCompanies)
     .map((company, index) => {
       const companyLeads = (leadsByCompany.get(company.key) || []).sort(
         (left, right) => CONFIDENCE_RANK[right.confidence] - CONFIDENCE_RANK[left.confidence],
@@ -161,28 +187,72 @@ export function createSalesOutreachDesk(records) {
         leads: companyLeads,
         bestLead: pickBestLead(company, companyLeads),
         draftReady: Boolean(company.emailSubject && company.emailBody),
+        contactsState: contactsStateOf(company.key),
       };
     });
 
+  // A list keeps the order its pages arrived in, so loading more adds rows below.
+  const byId = new Map(companies.map((company) => [company.id, company]));
+  const buckets = Object.fromEntries(
+    Object.entries(VIEW_ACCEPTS).map(([view, accepts]) => [
+      view,
+      (lists ? (lists[view]?.ids || []).map((id) => byId.get(id)).filter(Boolean) : companies).filter(accepts),
+    ]),
+  );
+
+  // Every company is here once any list that does not filter by status has been read to its end.
+  const everythingLoaded =
+    !lists || Object.values(lists).some((list) => list.loaded && !list.more && list.mode !== "filtered");
+  const exact = Boolean(stats?.companies) || everythingLoaded;
+  const counts = stats?.companies
+    ? {
+        all: stats.companies.all,
+        // A company with no status, or one spelled another way, is still waiting for review.
+        "to-send": stats.companies.all - stats.companies.queued - stats.companies.sent - stats.companies.optedOut,
+        sent: stats.companies.sent,
+        queued: stats.companies.queued,
+        "opted-out": stats.companies.optedOut,
+      }
+    : countByStatus(companies);
+  const label = (count) => (exact ? String(count) : `${count}+`);
+
   const toReview = companies.filter((company) => company.status === "draft");
-  const sent = companies.filter((company) => company.status === "sent");
-  const blocked = toReview.filter((company) => !company.bestLead || !company.draftReady);
+  const blocked = toReview.filter(
+    (company) => !company.draftReady || (!company.bestLead && company.contactsState === "complete"),
+  );
+
+  const highLoaded = leads.filter((lead) => lead.confidence === "high").length;
+  const averageLoaded = companies.length
+    ? Math.round(companies.reduce((sum, company) => sum + company.matchScore, 0) / companies.length)
+    : null;
 
   return {
     profile,
     companies,
     leads,
-    buckets: { all: companies, "to-send": toReview, sent },
-    counts: {
-      all: companies.length,
-      "to-send": toReview.length,
-      sent: sent.length,
-      queued: companies.filter((company) => company.status === "queued").length,
-      "opted-out": companies.filter((company) => company.status === "opted-out").length,
+    buckets,
+    counts,
+    exact,
+    countLabels: { all: label(counts.all), "to-send": label(counts["to-send"]), sent: label(counts.sent) },
+    // Waiting for review, but not stored as `draft`: the server-filtered review list cannot hold them.
+    unlabelled: stats?.companies ? Math.max(0, counts["to-send"] - stats.companies.draft) : 0,
+    metrics: {
+      avgMatch:
+        stats?.avgMatch == null ? { value: averageLoaded, exact } : { value: stats.avgMatch, exact: true },
+      queued: { value: counts.queued, exact },
+      highConfidenceLeads:
+        stats?.highConfidenceLeads == null
+          ? { value: highLoaded, exact: !lists }
+          : { value: stats.highConfidenceLeads, exact: true },
     },
     attention: {
-      toSend: toReview.length,
+      toSend: counts["to-send"],
       blocked: blocked.length,
+      // Blocked joins companies to their contacts, so it is exact only with all of both in hand.
+      blockedExact:
+        exact &&
+        toReview.length >= counts["to-send"] &&
+        toReview.every((company) => company.contactsState === "complete"),
       profileReady: profile.ready,
       profileMissing: profile.missing,
     },
@@ -231,7 +301,7 @@ const NEXT_STEPS = [
     detail: (desk) => `还缺 ${desk.profile.missing.join("、")}。把官网、产品说明或几段介绍交给 Agent 即可。`,
   },
   {
-    when: (desk) => desk.counts.all === 0,
+    when: (desk) => desk.exact && desk.counts.all === 0,
     command: "/busa-sales-outreach research",
     title: "开始找目标客户",
     detail: () => "Agent 会先推导 ICP，再从公开来源找公司、决策角色和可核验联系方式。",
@@ -240,25 +310,26 @@ const NEXT_STEPS = [
     when: (desk) => desk.attention.blocked > 0,
     command: "/busa-sales-outreach research",
     title: "补齐被阻塞的线索",
-    detail: (desk) => `${desk.attention.blocked} 家缺联系方式或定制草稿，重新研究不会覆盖已批准或已发送记录。`,
+    detail: (desk) =>
+      `${desk.attention.blockedExact ? "" : "已加载的公司里有 "}${desk.attention.blocked} 家缺联系方式或定制草稿，重新研究不会覆盖已批准或已发送记录。`,
   },
   {
     when: (desk) => desk.counts.queued > 0 && !desk.profile.mailReady,
     command: "/busa-sales-outreach send",
     title: "配置发件邮箱",
-    detail: (desk) => `${desk.counts.queued} 封已批准。发件授权码只写入 Vault，不进入页面。`,
+    detail: (desk) => `${desk.exact ? "" : "至少 "}${desk.counts.queued} 封已批准。发件授权码只写入 Vault，不进入页面。`,
   },
   {
     when: (desk) => desk.counts.queued > 0,
     command: "node scripts/send_emails.mjs",
     title: "发送已批准的邮件",
-    detail: (desk) => `${desk.counts.queued} 封等待可信脚本发送；默认先预演清单。`,
+    detail: (desk) => `${desk.exact ? "" : "至少 "}${desk.counts.queued} 封等待可信脚本发送；默认先预演清单。`,
   },
   {
     when: (desk) => desk.counts["to-send"] > 0,
     command: "",
     title: "逐条审核首封邮件",
-    detail: (desk) => `${desk.counts["to-send"]} 家等待你确认对象、证据和文案。`,
+    detail: (desk) => `${desk.exact ? "" : "至少 "}${desk.counts["to-send"]} 家等待你确认对象、证据和文案。`,
   },
 ];
 

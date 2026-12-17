@@ -5,7 +5,7 @@ import {
   isAirAppWriteQueued,
 } from "../../vendor/busabase-airapp.js";
 import { createRuntimeClient } from "../busabase-client.js";
-import { appConfig } from "../config.js?v=0.1.0";
+import { appConfig } from "../config.js?v=0.1.3";
 import {
   INTAKE_DECISION_ACTIONS,
   PROPOSAL_DECISION_ACTIONS,
@@ -16,7 +16,7 @@ import {
   normalizeTicketRow,
   statusForProposalVerdict,
   triageStateForIntakeVerdict,
-} from "../tickets-model.js?v=0.1.0";
+} from "../tickets-model.js?v=0.1.3";
 
 const allowedReads = new Set(appConfig.permissions.readProcedures);
 const allowedSetup = new Set(appConfig.permissions.setupProcedures);

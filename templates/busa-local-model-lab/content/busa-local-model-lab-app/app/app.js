@@ -1,6 +1,6 @@
-import { appConfig } from "./js/config.js?v=0.1.0";
-import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
-import { getProvider } from "./js/providers/index.js?v=0.1.0";
+import { appConfig } from "./js/config.js?v=0.1.3";
+import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.3";
+import { getProvider } from "./js/providers/index.js?v=0.1.3";
 
 // Record views and the Base each one lists.
 const VIEWS = {
@@ -664,8 +664,17 @@ async function reviewExample(id, verdict) {
 }
 
 async function decideEvaluation(id, verdict) {
-  const evaluation = state.data.snapshot.evaluations.find((item) => item.evaluation_id === id);
-  if (!evaluation || state.busy) return;
+  if (state.busy) return;
+  // A loaded row, or the adapter of the open run when that run was read on its own.
+  const opened = recordById("evaluations", state.route.selectedId)?.adapter;
+  const evaluation =
+    state.data.snapshot.evaluations.find((item) => item.evaluation_id === id) ||
+    (opened?.evaluation_id === id ? opened : null);
+  if (!evaluation) {
+    state.notice = t("recordMissing");
+    render();
+    return;
+  }
   state.busy = true;
   state.notice = "";
   try {

@@ -7,7 +7,7 @@
 // stages [topics/todos/main_content] ... are local-only"). Routed through
 // writer-model.js's buildSnapshot() so the demo path exercises the exact
 // same normalization/bucketing code as the real Busabase provider.
-import { buildSnapshot } from "../writer-model.js?v=0.1.0";
+import { buildSnapshot } from "../writer-model.js?v=0.1.3";
 
 const NOW = "2026-06-18T09:30:00.000Z";
 const BATCH_ID = "demo-content-20260618";

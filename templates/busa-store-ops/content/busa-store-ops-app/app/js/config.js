@@ -243,7 +243,11 @@ export const appConfig = {
     { key: 'actions', base: 'actions', limit: 50, sort: { fieldSlug: 'due-date', fieldType: 'date', direction: 'asc' } },
     { key: 'reviews', base: 'reviews', limit: 20, sort: { fieldSlug: 'period-end', fieldType: 'date', direction: 'desc' } },
   ],
-  permissions: { readProcedures: ['nodes.list', 'nodes.get', 'bases.get', 'records.list', 'records.count'], setupProcedures: [], change_request_procedures: [] },
+  // Overview counts and sums asked of the server once a table outgrows the loaded page.
+  totals: [
+    { base: 'stores', by: 'status', sums: ['revenue-30d'] },
+  ],
+  permissions: { readProcedures: ['nodes.list', 'nodes.get', 'bases.get', 'records.list', 'records.count', 'records.groupBy'], setupProcedures: [], change_request_procedures: [] },
   onboarding: { version: 0, fields: [], rationale: 'No integration or setup required; the installed Bases are the workflow.' },
   ui: {
     summary: loc('Every store, one score, before revenue slips', '每家门店一个评分，在营收下滑之前'),

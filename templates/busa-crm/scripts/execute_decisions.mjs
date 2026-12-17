@@ -13,18 +13,81 @@ import { inspectProvisionedResources } from "busabase-sdk/airapp";
 import { appConfig } from "../content/busa-crm-app/app/js/config.js";
 
 function help() {
-  console.log(`Usage: node scripts/execute_decisions.mjs [--apply]
+  console.log(`Usage: node scripts/execute_decisions.mjs [--apply] [--confirm-old=<id,...>]
 
 Reads followups with status "approved" from Busabase. Without --apply this is
 a dry run that only prints what would be handed off. With --apply it writes
 status "done" plus handoff metadata back onto each approved followup — it
-still performs no external send.`);
+still performs no external send.
+
+An approval given more than 7 days ago, or with no approval date, is not acted on. It is
+listed under "needs_confirmation"; re-run with --confirm-old=<id,...> naming the ones the
+user confirms they still want.`);
 }
 
 const normalizeFields = (fields) =>
   Object.fromEntries(Object.entries(fields || {}).map(([slug, value]) => [slug.replaceAll("-", "_"), value]));
 const toBusabaseFields = (fields) =>
   Object.fromEntries(Object.entries(fields).map(([key, value]) => [key.replaceAll("_", "-"), value]));
+
+// An approval older than this is listed for the user instead of acted on: it may have been
+// waiting for months, and what was right to do then may not be now. So is an approval with no
+// readable date. `--confirm-old=<id,id>` releases the ones the user says they still want.
+const CONFIRM_AFTER_DAYS = 7;
+
+function staleApproval(decidedAt) {
+  const time = Date.parse(String(decidedAt || ""));
+  if (Number.isNaN(time)) return { approved_at: null, days_ago: null };
+  const days = (Date.now() - time) / 86_400_000;
+  if (days <= CONFIRM_AFTER_DAYS) return null;
+  return { approved_at: new Date(time).toISOString(), days_ago: Math.floor(days) };
+}
+
+function confirmedIds(argv) {
+  const flag = "--confirm-old=";
+  return new Set(
+    argv
+      .filter((arg) => arg.startsWith(flag))
+      .flatMap((arg) => arg.slice(flag.length).split(","))
+      .map((id) => id.trim())
+      .filter(Boolean),
+  );
+}
+
+const confirmationNotice = (count) =>
+  `${count} approval(s) are more than ${CONFIRM_AFTER_DAYS} days old or have no approval date, so nothing was done with them. ` +
+  "Show needs_confirmation to the user, then re-run with --confirm-old=<id,...> naming only the ones they still want.";
+
+// Every approved follow-up, however far down the Base it sits. An older Busabase that
+// rejects or ignores `valueFilters` is paged whole; the status check in main() drops
+// the other rows. All of it is read before the first row is written back.
+async function readApprovedRecords(client, base) {
+  const read = async (valueFilters) => {
+    const records = [];
+    const seen = new Set();
+    let cursor;
+    do {
+      const page = await client.records.list({
+        baseId: base.baseId,
+        limit: base.readLimit,
+        ...(cursor ? { cursor } : {}),
+        ...(valueFilters ? { valueFilters } : {}),
+      });
+      if (Array.isArray(page)) return page;
+      records.push(...(page.records || []));
+      cursor = page.nextCursor;
+      if (cursor && seen.has(cursor)) throw new Error("Busabase returned the same page cursor twice; nothing was handed off.");
+      if (cursor) seen.add(cursor);
+    } while (cursor);
+    return records;
+  };
+  try {
+    return await read([{ fieldSlug: "status", operator: "eq", value: "approved" }]);
+  } catch (error) {
+    if (error?.status !== 400 && error?.code !== "BAD_REQUEST") throw error;
+    return read();
+  }
+}
 
 async function main() {
   const args = new Set(process.argv.slice(2));
@@ -44,13 +107,28 @@ async function main() {
     throw new Error("Busa CRM Busabase resources are not provisioned yet; run the AirApp setup first.");
   }
   const followupsBase = resources.bases.find((base) => base.key === "followups");
-  const page = await client.records.list({ baseId: followupsBase.baseId, limit: followupsBase.readLimit });
-  const records = Array.isArray(page) ? page : page.records || [];
+  const records = await readApprovedRecords(client, followupsBase);
 
+  const confirmed = confirmedIds(process.argv.slice(2));
   const results = [];
+  const needsConfirmation = [];
   for (const record of records) {
     const fields = normalizeFields(record.headCommit?.payload || record.headCommit?.fields || record.fields);
     if (fields.status !== "approved") continue;
+    const id = String(fields.followup_id || record.id);
+    const stale = staleApproval(fields.decided_at);
+    if (stale && !confirmed.has(id)) {
+      needsConfirmation.push({
+        followup_id: id,
+        ref: fields.ref,
+        channel: fields.channel_id,
+        target_contact_id: fields.contact_id,
+        draft: fields.suggested_reply,
+        reason: fields.reason,
+        ...stale,
+      });
+      continue;
+    }
     const entry = {
       followup_id: fields.followup_id,
       ref: fields.ref,
@@ -75,7 +153,19 @@ async function main() {
     }
   }
 
-  console.log(JSON.stringify({ executed_at: new Date().toISOString(), dry_run: !apply, results }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        executed_at: new Date().toISOString(),
+        dry_run: !apply,
+        results,
+        ...(needsConfirmation.length ? { needs_confirmation: needsConfirmation } : {}),
+      },
+      null,
+      2,
+    ),
+  );
+  if (needsConfirmation.length) console.error(confirmationNotice(needsConfirmation.length));
 }
 
 main().catch((error) => {

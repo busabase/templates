@@ -18,7 +18,7 @@ const MONEY_FIELDS = new Set(['check-size', 'committed-amount', 'mrr', 'net-burn
 /** The founder who owns a row: the investor's own, or its investor's. */
 export const ownerOf = (records, row) => investorOf(records, row)?.fields.owner || '';
 
-export function createContext({ locale, messages, records, asOf, route, totals }) {
+export function createContext({ locale, messages, records, asOf, route, totals, tables }) {
   const t = messages[locale];
   const local = (value) => (value && typeof value === 'object' ? value[locale] || value.en : value);
   const index = new Map(records.map((row) => [row.id, row]));
@@ -89,7 +89,7 @@ export function createContext({ locale, messages, records, asOf, route, totals }
     if (declared.type === 'markdown') return esc(markdownText(value).slice(0, 140) || '-');
     return esc(safeDisplay(value));
   };
-  return { locale, t, local, records, index, asOf, route, totals, title, peekUrl, date, number, money, contactText, contactCell, dueText, nextCell, checkCell, choiceText, badge, stageBadge, relationLinks, relationText, urlLink, cell };
+  return { locale, t, local, records, index, asOf, route, totals, tables, title, peekUrl, date, number, money, contactText, contactCell, dueText, nextCell, checkCell, choiceText, badge, stageBadge, relationLinks, relationText, urlLink, cell };
 }
 
 const reasonTone = (reason) => ({ overdue: 'danger', quiet: 'warning', 'late-request': 'danger', draft: 'active' })[reason] || '';
@@ -98,7 +98,7 @@ const reasonTone = (reason) => ({ overdue: 'danger', quiet: 'warning', 'late-req
 export function overviewHtml(ctx) {
   const { t, records, asOf } = ctx;
   const windowDays = appConfig.quietWindowDays;
-  const metrics = overviewMetrics(records, asOf, windowDays);
+  const metrics = overviewMetrics(records, asOf, windowDays, ctx.tables);
   const tile = (label, value, detail = '', tone = '') => `<div class="${tone}"><span title="${esc(label)}">${esc(label)}</span><strong>${esc(value)}</strong>${detail ? `<small>${esc(detail)}</small>` : ''}</div>`;
   const band = [
     tile(t.committed, ctx.money(metrics.committed, true), metrics.target ? t.ofTarget(ctx.money(metrics.target, true)) : t.committedFrom(metrics.committedCount), 'tile-positive'),
@@ -126,7 +126,7 @@ export function overviewHtml(ctx) {
 
   const investors = records.filter((row) => row.baseKey === 'investors').sort(byPipeline);
   const strip = investors.length
-    ? `<div class="fr-strip" aria-label="${esc(t.stageStrip)}">${stageCounts(records).filter((entry) => entry.count).map((entry) => `<a class="fr-stage ${esc(entry.stage)}" href="#/investors?status=${encodeURIComponent(entry.stage)}"><span>${esc(ctx.choiceText(baseByKey('investors'), 'stage', entry.stage))}</span><strong>${entry.count}</strong><small>${esc(ctx.money(entry.amount, true))}</small></a>`).join('')}</div>`
+    ? `<div class="fr-strip" aria-label="${esc(t.stageStrip)}">${stageCounts(records, ctx.tables).filter((entry) => entry.count).map((entry) => `<a class="fr-stage ${esc(entry.stage)}" href="#/investors?status=${encodeURIComponent(entry.stage)}"><span>${esc(ctx.choiceText(baseByKey('investors'), 'stage', entry.stage))}</span><strong>${entry.count}</strong><small>${esc(ctx.money(entry.amount, true))}</small></a>`).join('')}</div>`
     : '';
   const investorRow = (row) => `<tr><td class="cell-primary"><a href="${ctx.peekUrl(row)}">${esc(ctx.title(row))}</a></td><td class="col-status">${ctx.stageBadge(row.fields.stage)}</td><td>${esc(safeDisplay(row.fields.partner))}</td><td>${esc(safeDisplay(row.fields.owner))}</td><td class="hc-start">${ctx.contactCell(row)}</td><td class="fr-next-col">${ctx.nextCell(row)}</td><td class="ws-col-num">${ctx.checkCell(row)}</td></tr>`;
   const investorTable = investors.length

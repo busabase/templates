@@ -148,11 +148,31 @@ export const byConcern = (a, b) => (RANK[a.fields.status] ?? 3) - (RANK[b.fields
 
 const sum = (rows, slug) => rows.reduce((total, row) => total + (num(row.fields[slug]) ?? 0), 0);
 
+/** Counts and sums over a whole table, from its server-side groups: all of them, or only the named values. */
+export function wholeTable(groups) {
+  const pick = (values) => (values.length ? groups.filter((group) => values.includes(group.value)) : groups);
+  return {
+    count: (...values) => pick(values).reduce((total, group) => total + group.count, 0),
+    sum: (slug, ...values) => pick(values).reduce((total, group) => total + (group.sums[slug] ?? 0), 0),
+  };
+}
+
+/**
+ * How many rows of `base` are loaded, when the table holds more than that (0 otherwise).
+ * Figures worked out row by row cover only these rows, and the overview says so.
+ */
+export function loadedShortOf(records, tables, base) {
+  const groups = tables?.[base];
+  if (!groups) return 0;
+  const loaded = records.filter((row) => row.baseKey === base).length;
+  return loaded < wholeTable(groups).count() ? loaded : 0;
+}
+
 /** The numbers on the overview band. */
-export function overviewMetrics(records, today, windowDays) {
+export function overviewMetrics(records, today, windowDays, tables = {}) {
   const departments = records.filter((row) => row.baseKey === 'departments');
   const of = (status) => departments.filter((row) => row.fields.status === status);
-  return {
+  const loaded = {
     total: departments.length,
     onTrack: of('on-track').length,
     watch: of('watch').length,
@@ -164,6 +184,11 @@ export function overviewMetrics(records, today, windowDays) {
     overrun: departments.reduce((total, row) => total + Math.max(0, (num(row.fields.forecast) ?? 0) - (num(row.fields['annual-budget']) ?? 0)), 0),
     committed: sum(departments, 'committed'),
   };
+  // Past the first page, the status counts and the open-PO total come from the server. The
+  // overrun is arithmetic on each row, so it and the budget it is "of" stay on the loaded rows.
+  if (!tables.departments) return loaded;
+  const whole = wholeTable(tables.departments);
+  return { ...loaded, total: whole.count(), onTrack: whole.count('on-track'), watch: whole.count('watch'), atRisk: whole.count('at-risk'), committed: whole.sum('committed') };
 }
 
 /** The department a row belongs to: itself, or the department it links to. */

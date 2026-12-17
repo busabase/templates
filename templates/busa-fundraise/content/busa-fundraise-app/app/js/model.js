@@ -130,13 +130,33 @@ const sum = (rows, slug) => rows.reduce((total, row) => total + (num(row.fields[
 export const latestUpdate = (records) => records.filter((row) => row.baseKey === 'updates')
   .sort((a, b) => String(b.fields['period-end'] || '').localeCompare(String(a.fields['period-end'] || '')))[0] || null;
 
+/** Counts and sums over a whole table, from its server-side groups: all of them, or only the named values. */
+export function wholeTable(groups) {
+  const pick = (values) => (values.length ? groups.filter((group) => values.includes(group.value)) : groups);
+  return {
+    count: (...values) => pick(values).reduce((total, group) => total + group.count, 0),
+    sum: (slug, ...values) => pick(values).reduce((total, group) => total + (group.sums[slug] ?? 0), 0),
+  };
+}
+
+/**
+ * How many rows of `base` are loaded, when the table holds more than that (0 otherwise).
+ * Figures worked out row by row cover only these rows, and the overview says so.
+ */
+export function loadedShortOf(records, tables, base) {
+  const groups = tables?.[base];
+  if (!groups) return 0;
+  const loaded = records.filter((row) => row.baseKey === base).length;
+  return loaded < wholeTable(groups).count() ? loaded : 0;
+}
+
 /** The numbers on the overview band. */
-export function overviewMetrics(records, today, windowDays) {
+export function overviewMetrics(records, today, windowDays, tables = {}) {
   const investors = records.filter((row) => row.baseKey === 'investors');
   const at = (stages) => investors.filter((row) => stages.includes(row.fields.stage));
   const overdue = investors.filter((row) => nextStepOverdue(row, today));
   const quiet = investors.filter((row) => !nextStepOverdue(row, today) && goneQuiet(row, today, windowDays));
-  return {
+  const loaded = {
     total: investors.length,
     active: at(ACTIVE_STAGES).length,
     // Committed is what investors have committed, not what they might write.
@@ -151,14 +171,26 @@ export function overviewMetrics(records, today, windowDays) {
     // The round target lives in the latest investor update, not in this app.
     target: num(latestUpdate(records)?.fields['round-target']),
   };
+  // Past the first page, what depends only on the stage comes from the server. Who needs
+  // a follow-up depends on each row's dates, so that stays on the loaded rows.
+  if (!tables.investors) return loaded;
+  const whole = wholeTable(tables.investors);
+  return {
+    ...loaded, total: whole.count(), active: whole.count(...ACTIVE_STAGES), passed: whole.count('passed'),
+    committed: whole.sum('committed-amount', 'committed'), committedCount: whole.count('committed'),
+    late: whole.sum('check-size', ...LATE_STAGES), lateCount: whole.count(...LATE_STAGES),
+  };
 }
 
 /** Investors per stage, in process order, with the checks they might write. */
-export function stageCounts(records) {
+export function stageCounts(records, tables = {}) {
   const investors = records.filter((row) => row.baseKey === 'investors');
+  const whole = tables?.investors ? wholeTable(tables.investors) : null;
   return [...STAGES, 'passed'].map((stage) => {
+    const slug = stage === 'committed' ? 'committed-amount' : 'check-size';
+    if (whole) return { stage, count: whole.count(stage), amount: whole.sum(slug, stage) };
     const rows = investors.filter((row) => row.fields.stage === stage);
-    return { stage, count: rows.length, amount: sum(rows, stage === 'committed' ? 'committed-amount' : 'check-size') };
+    return { stage, count: rows.length, amount: sum(rows, slug) };
   });
 }
 

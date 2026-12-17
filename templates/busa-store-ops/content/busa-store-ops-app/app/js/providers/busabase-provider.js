@@ -35,6 +35,28 @@ export function createLiveProvider(client = null, inspect = inspectProvisionedRe
     });
     return { records: (result.records || []).map((row) => normalizeRecord(row, base.key)), nextCursor: result.nextCursor || null };
   }
+  // A whole table counted and summed by the server, one group per value of `spec.by`.
+  // Null when the server cannot answer (an older one, a refused call): the overview
+  // then keeps the figures of the loaded rows and says so.
+  async function wholeTableGroups(spec) {
+    try {
+      const result = await client.records.groupBy({
+        baseId: baseOf(spec.base).baseId,
+        fieldSlug: spec.by,
+        aggregates: spec.sums.map((fieldSlug) => ({ fn: 'sum', fieldSlug })),
+      });
+      const groups = result.groups.map((group) => ({
+        value: group.value,
+        count: group.count,
+        sums: Object.fromEntries(spec.sums.map((slug) => [slug, group.aggregates[`sum:${slug}`]])),
+      }));
+      const exact = groups.length > 0 && groups.every((group) => Number.isSafeInteger(group.count)
+        && Object.values(group.sums).every((value) => value === null || Number.isFinite(value)));
+      return exact ? groups : null;
+    } catch {
+      return null;
+    }
+  }
   return {
     name: 'Busabase',
     async getState() {
@@ -52,7 +74,10 @@ export function createLiveProvider(client = null, inspect = inspectProvisionedRe
       });
       if (failures.length === appConfig.sources.length) throw new Error('SESSION_REQUIRED: No table could be read. Check your Busabase session and permissions.');
       const totalCount = Object.fromEntries(bases.map((base, index) => [base.key, counts[index].status === 'fulfilled' ? counts[index].value.total : null]));
-      return { records, pageInfo, totalCount, failures, refreshedAt: new Date().toISOString(), asOf: today() };
+      const partial = (appConfig.totals || []).filter((spec) => appConfig.sources.some((source) => source.base === spec.base && pageInfo[source.key]?.nextCursor));
+      const answers = await Promise.all(partial.map(wholeTableGroups));
+      const tables = Object.fromEntries(partial.map((spec, index) => [spec.base, answers[index]]));
+      return { records, pageInfo, totalCount, tables, failures, refreshedAt: new Date().toISOString(), asOf: today() };
     },
     async loadMore(sourceKey, cursor) {
       await resources();

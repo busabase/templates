@@ -7,17 +7,21 @@ import {
 	els,
 	enumLabel,
 	escapeHtml,
+	findRow,
+	listMarkup,
 	loadState,
 	n,
 	noticeBanner,
+	pagerControl,
 	recordMissingMarkup,
 	recordTotal,
 	render,
+	searchRows,
 	state,
 	statusBadge,
 	t,
 } from "../app.js";
-import { getProvider } from "./providers/index.js?v=0.1.0";
+import { getProvider } from "./providers/index.js?v=0.1.3";
 // ── GEO: AI-visibility tracker (dashboard — no detail mode; see config.js) ──
 
 export function renderGeo() {
@@ -182,21 +186,13 @@ export function geoOpportunities() {
 }
 
 function filteredGeoOpportunities() {
-	const query = state.query.trim().toLowerCase();
-	return geoOpportunities().filter((item) => {
-		if (state.geoFilter !== "all" && item.status !== state.geoFilter)
-			return false;
-		if (!query) return true;
-		return [
-			item.title,
-			item.target_page,
-			item.target_prompt,
-			item.type,
-			item.reason,
-		]
-			.filter(Boolean)
-			.some((value) => String(value).toLowerCase().includes(query));
-	});
+	return searchRows("geo-opportunities", geoOpportunities(), "id", (item) => [
+		item.title,
+		item.target_page,
+		item.target_prompt,
+		item.type,
+		item.reason,
+	]).filter((item) => state.geoFilter === "all" || item.status === state.geoFilter);
 }
 
 function geoTable(items) {
@@ -233,7 +229,7 @@ function geoTable(items) {
 export function renderGeoList() {
 	const items = filteredGeoOpportunities();
 	els.viewCount.textContent = `${recordTotal("geo-opportunities", items.length)}`;
-	els.listPanel.innerHTML = geoTable(items);
+	els.listPanel.innerHTML = `${listMarkup("geo-opportunities", items, geoTable)}${pagerControl("geo-opportunities", { searchOnly: true })}`;
 }
 
 function geoDetailMarkup(item, locked) {
@@ -298,7 +294,9 @@ function geoDetailMarkup(item, locked) {
 }
 
 export function renderGeoDetail() {
-	const item = geoOpportunities().find(
+	const item = findRow(
+		"geo-opportunities",
+		geoOpportunities(),
 		(entry) => entry.id === state.route.selectedId,
 	);
 	if (!item) {

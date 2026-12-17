@@ -144,13 +144,33 @@ export const byConcern = (a, b) => (RANK[a.fields.health] ?? 3) - (RANK[b.fields
   || (num(a.fields['health-score']) ?? 101) - (num(b.fields['health-score']) ?? 101)
   || (num(b.fields.arr) ?? 0) - (num(a.fields.arr) ?? 0);
 
+/** Counts and sums over a whole table, from its server-side groups: all of them, or only the named values. */
+export function wholeTable(groups) {
+  const pick = (values) => (values.length ? groups.filter((group) => values.includes(group.value)) : groups);
+  return {
+    count: (...values) => pick(values).reduce((total, group) => total + group.count, 0),
+    sum: (slug, ...values) => pick(values).reduce((total, group) => total + (group.sums[slug] ?? 0), 0),
+  };
+}
+
+/**
+ * How many rows of `base` are loaded, when the table holds more than that (0 otherwise).
+ * Figures worked out row by row cover only these rows, and the overview says so.
+ */
+export function loadedShortOf(records, tables, base) {
+  const groups = tables?.[base];
+  if (!groups) return 0;
+  const loaded = records.filter((row) => row.baseKey === base).length;
+  return loaded < wholeTable(groups).count() ? loaded : 0;
+}
+
 /** The numbers on the overview band. */
-export function overviewMetrics(records, today, windowDays) {
+export function overviewMetrics(records, today, windowDays, tables = {}) {
   const accounts = records.filter((row) => row.baseKey === 'accounts');
   const arr = (rows) => rows.reduce((sum, row) => sum + (num(row.fields.arr) || 0), 0);
   const of = (health) => accounts.filter((row) => row.fields.health === health);
   const renewing = accounts.filter((row) => renewsWithin(row, today, windowDays));
-  return {
+  const loaded = {
     total: accounts.length,
     totalArr: arr(accounts),
     arrAtRisk: arr(of('at-risk')),
@@ -159,6 +179,14 @@ export function overviewMetrics(records, today, windowDays) {
     atRisk: of('at-risk').length,
     renewing: renewing.length,
     renewingArr: arr(renewing),
+  };
+  // Past the first page, the health counts and the ARR come from the server. What renews
+  // soon depends on each row's date, so that stays on the loaded rows.
+  if (!tables.accounts) return loaded;
+  const whole = wholeTable(tables.accounts);
+  return {
+    ...loaded, total: whole.count(), healthy: whole.count('healthy'), watch: whole.count('watch'), atRisk: whole.count('at-risk'),
+    totalArr: whole.sum('arr'), arrAtRisk: whole.sum('arr', 'at-risk'),
   };
 }
 

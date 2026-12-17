@@ -148,11 +148,31 @@ export const byConcern = (a, b) => (RANK[a.fields.status] ?? 3) - (RANK[b.fields
 
 const sum = (rows, slug) => rows.reduce((total, row) => total + (num(row.fields[slug]) ?? 0), 0);
 
+/** Counts and sums over a whole table, from its server-side groups: all of them, or only the named values. */
+export function wholeTable(groups) {
+  const pick = (values) => (values.length ? groups.filter((group) => values.includes(group.value)) : groups);
+  return {
+    count: (...values) => pick(values).reduce((total, group) => total + group.count, 0),
+    sum: (slug, ...values) => pick(values).reduce((total, group) => total + (group.sums[slug] ?? 0), 0),
+  };
+}
+
+/**
+ * How many rows of `base` are loaded, when the table holds more than that (0 otherwise).
+ * Figures worked out row by row cover only these rows, and the overview says so.
+ */
+export function loadedShortOf(records, tables, base) {
+  const groups = tables?.[base];
+  if (!groups) return 0;
+  const loaded = records.filter((row) => row.baseKey === base).length;
+  return loaded < wholeTable(groups).count() ? loaded : 0;
+}
+
 /** The numbers on the overview band. */
-export function overviewMetrics(records, today, windowDays) {
+export function overviewMetrics(records, today, windowDays, tables = {}) {
   const stores = records.filter((row) => row.baseKey === 'stores');
   const of = (status) => stores.filter((row) => row.fields.status === status);
-  return {
+  const loaded = {
     total: stores.length,
     onTrack: of('on-track').length,
     watch: of('watch').length,
@@ -160,6 +180,14 @@ export function overviewMetrics(records, today, windowDays) {
     auditOverdue: stores.filter((row) => auditOverdue(row, today, windowDays)).length,
     revenue: sum(stores, 'revenue-30d'),
     revenueAtRisk: sum(of('at-risk'), 'revenue-30d'),
+  };
+  // Past the first page, the status counts and the revenue come from the server. Which
+  // audits are overdue depends on each row's date, so that stays on the loaded rows.
+  if (!tables.stores) return loaded;
+  const whole = wholeTable(tables.stores);
+  return {
+    ...loaded, total: whole.count(), onTrack: whole.count('on-track'), watch: whole.count('watch'), atRisk: whole.count('at-risk'),
+    revenue: whole.sum('revenue-30d'), revenueAtRisk: whole.sum('revenue-30d', 'at-risk'),
   };
 }
 

@@ -6,7 +6,7 @@
 // the gate is now computed through social-model.js's evaluateGate() (byte
 // -identical logic to the retired lib/social-qa.ts) and the rollup through
 // social-model.js's rollup(), instead of local copies.
-import { evaluateGate, rollup } from "../social-model.js?v=0.1.0";
+import { evaluateGate, rollup } from "../social-model.js?v=0.1.3";
 
 const NOW = "2026-07-02T09:30:00.000Z";
 

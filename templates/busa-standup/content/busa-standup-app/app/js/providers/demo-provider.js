@@ -8,7 +8,7 @@
 // The retired demo.ts's `scenario` parameter never affected the snapshot
 // content (only which hash route app.js jumped to), so it is dropped here —
 // the route selection lives in app.js's applyDemoRoute()-equivalent.
-import { recomputeDerived } from "../standup-model.js?v=0.1.0";
+import { recomputeDerived } from "../standup-model.js?v=0.1.3";
 
 function member(member_id, name, role, timezone, channel) {
   return {

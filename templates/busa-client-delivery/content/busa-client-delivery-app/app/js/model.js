@@ -148,11 +148,31 @@ export const byConcern = (a, b) => (RANK[a.fields.status] ?? 3) - (RANK[b.fields
 
 const sum = (rows, slug) => rows.reduce((total, row) => total + (num(row.fields[slug]) ?? 0), 0);
 
+/** Counts and sums over a whole table, from its server-side groups: all of them, or only the named values. */
+export function wholeTable(groups) {
+  const pick = (values) => (values.length ? groups.filter((group) => values.includes(group.value)) : groups);
+  return {
+    count: (...values) => pick(values).reduce((total, group) => total + group.count, 0),
+    sum: (slug, ...values) => pick(values).reduce((total, group) => total + (group.sums[slug] ?? 0), 0),
+  };
+}
+
+/**
+ * How many rows of `base` are loaded, when the table holds more than that (0 otherwise).
+ * Figures worked out row by row cover only these rows, and the overview says so.
+ */
+export function loadedShortOf(records, tables, base) {
+  const groups = tables?.[base];
+  if (!groups) return 0;
+  const loaded = records.filter((row) => row.baseKey === base).length;
+  return loaded < wholeTable(groups).count() ? loaded : 0;
+}
+
 /** The numbers on the overview band. */
-export function overviewMetrics(records, today, windowDays) {
+export function overviewMetrics(records, today, windowDays, tables = {}) {
   const projects = records.filter((row) => row.baseKey === 'projects');
   const of = (status) => projects.filter((row) => row.fields.status === status);
-  return {
+  const loaded = {
     total: projects.length,
     onTrack: of('on-track').length,
     watch: of('watch').length,
@@ -161,6 +181,14 @@ export function overviewMetrics(records, today, windowDays) {
     value: sum(projects, 'contract-value'),
     valueAtRisk: sum(of('at-risk'), 'contract-value'),
     unbilled: sum(projects, 'unbilled'),
+  };
+  // Past the first page, the status counts and the money come from the server. Which
+  // check-ins are overdue depends on each row's date, so that stays on the loaded rows.
+  if (!tables.projects) return loaded;
+  const whole = wholeTable(tables.projects);
+  return {
+    ...loaded, total: whole.count(), onTrack: whole.count('on-track'), watch: whole.count('watch'), atRisk: whole.count('at-risk'),
+    value: whole.sum('contract-value'), valueAtRisk: whole.sum('contract-value', 'at-risk'), unbilled: whole.sum('unbilled'),
   };
 }
 

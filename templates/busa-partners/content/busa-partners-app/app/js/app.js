@@ -4,7 +4,7 @@ import { renderIcons } from '../vendor/icons.js';
 import { appConfig } from './config.js';
 import { markdownText } from './markdown.js';
 import { messages } from './messages.js';
-import { attentionItems, mergeById, overviewMetrics } from './model.js';
+import { attentionItems, loadedShortOf, mergeById, overviewMetrics } from './model.js';
 import { getProvider } from './providers/index.js';
 import { connectionHintKey, runtimeLabel } from './runtime.js';
 import { baseByKey, createContext, ownerOf, detailHtml, esc, overviewHtml, tableHtml } from './screens.js';
@@ -27,7 +27,7 @@ const all = () => state.payload?.records || [];
 const asOf = () => state.payload?.asOf || appConfig.asOf;
 const isMobile = () => window.matchMedia('(max-width: 720px)').matches;
 const viewName = (view) => (view === 'overview' ? tr('overview') : view === 'attention' ? tr('attention') : local(baseByKey(view).localizedName));
-const context = () => createContext({ locale: state.locale, messages, records: all(), asOf: asOf(), route: state.route, totals: state.payload?.totalCount });
+const context = () => createContext({ locale: state.locale, messages, records: all(), asOf: asOf(), route: state.route, totals: state.payload?.totalCount, tables: state.payload?.tables });
 
 // ── Routing ────────────────────────────────────────────────────────────────
 // `#/<view>[/<record>][?q=…&status=…&owner=…&peek=…]`. Search, filters and the
@@ -113,8 +113,16 @@ function renderNavigation() {
 function renderOverview() {
   const ctx = context();
   const html = overviewHtml(ctx);
-  const metrics = overviewMetrics(all(), asOf());
+  const metrics = overviewMetrics(all(), asOf(), state.payload?.tables);
   $('overviewContext').textContent = tr('heroContext')(ctx.date(asOf()), metrics.active, metrics.openReferrals);
+  if (Object.entries(state.payload?.tables || {}).some(([base, groups]) => !groups && moreAvailable(base))) $('overviewContext').textContent += ` · ${tr('loadedTotals')}`;
+  for (const [base, message] of [
+    ['partners', 'loadedOnly'],
+    ['referrals', 'loadedOnlyReferrals'],
+  ]) {
+    const short = loadedShortOf(all(), state.payload?.tables, base);
+    if (short) $('overviewContext').textContent += ` · ${tr(message)(short)}`;
+  }
   $('overviewTitle').textContent = local(appConfig.title);
   $('overviewSummary').textContent = local(appConfig.localizedDescription);
   $('refreshLabel').textContent = tr('refresh');

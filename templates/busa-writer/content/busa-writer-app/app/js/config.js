@@ -63,7 +63,15 @@ export const appConfig = {
     // records.get is used both by applyDecision's pre-write lookup and by
     // getRecord() peeking a draft that is not on the loaded page — it must be
     // declared here or the runtime denies it even though the provider calls it.
-    readProcedures: ["nodes.list", "nodes.get", "bases.get", "records.list", "records.count", "records.get"],
+    readProcedures: [
+      "nodes.list",
+      "nodes.get",
+      "bases.get",
+      "records.list",
+      "records.listPage",
+      "records.count",
+      "records.get",
+    ],
     setupProcedures: ["nodes.createChangeRequest", "nodes.updateMetadata"],
     writeProcedures: ["records.changeRequest", "bases.createChangeRequest"],
   },

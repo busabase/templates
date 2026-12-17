@@ -1,8 +1,8 @@
 import { messages } from "./i18n/messages.js";
-import { appConfig } from "./js/config.js?v=0.1.0";
-import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
-import { createPagination } from "./js/pagination.js?v=0.1.0";
-import { getProvider } from "./js/providers/index.js?v=0.1.0";
+import { appConfig } from "./js/config.js?v=0.1.3";
+import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.3";
+import { createPagination } from "./js/pagination.js?v=0.1.3";
+import { getProvider } from "./js/providers/index.js?v=0.1.3";
 import {
   decideAction,
   renderKbDetail,
@@ -15,7 +15,7 @@ import {
   saveReplyAction,
   saveSlaAction,
 } from "./js/service-views.js";
-import { recomputeMetrics } from "./js/support-model.js?v=0.1.0";
+import { recomputeMetrics } from "./js/support-model.js?v=0.1.3";
 
 export const FEATURED_DEMO_TICKET = "tk-ochoa-refund";
 const WORKFLOW_FILTERS = ["all", "needs_review", "changes_requested", "approved", "done", "blocked"];
@@ -94,11 +94,28 @@ const pagination = createPagination({
 });
 
 export function recordTotal(key, fallback = 0) {
-  return pagination.total(key, fallback);
+  return pagination.count(key, fallback);
 }
 
 export function pagerControl(view) {
   return pagination.control(KEY_BY_VIEW[view]);
+}
+
+// The rows a list shows: the loaded page, or, while the search box has text, a
+// page of the records matching it anywhere in the Base. `joined` values are not
+// stored in the list's Base, so only loaded rows can match by them.
+export function listRows(view, loaded, { text, joined }) {
+  return pagination.rows(KEY_BY_VIEW[view], loaded, {
+    id: (row) => row[ID_FIELD[view]],
+    matches: (row) => matchesQuery([...text(row), ...(joined?.(row) || [])]),
+    also: joined ? (row) => matchesQuery(joined(row)) && !matchesQuery(text(row)) : null,
+  });
+}
+
+// What an empty list says. Nothing while the search is still running: the pager
+// line below it says so.
+export function emptyList(view, title) {
+  return pagination.searching(KEY_BY_VIEW[view]) ? "" : emptyState(title);
 }
 
 function isMobileLayout() {
@@ -296,9 +313,10 @@ export function closeDetail() {
 export async function loadState() {
   const provider = await getProvider();
   const data = await provider.getState();
-  pagination.reset(data.pagination, data.totals);
+  await pagination.reload(data.pagination, data.totals, () => {
+    state.snapshot = data.snapshot;
+  });
   closeConnectGate();
-  state.snapshot = data.snapshot;
   state.settings = data;
   window.dispatchEvent(new CustomEvent("busa-support:state", { detail: data }));
   applyDemoRoute();
@@ -353,19 +371,19 @@ export function knowledge() {
 }
 
 export function ticketById(id) {
-  return tickets().find((item) => item.ticket_id === id);
+  return recordById("tickets", id);
 }
 
 export function kbById(id) {
-  return knowledge().find((item) => item.article_id === id);
+  return recordById("knowledge", id);
 }
 
-// Loaded page first; a record not on the loaded page is simply "not loaded"
-// (no records.get-by-id fetch for a record outside the page — see report).
+// Loaded page first, then a record a search found; anything else is "not loaded".
 export function recordById(view, id) {
   if (!id) return null;
   const rows = view === "tickets" ? tickets() : knowledge();
-  return rows.find((item) => item[ID_FIELD[view]] === id) || null;
+  const matches = (item) => item[ID_FIELD[view]] === id;
+  return rows.find(matches) || pagination.found(KEY_BY_VIEW[view], matches);
 }
 
 export function breachingTickets() {
@@ -580,8 +598,10 @@ export function render() {
   els.slaPage.hidden = !state.snapshot || view !== "sla";
   els.settingsPage.hidden = !state.snapshot || view !== "settings";
   if (!state.snapshot) return;
-  if (onRecordView) renderRecordView();
-  else if (view === "sla") renderSla();
+  if (onRecordView) {
+    pagination.sync(KEY_BY_VIEW[view], state.route.query);
+    renderRecordView();
+  } else if (view === "sla") renderSla();
   else if (view === "settings") renderSettings();
   else renderOverview();
 }

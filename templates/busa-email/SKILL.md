@@ -153,6 +153,7 @@ Do not scan mail until onboarding is ready.
 8. Give every Needs Review item a brief: background, why it needs review, and a recommended next step.
 9. Return the clickable AirApp URL and wait for the user to review.
 10. When asked to execute, run `scripts/execute_ui_decisions.ts`. Read only materialized, explicitly approved decisions; use `--dry-run` when unsure.
+    An approval more than 7 days old, or with no approval date, is not acted on: the script lists it under `needs_confirmation`. Show those to the user (who it goes to, the subject, the reply text, when it was approved) and ask. Re-run with `--confirm-old=<id,...>` naming only the ones they confirm, and never add that flag on your own.
 11. Apply only approved IMAP/SMTP actions and write an execution report to Reviews.
 12. Summarize executed, blocked, failed, and remaining work.
 

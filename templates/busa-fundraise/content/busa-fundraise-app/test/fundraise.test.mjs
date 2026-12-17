@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { appConfig } from '../app/js/config.js';
 import { renderMarkdown } from '../app/js/markdown.js';
-import {
+import { loadedShortOf,
   ACTIVE_STAGES, STAGES, attentionItems, byPipeline, goneQuiet, latestUpdate, nextStepOverdue, overviewMetrics, relationIds,
   safeDisplay, stageCounts,
 } from '../app/js/model.js';
@@ -127,4 +127,83 @@ test('display never shows a raw id and markdown escapes HTML', () => {
 test('live provider refuses to guess when the install is incomplete', async () => {
   const client = { nodes: { list: async () => [] } };
   await assert.rejects(createLiveProvider(client).getState(), /SETUP_CONFLICT|SCHEMA/);
+});
+
+// Past the first page, the overview asks the server to count and sum the whole table.
+{
+  globalThis.window ||= { location: { search: '' } };
+  const { appConfig: config } = await import('../app/js/config.js');
+  const { overviewMetrics: metricsFor } = await import('../app/js/model.js');
+  const { createLiveProvider: liveProvider } = await import('../app/js/providers/busabase-provider.js');
+  const today = config.asOf;
+  const loadedRows = {"investors":[{"name":"Loaded","stage":"committed","committed-amount":10,"check-size":10}]};
+  const answers = {"investors":[{"value":"committed","count":5,"sums":{"committed-amount":500,"check-size":600}},{"value":"diligence","count":3,"sums":{"committed-amount":null,"check-size":300}},{"value":"term-sheet","count":2,"sums":{"committed-amount":null,"check-size":250}},{"value":"intro","count":30,"sums":{"committed-amount":null,"check-size":900}},{"value":"passed","count":60,"sums":{"committed-amount":null,"check-size":50}},{"value":null,"count":4,"sums":{"committed-amount":null,"check-size":null}}]};
+  const expected = {"total":104,"active":35,"passed":60,"committed":500,"committedCount":5,"late":550,"lateCount":5};
+  const metricsOf = (state) => metricsFor(state.records, today, config.quietWindowDays, state.tables);
+  const baseId = (key) => `bse-${key}`;
+  const keyOf = (id) => config.bases.find((base) => baseId(base.key) === id).key;
+  const open = async (groupBy, more = true) => {
+    const calls = [];
+    const client = {
+      nodes: {
+        list: async () => [{ id: 'root', type: 'folder', metadata: { appId: config.appId, resourceKey: 'app-root' } }],
+        get: async () => ({ node: { slug: 'desk' }, children: config.bases.map((base) => ({ type: 'base', baseId: baseId(base.key), slug: base.slug, metadata: { appId: config.appId, resourceKey: base.key } })) }),
+      },
+      records: {
+        list: async (input) => {
+          const rows = loadedRows[keyOf(input.baseId)] || [];
+          return { records: rows.map((fields, index) => ({ id: `${input.baseId}-${index}`, headCommit: { payload: fields } })), nextCursor: more && rows.length ? 'next' : null };
+        },
+        count: async () => ({ total: 500 }),
+        groupBy: async (input) => { calls.push(input); return groupBy(keyOf(input.baseId)); },
+      },
+    };
+    const inspect = async () => ({ folder: {}, missing: [], bases: config.bases.map((base) => ({ ...base, baseId: baseId(base.key) })) });
+    const state = await liveProvider(client, inspect).getState();
+    return { state, calls };
+  };
+  const summed = (key) => ({ groups: answers[key].map(({ value, count, sums }) => ({ value, count, aggregates: Object.fromEntries(Object.entries(sums).map(([slug, sum]) => [`sum:${slug}`, sum])) })) });
+
+  test('past the first page, the overview counts and sums the whole table on the server', async () => {
+    const { state, calls } = await open(summed);
+    assert.deepEqual(calls, config.totals.map((spec) => ({ baseId: baseId(spec.base), fieldSlug: spec.by, aggregates: spec.sums.map((fieldSlug) => ({ fn: 'sum', fieldSlug })) })));
+    assert.ok(config.permissions.readProcedures.includes('records.groupBy'));
+    const metrics = metricsOf(state);
+    assert.deepEqual(Object.fromEntries(Object.keys(expected).map((key) => [key, metrics[key]])), expected);
+  });
+
+  test('a server that cannot sum leaves the figures of the loaded rows in place', async () => {
+    const refused = () => { throw Object.assign(new Error('Bad request'), { code: 'BAD_REQUEST' }); };
+    const countsOnly = (key) => ({ groups: answers[key].map(({ value, count }) => ({ value, count })) });
+    for (const groupBy of [refused, countsOnly, () => ({ groups: [] })]) {
+      const { state } = await open(groupBy);
+      assert.deepEqual(state.tables, Object.fromEntries(config.totals.map((spec) => [spec.base, null])));
+      assert.deepEqual(metricsOf(state), metricsOf({ records: state.records }));
+    }
+  });
+
+  test('a table that fits in one page is not asked about', async () => {
+    const { state, calls } = await open(summed, false);
+    assert.deepEqual(state.tables, {});
+    assert.deepEqual(calls, []);
+  });
+}
+
+test('the overview knows when its row-by-row figures cover only part of the table', () => {
+  const rows = [{ baseKey: 'investors', fields: {} }, { baseKey: 'investors', fields: {} }, { baseKey: 'another', fields: {} }];
+  const holding = (count) => ({ 'investors': [{ value: 'a', count: count - 1, sums: {} }, { value: 'b', count: 1, sums: {} }] });
+  assert.equal(loadedShortOf(rows, holding(230), 'investors'), 2);
+  assert.equal(loadedShortOf(rows, holding(2), 'investors'), 0);
+  assert.equal(loadedShortOf(rows, { 'investors': null }, 'investors'), 0);
+  assert.equal(loadedShortOf(rows, {}, 'investors'), 0);
+  assert.equal(loadedShortOf(rows, undefined, 'investors'), 0);
+});
+
+test('the stage strip counts the whole table once the server has answered', () => {
+  const rows = [{ baseKey: 'investors', fields: { stage: 'committed', 'committed-amount': 5 } }];
+  const tables = { investors: [{ value: 'committed', count: 40, sums: { 'committed-amount': 4000, 'check-size': 9 } }] };
+  const at = (entries) => entries.find((entry) => entry.stage === 'committed');
+  assert.deepEqual(at(stageCounts(rows, tables)), { stage: 'committed', count: 40, amount: 4000 });
+  assert.deepEqual(at(stageCounts(rows)), { stage: 'committed', count: 1, amount: 5 });
+  assert.deepEqual(at(stageCounts(rows, { investors: null })), { stage: 'committed', count: 1, amount: 5 });
 });

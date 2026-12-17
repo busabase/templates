@@ -158,13 +158,33 @@ const STATUS_RANK = { active: 0, trial: 1, cancelling: 2, cancelled: 3 };
 export const byCost = (a, b) => (STATUS_RANK[a.fields.status] ?? 4) - (STATUS_RANK[b.fields.status] ?? 4)
   || (num(b.fields['monthly-cost']) ?? 0) - (num(a.fields['monthly-cost']) ?? 0);
 
+/** Counts and sums over a whole table, from its server-side groups: all of them, or only the named values. */
+export function wholeTable(groups) {
+  const pick = (values) => (values.length ? groups.filter((group) => values.includes(group.value)) : groups);
+  return {
+    count: (...values) => pick(values).reduce((total, group) => total + group.count, 0),
+    sum: (slug, ...values) => pick(values).reduce((total, group) => total + (group.sums[slug] ?? 0), 0),
+  };
+}
+
+/**
+ * How many rows of `base` are loaded, when the table holds more than that (0 otherwise).
+ * Figures worked out row by row cover only these rows, and the overview says so.
+ */
+export function loadedShortOf(records, tables, base) {
+  const groups = tables?.[base];
+  if (!groups) return 0;
+  const loaded = records.filter((row) => row.baseKey === base).length;
+  return loaded < wholeTable(groups).count() ? loaded : 0;
+}
+
 /** The numbers on the overview band. */
-export function overviewMetrics(records, today) {
+export function overviewMetrics(records, today, tables = {}) {
   const tools = records.filter((row) => row.baseKey === 'tools');
   const live = tools.filter(isLive);
   const sum = (rows, fn) => rows.reduce((total, row) => total + fn(row), 0);
   const open = records.filter((row) => row.baseKey === 'decisions' && ['proposed', 'approved'].includes(row.fields.status));
-  return {
+  const loaded = {
     total: tools.length,
     live: live.length,
     spend: sum(live, (row) => num(row.fields['monthly-cost']) ?? 0),
@@ -177,6 +197,15 @@ export function overviewMetrics(records, today) {
     // Savings on the table: what proposed and approved decisions would save a year.
     savings: sum(open, (row) => num(row.fields['saving-per-year']) ?? 0),
   };
+  // Past the first page, what depends only on a status comes from the server. Idle seats,
+  // notice dates and the rest are worked out row by row, so those stay on the loaded rows.
+  const metrics = { ...loaded };
+  if (tables.tools) {
+    const whole = wholeTable(tables.tools);
+    Object.assign(metrics, { total: whole.count(), live: whole.count('active', 'trial'), spend: whole.sum('monthly-cost', 'active', 'trial') });
+  }
+  if (tables.decisions) metrics.savings = wholeTable(tables.decisions).sum('saving-per-year', 'proposed', 'approved');
+  return metrics;
 }
 
 /** The tool a row belongs to: itself, or the tool it links to. */

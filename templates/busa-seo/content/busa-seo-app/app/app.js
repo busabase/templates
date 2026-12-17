@@ -1,10 +1,10 @@
 import { messages } from "./i18n/messages.js";
-import { appConfig } from "./js/config.js?v=0.1.0";
+import { appConfig } from "./js/config.js?v=0.1.3";
 import {
 	closeConnectGate,
 	passConnectGate,
 	renderSetupRequired,
-} from "./js/connect-gate.js?v=0.1.0";
+} from "./js/connect-gate.js?v=0.1.3";
 import {
 	geoOpportunities,
 	renderEntity,
@@ -14,8 +14,8 @@ import {
 	submitEntitySignal,
 	submitGeoDecision,
 } from "./js/geo-views.js";
-import { createPagination } from "./js/pagination.js?v=0.1.0";
-import { getProvider } from "./js/providers/index.js?v=0.1.0";
+import { createPagination } from "./js/pagination.js?v=0.1.3";
+import { getProvider } from "./js/providers/index.js?v=0.1.3";
 import {
 	renderSettings,
 	renderSiteDetail,
@@ -127,11 +127,39 @@ const pagination = createPagination({
 });
 
 export function recordTotal(key, fallback = 0) {
-	return pagination.total(key, fallback);
+	return pagination.count(key, fallback);
 }
 
-export function pagerControl(key) {
-	return pagination.control(key);
+export function pagerControl(key, options) {
+	return pagination.control(key, options);
+}
+
+// A record named by the route: on the loaded page, or one a search found.
+export function findRow(key, rows, isRecord) {
+	return rows.find(isRecord) || pagination.found(key, isRecord);
+}
+
+// A list's markup, or nothing while its search is still running and no loaded
+// row matches: the pager line below it says the search is running.
+export function listMarkup(key, items, markup) {
+	return items.length || !pagination.searching(key) ? markup(items) : "";
+}
+
+function textMatches(values) {
+	const query = state.query.trim().toLowerCase();
+	if (!query) return true;
+	return values
+		.filter(Boolean)
+		.some((value) => String(value).toLowerCase().includes(query));
+}
+
+// The rows a list shows: the loaded page, or, while the search box has text, a
+// page of the records matching it anywhere in the Base.
+export function searchRows(key, loaded, idField, text) {
+	return pagination.rows(key, loaded, {
+		id: (row) => row[idField],
+		matches: (row) => textMatches(text(row)),
+	});
 }
 
 function isMobileLayout() {
@@ -322,9 +350,10 @@ function setRoute() {
 export async function loadState() {
 	const provider = await getProvider();
 	const data = await provider.getState();
-	pagination.reset(data.pagination, data.totals);
+	await pagination.reload(data.pagination, data.totals, () => {
+		state.snapshot = data.snapshot;
+	});
 	closeConnectGate();
-	state.snapshot = data.snapshot;
 	state.settings = data;
 	applyDemoRoute();
 	populateSiteSelect();
@@ -522,55 +551,44 @@ function currentWindowDaily() {
 	return dailyInScope().filter((point) => !start || point.date >= start);
 }
 
+const queryText = (item) => [item.query, item.site_id, ...(item.badges || [])];
+
+function inSite(item) {
+	return !state.site || item.site_id === state.site;
+}
+
 export function filteredQueries() {
-	const query = state.query.trim().toLowerCase();
-	return (state.snapshot?.queries || []).filter((item) => {
-		if (state.site && item.site_id !== state.site) return false;
-		if (!query) return true;
-		return [item.query, item.site_id, ...(item.badges || [])].some((value) =>
-			String(value).toLowerCase().includes(query),
-		);
-	});
+	return searchRows(
+		"queries",
+		state.snapshot?.queries || [],
+		"query_id",
+		queryText,
+	).filter(inSite);
 }
 
 export function filteredPages() {
-	const query = state.query.trim().toLowerCase();
-	return (state.snapshot?.pages || []).filter((item) => {
-		if (state.site && item.site_id !== state.site) return false;
-		if (!query) return true;
-		return [item.url, item.site_id, ...(item.issues || [])].some((value) =>
-			String(value).toLowerCase().includes(query),
-		);
-	});
+	return searchRows("pages", state.snapshot?.pages || [], "page_id", (item) => [
+		item.url,
+		item.site_id,
+		...(item.issues || []),
+	]).filter(inSite);
 }
 
 export function filteredOpportunities() {
-	const query = state.query.trim().toLowerCase();
-	return opportunities().filter((item) => {
-		if (state.oppFilter !== "all" && item.status !== state.oppFilter)
-			return false;
-		if (!query) return true;
-		return [
-			item.title,
-			item.target_page,
-			item.target_query,
-			item.type,
-			item.reason,
-		]
-			.filter(Boolean)
-			.some((value) => String(value).toLowerCase().includes(query));
-	});
+	return searchRows("opportunities", opportunities(), "id", (item) => [
+		item.title,
+		item.target_page,
+		item.target_query,
+		item.type,
+		item.reason,
+	]).filter((item) => state.oppFilter === "all" || item.status === state.oppFilter);
 }
 
 export function filteredSites() {
-	const query = state.query.trim().toLowerCase();
-	const sites = state.snapshot?.sites || [];
-	if (!query) return sites;
-	return sites.filter((site) =>
-		[site.property_url, site.site_id].some((value) =>
-			String(value).toLowerCase().includes(query),
-		),
-	);
+	return searchRows("sites", state.snapshot?.sites || [], "site_id", (site) => [
+		site.property_url,
+		site.site_id,
+	]);
 }
 
 // ── Metrics band (Overview only) ───────────────────────────────────────────
@@ -700,7 +718,9 @@ function renderOverview() {
 		: t("empty");
 	const totals = scopedTotals();
 	els.overviewMetrics.innerHTML = metricsBand(totals.current, totals.previous);
-	const queries = filteredQueries();
+	const queries = (state.snapshot?.queries || []).filter(
+		(item) => inSite(item) && textMatches(queryText(item)),
+	);
 	const movers = [...queries].sort(
 		(a, b) =>
 			b.clicks -
@@ -807,8 +827,8 @@ function queriesTable(items) {
 
 function renderQueriesList() {
 	const items = filteredQueries().sort((a, b) => b.clicks - a.clicks);
-	els.viewCount.textContent = `${pagination.total("queries", items.length)}`;
-	els.listPanel.innerHTML = `${queriesTable(items)}${pagerControl("queries")}`;
+	els.viewCount.textContent = `${recordTotal("queries", items.length)}`;
+	els.listPanel.innerHTML = `${listMarkup("queries", items, queriesTable)}${pagerControl("queries")}`;
 }
 
 function queryMetaDl(item) {
@@ -855,7 +875,9 @@ export function recordMissingMarkup() {
 }
 
 function renderQueryDetail() {
-	const item = (state.snapshot?.queries || []).find(
+	const item = findRow(
+		"queries",
+		state.snapshot?.queries || [],
 		(query) => query.query_id === state.route.selectedId,
 	);
 	els.detailBody.innerHTML = item
@@ -904,8 +926,8 @@ function pagesTable(items) {
 
 function renderPagesList() {
 	const items = filteredPages().sort((a, b) => b.clicks - a.clicks);
-	els.viewCount.textContent = `${pagination.total("pages", items.length)}`;
-	els.listPanel.innerHTML = `${pagesTable(items)}${pagerControl("pages")}`;
+	els.viewCount.textContent = `${recordTotal("pages", items.length)}`;
+	els.listPanel.innerHTML = `${listMarkup("pages", items, pagesTable)}${pagerControl("pages")}`;
 }
 
 function pageDetailMarkup(item) {
@@ -942,7 +964,9 @@ function pageDetailMarkup(item) {
 }
 
 function renderPageDetail() {
-	const item = (state.snapshot?.pages || []).find(
+	const item = findRow(
+		"pages",
+		state.snapshot?.pages || [],
 		(page) => page.page_id === state.route.selectedId,
 	);
 	els.detailBody.innerHTML = item
@@ -1083,8 +1107,10 @@ export function render() {
 	els.entityPage.hidden = !ready || view !== "entity";
 	els.settingsPage.hidden = !ready || view !== "settings";
 	if (!ready) return;
-	if (onRecordView) renderRecordView();
-	else if (view === "geo") renderGeo();
+	if (onRecordView) {
+		pagination.sync(VIEW_BASE_KEY[view], state.query);
+		renderRecordView();
+	} else if (view === "geo") renderGeo();
 	else if (view === "entity") renderEntity();
 	else if (view === "settings") renderSettings();
 	else renderOverview();

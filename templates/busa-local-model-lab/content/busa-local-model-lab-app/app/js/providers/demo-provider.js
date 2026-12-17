@@ -1,4 +1,4 @@
-import { applyEvaluationVerdict, applyExampleVerdict, buildSnapshot } from "../lab-model.js?v=0.1.0";
+import { applyEvaluationVerdict, applyExampleVerdict, buildSnapshot } from "../lab-model.js?v=0.1.3";
 
 const NOW = "2026-08-29T08:00:00.000Z";
 

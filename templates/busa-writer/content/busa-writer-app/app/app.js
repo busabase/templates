@@ -1,9 +1,9 @@
 import { messages } from "./i18n/messages.js";
-import { appConfig } from "./js/config.js?v=0.1.0";
-import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
-import { createPagination } from "./js/pagination.js?v=0.1.0";
-import { getProvider } from "./js/providers/index.js?v=0.1.0";
-import { buildSnapshot } from "./js/writer-model.js?v=0.1.0";
+import { appConfig } from "./js/config.js?v=0.1.3";
+import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.3";
+import { createPagination } from "./js/pagination.js?v=0.1.3";
+import { getProvider } from "./js/providers/index.js?v=0.1.3";
+import { buildSnapshot } from "./js/writer-model.js?v=0.1.3";
 
 // Where a record opens. drafts → split: the review queue is worked top to
 // bottom, one draft after the next, so the queue stays beside the record
@@ -217,6 +217,8 @@ function replaceRoute(url) {
   state.route = parseRoute();
   previousRouteWasList = previousWasList;
   render();
+  // A draft opened from search results may be on neither list once the query changes.
+  ensureSelectedRecord();
 }
 
 function closeDetail() {
@@ -230,10 +232,11 @@ async function loadState() {
   state.provider = provider;
   const data = await provider.getState();
   closeConnectGate();
-  state.snapshot = data.snapshot;
+  await pagination.reload(data.pagination, data.totals, () => {
+    state.snapshot = data.snapshot;
+  });
   state.settings = data;
   state.extra = new Map();
-  pagination.reset(data.pagination, data.totals);
   window.dispatchEvent(new CustomEvent("busa-writer:state", { detail: data }));
   applyDemoRoute();
   render();
@@ -300,10 +303,14 @@ function channels() {
   return state.snapshot?.channels || [];
 }
 
-// Loaded page first, then a draft fetched on its own for the URL.
+// Loaded page first, then a draft fetched on its own for the URL, then one a search found.
 function draftById(id) {
   if (!id) return null;
-  return drafts().find((entry) => entry.draft_id === id) || state.extra.get(id) || null;
+  return (
+    drafts().find((entry) => entry.draft_id === id) ||
+    state.extra.get(id) ||
+    pagination.found("drafts", (entry) => entry.draft_id === id)
+  );
 }
 
 function reviewCount() {
@@ -421,15 +428,31 @@ function renderOverview() {
 }
 
 // ── Drafts (record view) ─────────────────────────────────────────────────
-function filteredDrafts() {
+function matchesQuery(item) {
   const query = state.route.query.trim().toLowerCase();
-  return drafts().filter((item) => {
-    if (state.route.status !== "all" && item.status !== state.route.status) return false;
-    if (!query) return true;
-    return [item.title, item.summary, item.body, item.channel, item.hook]
-      .filter(Boolean)
-      .some((value) => String(value).toLowerCase().includes(query));
-  });
+  if (!query) return true;
+  return [item.title, item.summary, item.body, item.channel, item.hook]
+    .filter(Boolean)
+    .some((value) => String(value).toLowerCase().includes(query));
+}
+
+// The loaded page, or, while the search box has text, a page of the drafts
+// matching it anywhere in the Base. The status filter narrows either.
+function searchedDrafts() {
+  const rows = pagination.rows("drafts", drafts(), { id: (item) => item.draft_id, matches: matchesQuery });
+  return rows.sort((a, b) => Number(a.ref || 0) - Number(b.ref || 0));
+}
+
+function filteredDrafts() {
+  return searchedDrafts().filter((item) => state.route.status === "all" || item.status === state.route.status);
+}
+
+function draftCount(items) {
+  if (!pagination.answered("drafts")) return `${items.length}${isPartial() ? "+" : ""}`;
+  const matches = pagination.count("drafts");
+  if (state.route.status === "all") return String(matches);
+  // Only this page of the matches has been filtered by status.
+  return `${items.length}${String(matches) !== String(searchedDrafts().length) ? "+" : ""}`;
 }
 
 function draftFilters() {
@@ -474,7 +497,7 @@ function renderDraftsView() {
   els.viewTitle.textContent = t("drafts");
   els.viewTitle.title = t("draftsHint");
   const items = filteredDrafts();
-  els.viewCount.textContent = `${items.length}${isPartial() ? "+" : ""}`;
+  els.viewCount.textContent = draftCount(items);
   els.viewFilters.hidden = false;
   els.viewFilters.innerHTML = draftFilters();
   els.statusSelect.hidden = false;
@@ -482,9 +505,9 @@ function renderDraftsView() {
     const count = value === "all" ? drafts().length : drafts().filter((item) => item.status === value).length;
     return `<option value="${value}"${state.route.status === value ? " selected" : ""}>${escapeHtml(value === "all" ? t("all") : enumLabel(value))} (${count})</option>`;
   }).join("");
-  els.listPanel.innerHTML = `${
-    items.length ? draftsTable(items) : `<div class="empty-state"><strong>${escapeHtml(t("noItems"))}</strong></div>`
-  }${pagination.control("drafts")}`;
+  // Nothing while a search is still running: the pager line below says so.
+  const empty = pagination.searching("drafts") ? "" : `<div class="empty-state"><strong>${escapeHtml(t("noItems"))}</strong></div>`;
+  els.listPanel.innerHTML = `${items.length ? draftsTable(items) : empty}${pagination.control("drafts")}`;
   renderDetail();
 }
 
@@ -640,8 +663,10 @@ function render() {
   els.viewPage.hidden = !onRecordView;
   els.settingsPage.hidden = !ready || view !== "settings";
   if (!ready) return;
-  if (onRecordView) renderDraftsView();
-  else if (view === "settings") renderSettings();
+  if (onRecordView) {
+    pagination.sync("drafts", state.route.query);
+    renderDraftsView();
+  } else if (view === "settings") renderSettings();
   else renderOverview();
 }
 

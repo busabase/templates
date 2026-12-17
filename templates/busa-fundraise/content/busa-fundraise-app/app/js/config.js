@@ -254,7 +254,11 @@ export const appConfig = {
     { key: 'requests', base: 'requests', limit: 50, sort: { fieldSlug: 'due-date', fieldType: 'date', direction: 'asc' } },
     { key: 'updates', base: 'updates', limit: 20, sort: { fieldSlug: 'period-end', fieldType: 'date', direction: 'desc' } },
   ],
-  permissions: { readProcedures: ['nodes.list', 'nodes.get', 'bases.get', 'records.list', 'records.count'], setupProcedures: [], change_request_procedures: [] },
+  // Overview counts and sums asked of the server once a table outgrows the loaded page.
+  totals: [
+    { base: 'investors', by: 'stage', sums: ['committed-amount', 'check-size'] },
+  ],
+  permissions: { readProcedures: ['nodes.list', 'nodes.get', 'bases.get', 'records.list', 'records.count', 'records.groupBy'], setupProcedures: [], change_request_procedures: [] },
   onboarding: { version: 0, fields: [], rationale: 'No integration or setup required; the installed Bases are the workflow.' },
   ui: {
     summary: loc('Every investor, one next step, nothing slips', '每家投资方一个下一步，一个都不掉'),

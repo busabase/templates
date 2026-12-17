@@ -1,5 +1,9 @@
 # Busa MV changes
 
+## 2026-12-16 — Pause the background poll in a hidden tab
+
+The five-second poll no longer reads from Busabase while the tab is hidden. It runs once when the tab is shown again, so a lock taken or released in the meantime appears at once.
+
 ## 2026-10-28 — Keep the installed Skill runtime complete
 
 Date: 2026-10-28

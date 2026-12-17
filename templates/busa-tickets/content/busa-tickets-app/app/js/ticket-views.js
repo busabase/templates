@@ -33,7 +33,7 @@ import {
   urgencyBadge,
   warnings,
 } from "../app.js";
-import { getProvider } from "./providers/index.js?v=0.1.0";
+import { getProvider } from "./providers/index.js?v=0.1.3";
 
 // ── Overview ───────────────────────────────────────────────────────────────
 // Three numbers the sidebar's attention block does not already show (that
@@ -587,9 +587,10 @@ export async function submitDecision(id, action) {
     render();
     return;
   }
-  const proposal = proposals().find((item) => item.id === id);
-  const intakeItem = proposal ? null : intakeItems().find((item) => item.id === id);
-  const ticket = proposal || intakeItem ? null : tickets().find((item) => item.id === id);
+  // recordById, not the loaded lists: the record may have been opened by link and read on its own.
+  const proposal = recordById("dispatch", id);
+  const intakeItem = proposal ? null : recordById("intake", id);
+  const ticket = proposal || intakeItem ? null : recordById("board", id);
   let result;
   try {
     const provider = await getProvider();

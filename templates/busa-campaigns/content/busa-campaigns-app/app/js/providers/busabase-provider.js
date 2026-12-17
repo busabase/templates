@@ -5,8 +5,8 @@ import {
   isAirAppWriteQueued,
 } from "../../vendor/busabase-airapp.js";
 import { createRuntimeClient } from "../busabase-client.js";
-import { buildSnapshot, statusForAction } from "../campaigns-model.js?v=0.1.0";
-import { appConfig } from "../config.js?v=0.1.0";
+import { buildSnapshot, statusForAction } from "../campaigns-model.js?v=0.1.3";
+import { appConfig } from "../config.js?v=0.1.3";
 
 const allowedReads = new Set(appConfig.permissions.readProcedures);
 const allowedSetup = new Set(appConfig.permissions.setupProcedures);
@@ -170,6 +170,81 @@ function withPagination(data) {
   };
 }
 
+const refusal = (code, message, extra = {}) => Object.assign(new Error(message), { code, ...extra });
+const addressOf = (value) => String(value ?? "").trim().toLowerCase();
+
+function targetedAddresses(value) {
+  if (value === undefined || value === null || value === "") return [];
+  let list = value;
+  try {
+    if (typeof value === "string") list = JSON.parse(value);
+  } catch {
+    list = undefined;
+  }
+  if (list === null) return [];
+  const addresses = Array.isArray(list) ? list.map(addressOf) : null;
+  if (!addresses?.every((address) => /^[^\s<>,;"\\]+@[^\s<>,;"\\]+$/.test(address))) {
+    throw refusal("RECIPIENTS_UNREADABLE", "Approval blocked: this send's target-addresses is not a list of email addresses.");
+  }
+  return [...new Set(addresses)];
+}
+
+// The suppression list on screen is one page of it, so an approval asks Busabase
+// about the send's own addresses. `contains` ignores case and every returned row
+// is compared here. A Busabase that rejects or ignores the filter gets the whole
+// list read instead, and anything short of a finished answer blocks the approval.
+async function suppressedAmong(addresses) {
+  if (!allowedReads.has("records.list")) throw new Error("PROCEDURE_DENIED: records.list");
+  const wanted = new Set(addresses);
+  const found = new Set();
+  // False as soon as a row turns up that the filter should have left out.
+  const scan = async (needle, cursor, seen = new Set()) => {
+    const page = await sdkRecords().readPage({
+      baseId: base("suppression").baseId,
+      limit: 100,
+      cursor,
+      ...(needle ? { filters: [{ fieldSlug: "address", fieldType: "text", operator: "contains", value: needle }] } : {}),
+    });
+    for (const record of page.records) {
+      const address = addressOf(normalizeFields(record.fields).address);
+      if (wanted.has(address)) found.add(address);
+      if (needle && !address.includes(needle)) return false;
+    }
+    const next = page.nextCursor;
+    if (!next) return true;
+    if (seen.has(next)) throw new Error("Busabase returned the same page cursor twice");
+    return scan(needle, next, seen.add(next));
+  };
+  for (const address of addresses) {
+    let narrowed;
+    try {
+      narrowed = await scan(address);
+    } catch (error) {
+      if (error?.status !== 400 && error?.code !== "BAD_REQUEST") throw error;
+      narrowed = false;
+    }
+    if (!narrowed) {
+      await scan(null);
+      break;
+    }
+  }
+  return [...found];
+}
+
+async function assertNoSuppressedRecipient(targetAddresses) {
+  const addresses = targetedAddresses(targetAddresses);
+  if (!addresses.length) return;
+  let suppressed;
+  try {
+    suppressed = await suppressedAmong(addresses);
+  } catch (error) {
+    throw refusal("SUPPRESSION_UNCHECKED", `Approval blocked: the suppression list could not be checked (${error?.message || error}).`);
+  }
+  if (suppressed.length) {
+    throw refusal("RECIPIENT_SUPPRESSED", `Approval blocked: ${suppressed.join(", ")} is on the suppression list.`, { addresses: suppressed });
+  }
+}
+
 export const busabaseProvider = {
   kind: "busabase",
 
@@ -227,6 +302,7 @@ export const busabaseProvider = {
     const existing = await findRecord("sends", "send-id", sendId);
     if (!existing) throw new Error("not_found");
     const current = normalizeFields(existing.headCommit?.payload || existing.headCommit?.fields || existing.fields);
+    if (action === "approve") await assertNoSuppressedRecipient(current.target_addresses);
     const now = new Date().toISOString();
     const fields = {
       ...current,

@@ -1,11 +1,12 @@
 import {
+  airAppRecordFields,
   inspectProvisionedResources,
   provisionDeclaredResources,
   createAirAppRecords,
   isAirAppWriteQueued,
 } from "../../vendor/busabase-airapp.js";
 import { createRuntimeClient } from "../busabase-client.js";
-import { appConfig } from "../config.js?v=0.1.0";
+import { appConfig } from "../config.js?v=0.1.3";
 import {
   assertDraftApprovable,
   assertDraftPublishable,
@@ -18,12 +19,20 @@ import {
   normalizeEngagement,
   normalizePost,
   normalizeShort,
-} from "../social-model.js?v=0.1.0";
+} from "../social-model.js?v=0.1.3";
 
 const allowedReads = new Set(appConfig.permissions.readProcedures);
 const allowedSetup = new Set(appConfig.permissions.setupProcedures);
 const allowedWrites = new Set(appConfig.permissions.writeProcedures);
 const BROWSED_KEYS = ["accounts", "posts", "calendar", "drafts", "shorts", "engagement"];
+const ROW_NORMALIZERS = {
+  accounts: normalizeAccount,
+  posts: normalizePost,
+  calendar: normalizeCalendarEntry,
+  drafts: normalizeDraft,
+  shorts: normalizeShort,
+  engagement: normalizeEngagement,
+};
 
 const normalizeFields = (fields) =>
   Object.fromEntries(Object.entries(fields || {}).map(([slug, value]) => [slug.replaceAll("-", "_"), value]));
@@ -80,6 +89,15 @@ const initialCursors = new Map();
 // it. The response says which happened; `isAirAppWriteQueued` reads it.
 const sdkRecords = () => createAirAppRecords(runtimeClient, { appId: appConfig.appId });
 
+const toRow = (record) => ({
+  ...normalizeFields(airAppRecordFields(record)),
+  __recordId: record.id,
+  __headCommitId: record.headCommitId || record.headCommit?.id,
+});
+
+// What the UI renders for a page of a browsed Base, however the page was read.
+const toViewRows = (key, rows) => (ROW_NORMALIZERS[key] ? rows.map(ROW_NORMALIZERS[key]) : rows);
+
 async function readPage(key, cursor) {
   if (!allowedReads.has("records.list")) throw new Error("PROCEDURE_DENIED: records.list");
   const declared = base(key);
@@ -88,12 +106,7 @@ async function readPage(key, cursor) {
     limit: declared.readLimit,
     cursor,
   });
-  const rows = page.records.map((record) => ({
-    ...normalizeFields(record.fields),
-    __recordId: record.id,
-    __headCommitId: record.headCommitId || record.headCommit?.id,
-  }));
-  return { rows, nextCursor: page.nextCursor };
+  return { rows: page.records.map(toRow), nextCursor: page.nextCursor };
 }
 
 async function readPageRows(key) {
@@ -116,8 +129,18 @@ async function countRecords(key, filters) {
 }
 
 async function findRecord(key, idFieldSlug, idValue) {
+  if (!allowedReads.has("records.get")) throw new Error("PROCEDURE_DENIED: records.get");
   const declared = base(key);
   return sdkRecords().findRecord({ baseId: declared.baseId, fieldSlug: idFieldSlug, valueText: idValue });
+}
+
+// The record a write acts on, read by its business id: a loaded page is only the
+// newest rows of its Base, so it cannot say whether the record exists or what it
+// currently holds.
+async function readTarget(key, idFieldSlug, idValue, label) {
+  const record = await findRecord(key, idFieldSlug, idValue);
+  if (!record) throw new Error(`${label} not found: ${idValue}`);
+  return normalizeFields(airAppRecordFields(record));
 }
 
 async function upsert(key, idFieldSlug, idValue, fields, message) {
@@ -137,7 +160,16 @@ async function upsert(key, idFieldSlug, idValue, fields, message) {
 
 async function readSettingsRows() {
   const rows = await readPageRows("settings");
-  return new Map(rows.map((row) => [row.record_id || row.kind, row]));
+  const settings = new Map(rows.map((row) => [row.record_id || row.kind, row]));
+  // In a Settings Base longer than one page, the two rows the desk shows may be older than page 1.
+  if (initialCursors.get("settings")) {
+    const missing = ["busa-social-crisis", "busa-social-share-of-voice"].filter((id) => !settings.has(id));
+    const records = await Promise.all(missing.map((id) => findRecord("settings", "record-id", id)));
+    records.forEach((record, index) => {
+      if (record) settings.set(missing[index], toRow(record));
+    });
+  }
+  return settings;
 }
 
 async function readAll() {
@@ -165,14 +197,6 @@ async function readAll() {
     share_of_voice: sovRow ? parsePayload(sovRow.payload) : null,
   });
   return { snapshot, settings };
-}
-
-function draftById(snapshot, draftId) {
-  return (snapshot.drafts || []).find((draft) => draft.draft_id === draftId) || null;
-}
-
-function engagementById(snapshot, itemId) {
-  return (snapshot.engagement || []).find((item) => item.item_id === itemId) || null;
 }
 
 export const busabaseProvider = {
@@ -219,15 +243,9 @@ export const busabaseProvider = {
   async reviewDraft(draftId, { status, review_note = "" } = {}) {
     assertReviewStatus(status);
     await ensureResources();
-    const { snapshot } = await readAll();
-    const draft = draftById(snapshot, draftId);
-    if (!draft) throw new Error(`draft not found: ${draftId}`);
-    if (status === "approved") assertDraftApprovable(draft);
+    const current = await readTarget("drafts", "draft-id", draftId, "draft");
+    if (status === "approved") assertDraftApprovable(normalizeDraft(current));
     const now = new Date().toISOString();
-    const existing = await findRecord("drafts", "draft-id", draftId);
-    const current = normalizeFields(
-      existing?.headCommit?.payload || existing?.headCommit?.fields || existing?.fields || {},
-    );
     const result = await upsert(
       "drafts",
       "draft-id",
@@ -292,15 +310,9 @@ export const busabaseProvider = {
   // action happens out of band after approval, never from the app itself.
   async publishPost(draftId, { channel = "", scheduled_for = "" } = {}) {
     await ensureResources();
-    const { snapshot } = await readAll();
-    const draft = draftById(snapshot, draftId);
-    if (!draft) throw new Error(`draft not found: ${draftId}`);
-    assertDraftPublishable(draft);
+    const current = await readTarget("drafts", "draft-id", draftId, "draft");
+    assertDraftPublishable(normalizeDraft(current));
     const now = new Date().toISOString();
-    const existing = await findRecord("drafts", "draft-id", draftId);
-    const current = normalizeFields(
-      existing?.headCommit?.payload || existing?.headCommit?.fields || existing?.fields || {},
-    );
     const results = [];
     results.push(
       await upsert(
@@ -318,25 +330,21 @@ export const busabaseProvider = {
         `Publish draft ${draftId}`,
       ),
     );
-    // Reflect on any calendar entry that links to this draft.
-    const linked = (snapshot.calendar || []).find((entry) => entry.draft_id === draftId);
-    if (linked) {
-      const existingEntry = await findRecord("calendar", "entry-id", linked.entry_id);
-      const currentEntry = normalizeFields(
-        existingEntry?.headCommit?.payload || existingEntry?.headCommit?.fields || existingEntry?.fields || {},
-      );
+    // Reflect on the calendar entry that links to this draft, wherever it is in the Base.
+    const linked = await findRecord("calendar", "draft-id", draftId);
+    const currentEntry = linked ? normalizeFields(airAppRecordFields(linked)) : null;
+    if (currentEntry?.entry_id && currentEntry.draft_id === draftId) {
       results.push(
         await upsert(
           "calendar",
           "entry-id",
-          linked.entry_id,
+          currentEntry.entry_id,
           {
             ...currentEntry,
-            entry_id: linked.entry_id,
             status: "scheduled",
             scheduled_for: scheduled_for || currentEntry.scheduled_for || "",
           },
-          `Schedule calendar entry ${linked.entry_id} for draft ${draftId}`,
+          `Schedule calendar entry ${currentEntry.entry_id} for draft ${draftId}`,
         ),
       );
     }
@@ -348,14 +356,8 @@ export const busabaseProvider = {
   // recorded intent — the real reply send happens out of band after approval.
   async sendReply(itemId, { channel = "" } = {}) {
     await ensureResources();
-    const { snapshot } = await readAll();
-    const item = engagementById(snapshot, itemId);
-    if (!item) throw new Error(`engagement item not found: ${itemId}`);
-    assertReplySendable(item);
-    const existing = await findRecord("engagement", "item-id", itemId);
-    const current = normalizeFields(
-      existing?.headCommit?.payload || existing?.headCommit?.fields || existing?.fields || {},
-    );
+    const current = await readTarget("engagement", "item-id", itemId, "engagement item");
+    assertReplySendable(normalizeEngagement(current));
     const result = await upsert(
       "engagement",
       "item-id",
@@ -377,8 +379,10 @@ export const busabaseProvider = {
 
   async crisisToggle({ status, publishing_paused, step_id, done } = {}) {
     await ensureResources();
-    const { snapshot } = await readAll();
-    const crisis = { ...snapshot.crisis, steps: (snapshot.crisis.steps || []).map((step) => ({ ...step })) };
+    // Read by id: starting from defaults because the row is not on page 1 would overwrite the playbook.
+    const row = await findRecord("settings", "record-id", "busa-social-crisis");
+    const stored = buildSnapshot({ crisis: row ? parsePayload(toRow(row).payload) : null }).crisis;
+    const crisis = { ...stored, steps: (stored.steps || []).map((step) => ({ ...step })) };
     if (status) crisis.status = status;
     if (typeof publishing_paused === "boolean") crisis.publishing_paused = publishing_paused;
     if (step_id) {
@@ -436,15 +440,22 @@ export const busabaseProvider = {
   async fetchPage(key, cursor) {
     await ensureResources();
     const page = await readPage(key, cursor);
-    const normalize = {
-      accounts: normalizeAccount,
-      posts: normalizePost,
-      calendar: normalizeCalendarEntry,
-      drafts: normalizeDraft,
-      shorts: normalizeShort,
-      engagement: normalizeEngagement,
-    }[key];
-    return { ...page, rows: normalize ? page.rows.map(normalize) : page.rows };
+    return { ...page, rows: toViewRows(key, page.rows) };
+  },
+
+  // Page `page` of a Base in one request, in fetchPage's order and row shape.
+  // With `query`, a page of the records that match it anywhere in the Base.
+  async listPage(key, { page = 1, pageSize, query = "" } = {}) {
+    if (!allowedReads.has("records.listPage")) throw new Error("PROCEDURE_DENIED: records.listPage");
+    if (!runtimeBases.has(key)) await ensureResources();
+    const declared = base(key);
+    const { records, ...result } = await runtimeClient.records.listPage({
+      baseId: declared.baseId,
+      page,
+      pageSize: pageSize || declared.readLimit,
+      ...(query ? { find: { query } } : {}),
+    });
+    return { ...result, rows: toViewRows(key, records.map(toRow)) };
   },
 
   async provisionResources() {

@@ -215,11 +215,14 @@ async function boot() {
 
   // Auto-refresh, but never under someone's hands: a timer that wipes a
   // half-written post is worse than a stale count, and a reload would also drop
-  // the pages someone deliberately loaded with "Load more".
-  store.refreshTimer = setInterval(() => {
-    if (isEditing() || $("editorSheet")?.open || store.loadedExtra) return;
+  // the pages someone deliberately loaded with "Load more". A hidden tab reads
+  // nothing and catches up as soon as it is shown again.
+  const tick = () => {
+    if (document.hidden || isEditing() || $("editorSheet")?.open || store.loadedExtra) return;
     refresh().catch(() => {});
-  }, REFRESH_INTERVAL_MS);
+  };
+  store.refreshTimer = setInterval(tick, REFRESH_INTERVAL_MS);
+  document.addEventListener("visibilitychange", tick);
 }
 
 boot().catch((error) => {

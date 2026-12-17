@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.7 — 2026-12-16 — Advance looks at the whole Idea, not the first page
+
+Advancing an Idea that was not on the first page of Ideas failed with `Unknown
+idea`, and an open question that was not on the first page of Questions did not
+block the advance. The check in front of Advance now reads that Idea by its id
+and asks for that Idea's own questions. No schema or UI changes.
+
 ## 0.2.4 — 2026-11-08 — Sample PRD names the public builder
 
 The 0.2.3 skill, handoff reference, and AirApp prompt already send a reviewed

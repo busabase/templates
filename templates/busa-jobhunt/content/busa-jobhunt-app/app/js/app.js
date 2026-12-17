@@ -1150,10 +1150,14 @@ document.addEventListener("keydown", (event) => {
 });
 // Keep the queue fresh without ever clobbering an email the operator is typing,
 // and without dropping pages the operator asked for.
-window.setInterval(() => {
+// Nothing is read for a hidden tab; the skipped refresh runs as soon as it is shown again.
+const refreshTick = () => {
+  if (document.hidden) return;
   if (!currentState || currentState.provider.name === "demo") return;
   if (isEditing() || profileEdited || draftEdits.size || extraPagesLoaded) return;
   load({ keepRoute: true });
-}, 60_000);
+};
+window.setInterval(refreshTick, 60_000);
+document.addEventListener("visibilitychange", refreshTick);
 
 load();

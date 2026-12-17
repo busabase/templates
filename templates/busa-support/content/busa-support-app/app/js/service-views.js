@@ -11,6 +11,7 @@ import {
   customerLabel,
   dateTime,
   els,
+  emptyList,
   emptyState,
   enumLabel,
   escapeHtml,
@@ -19,8 +20,8 @@ import {
   isLocked,
   kbById,
   knowledge,
+  listRows,
   loadState,
-  matchesQuery,
   pagerControl,
   priorityChip,
   recordTotal,
@@ -35,8 +36,8 @@ import {
   tickets,
   warningsHtml,
 } from "../app.js";
-import { getProvider } from "./providers/index.js?v=0.1.0";
-import { recomputeMetrics, runQualityGate } from "./support-model.js?v=0.1.0";
+import { getProvider } from "./providers/index.js?v=0.1.3";
+import { recomputeMetrics, runQualityGate } from "./support-model.js?v=0.1.3";
 
 const cell = (html, title = "", className = "") =>
   `<td${className ? ` class="${className}"` : ""}${title ? ` title="${escapeHtml(title)}"` : ""}>${html}</td>`;
@@ -109,21 +110,19 @@ export function renderOverview() {
 // ── Tickets (split: the review queue, worked top to bottom) ────────────────
 function filteredTickets() {
   const filter = state.route.status;
-  return tickets()
-    .filter((item) => (filter === "all" ? true : item.status === filter))
-    .filter((item) =>
-      matchesQuery([
-        item.customer?.name,
-        item.customer?.company,
-        item.subject,
-        item.category,
-        item.channel,
-        item.priority,
-        item.status,
-        `#${item.ref}`,
-        ...(item.messages || []).slice(-3).map((m) => m.text),
-      ]),
-    );
+  return listRows("tickets", tickets(), {
+    text: (item) => [
+      item.customer?.name,
+      item.customer?.company,
+      item.subject,
+      item.category,
+      item.channel,
+      item.priority,
+      item.status,
+    ],
+    // The #ref is counted in the browser and messages live in their own Base.
+    joined: (item) => [`#${item.ref}`, ...(item.messages || []).slice(-3).map((m) => m.text)],
+  }).filter((item) => (filter === "all" ? true : item.status === filter));
 }
 
 function ticketsTable(items) {
@@ -149,7 +148,7 @@ export function renderTickets() {
   const list = filteredTickets();
   els.viewCount.textContent = `${recordTotal("tickets", list.length)}`;
   els.listPanel.innerHTML = `${
-    list.length ? ticketsTable(list) : emptyState(state.route.query ? t("noMatches") : t("noTickets"))
+    list.length ? ticketsTable(list) : emptyList("tickets", state.route.query ? t("noMatches") : t("noTickets"))
   }${pagerControl("tickets")}`;
 }
 
@@ -301,16 +300,17 @@ export function renderTicketDetail(ticketId) {
 
 // ── Knowledge (drawer: a fact you scan many of and return from) ────────────
 function filteredKnowledge() {
-  return knowledge().filter((article) =>
-    matchesQuery([article.title, article.body, article.category, ...(article.tags || [])]),
-  );
+  return listRows("knowledge", knowledge(), {
+    text: (article) => [article.title, article.body, article.category, ...(article.tags || [])],
+  });
 }
 
 export function renderKnowledge() {
   const list = filteredKnowledge();
   els.viewCount.textContent = `${recordTotal("knowledge-base", list.length)}`;
-  els.listPanel.innerHTML = list.length
-    ? `
+  els.listPanel.innerHTML = `${
+    list.length
+      ? `
     <div class="kb-grid">
       ${list
         .map(
@@ -327,9 +327,9 @@ export function renderKnowledge() {
         )
         .join("")}
     </div>
-    ${pagerControl("knowledge")}
   `
-    : emptyState(state.route.query ? t("noMatches") : t("empty"));
+      : emptyList("knowledge", state.route.query ? t("noMatches") : t("empty"))
+  }${pagerControl("knowledge")}`;
 }
 
 export function renderKbDetail(articleId) {

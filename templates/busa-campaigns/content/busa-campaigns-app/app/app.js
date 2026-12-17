@@ -5,9 +5,9 @@ import {
   renderSettings,
   submitDecision,
 } from "./js/campaign-views.js";
-import { appConfig } from "./js/config.js?v=0.1.0";
-import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
-import { getProvider } from "./js/providers/index.js?v=0.1.0";
+import { appConfig } from "./js/config.js?v=0.1.3";
+import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.3";
+import { getProvider } from "./js/providers/index.js?v=0.1.3";
 
 // Where a record opens, per view. Chosen by what people do with the record:
 //   campaigns      → split:  the send review queue is worked top to bottom —

@@ -67,17 +67,16 @@ export function deliverabilityInfo({
 // segment); a segment-level suppression only excludes recipients of THAT
 // segment. An explicitly-targeted suppressed ADDRESS is a hard block.
 export function checkSuppression({ segment_id = "", target_addresses = [] } = {}, entries = []) {
-  const targetAddressesLower = (target_addresses || []).map((value) => String(value).toLowerCase());
+  const targetAddressesLower = (target_addresses || []).map((value) => String(value).trim().toLowerCase());
   const matched = [];
   let blocked = false;
   for (const entry of entries) {
-    if (entry.segment_id && entry.segment_id === segment_id) {
-      matched.push(entry);
-    } else if (entry.address) {
-      const address = String(entry.address).toLowerCase();
-      matched.push(entry);
-      if (targetAddressesLower.includes(address)) blocked = true;
-    }
+    // An unsubscribe row may name both the address and the segment it came from:
+    // the address is compared whatever the row's segment is.
+    const address = entry.address ? String(entry.address).trim().toLowerCase() : "";
+    if (!address && !(entry.segment_id && entry.segment_id === segment_id)) continue;
+    matched.push(entry);
+    if (address && targetAddressesLower.includes(address)) blocked = true;
   }
   const suppressed_count = matched.length;
   const note = blocked

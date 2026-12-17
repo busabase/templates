@@ -149,7 +149,7 @@ its own writes.
    followups from Busabase and mark them `done` with handoff metadata, then
    perform the actual send only through the corresponding skill (for example
    `$busa-email`) with the approved, possibly user-edited draft, one
-   follow-up at a time.
+   follow-up at a time. An approval more than 7 days old, or with no approval date, is not acted on: the script lists it under `needs_confirmation`. Show those to the user (who it is for, the draft, when it was approved) and ask. Re-run with `--confirm-old=<id,...>` naming only the ones they confirm, and never add that flag on your own.
 5. Never send anything for a followup without an explicit `approve` decision,
    and never re-send a followup already `done`.
 

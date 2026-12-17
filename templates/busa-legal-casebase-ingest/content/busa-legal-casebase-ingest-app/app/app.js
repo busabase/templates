@@ -248,10 +248,13 @@ function shouldSkipAutoRefresh() {
 }
 
 function scheduleAutoRefresh() {
-  window.setInterval(() => {
-    if (shouldSkipAutoRefresh() || state.hasLoadedMore) return;
+  // Nothing is read for a hidden tab; the skipped refresh runs as soon as it is shown again.
+  const tick = () => {
+    if (document.hidden || shouldSkipAutoRefresh() || state.hasLoadedMore) return;
     loadState().catch(() => {});
-  }, AUTO_REFRESH_MS);
+  };
+  window.setInterval(tick, AUTO_REFRESH_MS);
+  document.addEventListener("visibilitychange", tick);
 }
 
 // "Load more" fetches exactly one further page per click and appends it.

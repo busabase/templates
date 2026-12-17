@@ -247,7 +247,12 @@ export const appConfig = {
     { key: 'payouts', base: 'payouts', limit: 50, sort: { fieldSlug: 'period-end', fieldType: 'date', direction: 'desc' } },
     { key: 'reviews', base: 'reviews', limit: 20, sort: { fieldSlug: 'period-end', fieldType: 'date', direction: 'desc' } },
   ],
-  permissions: { readProcedures: ['nodes.list', 'nodes.get', 'bases.get', 'records.list', 'records.count'], setupProcedures: [], change_request_procedures: [] },
+  // Overview counts and sums asked of the server once a table outgrows the loaded page.
+  totals: [
+    { base: 'partners', by: 'status', sums: ['revenue-90d', 'commission-owed'] },
+    { base: 'referrals', by: 'stage', sums: ['deal-value'] },
+  ],
+  permissions: { readProcedures: ['nodes.list', 'nodes.get', 'bases.get', 'records.list', 'records.count', 'records.groupBy'], setupProcedures: [], change_request_procedures: [] },
   onboarding: { version: 0, fields: [], rationale: 'No integration or setup required; the installed Bases are the workflow.' },
   ui: {
     summary: loc('Every partner paid on time, every tier earned', '每个伙伴按时拿到佣金，等级名副其实'),

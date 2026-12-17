@@ -1062,7 +1062,12 @@ async function boot() {
   if (!ready) return;
   try {
     await loadState();
-    setInterval(() => loadState({ quiet: true }), 20000);
+    // Nothing is read for a hidden tab; the skipped refresh runs as soon as it is shown again.
+    const tick = () => {
+      if (!document.hidden) loadState({ quiet: true });
+    };
+    setInterval(tick, 20000);
+    document.addEventListener("visibilitychange", tick);
   } catch (error) {
     if (String(error?.message || error).startsWith("SETUP_")) {
       renderSetupRequired(error, boot);
