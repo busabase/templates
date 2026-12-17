@@ -36,6 +36,14 @@
       "assets/screenshots/change-log.webp",
       "assets/screenshots/ops-review.webp"
     ],
+    "video": "assets/recordings/busa-agent-roster-intro.mp4",
+    "videos": [
+      {
+        "src": "assets/recordings/busa-agent-roster-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/busa-agent-roster-intro-poster.jpg"
+      }
+    ],
     "locales": {
       "zh-CN": {
         "screenshots": [

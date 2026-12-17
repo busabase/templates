@@ -36,6 +36,14 @@
       "assets/screenshots/signals.webp",
       "assets/screenshots/onboarding-review.webp"
     ],
+    "video": "assets/recordings/busa-onboarding-intro.mp4",
+    "videos": [
+      {
+        "src": "assets/recordings/busa-onboarding-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/busa-onboarding-intro-poster.jpg"
+      }
+    ],
     "agentPrompts": [
       "Which new hires are stuck, and who starts next week without a laptop?",
       "Run this week's onboarding scan.",
