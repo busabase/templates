@@ -236,44 +236,44 @@ Goal: the user's own mailbox sends the letters they approved.
    needs nothing but their 授权码. An explicitly configured value always wins
    over a derived one. Nothing is derived for a company domain — its MX is not
    its submission host.
-2. Store it. One command, on Cloud and self-hosted alike:
-   ```bash
-   node scripts/configure_smtp.mjs --host smtp.qq.com --port 465 --user me@qq.com --pass <授权码> --apply
-   # or, to keep it out of shell history:
-   SMTP_PASS=xxx node scripts/configure_smtp.mjs --host smtp.qq.com --user me@qq.com --apply
-   ```
-   This writes four Vault items and records only their **reference names** on
-   the profile. Two things about that write are load-bearing, both because the
-   Vault API is a **full-document PUT** rather than an upsert:
-   - the script reads the existing set and merges — never send a partial set;
-   - it writes back **only the personal scope**, and **keeps each item's `id`**.
-     On Cloud a read masks every secret to `""` and a blank secret means "keep
-     the stored value", matched by id. Strip the ids and that write blanks every
-     secret in the scope the script did not set itself. Echo back Space-scoped
-     items and the write is refused, because Cloud takes the target scope from
-     the items.
-
-   The owner can also use **Account Settings → Vault**: **User defaults** for
-   personal values, **API key overrides** for the current key, or **Space
-   overrides** managed by that Space's owner/admin. Cloud's new items permit
-   runtime use by default; the page has no Runtime or Reveal switches. Existing
-   items that were disabled keep that policy and need an owner's review.
+2. Store it.
+   - **Busabase Cloud:** the owner adds `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`
+     (Variables) and `SMTP_PASS` (Secret) in **Account Settings → Vault → User
+     defaults**. API keys cannot write the Vault there, so do not run
+     `configure_smtp.mjs` against Cloud; name the four keys and let the user add
+     them. Never ask for the password in chat.
+   - **A server whose Vault accepts this credential's writes** (self-hosted):
+     ```bash
+     node scripts/configure_smtp.mjs --host smtp.qq.com --port 465 --user me@qq.com --pass <授权码> --apply
+     # or, to keep it out of shell history:
+     SMTP_PASS=xxx node scripts/configure_smtp.mjs --host smtp.qq.com --user me@qq.com --apply
+     ```
+     This writes four Vault items and records only their **reference names** on
+     the profile. The Vault API is a **full-document PUT** rather than an
+     upsert, so the script reads the existing set and merges, writes back only
+     the personal scope, and keeps each item's `id`.
 3. Understand where a value can come from, because the dry run names it:
-   - explicitly supplied `SMTP_*` environment values take precedence;
+   - explicitly supplied `SMTP_*` environment values take precedence, including
+     the ones `busabase-cli vault run --name SMTP_HOST --name SMTP_PORT --name SMTP_USER --name SMTP_PASS -- node scripts/send_emails.mjs --apply`
+     injects;
    - an instance that returns plaintext from `/api/v1/vault` can supply it;
-   - Cloud management reads mask saved Secrets. An authorized **ordinary
-     operator credential** can use the compatibility `/api/v1/vault/runtime`
-     route for permitted values. Values stay inside this trusted Node script.
+   - otherwise the sender makes one named runtime read. Values stay inside
+     this trusted Node script. Servers from before named reads are read through
+     their older `GET` form.
+
+   Busabase Cloud reads Vault values **by name**: the sender asks
+   `POST /api/v1/vault/runtime` once for the `SMTP_*` names it still lacks, and gets
+   all of them or none. A miss does not say which name was missing, and five
+   misses in ten minutes pause the key's Vault reads (`429`) and email its owner.
+   So store all four names exactly as spelled, and never probe them one at a time.
+   Busabase Cloud API keys cannot write the Vault either; the owner adds the four
+   items in **Account Settings → Vault → User defaults** (`SMTP_PASS` as a Secret,
+   the other three as Variables).
 
    A `403` means permission was denied, not that the value or Vault is missing.
    Stop and check the selected scope and current credential; do not raise a
    Site key's level to work around it. Site-generated keys cannot export Space
-   Vault and use explicit Site bindings instead. A `404` means the route is
-   unavailable; existing explicit environment fallback remains supported.
-
-   This script's HTTP read is live and needs no session restart. A remote
-   AirApp's startup environment is a separate snapshot that needs a new run
-   after changes; no universal Agent/task injection is promised here.
+   Vault and use explicit Site bindings instead.
 4. Send what was approved:
    ```bash
    node scripts/send_emails.mjs           # dry run: prints sender, attachment, and the exact list
