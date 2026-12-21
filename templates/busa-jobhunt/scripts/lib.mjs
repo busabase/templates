@@ -121,9 +121,9 @@ export async function mergeChangeRequest(client, changeRequest) {
 // A missing route and a permission denial are different outcomes. An available
 // runtime route does not identify the deployment edition or promise that every
 // Agent/task receives the same values as startup environment variables.
-const vaultRequest = async (method, body, path = "/api/v1/vault") => {
+const vaultRequest = async (method, body) => {
   const baseUrl = required("BUSABASE_BASE_URL").replace(/\/+$/, "");
-  const response = await fetch(`${baseUrl}${path}`, {
+  const response = await fetch(`${baseUrl}/api/v1/vault`, {
     method,
     headers: {
       "content-type": "application/json",
@@ -132,14 +132,8 @@ const vaultRequest = async (method, body, path = "/api/v1/vault") => {
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
-  if (response.status === 403 && path === "/api/v1/vault/runtime") {
-    await response.body?.cancel();
-    throw Object.assign(new Error(
-      "VAULT_RUNTIME_HTTP_403: Vault runtime access was denied. Review the selected scope and current credential permissions in Account Settings > Vault. A Site key must use explicitly bound Site values; changing its level cannot export Space Vault.",
-    ), { code: "VAULT_RUNTIME_FORBIDDEN", status: 403 });
-  }
-  // Management reads keep the existing optional-route fallback. Runtime denial
-  // above must stop before it can be mistaken for missing SMTP configuration.
+  // Management reads keep the optional-route fallback: Busabase Cloud refuses
+  // API keys here (403), and some servers have no such route (404).
   if (response.status === 404 || response.status === 403) {
     await response.body?.cancel();
     return null;
@@ -151,8 +145,98 @@ const vaultRequest = async (method, body, path = "/api/v1/vault") => {
   return response.json();
 };
 
+const VAULT_RUNTIME_PATH = "/api/v1/vault/runtime";
+// The sentence Busabase answers with when the route exists but a requested name
+// does not resolve for this credential. Any other 404 means there is no route.
+const RUNTIME_NAMES_UNREADABLE = /does not exist or cannot be read/i;
+
+const runtimeHeaders = () => ({
+  ...(process.env.BUSABASE_API_KEY ? { authorization: `Bearer ${process.env.BUSABASE_API_KEY}` } : {}),
+  ...(process.env.BUSABASE_SPACE_ID ? { "x-busabase-space": process.env.BUSABASE_SPACE_ID } : {}),
+});
+
+const runtimeForbidden = () =>
+  Object.assign(
+    new Error(
+      "VAULT_RUNTIME_HTTP_403: Vault runtime access was denied. Review the selected scope and current credential permissions in Account Settings > Vault. A Site key must use explicitly bound Site values; changing its level cannot export Space Vault.",
+    ),
+    { code: "VAULT_RUNTIME_FORBIDDEN", status: 403 },
+  );
+
+const runtimePaused = () =>
+  Object.assign(
+    new Error(
+      "VAULT_RUNTIME_HTTP_429: this API key asked for too many Vault names that do not exist, so its Vault reads are paused for a few minutes and its owner was emailed. Check the SMTP_* names in Account Settings > Vault, then try again later.",
+    ),
+    { code: "VAULT_RUNTIME_PAUSED", status: 429 },
+  );
+
+// Reads the permitted runtime values for `names`. Returns `{ values }` when this
+// Busabase has a runtime read, or null when it has none.
+//
+// Busabase Cloud reads by name: POST with `names`. It returns all of them or
+// none, and a miss does not say which name was missing. Every miss also counts
+// toward a per-key pause (five in ten minutes). So ask once, only for what is
+// still missing, and never retry name by name. A miss is reported as "not
+// configured"; the operator then adds the values in Account Settings > Vault.
+//
+// Older servers only answer GET with every permitted value, and the open-source
+// server has no runtime route at all.
+//
+// Reads secret values, so this may only ever run inside a trusted script.
+const readVaultRuntime = async (names) => {
+  const url = `${required("BUSABASE_BASE_URL").replace(/\/+$/, "")}${VAULT_RUNTIME_PATH}`;
+  const named = await fetch(url, {
+    method: "POST",
+    headers: { "content-type": "application/json", ...runtimeHeaders() },
+    body: JSON.stringify({ names }),
+  });
+  if (named.ok) {
+    const body = await named.json();
+    return { values: body?.values && typeof body.values === "object" ? body.values : {} };
+  }
+  if (named.status === 403) {
+    await named.body?.cancel();
+    throw runtimeForbidden();
+  }
+  if (named.status === 429) {
+    await named.body?.cancel();
+    throw runtimePaused();
+  }
+  if (named.status === 404) {
+    // Read only to tell the two 404s apart; the text is never echoed.
+    const text = await named.text().catch(() => "");
+    if (RUNTIME_NAMES_UNREADABLE.test(text)) return { values: {} };
+  } else if (named.status === 405) {
+    await named.body?.cancel();
+  } else {
+    await named.body?.cancel();
+    throw new Error(`VAULT_RUNTIME_HTTP_${named.status}`);
+  }
+
+  // A server from before named reads: the GET form returns every permitted value.
+  const legacy = await fetch(url, { headers: runtimeHeaders() });
+  if (legacy.status === 404 || legacy.status === 405) {
+    await legacy.body?.cancel();
+    return null;
+  }
+  if (legacy.status === 403) {
+    await legacy.body?.cancel();
+    throw runtimeForbidden();
+  }
+  if (!legacy.ok) {
+    await legacy.body?.cancel();
+    throw new Error(`VAULT_RUNTIME_HTTP_${legacy.status}`);
+  }
+  const all = await legacy.json();
+  return {
+    values: Object.fromEntries(names.filter((name) => typeof all?.[name] === "string").map((name) => [name, all[name]])),
+  };
+};
+
 export const vaultWriteUnavailableHint = [
   "Vault 写入接口当前不可用或当前凭据未获授权（/api/v1/vault）。",
+  "Busabase Cloud 的 API key 不能写 Vault：请在网页 Account Settings → Vault 的 User defaults 里添加 SMTP_HOST、SMTP_PORT、SMTP_USER 和 SMTP_PASS（Secret）。",
   "请在 Account Settings → Vault 核对目标作用域与权限；Space 值由所有者或管理员管理。",
   "也可以使用已获授权的环境变量运行发送脚本：SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS。",
 ].join("\n");
@@ -248,15 +332,15 @@ export async function resolveSmtpSettings({ fromEmail } = {}) {
     }
   }
 
-  // The compatibility runtime read is live. Only an unsupported route may
-  // fall back; a 403 is an explicit denial, never a request for more secrets.
+  // A runtime read is live, so a value added in Account Settings is used on the
+  // next run. A 403 is an explicit denial, never a request for more secrets.
   if (resolved.size < SMTP_KEYS.length) {
-    const runtime = await vaultRequest("GET", null, "/api/v1/vault/runtime");
+    const runtime = await readVaultRuntime(SMTP_KEYS.filter((key) => !resolved.has(key)));
     runtimeAvailable = runtime !== null;
     if (runtime) {
       for (const key of SMTP_KEYS) {
-        if (runtime[key] && !resolved.has(key)) {
-          resolved.set(key, { value: runtime[key], source: "vault-runtime" });
+        if (runtime.values[key] && !resolved.has(key)) {
+          resolved.set(key, { value: runtime.values[key], source: "vault-runtime" });
         }
       }
     }
@@ -297,8 +381,9 @@ export function smtpMissingHint(missing, capabilities = {}) {
       "  node scripts/configure_smtp.mjs --host ... --user ... --pass ... --apply",
       ...(runtimeAvailable
         ? [
-            "  （运行时读取接口可用：脚本写入个人作用域，也可以在 Account Settings → Vault 选择 User defaults 或 API key overrides。",
-            "   Space overrides 由所有者或管理员配置；读取仍须获授权。Cloud 新项默认允许用于运行时，页面没有 Runtime 或 Reveal 开关。）",
+            "  （Busabase Cloud 的 API key 不能写 Vault，上面的脚本会失败。请在 Account Settings → Vault 的 User defaults 里",
+            "   添加 SMTP_HOST、SMTP_PORT、SMTP_USER（Variable）和 SMTP_PASS（Secret），名称要完全一致，然后直接重跑；",
+            `   也可以让 CLI 注入：busabase-cli vault run ${SMTP_KEYS.map((key) => `--name ${key}`).join(" ")} -- node scripts/send_emails.mjs --apply）`,
           ]
         : []),
       envFallback,

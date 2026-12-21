@@ -82,9 +82,10 @@ or credentials in this Base.
 `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, and `SMTP_PASS` are trusted sender
 requirements. Base records contain only the comma-separated reference names.
 The Node sender uses explicit environment values or authorized ordinary-client
-Vault REST reads; the browser receives readiness only. Cloud Secret management
-reads are masked, while the compatibility runtime route returns only permitted
-values. A `403` means permission was denied; a `404` means the route is unavailable.
+Vault reads; the browser receives readiness only. Busabase Cloud reads values
+by name and returns all requested names or none; five misses in ten minutes
+pause the key's Vault reads. A `403` means permission was denied. Cloud API
+keys cannot write the Vault.
 
 Cloud configuration lives in Account Settings → Vault: User defaults, API key
 overrides, or Space overrides managed by an owner/admin. Agent scope and

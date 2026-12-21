@@ -136,13 +136,18 @@ Vault rules that are easy to get wrong:
 - **`PUT /vault` replaces the whole document.** It is not an upsert. Writing
   only these four keys deletes every other item on the instance, so always read
   first and merge by key (`upsertVaultItems` in `scripts/lib.mjs`).
-- Trusted scripts use the REST compatibility routes with their own ordinary
-  operator credential. Cloud management reads mask Secret values; an authorized
-  `/api/v1/vault/runtime` read can return runtime-permitted values. A runtime
-  `403` is an explicit permission denial and stops resolution without treating
-  it as a missing value or retrying with another identity. A `404` means that
-  route is unavailable; explicit `SMTP_*` environment values remain supported
-  and take precedence over Vault reads.
+- Trusted scripts read values with their own ordinary operator credential.
+  Busabase Cloud reads Vault values **by name**: the sender asks
+  `POST /api/v1/vault/runtime` once for the `SMTP_*` names it still lacks, and gets
+  all of them or none. A miss does not say which name was missing, and five
+  misses in ten minutes pause the key's Vault reads (`429`) and email its owner.
+  So store all four names exactly as spelled, and never probe them one at a time.
+  Busabase Cloud API keys cannot write the Vault either; the owner adds the four
+  items in **Account Settings → Vault → User defaults** (`SMTP_PASS` as a Secret,
+  the other three as Variables).
+  A runtime `403` is an explicit permission denial and stops resolution without
+  treating it as a missing value or retrying with another identity. Explicit
+  `SMTP_*` environment values remain supported and take precedence.
 - In Cloud, use Account Settings → Vault and the User defaults / API key
   overrides scope, or have a Space owner/admin manage Space overrides. New
   values allow runtime use by default; there are no Runtime/Reveal UI switches.

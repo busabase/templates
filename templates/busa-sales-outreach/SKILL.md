@@ -172,12 +172,25 @@ Vault → User defaults** or **API key overrides**. A Space owner/admin can mana
 has no Runtime or Reveal switches, and Agent scope is not currently configurable.
 Previously disabled runtime values keep their policy and need an owner's review.
 
-Authorized compatibility REST reads stay supported. A runtime `403` is a
-permission refusal: check the selected scope and current credential before
-continuing, and never treat it as "Vault missing". Site-generated keys cannot
-export Space Vault at any level; Sites use explicitly bound environment values.
-This script's HTTP read is live; it does not promise automatic Agent startup
-injection. Fully supplied, authorized `SMTP_*` environment values remain valid.
+Busabase Cloud reads Vault values **by name**: the sender asks
+`POST /api/v1/vault/runtime` once for the `SMTP_*` names it still lacks, and gets
+all of them or none. A miss does not say which name was missing, and five
+misses in ten minutes pause the key's Vault reads (`429`) and email its owner.
+So store all four names exactly as spelled, and never probe them one at a time.
+Busabase Cloud API keys cannot write the Vault either; the owner adds the four
+items in **Account Settings → Vault → User defaults** (`SMTP_PASS` as a Secret,
+the other three as Variables).
+`configure_smtp.mjs` only works where the Vault accepts this credential's
+writes (self-hosted). On Cloud, name the four keys and let the user add them;
+never ask for the password in chat. To inject the values without the script
+reading the Vault itself, run
+`busabase-cli vault run --name SMTP_HOST --name SMTP_PORT --name SMTP_USER --name SMTP_PASS -- node scripts/send_emails.mjs --apply`.
+
+A runtime `403` is a permission refusal: check the selected scope and current
+credential before continuing, and never treat it as "Vault missing".
+Site-generated keys cannot export Space Vault at any level; Sites use
+explicitly bound environment values. Fully supplied, authorized `SMTP_*`
+environment values remain valid.
 
 For each real send, re-read the account immediately before `sendMail`. Require:
 
