@@ -1,0 +1,143 @@
+{
+  "name": "Weekly Reviews 回款周报",
+  "description": "One page every Monday: what is owed, what is late, what came in, which promises were broken and what needs a decision. 每周一一页：欠多少、逾期多少、收回多少、谁没兑现、哪些要人拍板。",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write",
+      "label": {
+        "en": "Write this week’s review",
+        "zh-CN": "写这周的回款周报"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. Write one page under 250 words: what is owed and how much is late, by aging bucket; what came in last week; promises not kept; customers over 90 days or over their limit, and what someone has to decide about each. Plain numbers, no adjectives.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。写一页，400 字以内：欠多少、逾期多少，按账龄分；上周收回多少；谁答应了没做到；超过 90 天或超额度的客户，每家要谁拍什么板。只写数字，不写形容词。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "compare",
+      "label": {
+        "en": "Compare with last week",
+        "zh-CN": "和上周比一比"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. Compare this review with the last one: what got better, what got worse and which customer moved the most. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。把这周和上周比：哪里好了、哪里差了、哪家客户变化最大。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Review 周报",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft 草稿",
+            "color": "amber"
+          },
+          {
+            "id": "final",
+            "name": "Final 定稿",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "day",
+      "name": "Day 日期",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "owed",
+      "name": "Owed 应收合计",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "overdue",
+      "name": "Past terms 已逾期",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "over-90",
+      "name": "Over 90 days 超过 90 天",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "collected",
+      "name": "Collected last week 上周收回",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by 写入者",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Page 正文",
+      "type": "markdown",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every review, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "day",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "day",
+          "owed",
+          "overdue",
+          "collected"
+        ]
+      }
+    }
+  ]
+}

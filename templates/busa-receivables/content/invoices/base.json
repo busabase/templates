@@ -1,0 +1,198 @@
+{
+  "name": "Invoices 应收单",
+  "description": "One row per bill a customer has to pay: amount, when it was issued and fell due, what has been paid, the latest promise to pay, and any dispute. 客户要付的每一笔一行：金额、开单日、到期日、已收多少、最近一次答应哪天付、有没有争议。",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "match",
+      "label": {
+        "en": "Match this week’s payments",
+        "zh-CN": "把这周的到账对上"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. Read this week’s bank receipts, match each one to the invoice it pays by customer and amount, and update `paid` and `status`. A receipt you cannot match goes in a list for Finance; never guess.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。读这周的银行到账，按客户和金额对到它付的那张应收单，更新「已收」和「状态」。对不上的到账单独列给财务，不要猜。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "aging",
+      "label": {
+        "en": "Show me the aging",
+        "zh-CN": "看一下账龄"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. Group the money still owed into not yet due, 1–30, 31–60, 61–90 and over 90 days late, with the total and the number of invoices in each, and the three largest invoices over 60 days. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。把没收回的钱按未到期、逾期 1–30 天、31–60 天、61–90 天、90 天以上分组，写出每组金额和单数，再列出逾期超过 60 天最大的三张。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Invoice 应收单",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "customer",
+      "name": "Customer 客户",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "customers",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "amount",
+      "name": "Amount 金额",
+      "type": "number",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "issued-on",
+      "name": "Issued 开单日",
+      "type": "date",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "due-on",
+      "name": "Due 到期日",
+      "type": "date",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "paid",
+      "name": "Paid 已收",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 6,
+      "options": {
+        "choices": [
+          {
+            "id": "open",
+            "name": "Unpaid 未收",
+            "color": "amber"
+          },
+          {
+            "id": "part-paid",
+            "name": "Part paid 收了一部分",
+            "color": "cyan"
+          },
+          {
+            "id": "paid",
+            "name": "Paid 已收清",
+            "color": "emerald"
+          },
+          {
+            "id": "disputed",
+            "name": "Disputed 有争议",
+            "color": "rose"
+          },
+          {
+            "id": "written-off",
+            "name": "Written off 已核销",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "promised-on",
+      "name": "Promised to pay on 答应哪天付",
+      "type": "date",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "promised-amount",
+      "name": "Promised amount 答应付多少",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "dispute",
+      "name": "What is disputed 争议什么",
+      "type": "longtext",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "by-due",
+      "name": "Oldest due first 到期早的在前",
+      "description": "Every invoice, oldest due date first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "due-on",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "customer",
+          "amount",
+          "paid",
+          "due-on",
+          "status",
+          "promised-on"
+        ]
+      }
+    },
+    {
+      "slug": "disputed",
+      "name": "Disputed 有争议的",
+      "description": "Invoices the customer disputes",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "disputed"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "due-on",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "customer",
+          "amount",
+          "due-on",
+          "dispute"
+        ]
+      }
+    }
+  ]
+}

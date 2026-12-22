@@ -1,0 +1,149 @@
+{
+  "name": "Customers 客户",
+  "description": "One row per company that buys on credit: its terms, its credit limit, what it owes now, how much of that is late, and whether shipping to it has been stopped. 每家赊账的客户一行：账期、额度、现在欠多少、多少已经逾期、有没有停止发货。",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "refresh",
+      "label": {
+        "en": "Bring every customer up to date",
+        "zh-CN": "把每家客户的欠款更新一遍"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. Recompute what each customer owes, how much is past terms and the oldest late days from its open invoices, and update those three fields. Do not touch terms, credit limits or shipping status.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。按每家客户没收清的应收单，重算现在欠多少、已逾期多少、最久逾期几天，只更新这三项。账期、额度、发货状态一律不动。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "stop-list",
+      "label": {
+        "en": "Who should we think about stopping?",
+        "zh-CN": "哪些客户该考虑停发货"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. List customers more than 60 days late or over their credit limit who are still shipped to, with the money, the oldest invoice and their last promise. This is a list for people to decide on; change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。列出逾期超过 60 天或超过信用额度、但还在正常发货的客户，附金额、最老的那张单和最近一次承诺。只给人做决定用，不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Customer 客户",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "salesperson",
+      "name": "Salesperson 负责销售",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "terms-days",
+      "name": "Terms (days) 账期（天）",
+      "type": "number",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "credit-limit",
+      "name": "Credit limit 信用额度",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "owed",
+      "name": "Owes now 现在欠",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "overdue",
+      "name": "Past terms 已逾期",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "oldest-days",
+      "name": "Oldest late (days) 最久逾期（天）",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "credit-status",
+      "name": "Shipping 发货",
+      "type": "select",
+      "required": false,
+      "position": 7,
+      "options": {
+        "choices": [
+          {
+            "id": "normal",
+            "name": "Normal 正常发货",
+            "color": "emerald"
+          },
+          {
+            "id": "watch",
+            "name": "Watch 关注",
+            "color": "amber"
+          },
+          {
+            "id": "stop",
+            "name": "Stopped 已停止发货",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "note",
+      "name": "Note 说明",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "late",
+      "name": "Late first 逾期多的在前",
+      "description": "Customers by money past terms",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "overdue",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "salesperson",
+          "owed",
+          "overdue",
+          "oldest-days",
+          "credit-limit",
+          "credit-status"
+        ]
+      }
+    }
+  ]
+}

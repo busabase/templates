@@ -1,0 +1,25 @@
+{"key":"in-chenghai-09","fields":{"title":"澄海家居城 · 9月货款","customer":"cu-chenghai","amount":286000,"issued-on":"2026-08-28","due-on":"2026-10-27","paid":86000,"status":"part-paid","promised-on":"2026-12-15","promised-amount":200000}}
+{"key":"in-chenghai-10","fields":{"title":"澄海家居城 · 10月货款","customer":"cu-chenghai","amount":312000,"issued-on":"2026-09-30","due-on":"2026-11-29","paid":0,"status":"open"}}
+{"key":"in-chenghai-11","fields":{"title":"澄海家居城 · 11月货款","customer":"cu-chenghai","amount":268000,"issued-on":"2026-11-02","due-on":"2027-01-01","paid":0,"status":"open"}}
+{"key":"in-yunqi-2","fields":{"title":"云栖酒店集团 · 客房家具二期","customer":"cu-yunqi","amount":980000,"issued-on":"2026-08-20","due-on":"2026-11-18","paid":0,"status":"open","promised-on":"2026-12-28","promised-amount":980000}}
+{"key":"in-yunqi-3","fields":{"title":"云栖酒店集团 · 客房家具三期","customer":"cu-yunqi","amount":640000,"issued-on":"2026-10-15","due-on":"2027-01-13","paid":0,"status":"open"}}
+{"key":"in-beichen-show","fields":{"title":"北辰装饰 · 样板间家具","customer":"cu-beichen","amount":186000,"issued-on":"2026-06-10","due-on":"2026-08-09","paid":0,"status":"open"}}
+{"key":"in-beichen-lobby","fields":{"title":"北辰装饰 · 酒店大堂座椅","customer":"cu-beichen","amount":94000,"issued-on":"2026-08-01","due-on":"2026-09-30","paid":0,"status":"disputed","dispute":"说 12 把椅子腿松，要扣 1.8 万。我们的安装师傅还没回去看过。"}}
+{"key":"in-beichen-2025","fields":{"title":"北辰装饰 · 2025年尾款","customer":"cu-beichen","amount":23000,"issued-on":"2025-11-20","due-on":"2026-01-19","paid":0,"status":"written-off"}}
+{"key":"in-yijujia-10","fields":{"title":"宜居佳家具 · 10月货款","customer":"cu-yijujia","amount":198000,"issued-on":"2026-09-20","due-on":"2026-11-04","paid":198000,"status":"paid"}}
+{"key":"in-yijujia-11","fields":{"title":"宜居佳家具 · 11月货款","customer":"cu-yijujia","amount":214000,"issued-on":"2026-10-25","due-on":"2026-12-09","paid":0,"status":"open","promised-on":"2026-12-23","promised-amount":214000}}
+{"key":"in-yijujia-12","fields":{"title":"宜居佳家具 · 12月货款","customer":"cu-yijujia","amount":176000,"issued-on":"2026-12-05","due-on":"2027-01-19","paid":0,"status":"open"}}
+{"key":"in-haitang","fields":{"title":"海棠湾度假酒店 · 客房改造","customer":"cu-haitang","amount":352000,"issued-on":"2026-08-12","due-on":"2026-10-11","paid":152000,"status":"part-paid","promised-on":"2026-12-18","promised-amount":200000}}
+{"key":"in-qinghe-09","fields":{"title":"青禾公寓 · 9月货款","customer":"cu-qinghe","amount":96000,"issued-on":"2026-09-08","due-on":"2026-10-08","paid":96000,"status":"paid"}}
+{"key":"in-qinghe-11","fields":{"title":"青禾公寓 · 公寓家具","customer":"cu-qinghe","amount":128000,"issued-on":"2026-11-10","due-on":"2026-12-10","paid":0,"status":"open","promised-on":"2026-12-25","promised-amount":128000}}
+{"key":"in-jincheng-10","fields":{"title":"锦程商贸 · 外贸单","customer":"cu-jincheng","amount":165000,"issued-on":"2026-10-10","due-on":"2026-11-09","paid":0,"status":"open","promised-on":"2026-12-05","promised-amount":165000}}
+{"key":"in-jincheng-11","fields":{"title":"锦程商贸 · 11月货款","customer":"cu-jincheng","amount":143000,"issued-on":"2026-11-20","due-on":"2026-12-20","paid":0,"status":"open"}}
+{"key":"in-nanling-09","fields":{"title":"南岭家居 · 9月货款","customer":"cu-nanling","amount":132000,"issued-on":"2026-08-25","due-on":"2026-10-24","paid":132000,"status":"paid"}}
+{"key":"in-nanling-11","fields":{"title":"南岭家居 · 11月货款","customer":"cu-nanling","amount":156000,"issued-on":"2026-11-16","due-on":"2027-01-15","paid":0,"status":"open"}}
+{"key":"in-xingyu","fields":{"title":"星屿精品酒店 · 精品房家具","customer":"cu-xingyu","amount":118000,"issued-on":"2026-07-15","due-on":"2026-09-13","paid":30000,"status":"part-paid","promised-on":"2026-12-10","promised-amount":88000}}
+{"key":"in-donghu-10","fields":{"title":"东湖软装 · 10月软装单","customer":"cu-donghu","amount":38000,"issued-on":"2026-10-12","due-on":"2026-11-11","paid":38000,"status":"paid"}}
+{"key":"in-donghu-11","fields":{"title":"东湖软装 · 11月软装单","customer":"cu-donghu","amount":46000,"issued-on":"2026-11-28","due-on":"2026-12-28","paid":0,"status":"open"}}
+{"key":"in-hengxin-1","fields":{"title":"恒信建设 · 人才公寓一期","customer":"cu-hengxin","amount":720000,"issued-on":"2026-10-01","due-on":"2026-12-30","paid":0,"status":"open","promised-on":"2027-01-15","promised-amount":720000}}
+{"key":"in-hengxin-2","fields":{"title":"恒信建设 · 人才公寓二期","customer":"cu-hengxin","amount":410000,"issued-on":"2026-11-25","due-on":"2027-02-23","paid":0,"status":"open"}}
+{"key":"in-xiaoman-11","fields":{"title":"小满生活 · 11月货款","customer":"cu-xiaoman","amount":58000,"issued-on":"2026-10-28","due-on":"2026-11-27","paid":58000,"status":"paid"}}
+{"key":"in-xiaoman-12","fields":{"title":"小满生活 · 12月货款","customer":"cu-xiaoman","amount":64000,"issued-on":"2026-12-08","due-on":"2027-01-07","paid":0,"status":"open"}}
