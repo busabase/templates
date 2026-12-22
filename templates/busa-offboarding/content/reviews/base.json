@@ -1,0 +1,142 @@
+{
+  "name": "Weekly Reviews 每周交接周报",
+  "description": "One page a week: who is leaving, what is still open, which accounts of people who left are still open and which customers have nobody. 每周一页：谁要走、还有什么没交、已离开的人哪些账号还开着、哪些客户没人接。",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write-review",
+      "label": {
+        "en": "Write this week’s review",
+        "zh-CN": "写本周交接周报"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. Write one page under 250 words: accounts still open after someone left, first; then customers with nobody to take them, by money; then each person handing over with what is left and days to go. Facts only, no judgement of anyone.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。写一页，400 字以内：先写离开后还开着的账号；再写没人接的客户，按金额排；然后每个交接中的人还剩什么、还有几天。只写事实，不评价任何人。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "compare",
+      "label": {
+        "en": "Compare with last week",
+        "zh-CN": "和上周比"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. Compare the latest review with the one before: what closed, what is new, what has been open for both weeks. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。把最新一期和上一期比：哪些办完了、哪些是新的、哪些两周都没动。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Review 周报",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft 草稿",
+            "color": "amber"
+          },
+          {
+            "id": "final",
+            "name": "Final 定稿",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "week-end",
+      "name": "Week ending 周截止日",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "handing-over",
+      "name": "People handing over 交接中人数",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "open-items",
+      "name": "Items open 未完成项",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "open-access",
+      "name": "Accounts open after leaving 离开后未关账号",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "money-at-risk",
+      "name": "Customers with nobody 没人接的客户金额",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by 写入者",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Page 正文",
+      "type": "markdown",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every review, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "week-end",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "week-end",
+          "open-items",
+          "open-access"
+        ]
+      }
+    }
+  ]
+}

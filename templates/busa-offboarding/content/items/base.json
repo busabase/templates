@@ -1,0 +1,235 @@
+{
+  "name": "Hand-over List 交接清单",
+  "description": "One row per thing a leaver has to pass on: a customer, a piece of work, an account, files, equipment or money held. Who takes it, by when, whether they confirmed, and for accounts the day access was closed. 离职人要交出去的每一样东西一行：客户、在办的事、账号、文件、设备或借款备用金。谁接、哪天前、接手人确认没有；账号还要记哪天关掉。",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "remind",
+      "label": {
+        "en": "Remind whoever is behind",
+        "zh-CN": "提醒拖着的人"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. For every open item due within three days or already overdue, draft one short reminder to whoever has to act: the leaver to hand it over, the receiver to confirm, or the system owner to close access. Show me the drafts; send nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。对三天内到期或已经超期的每一项，给该动手的人起草一句提醒：离职人去交、接手人去确认、系统管理员去关权限。草稿给我看，什么都不要发。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "accounts",
+      "label": {
+        "en": "Which accounts are still open?",
+        "zh-CN": "哪些账号还没关"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. List every account or access of people who have already left that is not closed, with the system, the days since the last working day and who can close it. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。列出已经离开的人还没关掉的账号权限：哪个系统、离开几天了、谁能关。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "confirm",
+      "label": {
+        "en": "I have received this",
+        "zh-CN": "这一项我接到了"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. Mark the item I name as confirmed by me, with today’s date as the hand-over day if it has none.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。把我说的这一项标成接手人已确认；没写交出日期的，填今天。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "what",
+      "name": "What 交接什么",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "leaver",
+      "name": "Leaver 离职人",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "leavers",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "kind",
+      "name": "Kind 类型",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "customer",
+            "name": "Customer 客户",
+            "color": "cyan"
+          },
+          {
+            "id": "work",
+            "name": "Open work 在办的事",
+            "color": "slate"
+          },
+          {
+            "id": "access",
+            "name": "Account or access 账号权限",
+            "color": "rose"
+          },
+          {
+            "id": "files",
+            "name": "Files 文件资料",
+            "color": "slate"
+          },
+          {
+            "id": "equipment",
+            "name": "Equipment 设备",
+            "color": "slate"
+          },
+          {
+            "id": "money",
+            "name": "Advances and loans 借款备用金",
+            "color": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "to",
+      "name": "Taken by 接手人",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "due-on",
+      "name": "Due 截止日期",
+      "type": "date",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "handed-on",
+      "name": "Handed over 交出日期",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "confirmed",
+      "name": "Receiver confirmed 接手人确认",
+      "type": "select",
+      "required": false,
+      "position": 6,
+      "options": {
+        "choices": [
+          {
+            "id": "yes",
+            "name": "Yes 是",
+            "color": "emerald"
+          },
+          {
+            "id": "no",
+            "name": "Not yet 还没有",
+            "color": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "system",
+      "name": "System 系统",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "revoked-on",
+      "name": "Access closed 权限关闭日期",
+      "type": "date",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "value",
+      "name": "Money at stake 涉及金额",
+      "type": "number",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "note",
+      "name": "Note 说明",
+      "type": "longtext",
+      "required": false,
+      "position": 10,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "All 全部",
+      "description": "Every item, earliest due first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "due-on",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "what",
+          "leaver",
+          "kind",
+          "to",
+          "due-on",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "slug": "access",
+      "name": "Accounts 账号权限",
+      "description": "Accounts and access, open ones first",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "kind",
+            "operator": "equals",
+            "value": "access"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "revoked-on",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "what",
+          "leaver",
+          "system",
+          "due-on",
+          "revoked-on"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{"key":"it-zhao-haichuan","fields":{"what":"海川家居（广州经销商）","leaver":"lv-zhao","kind":"customer","to":"吴倩","due-on":"2026-12-18","handed-on":"2026-12-17","confirmed":"yes","value":2400000,"note":"12 月 17 日当面介绍过。"}}
+{"key":"it-zhao-chenghai","fields":{"what":"澄海经销商","leaver":"lv-zhao","kind":"customer","to":"吴倩","due-on":"2026-12-18","handed-on":"2026-12-18","confirmed":"no","value":1850000,"note":"吴倩还没见过对方采购。"}}
+{"key":"it-zhao-yongju","fields":{"what":"甬居（宁波经销商）","leaver":"lv-zhao","kind":"customer","due-on":"2026-12-22","value":1320000}}
+{"key":"it-zhao-xiangjia","fields":{"what":"湘家（长沙经销商）","leaver":"lv-zhao","kind":"customer","due-on":"2026-12-22","value":960000}}
+{"key":"it-zhao-ludao","fields":{"what":"鹭岛酒店用品（厦门）","leaver":"lv-zhao","kind":"customer","to":"冯博","due-on":"2026-12-23","value":780000}}
+{"key":"it-zhao-small","fields":{"what":"4 家小客户，每家一年不到 10 万","leaver":"lv-zhao","kind":"customer","to":"批发部公共客户池","due-on":"2026-12-18","handed-on":"2026-12-15","confirmed":"yes","value":260000}}
+{"key":"it-zhao-contract","fields":{"what":"海川 2027 年度合同（谈判中）","leaver":"lv-zhao","kind":"work","to":"吴倩","due-on":"2026-12-20","handed-on":"2026-12-19","confirmed":"yes","value":2600000}}
+{"key":"it-zhao-quote","fields":{"what":"给鹭岛的报价：120 间客房家具","leaver":"lv-zhao","kind":"work","due-on":"2026-12-19","value":420000,"note":"客户等着这周要。"}}
+{"key":"it-zhao-crm","fields":{"what":"CRM 账号","leaver":"lv-zhao","kind":"access","due-on":"2026-12-25","system":"CRM 客户管理"}}
+{"key":"it-zhao-wecom","fields":{"what":"企业微信：37 个客户群转给吴倩后关号","leaver":"lv-zhao","kind":"access","to":"吴倩","due-on":"2026-12-25","system":"企业微信"}}
+{"key":"it-zhao-files","fields":{"what":"9 家客户的价格表和合同","leaver":"lv-zhao","kind":"files","to":"吴倩","due-on":"2026-12-22","handed-on":"2026-12-21","confirmed":"no"}}
+{"key":"it-zhao-laptop","fields":{"what":"笔记本电脑","leaver":"lv-zhao","kind":"equipment","to":"IT 部","due-on":"2026-12-25"}}
+{"key":"it-zhao-advance","fields":{"what":"差旅借款","leaver":"lv-zhao","kind":"money","to":"财务部","due-on":"2026-12-25","value":8000}}
+{"key":"it-qian-table","fields":{"what":"橡木茶几换漆后重新下单","leaver":"lv-qian","kind":"work","to":"周敏","due-on":"2026-12-16","handed-on":"2026-12-15","confirmed":"yes","value":504000}}
+{"key":"it-qian-prices","fields":{"what":"与 3 家供应商的 2027 年价格谈判","leaver":"lv-qian","kind":"work","to":"葛新","due-on":"2026-12-17","handed-on":"2026-12-17","confirmed":"yes","value":1900000}}
+{"key":"it-qian-erp","fields":{"what":"ERP 采购账号","leaver":"lv-qian","kind":"access","due-on":"2026-12-18","system":"ERP"}}
+{"key":"it-qian-1688","fields":{"what":"公司 1688 采购账号","leaver":"lv-qian","kind":"access","due-on":"2026-12-18","system":"1688","note":"绑定的是个人手机号，需先换绑到公司号码，再改密码。"}}
+{"key":"it-qian-mail","fields":{"what":"企业邮箱","leaver":"lv-qian","kind":"access","due-on":"2026-12-18","system":"企业邮箱","revoked-on":"2026-12-18"}}
+{"key":"it-qian-files","fields":{"what":"供应商合同和历史报价","leaver":"lv-qian","kind":"files","to":"葛新","due-on":"2026-12-17","handed-on":"2026-12-17","confirmed":"yes"}}
+{"key":"it-qian-laptop","fields":{"what":"笔记本电脑和工牌","leaver":"lv-qian","kind":"equipment","to":"IT 部","due-on":"2026-12-18","handed-on":"2026-12-18","confirmed":"yes"}}
+{"key":"it-sun-servers","fields":{"what":"服务器管理员账号","leaver":"lv-sun","kind":"access","to":"方哲","due-on":"2026-12-28","system":"云服务器","note":"密码移进公司密码库，删掉他个人的密钥。"}}
+{"key":"it-sun-domain","fields":{"what":"pebblecoast.cn 域名账号","leaver":"lv-sun","kind":"access","to":"方哲","due-on":"2026-12-24","system":"域名注册商","note":"注册在个人身份证名下，转到公司名下约需 5 个工作日。"}}
+{"key":"it-sun-vpn","fields":{"what":"VPN 和企业邮箱","leaver":"lv-sun","kind":"access","due-on":"2026-12-31","system":"VPN"}}
+{"key":"it-sun-tills","fields":{"what":"36 家门店收银系统升级","leaver":"lv-sun","kind":"work","to":"方哲","due-on":"2026-12-23"}}
+{"key":"it-sun-warehouse","fields":{"what":"仓库系统升级的后续问题","leaver":"lv-sun","kind":"work","to":"方哲","due-on":"2026-12-18","handed-on":"2026-12-18","confirmed":"no"}}
+{"key":"it-sun-map","fields":{"what":"网络拓扑图和各系统管理员清单","leaver":"lv-sun","kind":"files","to":"方哲","due-on":"2026-12-18"}}
+{"key":"it-sun-laptop","fields":{"what":"笔记本电脑和 2 台测试手机","leaver":"lv-sun","kind":"equipment","to":"IT 部","due-on":"2026-12-31"}}
+{"key":"it-li-close","fields":{"what":"门店月结","leaver":"lv-li","kind":"work","to":"黄珊","due-on":"2026-12-09","handed-on":"2026-12-08","confirmed":"yes"}}
+{"key":"it-li-bank","fields":{"what":"网银 U 盾","leaver":"lv-li","kind":"access","due-on":"2026-12-11","system":"银行","revoked-on":"2026-12-11"}}
+{"key":"it-li-tax","fields":{"what":"电子税务局登录","leaver":"lv-li","kind":"access","due-on":"2026-12-11","system":"电子税务局","revoked-on":"2026-12-10"}}
+{"key":"it-li-files","fields":{"what":"2026 年凭证目录","leaver":"lv-li","kind":"files","to":"黄珊","due-on":"2026-12-10","handed-on":"2026-12-09","confirmed":"yes"}}
+{"key":"it-li-laptop","fields":{"what":"笔记本电脑","leaver":"lv-li","kind":"equipment","to":"IT 部","due-on":"2026-12-11","handed-on":"2026-12-11","confirmed":"yes"}}
+{"key":"it-li-cash","fields":{"what":"备用金（当面点清）","leaver":"lv-li","kind":"money","to":"黄珊","due-on":"2026-12-11","handed-on":"2026-12-11","confirmed":"yes","value":5000}}
+{"key":"it-zhou-count","fields":{"what":"海岸城店 1 月盘点","leaver":"lv-zhou","kind":"work","to":"邓宇","due-on":"2027-01-05"}}
+{"key":"it-zhou-till","fields":{"what":"收银系统店长账号","leaver":"lv-zhou","kind":"access","due-on":"2027-01-08","system":"收银系统"}}
+{"key":"it-zhou-keys","fields":{"what":"门店钥匙和保险柜密码","leaver":"lv-zhou","kind":"equipment","to":"邓宇","due-on":"2027-01-08"}}
+{"key":"it-zhou-cash","fields":{"what":"门店备用金","leaver":"lv-zhou","kind":"money","to":"邓宇","due-on":"2027-01-08","value":3000}}
+{"key":"it-he-promo","fields":{"what":"天猫元旦活动","leaver":"lv-he","kind":"work","to":"苏可","due-on":"2026-12-15","handed-on":"2026-12-15","confirmed":"yes"}}
+{"key":"it-he-tmall","fields":{"what":"天猫店铺后台","leaver":"lv-he","kind":"access","due-on":"2026-12-16","system":"天猫","revoked-on":"2026-12-16"}}
+{"key":"it-he-ads","fields":{"what":"广告账户","leaver":"lv-he","kind":"access","due-on":"2026-12-16","system":"广告平台","note":"这个账户下还有两个计划在花钱。"}}
+{"key":"it-he-douyin","fields":{"what":"抖店子账号","leaver":"lv-he","kind":"access","due-on":"2026-12-16","system":"抖店","revoked-on":"2026-12-17"}}
+{"key":"it-he-photos","fields":{"what":"商品图库","leaver":"lv-he","kind":"files","to":"苏可","due-on":"2026-12-16","handed-on":"2026-12-16","confirmed":"no"}}
+{"key":"it-he-laptop","fields":{"what":"笔记本电脑和相机","leaver":"lv-he","kind":"equipment","to":"IT 部","due-on":"2026-12-16","handed-on":"2026-12-16","confirmed":"yes"}}
+{"key":"it-he-advance","fields":{"what":"广告充值借款未结清","leaver":"lv-he","kind":"money","to":"财务部","due-on":"2026-12-16","value":2000}}
