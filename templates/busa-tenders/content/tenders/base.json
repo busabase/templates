@@ -1,0 +1,336 @@
+{
+  "name": "Tenders 投标项目",
+  "description": "One row per tender the company is looking at, bidding for or has bid for: the buyer, the money, the deadline, the bond, and the result. 每个在看、在投、投过的标一行：招标方、预算、截止时间、保证金和结果。",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "add-tender",
+      "label": {
+        "en": "Add a tender from this notice",
+        "zh-CN": "把这条招标公告录进来"
+      },
+      "body": {
+        "en": "Read the `busa-tenders` skill in this folder and follow it. Read the tender notice I give you and add the tender: buyer, kind, budget, deadline, opening date and bond, exactly as the notice says. List each qualification it asks for as a requirement and say which ones we hold. Set the stage to found and ask me who owns it.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tenders` Skill，按它的规则做。读我给的招标公告，录入这个项目：招标方、方式、预算、截止时间、开标日期、保证金，以公告原文为准。把公告要求的每一项资质条件各录一条，说明我们有没有。阶段设为已发现，问我谁负责。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "result",
+      "label": {
+        "en": "Record the result",
+        "zh-CN": "记下开标结果"
+      },
+      "body": {
+        "en": "Read the `busa-tenders` skill in this folder and follow it. For the tender I name, record the result from the announcement: won or lost, the winner, the winning price, and if lost, what we lost on in one sentence. Note when the bond should come back.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tenders` Skill，按它的规则做。针对我说的项目，按中标公告记下结果：中没中、中标单位、中标价；没中的话用一句话写清输在哪。注明保证金该什么时候退回。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Tender 项目",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "short",
+      "name": "Short name 简称",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "buyer",
+      "name": "Buyer 招标方",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind 方式",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "open",
+            "name": "Open tender 公开招标",
+            "color": "slate"
+          },
+          {
+            "id": "invited",
+            "name": "Invited tender 邀请招标",
+            "color": "slate"
+          },
+          {
+            "id": "negotiation",
+            "name": "Competitive negotiation 竞争性谈判",
+            "color": "slate"
+          },
+          {
+            "id": "inquiry",
+            "name": "Request for quotation 询价",
+            "color": "slate"
+          },
+          {
+            "id": "single",
+            "name": "Single source 单一来源",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "stage",
+      "name": "Stage 阶段",
+      "type": "select",
+      "required": false,
+      "position": 4,
+      "options": {
+        "choices": [
+          {
+            "id": "found",
+            "name": "Found 已发现",
+            "color": "slate"
+          },
+          {
+            "id": "deciding",
+            "name": "Deciding 评估中",
+            "color": "amber"
+          },
+          {
+            "id": "preparing",
+            "name": "Preparing 准备中",
+            "color": "cyan"
+          },
+          {
+            "id": "submitted",
+            "name": "Submitted 已投",
+            "color": "cyan"
+          },
+          {
+            "id": "won",
+            "name": "Won 中标",
+            "color": "emerald"
+          },
+          {
+            "id": "lost",
+            "name": "Lost 未中",
+            "color": "rose"
+          },
+          {
+            "id": "dropped",
+            "name": "Dropped 放弃",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "owner",
+      "name": "Owner 负责人",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "budget",
+      "name": "Budget 预算",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "our-price",
+      "name": "Our price 我方报价",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "deadline",
+      "name": "Bids due 投标截止",
+      "type": "date",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "opening-on",
+      "name": "Opening 开标日期",
+      "type": "date",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "bond",
+      "name": "Bid bond 投标保证金",
+      "type": "number",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "bond-paid-on",
+      "name": "Bond paid 保证金交出",
+      "type": "date",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "bond-back-on",
+      "name": "Bond back 保证金退回",
+      "type": "date",
+      "required": false,
+      "position": 12,
+      "options": {}
+    },
+    {
+      "slug": "winner",
+      "name": "Winner 中标单位",
+      "type": "text",
+      "required": false,
+      "position": 13,
+      "options": {}
+    },
+    {
+      "slug": "winning-price",
+      "name": "Winning price 中标价",
+      "type": "number",
+      "required": false,
+      "position": 14,
+      "options": {}
+    },
+    {
+      "slug": "lost-reason",
+      "name": "Lost on 输在哪",
+      "type": "select",
+      "required": false,
+      "position": 15,
+      "options": {
+        "choices": [
+          {
+            "id": "price",
+            "name": "Price 价格",
+            "color": "rose"
+          },
+          {
+            "id": "technical",
+            "name": "Technical score 技术分",
+            "color": "amber"
+          },
+          {
+            "id": "past-projects",
+            "name": "Past projects 业绩",
+            "color": "amber"
+          },
+          {
+            "id": "delivery",
+            "name": "Delivery time 交期",
+            "color": "amber"
+          },
+          {
+            "id": "documents",
+            "name": "Rejected documents 废标",
+            "color": "rose"
+          },
+          {
+            "id": "other",
+            "name": "Other 其他",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "go-reason",
+      "name": "Why bid, or why not 为什么投 / 不投",
+      "type": "longtext",
+      "required": false,
+      "position": 16,
+      "options": {}
+    },
+    {
+      "slug": "note",
+      "name": "Note 备注",
+      "type": "longtext",
+      "required": false,
+      "position": 17,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "preparing",
+      "name": "Preparing 准备中",
+      "description": "Bids being written, nearest deadline first",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "stage",
+            "operator": "equals",
+            "value": "preparing"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "deadline",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "stage",
+          "buyer",
+          "budget",
+          "deadline",
+          "owner"
+        ]
+      }
+    },
+    {
+      "slug": "lost",
+      "name": "Lost 未中的",
+      "description": "Tenders we lost, latest opening first",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "stage",
+            "operator": "equals",
+            "value": "lost"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "opening-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "stage",
+          "our-price",
+          "winner",
+          "winning-price",
+          "lost-reason"
+        ]
+      }
+    }
+  ]
+}

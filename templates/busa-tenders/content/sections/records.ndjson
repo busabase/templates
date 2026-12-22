@@ -1,0 +1,15 @@
+{"key":"sc-sh-commercial","fields":{"section":"商务部分 · 希岸酒店","tender":"tn-shoreline","status":"done","owner":"徐岚","due-on":"2026-12-18"}}
+{"key":"sc-sh-technical","fields":{"section":"技术方案 · 希岸酒店","tender":"tn-shoreline","status":"review","owner":"周敏","due-on":"2026-12-22"}}
+{"key":"sc-sh-price","fields":{"section":"报价单 · 希岸酒店","tender":"tn-shoreline","status":"drafting","owner":"陈锐","due-on":"2026-12-23","note":"床头板还在等两家工厂报价。"}}
+{"key":"sc-sh-files","fields":{"section":"资质文件 · 希岸酒店","tender":"tn-shoreline","status":"drafting","owner":"吴迪","due-on":"2026-12-20","note":"卡在 ISO 14001 证书上。"}}
+{"key":"sc-ch-commercial","fields":{"section":"商务部分 · 澄海宿舍","tender":"tn-chenghai","status":"done","owner":"罗斌","due-on":"2026-12-21"}}
+{"key":"sc-ch-technical","fields":{"section":"技术方案 · 澄海宿舍","tender":"tn-chenghai","status":"drafting","owner":"周敏","due-on":"2026-12-24"}}
+{"key":"sc-ch-price","fields":{"section":"报价单 · 澄海宿舍","tender":"tn-chenghai","status":"not-started","owner":"陈锐","due-on":"2026-12-25"}}
+{"key":"sc-ch-files","fields":{"section":"资质文件 · 澄海宿舍","tender":"tn-chenghai","status":"drafting","owner":"吴迪","due-on":"2026-12-24"}}
+{"key":"sc-hc-commercial","fields":{"section":"商务部分 · 汇川办公楼","tender":"tn-huichuan","status":"drafting","owner":"梅婷","due-on":"2027-01-04"}}
+{"key":"sc-hc-technical","fields":{"section":"技术方案 · 汇川办公楼","tender":"tn-huichuan","status":"not-started","owner":"周敏","due-on":"2027-01-05"}}
+{"key":"sc-hc-price","fields":{"section":"报价单 · 汇川办公楼","tender":"tn-huichuan","status":"not-started","owner":"陈锐","due-on":"2027-01-06"}}
+{"key":"sc-li-commercial","fields":{"section":"商务部分 · 区图书馆","tender":"tn-library","status":"done","owner":"罗斌","due-on":"2026-12-12"}}
+{"key":"sc-li-technical","fields":{"section":"技术方案 · 区图书馆","tender":"tn-library","status":"done","owner":"周敏","due-on":"2026-12-13"}}
+{"key":"sc-li-price","fields":{"section":"报价单 · 区图书馆","tender":"tn-library","status":"done","owner":"陈锐","due-on":"2026-12-14"}}
+{"key":"sc-li-files","fields":{"section":"资质文件 · 区图书馆","tender":"tn-library","status":"done","owner":"吴迪","due-on":"2026-12-14"}}

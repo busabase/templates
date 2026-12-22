@@ -1,0 +1,163 @@
+{
+  "name": "Requirements 资质与条件",
+  "description": "One row per qualification a tender asks for: what it is, whether the company holds it, and until when. 一个标要求的每一项资质或条件一行：要什么、我们有没有、有效期到哪天。",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "check-certs",
+      "label": {
+        "en": "Check our certificates against open tenders",
+        "zh-CN": "对一遍证书和在跟的标"
+      },
+      "body": {
+        "en": "Read the `busa-tenders` skill in this folder and follow it. For every tender still being prepared, check each requirement against the certificates and records we hold. Mark any certificate that expires before the opening date, and any requirement we only partly meet. Say what would fix each one and how long it takes; do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tenders` Skill，按它的规则做。对每个还在准备的标，把每一项要求和我们手上的证书、业绩一一对照。开标前就过期的证书、只满足一部分的条件都标出来，说清怎么补、要多久。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "have-it",
+      "label": {
+        "en": "We have this now",
+        "zh-CN": "这一项补上了"
+      },
+      "body": {
+        "en": "Read the `busa-tenders` skill in this folder and follow it. Mark the requirement I name as met, with the document and its valid-until date as I give them.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tenders` Skill，按它的规则做。把我说的这一项标成「有」，按我给的文件写上有效期。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "requirement",
+      "name": "Requirement 要求",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "tender",
+      "name": "Tender 项目",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "tenders",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "kind",
+      "name": "Kind 类别",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "licence",
+            "name": "Licence 证照",
+            "color": "slate"
+          },
+          {
+            "id": "certificate",
+            "name": "Certificate or test report 认证与检测",
+            "color": "slate"
+          },
+          {
+            "id": "past-project",
+            "name": "Past projects 业绩",
+            "color": "slate"
+          },
+          {
+            "id": "financial",
+            "name": "Financial 财务",
+            "color": "slate"
+          },
+          {
+            "id": "staff",
+            "name": "Staff 人员",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "have",
+      "name": "Do we hold it 手上有没有",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "yes",
+            "name": "Held 有",
+            "color": "emerald"
+          },
+          {
+            "id": "partly",
+            "name": "Partly 不够",
+            "color": "amber"
+          },
+          {
+            "id": "no",
+            "name": "No 没有",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "expires-on",
+      "name": "Valid until 有效期至",
+      "type": "date",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "who",
+      "name": "Who prepares it 谁准备",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "note",
+      "name": "Note 说明",
+      "type": "longtext",
+      "required": false,
+      "position": 6,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "missing",
+      "name": "Missing 没有的",
+      "description": "Requirements we do not hold",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "have",
+            "operator": "equals",
+            "value": "no"
+          }
+        ],
+        "sorts": [],
+        "visibleFieldSlugs": [
+          "requirement",
+          "tender",
+          "have",
+          "expires-on",
+          "who"
+        ]
+      }
+    }
+  ]
+}
