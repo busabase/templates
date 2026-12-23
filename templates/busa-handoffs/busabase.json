@@ -1,0 +1,60 @@
+{
+  "format": "busabase-package@1",
+  "name": "busa-handoffs",
+  "displayName": {
+    "en": "Handoff Desk",
+    "zh-CN": "卡点看板"
+  },
+  "description": {
+    "en": "AI writes the quote in minutes and the customer still waits a week. See every job in hand and whose hands it is in, answer each prepared decision with a yes or no, and find the approvals the owner can hand over.",
+    "zh-CN": "报价单 AI 几分钟写好，客户还是要等一周？看清每件事卡在谁手里、压了几天、压着多少钱；要拍板的，Agent 备好要点和建议，只等一句行不行；还会算出哪些事老板不用再亲自批。"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "tags": [
+    "business-owner",
+    "approvals",
+    "handoffs",
+    "operations",
+    "risk:gated-write"
+  ],
+  "template": {
+    "category": "operations",
+    "schemaVersion": 1,
+    "airapp": "busa-handoffs-app",
+    "tags": [
+      "business-owner",
+      "approvals",
+      "handoffs",
+      "multi-agent",
+      "operations"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/job.webp",
+      "assets/screenshots/decision.webp",
+      "assets/screenshots/hand-over.webp"
+    ],
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/job-zh-CN.webp",
+          "assets/screenshots/decision-zh-CN.webp",
+          "assets/screenshots/hand-over-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "What is stuck, and in whose hands?",
+      "Let me clear what waits for me, one by one.",
+      "What can I stop approving myself?"
+    ],
+    "secrets": [],
+    "requires": {
+      "airapp": true
+    }
+  }
+}
