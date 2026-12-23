@@ -1,0 +1,56 @@
+{
+  "type": "airapp",
+  "name": "AI Payback",
+  "description": "Which work AI really made faster, which it only made busier, and what it all costs. 哪些事 AI 真的做快了，哪些只是人更忙了，一共花了多少钱。",
+  "position": 4,
+  "agentPrompts": [
+    {
+      "key": "worth-it",
+      "label": {
+        "en": "We pay for AI every month. Is it working?",
+        "zh-CN": "每个月给员工配 AI，到底有没有用"
+      },
+      "body": {
+        "en": "Read the `busa-ai-payback` skill in this folder and follow it. Answer the owner in plain words on one screen: what AI cost last month; how many pieces of work really got faster, named; which ones people do faster but still finish no sooner, and what they wait for; which ones are not worth the money; how much spend no work accounts for; and the three fixes to push this week. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-ai-payback` Skill，按它的规则做。用大白话在一屏内回答老板：上个月 AI 花了多少；哪几件事真的变快了；哪几件人快了、事没快，它们在等什么；哪几件不划算；有多少钱对不上任何一件事；这周该推哪三条改进。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "monthly-check",
+      "label": {
+        "en": "Run this month’s AI check-up",
+        "zh-CN": "做一次本月 AI 体检"
+      },
+      "body": {
+        "en": "Read the `busa-ai-payback` skill in this folder and follow it. Read last month’s AI bills, time every piece of work again from the systems that hold it, update before and now, and propose one fix for each piece of work that is busy or not worth it and has none open. List what you could not time.",
+        "zh-CN": "先阅读本文件夹里的 `busa-ai-payback` Skill，按它的规则做。读上个月的 AI 账单，从系统里给每件事重新计时，更新现在的数字；对「人快事没快」和「不划算」又没有改进项的，各提一条。没法计时的列出来。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "what-to-stop",
+      "label": {
+        "en": "What should we stop paying for?",
+        "zh-CN": "哪些 AI 钱可以先停"
+      },
+      "body": {
+        "en": "Read the `busa-ai-payback` skill in this folder and follow it. List the work that is not worth its AI bill and the seats nobody uses, with the money a month each would save. Do not change anything and never cancel anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-ai-payback` Skill，按它的规则做。列出不划算的事和没人用的账号，各能省多少钱一个月。不要修改任何记录，也不要取消任何东西。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "copy-winner",
+      "label": {
+        "en": "What works, and where else could it work?",
+        "zh-CN": "哪些做法见效了，还能搬到哪"
+      },
+      "body": {
+        "en": "Read the `busa-ai-payback` skill in this folder and follow it. Take the work that really got faster, say what was done differently, and name two other pieces of work where the same approach would help. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-ai-payback` Skill，按它的规则做。挑出真的变快的事，说清楚做法有什么不同，再指出两件可以照搬的事。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ]
+}

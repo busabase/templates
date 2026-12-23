@@ -1,0 +1,16 @@
+{"key":"bl-it-api","fields":{"title":"信息部 · 大模型调用费","department":"信息部","kind":"usage","billed-on":"2026-11-30","amount":27800,"written-by":"账单 Agent · Codex"}}
+{"key":"bl-service","fields":{"title":"客服部 · 客服 Agent","department":"客服部","kind":"service","billed-on":"2026-11-30","amount":14500,"written-by":"账单 Agent · Codex"}}
+{"key":"bl-mkt-video","fields":{"title":"市场部 · AI 视频账号","department":"市场部","kind":"seats","billed-on":"2026-11-30","amount":12800,"written-by":"账单 Agent · Codex","seats":10,"seats-used":6}}
+{"key":"bl-design","fields":{"title":"设计部 · AI 绘图账号","department":"设计部","kind":"seats","billed-on":"2026-11-30","amount":11600,"written-by":"账单 Agent · Codex","seats":16,"seats-used":15}}
+{"key":"bl-shop","fields":{"title":"电商部 · AI 助手账号","department":"电商部","kind":"seats","billed-on":"2026-11-30","amount":9600,"written-by":"账单 Agent · Codex","seats":48,"seats-used":41}}
+{"key":"bl-stores","fields":{"title":"门店运营部 · AI 助手账号","department":"门店运营部","kind":"seats","billed-on":"2026-11-30","amount":7200,"written-by":"账单 Agent · Codex","seats":36,"seats-used":7}}
+{"key":"bl-mkt","fields":{"title":"市场部 · AI 助手账号","department":"市场部","kind":"seats","billed-on":"2026-11-30","amount":7000,"written-by":"账单 Agent · Codex","seats":35,"seats-used":22}}
+{"key":"bl-mkt-design","fields":{"title":"市场部 · AI 设计账号","department":"市场部","kind":"seats","billed-on":"2026-11-30","amount":6400,"written-by":"账单 Agent · Codex","seats":8,"seats-used":5}}
+{"key":"bl-wholesale","fields":{"title":"批发部 · AI 助手账号","department":"批发部","kind":"seats","billed-on":"2026-11-30","amount":6000,"written-by":"账单 Agent · Codex","seats":30,"seats-used":24}}
+{"key":"bl-office-report","fields":{"title":"总经办 · 报告生成工具","department":"总经办","kind":"service","billed-on":"2026-11-30","amount":5600,"written-by":"账单 Agent · Codex"}}
+{"key":"bl-restock","fields":{"title":"门店运营部 · 补货 Agent","department":"门店运营部","kind":"service","billed-on":"2026-11-30","amount":4800,"written-by":"账单 Agent · Codex"}}
+{"key":"bl-office","fields":{"title":"总经办 · AI 助手账号","department":"总经办","kind":"seats","billed-on":"2026-11-30","amount":4000,"written-by":"账单 Agent · Codex","seats":20,"seats-used":11}}
+{"key":"bl-finance","fields":{"title":"财务部 · 对账 Agent","department":"财务部","kind":"service","billed-on":"2026-11-30","amount":3200,"written-by":"账单 Agent · Codex"}}
+{"key":"bl-legal","fields":{"title":"法务行政部 · 合同审核工具","department":"法务行政部","kind":"service","billed-on":"2026-11-30","amount":2900,"written-by":"账单 Agent · Codex"}}
+{"key":"bl-hr-cv","fields":{"title":"人事部 · 简历筛选工具","department":"人事部","kind":"service","billed-on":"2026-11-30","amount":2800,"written-by":"账单 Agent · Codex"}}
+{"key":"bl-hr","fields":{"title":"人事部 · AI 助手账号","department":"人事部","kind":"seats","billed-on":"2026-11-30","amount":2400,"written-by":"账单 Agent · Codex","seats":12,"seats-used":9}}
