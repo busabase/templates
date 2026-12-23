@@ -1,0 +1,6 @@
+{"key":"lv-zhao","fields":{"name":"赵宏","department":"批发部","role":"大客户经理","manager":"徐岚","notice-on":"2026-12-01","last-day":"2026-12-25","status":"handing-over","customers":9,"note":"负责华南 9 家经销商。4 家小客户进公共池，5 家大客户每家都要落到具体的人。"}}
+{"key":"lv-qian","fields":{"name":"钱敏","department":"采购部","role":"采购专员","manager":"周敏","notice-on":"2026-11-20","last-day":"2026-12-18","status":"left","note":"工作和文件在最后工作日前都已交接。还有两个采购账号开着。"}}
+{"key":"lv-sun","fields":{"name":"孙磊","department":"IT 部","role":"系统管理员","manager":"吴迪","notice-on":"2026-12-07","last-day":"2026-12-31","status":"handing-over","note":"服务器管理员密码和公司域名都在他手上。系统由方哲接。"}}
+{"key":"lv-li","fields":{"name":"李静","department":"财务部","role":"会计","manager":"陈锐","notice-on":"2026-11-25","last-day":"2026-12-11","status":"closed","note":"全部交接完，离职后检查也做了。"}}
+{"key":"lv-zhou","fields":{"name":"周琪","department":"门店运营部","role":"海岸城店店长","manager":"林晓","notice-on":"2026-12-14","last-day":"2027-01-08","status":"notice","note":"副店长邓宇接店。"}}
+{"key":"lv-he","fields":{"name":"何畅","department":"电商部","role":"店铺运营","manager":"梅婷","notice-on":"2026-12-02","last-day":"2026-12-16","status":"left","note":"元旦活动已交给苏可。广告账户还开着。"}}

@@ -1,0 +1,54 @@
+{
+  "name": "Offboarding",
+  "description": "Everything a leaver hands over, to whom and by when; accounts closed on the last day; checks after they have gone. 离职人要交的每一样、交给谁、哪天前；最后一天关账号；人走后再查一遍。",
+  "agentPrompts": [
+    {
+      "key": "today",
+      "label": {
+        "en": "What needs doing on hand-overs today?",
+        "zh-CN": "今天交接上要处理什么"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. Answer in under a minute of reading: accounts still open after someone left, customers with nobody to take them, overdue items, then items waiting for the receiver to confirm, one line each with who acts. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。一分钟能看完地回答：离开后还开着的账号、没人接的客户、超期的事项、等接手人确认的，一件一行，写清该谁动。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "start",
+      "label": {
+        "en": "Start a hand-over",
+        "zh-CN": "开始一个人的交接"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. For the person I name, add them as a leaver and draft the full hand-over list from the CRM, the task tools, every system’s user list, shared drives, the equipment register and Finance’s open advances. Leave every receiver empty for the manager to fill in.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。针对我说的人：加为离职人员，并从 CRM、任务工具、各系统用户列表、共享盘、设备登记表、财务的借款记录里起草完整交接清单。接手人一律空着，由负责人来填。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "last-day",
+      "label": {
+        "en": "It is their last day: what is left?",
+        "zh-CN": "今天最后一天，还差什么"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. For everyone whose last working day is today or tomorrow, list what is not handed over, the equipment and money not returned, and every account that must be closed at the end of the day with who closes it.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。对今天或明天是最后工作日的人：列出没交的、设备和借款没还的，以及当天下班必须关掉的每个账号、由谁来关。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "close",
+      "label": {
+        "en": "Close this hand-over",
+        "zh-CN": "这个人的交接办结"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. If every item of the person I name is done and the after-leaving checks found nothing open, set their status to closed. If anything is still open, list it instead and change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。如果我说的人每一项都办完了、离职后检查也没有遗留，把状态改成已办结。只要还有没办完的，就列出来，什么都不改。"
+      },
+      "intent": "change"
+    }
+  ]
+}

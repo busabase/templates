@@ -1,0 +1,181 @@
+{
+  "name": "Leavers 离职人员",
+  "description": "One row per person leaving: department, role, manager, the day notice was given and the last working day. No reason for leaving, no salary, no personal contact details. 每个要走的人一行：部门、岗位、直属负责人、提离职日期和最后工作日。不记离职原因、薪资和私人联系方式。",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "add-leaver",
+      "label": {
+        "en": "Someone has given notice",
+        "zh-CN": "有人提离职了"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. Add the person I name with department, role, manager, notice date and last working day. Then draft their hand-over list from what they own: customers in the CRM, open work, every system account, shared files, equipment and any advance or petty cash. Ask the manager to fill in who takes each one.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。把我说的人加进来：部门、岗位、负责人、提离职日期、最后工作日。然后按他名下的东西起草交接清单：CRM 里的客户、在办的事、每个系统账号、共享文件、设备、借款和备用金。接手人请负责人来定。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "status",
+      "label": {
+        "en": "Where is this hand-over?",
+        "zh-CN": "这个人交接到哪了"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. For the person I name, list what is done, what is waiting for the receiver to confirm, what is overdue and what has nobody to take it, with days to the last working day. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。针对我说的人，列出：已交接的、等接手人确认的、超期的、还没人接的，以及离最后工作日还有几天。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Name 姓名",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "department",
+      "name": "Department 部门",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "role",
+      "name": "Role 岗位",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "manager",
+      "name": "Manager 直属负责人",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "notice-on",
+      "name": "Notice given 提离职日期",
+      "type": "date",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "last-day",
+      "name": "Last working day 最后工作日",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 6,
+      "options": {
+        "choices": [
+          {
+            "id": "notice",
+            "name": "Notice given 已提离职",
+            "color": "slate"
+          },
+          {
+            "id": "handing-over",
+            "name": "Handing over 交接中",
+            "color": "amber"
+          },
+          {
+            "id": "left",
+            "name": "Left 已离开",
+            "color": "rose"
+          },
+          {
+            "id": "closed",
+            "name": "Closed 已办结",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "customers",
+      "name": "Customers they look after 名下客户数",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "note",
+      "name": "Note 说明",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "All 全部",
+      "description": "Everyone leaving, latest last day first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "last-day",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "department",
+          "role",
+          "manager",
+          "last-day",
+          "status"
+        ]
+      }
+    },
+    {
+      "slug": "handing-over",
+      "name": "Handing over 交接中",
+      "description": "Hand-overs still running",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "handing-over"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "last-day",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "department",
+          "manager",
+          "last-day",
+          "status"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"key":"ck-qian-erp","fields":{"check":"最后工作日后旧账号有没有登录","leaver":"lv-qian","on":"2026-12-20","result":"problem","by":"IT Agent","found":"ERP 账号 12 月 19 日在公司网络有两次登录记录。需确认是谁登录的，并关闭账号。"}}
+{"key":"ck-qian-orders","fields":{"check":"未完成采购单已换负责人","leaver":"lv-qian","on":"2026-12-19","result":"ok","by":"交接 Agent","found":"23 张未完成采购单都已改到葛新名下。"}}
+{"key":"ck-qian-suppliers","fields":{"check":"供应商知道以后找谁","leaver":"lv-qian","on":"2026-12-19","result":"ok","by":"交接 Agent","found":"12 月 18 日葛新给 11 家供应商都发了消息。"}}
+{"key":"ck-he-spend","fields":{"check":"挂在离职人名下还在花钱的","leaver":"lv-he","on":"2026-12-19","result":"problem","by":"IT Agent","found":"广告账户 12 月 17 日至 19 日又扣了 ¥3,260。需查是哪些计划还在跑，并停掉。"}}
+{"key":"ck-he-logins","fields":{"check":"最后工作日后旧账号有没有登录","leaver":"lv-he","on":"2026-12-19","result":"ok","by":"IT Agent","found":"店铺后台没有登录记录。"}}
+{"key":"ck-li-bank","fields":{"check":"网银和税务登录已更换","leaver":"lv-li","on":"2026-12-14","result":"ok","by":"IT Agent","found":"旧 U 盾已注销，新的在黄珊手上。"}}
+{"key":"ck-li-invoices","fields":{"check":"未处理发票已转交","leaver":"lv-li","on":"2026-12-14","result":"ok","by":"交接 Agent","found":"她名下没有遗留。"}}

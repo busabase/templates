@@ -3307,6 +3307,62 @@
       }
     },
     {
+      "subdir": "templates/busa-offboarding",
+      "name": "busa-offboarding",
+      "displayName": {
+        "en": "Offboarding",
+        "zh-CN": "离职交接"
+      },
+      "description": {
+        "en": "When someone leaves, each customer, piece of work, account, file, piece of equipment and advance goes to a named person by a date. Accounts are closed on the last day, and the agent checks old logins and spending after they have gone.",
+        "zh-CN": "有人离职，客户、在办的事、账号、文件、设备和借款都要交给具体的人，并定好日期。最后一天关掉账号，人走后再查旧账号有没有登录、名下有没有还在扣钱。"
+      },
+      "category": "operations",
+      "risk": "gated-write",
+      "tags": [
+        "hr",
+        "offboarding",
+        "access-control",
+        "operations",
+        "risk:gated-write",
+        "handover"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/leaver.webp",
+        "assets/screenshots/accounts.webp",
+        "assets/screenshots/review.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/leaver-zh-CN.webp",
+            "assets/screenshots/accounts-zh-CN.webp",
+            "assets/screenshots/review-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "Someone has given notice: start the hand-over.",
+        "Which accounts of people who left are still open?",
+        "It is their last day: what is left?"
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 59,
+        "files": 30,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-office-admin",
       "name": "busa-office-admin",
       "displayName": {

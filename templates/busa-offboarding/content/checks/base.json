@@ -1,0 +1,121 @@
+{
+  "name": "After-leaving Checks 离职后检查",
+  "description": "Checks made after someone’s last day: logins on old accounts, money still being spent, customers and open orders that should have a new owner. 最后工作日之后做的检查：旧账号有没有人登录、有没有还在花钱的、客户和未完成订单有没有新负责人。",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "run-checks",
+      "label": {
+        "en": "Run the after-leaving checks",
+        "zh-CN": "跑一遍离职后检查"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. For everyone whose last day has passed and whose hand-over is not closed, check each system’s login log for use of their account after that day, ads or subscriptions still spending under their name, and customers or open orders still assigned to them. Write one check per finding.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。对最后工作日已过、还没办结的人：查每个系统的登录记录，看旧账号那天之后有没有被用；看有没有挂在他名下还在花钱的广告或订阅；看客户和未完成订单是不是还挂在他名下。每查一样写一条。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "problems",
+      "label": {
+        "en": "What went wrong after people left?",
+        "zh-CN": "人走以后出了哪些问题"
+      },
+      "body": {
+        "en": "Read the `busa-offboarding` skill in this folder and follow it. List the checks marked as a problem in the last 90 days, what was found and whether the item behind it is now closed. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-offboarding` Skill，按它的规则做。列出近 90 天结果为「有问题」的检查：查到了什么、背后那一项现在关没关。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "check",
+      "name": "Check 检查项",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "leaver",
+      "name": "Leaver 离职人",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "leavers",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "on",
+      "name": "Checked on 检查日期",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "result",
+      "name": "Result 结果",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "ok",
+            "name": "Fine 没问题",
+            "color": "emerald"
+          },
+          {
+            "id": "problem",
+            "name": "Problem 有问题",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "by",
+      "name": "Checked by 谁查的",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "found",
+      "name": "What was found 查到了什么",
+      "type": "longtext",
+      "required": false,
+      "position": 5,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every check, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "check",
+          "leaver",
+          "on",
+          "result",
+          "by"
+        ]
+      }
+    }
+  ]
+}
