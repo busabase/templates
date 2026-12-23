@@ -1,0 +1,205 @@
+{
+  "name": "Conflicts 对不上的",
+  "description": "Where two departments’ numbers or plans do not fit together: what each one says, the gap, the money in it, what the agent found, and the one question for whoever settles it. 两个部门的数或计划凑不到一起的地方：各自怎么说、差多少、涉及多少钱、Agent 查到了什么、该问谁一句什么。",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "dig",
+      "label": {
+        "en": "Find out why these do not match",
+        "zh-CN": "查清楚为什么对不上"
+      },
+      "body": {
+        "en": "Read the `busa-owner-brief` skill in this folder and follow it. For the conflict I name, go through both sides’ records line by line until every unit of the gap has a reason. Write what you found in two sentences, who can settle it, and one question for the owner only if the owner is the one who has to choose.",
+        "zh-CN": "先阅读本文件夹里的 `busa-owner-brief` Skill，按它的规则做。针对我说的这一处，把两边的明细一行行对，直到差的每一笔都有原因。用两句话写清查到了什么、谁能说清；只有必须由老板选的，才写一句要老板定的话。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "settle",
+      "label": {
+        "en": "This one is settled",
+        "zh-CN": "这个说清了"
+      },
+      "body": {
+        "en": "Read the `busa-owner-brief` skill in this folder and follow it. Mark the conflict I name as settled with my words as the reason. If a number was defined two ways, correct its `meaning` so it cannot come back.",
+        "zh-CN": "先阅读本文件夹里的 `busa-owner-brief` Skill，按它的规则做。把我说的这一处标成解决了，用我的原话写原因。如果是口径有两种理解，把「口径」改成一种，免得再来。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Conflict 对不上的事",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind 类型",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "numbers",
+            "name": "Two numbers differ 两边数字不一样",
+            "color": "amber"
+          },
+          {
+            "id": "plans",
+            "name": "Two plans collide 两边计划撞车",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "open",
+            "name": "Open 没说清",
+            "color": "rose"
+          },
+          {
+            "id": "explained",
+            "name": "Explained 说清了",
+            "color": "cyan"
+          },
+          {
+            "id": "settled",
+            "name": "Settled 解决了",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "left",
+      "name": "One side 这边",
+      "type": "relation",
+      "required": false,
+      "position": 3,
+      "options": {
+        "targetBaseSlug": "numbers",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "left-says",
+      "name": "One side says 这边说",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "right",
+      "name": "The other side 那边",
+      "type": "relation",
+      "required": false,
+      "position": 5,
+      "options": {
+        "targetBaseSlug": "numbers",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "right-says",
+      "name": "The other side says 那边说",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "money",
+      "name": "Money in it 涉及金额",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "found-on",
+      "name": "Found 发现日期",
+      "type": "date",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "settle-by",
+      "name": "Settle by 最晚哪天说清",
+      "type": "date",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "who",
+      "name": "Who settles it 找谁说清",
+      "type": "text",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "question",
+      "name": "The question for the owner 要老板定的一句话",
+      "type": "text",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "why",
+      "name": "What the agent found Agent 查到的",
+      "type": "longtext",
+      "required": false,
+      "position": 12,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "open",
+      "name": "Open 没说清的",
+      "description": "Conflicts nobody has settled",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "open"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "settle-by",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "left-says",
+          "right-says",
+          "money",
+          "who",
+          "settle-by"
+        ]
+      }
+    }
+  ]
+}

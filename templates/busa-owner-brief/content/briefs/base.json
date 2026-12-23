@@ -1,0 +1,126 @@
+{
+  "name": "Morning Briefs 晨报",
+  "description": "One page every morning: how yesterday went, what does not match, and what only the owner can decide. 每天早上一页：昨天怎么样，哪里对不上，哪几件只有老板能定。",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write-brief",
+      "label": {
+        "en": "Write this morning’s brief",
+        "zh-CN": "写今天的晨报"
+      },
+      "body": {
+        "en": "Read the `busa-owner-brief` skill in this folder and follow it. Write one page under 200 words: yesterday’s front-page numbers in one sentence, then what does not match, largest money first, then the questions only the owner can answer. No praise, no background, no charts.",
+        "zh-CN": "先阅读本文件夹里的 `busa-owner-brief` Skill，按它的规则做。写一页，300 字以内：一句话说昨天那几个必看的数；然后是对不上的，钱多的在前；最后是只有老板能定的几句话。不夸、不铺垫、不放图。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "ask-more",
+      "label": {
+        "en": "Tell me more about one line",
+        "zh-CN": "这一句展开说说"
+      },
+      "body": {
+        "en": "Read the `busa-owner-brief` skill in this folder and follow it. Take the line of the brief I point at and show where it comes from: the two departments’ numbers, their sources and what was found. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-owner-brief` Skill，按它的规则做。把我指的那一句展开，说清来自哪里：两个部门的数、各自的来源、查到了什么。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Brief 晨报",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft 草稿",
+            "color": "amber"
+          },
+          {
+            "id": "sent",
+            "name": "Ready 已出",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "day",
+      "name": "Day 日期",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "open-conflicts",
+      "name": "Conflicts open 几处对不上",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "money",
+      "name": "Money in them 涉及金额",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by 写入者",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Page 正文",
+      "type": "markdown",
+      "required": false,
+      "position": 6,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every brief, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "day",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "day",
+          "open-conflicts",
+          "money"
+        ]
+      }
+    }
+  ]
+}

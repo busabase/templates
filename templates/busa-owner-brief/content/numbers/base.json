@@ -1,0 +1,229 @@
+{
+  "name": "Numbers 各部门的数",
+  "description": "One row per number a department reports, with one meaning everybody uses: who reports it, the latest value, the value to compare with and the line it should not cross. 每个部门要报的数，一个数一行，口径只有一种：谁报、最新是多少、跟什么比、警戒线在哪。",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "report-mine",
+      "label": {
+        "en": "Report my department’s numbers",
+        "zh-CN": "报我们部门今天的数"
+      },
+      "body": {
+        "en": "Read the `busa-owner-brief` skill in this folder and follow it. For the department I name, read today’s numbers from its own system exactly as `meaning` defines them, write one daily report per number with the source, and update the latest value and date. If a number cannot be read, say so and leave yesterday’s date on it.",
+        "zh-CN": "先阅读本文件夹里的 `busa-owner-brief` Skill，按它的规则做。针对我说的部门，严格按「口径」从自己的系统里读今天的数，每个数写一条每日报数并注明来源，然后更新最新值和日期。读不到的就说读不到，日期留在昨天。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "define",
+      "label": {
+        "en": "Add a number, and settle what it counts",
+        "zh-CN": "加一个指标，把口径说死"
+      },
+      "body": {
+        "en": "Read the `busa-owner-brief` skill in this folder and follow it. Add the number I describe. Before writing, ask which department reports it and settle in one sentence what it counts and what it leaves out, so nobody can read it two ways.",
+        "zh-CN": "先阅读本文件夹里的 `busa-owner-brief` Skill，按它的规则做。加上我说的指标。写之前先问清哪个部门报，用一句话把口径说死：算什么、不算什么，不能有第二种理解。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Number 指标",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "department",
+      "name": "Reported by 哪个部门报",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "meaning",
+      "name": "What it counts 口径",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "unit",
+      "name": "Unit 单位",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "money",
+            "name": "Money 金额",
+            "color": "slate"
+          },
+          {
+            "id": "count",
+            "name": "Count 数量",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "counted-in",
+      "name": "Counted in 量词",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "value",
+      "name": "Latest 最新",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "compare",
+      "name": "Compared with 跟它比",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "compare-what",
+      "name": "What that is 比的是什么",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "better",
+      "name": "Better when 怎样算好",
+      "type": "select",
+      "required": false,
+      "position": 8,
+      "options": {
+        "choices": [
+          {
+            "id": "higher",
+            "name": "Higher 越高越好",
+            "color": "slate"
+          },
+          {
+            "id": "lower",
+            "name": "Lower 越低越好",
+            "color": "slate"
+          },
+          {
+            "id": "neither",
+            "name": "Just right 不看高低",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "alarm",
+      "name": "Alarm line 警戒线",
+      "type": "number",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "reported-on",
+      "name": "Reported on 哪天报的",
+      "type": "date",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "every-day",
+      "name": "On the owner’s front page 老板每天必看",
+      "type": "select",
+      "required": false,
+      "position": 11,
+      "options": {
+        "choices": [
+          {
+            "id": "yes",
+            "name": "Yes 是",
+            "color": "cyan"
+          },
+          {
+            "id": "no",
+            "name": "No 否",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "note",
+      "name": "Note 说明",
+      "type": "longtext",
+      "required": false,
+      "position": 12,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "All 全部",
+      "description": "Every number, latest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "reported-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "department",
+          "value",
+          "compare",
+          "alarm",
+          "reported-on"
+        ]
+      }
+    },
+    {
+      "slug": "front",
+      "name": "Front page 每天必看",
+      "description": "The numbers the owner sees first",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "every-day",
+            "operator": "equals",
+            "value": "yes"
+          }
+        ],
+        "sorts": [],
+        "visibleFieldSlugs": [
+          "name",
+          "department",
+          "value",
+          "compare",
+          "alarm"
+        ]
+      }
+    }
+  ]
+}
