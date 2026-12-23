@@ -1,0 +1,54 @@
+{
+  "name": "Receivables",
+  "description": "Who owes money, how late, and what each customer promised. 谁欠钱、欠多久、答应了什么。",
+  "agentPrompts": [
+    {
+      "key": "who-owes",
+      "label": {
+        "en": "Who owes us money, and how late?",
+        "zh-CN": "谁欠我们钱，欠了多久"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. Answer in a few lines: the total owed, how much is past terms, how much is over 90 days, then the five customers with the most money past terms, each with the oldest late days and their last promise. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。几行话回答：一共欠多少、过了账期多少、超过 90 天多少；再列逾期金额最多的五家客户，每家写最久逾期几天和最近一次承诺。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "monday",
+      "label": {
+        "en": "Run the Monday round",
+        "zh-CN": "跑一遍周一的流程"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. Match last week’s receipts to invoices, mark the promises whose date has passed, bring every customer up to date, draft a reminder for each customer more than 30 days late with no promise, then write this week’s review. Send nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。把上周到账对到应收单上；把日期已过的承诺标上结果；更新每家客户的欠款；给逾期超过 30 天又没答应付款的客户各起草一条催款；最后写这周的回款周报。什么都不要发出去。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "customer",
+      "label": {
+        "en": "Tell me about one customer",
+        "zh-CN": "说说某一家客户"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. For the customer I name: what they owe by invoice, how late each is, every promise and whether it was kept, any dispute, and the salesperson. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。针对我说的客户：每张单欠多少、逾期多久、每次答应了什么做到没有、有没有争议、谁负责。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "add",
+      "label": {
+        "en": "Add an invoice",
+        "zh-CN": "记一张新的应收单"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. Add the invoice I describe to the customer it belongs to, with the due date worked out from that customer’s terms unless I give one. If the customer is new, ask for its terms and credit limit first.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。把我说的应收单记到对应客户名下；除非我给了到期日，否则按这家客户的账期算。如果是新客户，先问清账期和信用额度。"
+      },
+      "intent": "change"
+    }
+  ]
+}

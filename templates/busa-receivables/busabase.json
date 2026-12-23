@@ -1,0 +1,60 @@
+{
+  "format": "busabase-package@1",
+  "name": "busa-receivables",
+  "displayName": {
+    "en": "Receivables",
+    "zh-CN": "应收回款"
+  },
+  "description": {
+    "en": "Who owes the company money, how late, what each customer promised and whether they kept it. Aged in 30-day buckets; the agent matches payments and drafts reminders, people send them and decide on shipping and credit.",
+    "zh-CN": "谁欠公司钱、欠了多久、每家答应哪天付、做到没有。按 30 天一档算账龄；Agent 核对到账、起草催款消息，由销售发出；停不停发货、额度怎么调，由人决定。"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "tags": [
+    "accounts-receivable",
+    "collections",
+    "finance",
+    "b2b",
+    "risk:gated-write"
+  ],
+  "template": {
+    "category": "finance",
+    "schemaVersion": 1,
+    "airapp": "busa-receivables-app",
+    "tags": [
+      "accounts-receivable",
+      "collections",
+      "aging",
+      "finance",
+      "b2b"
+    ],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/customer.webp",
+      "assets/screenshots/invoices.webp",
+      "assets/screenshots/chase.webp"
+    ],
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/customer-zh-CN.webp",
+          "assets/screenshots/invoices-zh-CN.webp",
+          "assets/screenshots/chase-zh-CN.webp"
+        ]
+      }
+    },
+    "agentPrompts": [
+      "Who owes us money, and how late?",
+      "Which customers broke a promise to pay?",
+      "Run the Monday round."
+    ],
+    "secrets": [],
+    "requires": {
+      "airapp": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{"key":"cu-chenghai","fields":{"name":"澄海家居城（汕头）有限公司","salesperson":"徐岚","terms-days":60,"credit-limit":800000,"owed":780000,"overdue":512000,"oldest-days":55,"credit-status":"watch","note":"粤东经销商，2021年开始合作。9月起每个月都晚付，已经两次答应了没做到。"}}
+{"key":"cu-yunqi","fields":{"name":"云栖酒店管理集团","salesperson":"方浩","terms-days":90,"credit-limit":1500000,"owed":1620000,"overdue":980000,"oldest-days":33,"credit-status":"watch","note":"客房家具三期还在送货，加上这批已经超过额度。"}}
+{"key":"cu-beichen","fields":{"name":"北辰装饰工程有限公司","salesperson":"罗斌","terms-days":60,"credit-limit":500000,"owed":280000,"overdue":280000,"oldest-days":134,"credit-status":"stop","note":"11月10日罗斌和陈锐决定停发货。对方说他们的甲方酒店项目还没结算。"}}
+{"key":"cu-yijujia","fields":{"name":"宜居佳家具连锁","salesperson":"徐岚","terms-days":45,"credit-limit":600000,"owed":390000,"overdue":214000,"oldest-days":12,"credit-status":"normal"}}
+{"key":"cu-haitang","fields":{"name":"海棠湾度假酒店","salesperson":"方浩","terms-days":60,"credit-limit":400000,"owed":200000,"overdue":200000,"oldest-days":71,"credit-status":"normal"}}
+{"key":"cu-qinghe","fields":{"name":"青禾公寓运营有限公司","salesperson":"宋佳","terms-days":30,"credit-limit":300000,"owed":128000,"overdue":128000,"oldest-days":11,"credit-status":"normal"}}
+{"key":"cu-jincheng","fields":{"name":"锦程商贸（义乌）有限公司","salesperson":"罗斌","terms-days":30,"credit-limit":400000,"owed":308000,"overdue":308000,"oldest-days":42,"credit-status":"normal","note":"做外贸，说海外客户 12月回款慢。"}}
+{"key":"cu-nanling","fields":{"name":"南岭家居有限公司","salesperson":"宋佳","terms-days":60,"credit-limit":350000,"owed":156000,"overdue":0,"oldest-days":0,"credit-status":"normal"}}
+{"key":"cu-xingyu","fields":{"name":"星屿精品酒店","salesperson":"方浩","terms-days":60,"credit-limit":250000,"owed":88000,"overdue":88000,"oldest-days":99,"credit-status":"watch"}}
+{"key":"cu-donghu","fields":{"name":"东湖软装设计工作室","salesperson":"徐岚","terms-days":30,"credit-limit":150000,"owed":46000,"overdue":0,"oldest-days":0,"credit-status":"normal"}}
+{"key":"cu-hengxin","fields":{"name":"恒信建设集团","salesperson":"罗斌","terms-days":90,"credit-limit":1200000,"owed":1130000,"overdue":0,"oldest-days":0,"credit-status":"normal","note":"给市里做人才公寓，甲方拨款到了才付。"}}
+{"key":"cu-xiaoman","fields":{"name":"小满生活家居","salesperson":"宋佳","terms-days":30,"credit-limit":200000,"owed":64000,"overdue":0,"oldest-days":0,"credit-status":"normal"}}

@@ -1,0 +1,71 @@
+// Every visible string, in both languages. Screens look keys up here; none
+// hard-code copy, so a third locale is one more block.
+const common = {
+  en: {
+    views: 'Views', language: 'Language', guide: 'Help & settings', loading: 'Reading the latest page of each table…', refresh: 'Refresh', retry: 'Retry', close: 'Close', back: 'Back', open: 'Open navigation',
+    openFull: 'Open full page', select: 'Select a row to see it here.', notLoaded: 'Not in the loaded rows', empty: 'Nothing here yet.', matches: 'No loaded rows match.', clear: 'Clear filters', more: 'Load more', all: 'All', allOwners: 'Everyone',
+    search: 'Filter loaded rows', partial: 'Some tables could not be read; their numbers are missing, not zero.', stale: 'This data is more than 15 minutes old. Refresh to see the latest.',
+    attention: 'Look at these first', needsYou: 'Look at these first', seeAll: (count) => `See all ${count}`, item: 'Item', table: 'Table', whyHere: 'Why it is here', owner: 'Owner', statusFilter: 'Status', ownerFilter: 'Owner',
+    askTitle: 'What you can ask your agent', boundaryTitle: 'What this app does not do', runtimeTitle: 'Connection', guideTitle: 'How this works', loopTitle: 'In four steps', provider: 'Data source', runtime: 'Runtime',
+    hintHosted: 'Running inside Busabase with your own session. Check that this folder was installed whole and that you can read it.', hintStandalone: 'Running standalone. Connect to Busabase from the setup screen, or open the app inside Busabase.',
+    hintDevProxy: 'Running standalone with a server-side credential. Check its Space and permissions.', hintUnknown: 'Could not tell where this app is running. Reload, or open it from Busabase.',
+    permission: 'This account cannot read this desk.', setup: 'This desk is not installed completely.', error: 'The data could not be read.',
+  },
+  'zh-CN': {
+    views: '视图', language: '语言', guide: '帮助与设置', loading: '正在读取每张表最新的一页…', refresh: '刷新', retry: '重试', close: '关闭', back: '返回', open: '打开导航',
+    openFull: '打开完整页面', select: '选择一行在这里查看。', notLoaded: '不在已加载的记录中', empty: '这里还没有内容。', matches: '已加载的记录中没有匹配项。', clear: '清除筛选', more: '加载更多', all: '全部', allOwners: '所有人',
+    search: '筛选已加载的记录', partial: '部分表读取失败，相关数字是缺失而不是零。', stale: '数据已超过 15 分钟，刷新查看最新内容。',
+    attention: '先看这几件', needsYou: '先看这几件', seeAll: (count) => `查看全部 ${count} 项`, item: '事项', table: '所在表', whyHere: '为什么在这里', owner: '负责人', statusFilter: '状态', ownerFilter: '负责人',
+    askTitle: '你可以对 Agent 说', boundaryTitle: '这个应用不做什么', runtimeTitle: '连接', guideTitle: '这个怎么用', loopTitle: '四步', provider: '数据来源', runtime: '运行环境',
+    hintHosted: '正在 Busabase 内以你的账号运行。请确认这个文件夹是完整安装的，并且你有读取权限。', hintStandalone: '正在独立运行。请在设置页连接 Busabase，或在 Busabase 里打开这个应用。',
+    hintDevProxy: '正在独立运行并使用服务端凭据。请检查它的空间和权限。', hintUnknown: '无法判断应用运行在哪里。请刷新，或从 Busabase 中打开。',
+    permission: '这个账号没有读取权限。', setup: '没有完整安装。', error: '数据读取失败。',
+  },
+};
+
+export const messages = {
+  en: {
+    ...common.en,
+    overview: 'Who owes us', reasonSummary: 'Possible bad debts, missed promises, and shipping holds to decide', allOwners: 'All salespeople', ownerFilter: 'Salesperson', owner: 'Salesperson',
+    heroContext: (date, customers, invoices) => `${date} · ${invoices} unpaid invoices from ${customers} customers`,
+    hero: (owed, overdue, over90) => `Customers owe <b>${owed}</b>. <b>${overdue}</b> of it is past its terms, and <b>${over90}</b> is more than 90 days late.`,
+    bucket: { current: 'Not yet due', d30: '1–30 days late', d60: '31–60 days late', d90: '61–90 days late', over90: 'Over 90 days late' },
+    invoiceCount: (count) => `${count} invoice${count === 1 ? '' : 's'}`,
+    mainTitle: 'Money past its terms, by customer', oldestLate: (days) => `oldest ${days} days late`, ofOwed: (owed) => `of ${owed} owed`,
+    noPromise: 'No payment date agreed yet', promiseBroken: (date, amount) => `Promised ${amount} by ${date}; not paid`, promiseKept: (date, amount) => `Paid ${amount} as promised on ${date}`, promiseOpen: (date, amount) => `Promised ${amount} by ${date}`,
+    nobodyLate: 'Nobody is past their terms.', askFirst: 'Ask your agent: “Run the Monday round”.', nothingWaiting: 'No bad debts, broken promises or shipping to decide.',
+    reason: { baddebt: 'Possible bad debt', broken: 'Promise not kept', stop: 'Decide on shipping', limit: 'Over the limit', disputed: 'Disputed' },
+    brokenWhy: (date, amount) => `${amount} promised by ${date}`, lateWhy: (amount, days) => `${amount} · ${days} days late`, twiceWhy: (amount, count) => `${amount} · ${count} promises not kept`, limitWhy: (owed, limit) => `owes ${owed}, limit ${limit}`,
+    reviewTitle: (title) => (title ? `Weekly review: ${title}` : 'Weekly review'), openReview: 'Open the review',
+    openLabel: 'Still owed', lateLabel: 'Late', days: (count) => `${count} days`, daysLate: (count) => `${count} days late`, dueOn: (date) => `due ${date}`, nothingOpen: 'Nothing left to pay',
+    pastTermsOf: (owed, limit) => `past its terms, of ${owed} owed (limit ${limit})`, openInvoices: 'Unpaid invoices', chasesTitle: 'Contacts and promises',
+    loop: [
+      'Every customer that buys on credit has terms and a limit. Every bill is an invoice with a due date.',
+      'Each week the agent matches what reached the bank to invoices and ages what is left: not yet due, 1–30, 31–60, 61–90, over 90 days.',
+      'For each customer late with no promise it drafts a polite reminder; the salesperson sends it and logs what the customer says and promises.',
+      'On Monday one page shows what is owed, which promises were not kept and which customers someone has to decide about.',
+    ],
+  },
+  'zh-CN': {
+    ...common['zh-CN'],
+    overview: '谁欠我们钱', reasonSummary: '可能坏账、答应了没付、要定发不发货', allOwners: '所有销售', ownerFilter: '负责销售', owner: '负责销售',
+    heroContext: (date, customers, invoices) => `${date} · ${customers} 家客户 ${invoices} 张单没收清`,
+    hero: (owed, overdue, over90) => `客户共欠 <b>${owed}</b>，其中 <b>${overdue}</b> 已经过了账期，<b>${over90}</b> 超过 90 天。`,
+    bucket: { current: '未到期', d30: '逾期 1–30 天', d60: '逾期 31–60 天', d90: '逾期 61–90 天', over90: '逾期 90 天以上' },
+    invoiceCount: (count) => `${count} 张单`,
+    mainTitle: '过了账期的钱，按客户', oldestLate: (days) => `最久逾期 ${days} 天`, ofOwed: (owed) => `共欠 ${owed}`,
+    noPromise: '还没约定付款日', promiseBroken: (date, amount) => `答应 ${date} 付 ${amount}，没付`, promiseKept: (date, amount) => `${date} 按答应的付了 ${amount}`, promiseOpen: (date, amount) => `答应 ${date} 付 ${amount}`,
+    nobodyLate: '没有客户过账期。', askFirst: '对 Agent 说：「跑一遍周一的流程」。', nothingWaiting: '没有可能坏账、没兑现的承诺，也没有要定发不发货的客户。',
+    reason: { baddebt: '可能坏账', broken: '答应了没付', stop: '要定发不发货', limit: '超额度', disputed: '有争议' },
+    brokenWhy: (date, amount) => `答应 ${date} 付 ${amount}`, lateWhy: (amount, days) => `${amount} · 逾期 ${days} 天`, twiceWhy: (amount, count) => `${amount} · ${count} 次没兑现`, limitWhy: (owed, limit) => `欠 ${owed}，额度 ${limit}`,
+    reviewTitle: (title) => (title ? `回款周报：${title}` : '回款周报'), openReview: '打开周报',
+    openLabel: '还欠', lateLabel: '逾期', days: (count) => `${count} 天`, daysLate: (count) => `逾期 ${count} 天`, dueOn: (date) => `${date} 到期`, nothingOpen: '已经收清',
+    pastTermsOf: (owed, limit) => `已逾期，共欠 ${owed}（额度 ${limit}）`, openInvoices: '没收清的单', chasesTitle: '联系记录和承诺',
+    loop: [
+      '每家赊账的客户定好账期和额度，每笔货款都是一张带到期日的应收单。',
+      '每周 Agent 把到账对到应收单上，剩下没收的按账龄分：未到期、1–30、31–60、61–90、90 天以上。',
+      '逾期又没答应付款的客户，Agent 起草一条客气的催款消息，由负责销售发出，并记下客户怎么说、答应了什么。',
+      '周一出一页：欠多少、谁答应了没做到、哪些客户要有人拍板。',
+    ],
+  },
+};

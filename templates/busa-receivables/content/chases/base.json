@@ -1,0 +1,267 @@
+{
+  "name": "Chases 催收记录",
+  "description": "One row per time somebody asked a customer for money, or a message the agent drafted for a person to send: what the customer said, what they promised, whether they kept it, and what comes next. 每联系一次客户要钱记一行，或者是 Agent 起草、等人发出的一条：客户怎么说、答应了什么、做到没有、下一步。",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "draft",
+      "label": {
+        "en": "Draft a reminder for this customer",
+        "zh-CN": "给这家客户起草一条催款"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. Draft one polite, specific message for the customer I name: which invoices, how much, how late, and their last promise if they made one. Save it as a draft for the salesperson to send. No threats, no legal wording, and do not send it.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。给我说的客户起草一条客气、具体的消息：哪几张单、多少钱、逾期多久，如果之前答应过就提一句。存成草稿，由负责销售自己发。不威胁、不写法律措辞，也不要替人发出去。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "log",
+      "label": {
+        "en": "Log what the customer told me",
+        "zh-CN": "记下客户刚才说的"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. Record the contact I describe in my words: who, how, what they said, and any date and amount they promised. Copy the promise onto the invoice it is for.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。用我的原话记下这次联系：谁、怎么联系的、客户怎么说、答应了哪天付多少。把这个承诺同步到对应的应收单上。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "promises",
+      "label": {
+        "en": "Check yesterday’s promises",
+        "zh-CN": "查一下昨天到期的承诺"
+      },
+      "body": {
+        "en": "Read the `busa-receivables` skill in this folder and follow it. For every promise whose date has passed and is not yet marked, compare it with what reached the bank and set Kept, Paid part of it or Not kept. Then list the ones not kept.",
+        "zh-CN": "先阅读本文件夹里的 `busa-receivables` Skill，按它的规则做。把日期已过、还没标结果的承诺，逐条和银行到账对一遍，标上做到了、只付了一部分或没做到，然后列出没做到的。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Chase 催收",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "customer",
+      "name": "Customer 客户",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "customers",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "invoice",
+      "name": "Invoice 应收单",
+      "type": "relation",
+      "required": false,
+      "position": 2,
+      "options": {
+        "targetBaseSlug": "invoices",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Drafted, not sent 草稿未发",
+            "color": "amber"
+          },
+          {
+            "id": "done",
+            "name": "Done 已联系",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "on",
+      "name": "Date 日期",
+      "type": "date",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "by",
+      "name": "By 谁联系的",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "channel",
+      "name": "How 方式",
+      "type": "select",
+      "required": false,
+      "position": 6,
+      "options": {
+        "choices": [
+          {
+            "id": "phone",
+            "name": "Phone 电话",
+            "color": "slate"
+          },
+          {
+            "id": "wechat",
+            "name": "WeChat 微信",
+            "color": "slate"
+          },
+          {
+            "id": "email",
+            "name": "Email 邮件",
+            "color": "slate"
+          },
+          {
+            "id": "visit",
+            "name": "Visit 上门",
+            "color": "slate"
+          },
+          {
+            "id": "letter",
+            "name": "Letter 催款函",
+            "color": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "said",
+      "name": "What they said 客户怎么说",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "message",
+      "name": "Message drafted 起草的消息",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "promised-on",
+      "name": "Promised to pay on 答应哪天付",
+      "type": "date",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "promised-amount",
+      "name": "Promised amount 答应付多少",
+      "type": "number",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "kept",
+      "name": "Kept? 做到了吗",
+      "type": "select",
+      "required": false,
+      "position": 11,
+      "options": {
+        "choices": [
+          {
+            "id": "kept",
+            "name": "Kept 做到了",
+            "color": "emerald"
+          },
+          {
+            "id": "partly",
+            "name": "Paid part of it 只付了一部分",
+            "color": "amber"
+          },
+          {
+            "id": "broken",
+            "name": "Not kept 没做到",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "next-step",
+      "name": "Next step 下一步",
+      "type": "text",
+      "required": false,
+      "position": 12,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every chase, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "customer",
+          "channel",
+          "status",
+          "on",
+          "promised-on",
+          "kept"
+        ]
+      }
+    },
+    {
+      "slug": "drafts",
+      "name": "Waiting to be sent 等人发的",
+      "description": "Messages the agent drafted",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "draft"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "customer",
+          "channel",
+          "on"
+        ]
+      }
+    }
+  ]
+}
