@@ -1,0 +1,56 @@
+{
+  "type": "airapp",
+  "name": "Tender Desk",
+  "description": "Tenders, the qualifications they ask for, who writes which part of the bid, and the bonds still out. 投标项目、资质条件、标书分工和没退的保证金。",
+  "position": 4,
+  "agentPrompts": [
+    {
+      "key": "this-week",
+      "label": {
+        "en": "What is due, and what is missing?",
+        "zh-CN": "最近要交哪些，还缺什么"
+      },
+      "body": {
+        "en": "Read the `busa-tenders` skill in this folder and follow it. List tenders due in the next 14 days, nearest first: days left, sections not done, requirements not met. Then bonds past the chase line. One line each. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tenders` Skill，按它的规则做。列出 14 天内截止的标，最近的在前：还剩几天、哪几部分没写完、哪几项条件不满足。然后是超期没退的保证金。一件一行。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "go-no-go",
+      "label": {
+        "en": "Should we bid for this one?",
+        "zh-CN": "这个标投不投"
+      },
+      "body": {
+        "en": "Read the `busa-tenders` skill in this folder and follow it. For the tender I name, check every requirement against what we hold, the time left against the sections to write, and the budget against our past prices for similar work. Give the facts for and against in a few lines; the decision is mine.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tenders` Skill，按它的规则做。针对我说的项目，把每一项要求和我们手上有的对一遍，剩下的时间和要写的部分对一遍，预算和我们以往同类报价对一遍。几行字列出投和不投的理由，决定我来做。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "bonds",
+      "label": {
+        "en": "Which bonds have not come back?",
+        "zh-CN": "哪些保证金还没退"
+      },
+      "body": {
+        "en": "Read the `busa-tenders` skill in this folder and follow it. List every bond paid and not yet returned: the tender, amount, opening date and days since, and whether it is past the chase line. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tenders` Skill，按它的规则做。列出所有交了还没退的保证金：哪个项目、多少钱、哪天开标、过了几天、有没有超过该催的天数。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "weekly",
+      "label": {
+        "en": "Run the weekly round",
+        "zh-CN": "跑一遍每周的流程"
+      },
+      "body": {
+        "en": "Read the `busa-tenders` skill in this folder and follow it. Check certificates against the tenders being prepared, list the sections not done, record any results announced, then write this week’s review.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tenders` Skill，按它的规则做。把证书和在准备的标对一遍，列出没写完的部分，把已公布的结果记上，然后写本周的投标周报。"
+      },
+      "intent": "change"
+    }
+  ]
+}

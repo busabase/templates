@@ -1,0 +1,18 @@
+{"key":"rq-sh-licence","fields":{"requirement":"营业执照 · 希岸酒店","tender":"tn-shoreline","kind":"licence","have":"yes","who":"吴迪"}}
+{"key":"rq-sh-iso14001","fields":{"requirement":"ISO 14001 认证 · 希岸酒店","tender":"tn-shoreline","kind":"certificate","have":"yes","who":"吴迪","expires-on":"2026-12-20","note":"12月15日已复审，等新证。"}}
+{"key":"rq-sh-hotels","fields":{"requirement":"近三年 2 个酒店项目 · 希岸酒店","tender":"tn-shoreline","kind":"past-project","have":"yes","who":"徐岚","note":"南澳湾度假村（2026）、海景客栈（2024）。"}}
+{"key":"rq-sh-e0","fields":{"requirement":"E0 级检测报告 · 希岸酒店","tender":"tn-shoreline","kind":"certificate","have":"yes","who":"周敏","expires-on":"2027-06-30"}}
+{"key":"rq-sh-bank","fields":{"requirement":"银行资信证明 · 希岸酒店","tender":"tn-shoreline","kind":"financial","have":"yes","who":"陈锐","expires-on":"2027-01-31"}}
+{"key":"rq-ch-schools","fields":{"requirement":"近三年 2 个学校项目 · 澄海宿舍","tender":"tn-chenghai","kind":"past-project","have":"partly","who":"罗斌","note":"只有市实验中学食堂（2026）一个。区图书馆 12月23日开标。"}}
+{"key":"rq-ch-iso9001","fields":{"requirement":"ISO 9001 认证 · 澄海宿舍","tender":"tn-chenghai","kind":"certificate","have":"yes","who":"吴迪","expires-on":"2027-08-31"}}
+{"key":"rq-ch-capital","fields":{"requirement":"注册资金 1,000 万 · 澄海宿舍","tender":"tn-chenghai","kind":"financial","have":"yes","who":"陈锐"}}
+{"key":"rq-ch-social","fields":{"requirement":"6 个月社保证明 · 澄海宿舍","tender":"tn-chenghai","kind":"financial","have":"yes","who":"陈锐"}}
+{"key":"rq-ch-pm","fields":{"requirement":"持证项目经理 · 澄海宿舍","tender":"tn-chenghai","kind":"staff","have":"yes","who":"罗斌","expires-on":"2028-03-31"}}
+{"key":"rq-hc-test","fields":{"requirement":"产品检测报告 · 汇川办公楼","tender":"tn-huichuan","kind":"certificate","have":"yes","who":"周敏","expires-on":"2027-03-31"}}
+{"key":"rq-hc-iso9001","fields":{"requirement":"ISO 9001 认证 · 汇川办公楼","tender":"tn-huichuan","kind":"certificate","have":"yes","who":"吴迪","expires-on":"2027-08-31"}}
+{"key":"rq-li-licence","fields":{"requirement":"营业执照 · 区图书馆","tender":"tn-library","kind":"licence","have":"yes","who":"吴迪"}}
+{"key":"rq-li-test","fields":{"requirement":"产品检测报告 · 区图书馆","tender":"tn-library","kind":"certificate","have":"yes","who":"周敏","expires-on":"2027-03-31"}}
+{"key":"rq-sc-label","fields":{"requirement":"中国环境标志认证 · 政务中心","tender":"tn-service-centre","kind":"certificate","have":"no","who":"吴迪","note":"申请大约要三个月。"}}
+{"key":"rq-sc-iso9001","fields":{"requirement":"ISO 9001 认证 · 政务中心","tender":"tn-service-centre","kind":"certificate","have":"yes","who":"吴迪","expires-on":"2027-08-31"}}
+{"key":"rq-qw-apartments","fields":{"requirement":"近三年 1 个公寓项目 · 栖湾公寓","tender":"tn-qiwan","kind":"past-project","have":"yes","who":"林晓"}}
+{"key":"rq-bk-label","fields":{"requirement":"中国环境标志认证 · 农商银行网点","tender":"tn-bank","kind":"certificate","have":"no","who":"吴迪"}}

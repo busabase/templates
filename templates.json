@@ -5160,6 +5160,63 @@
       }
     },
     {
+      "subdir": "templates/busa-tenders",
+      "name": "busa-tenders",
+      "displayName": {
+        "en": "Tender Desk",
+        "zh-CN": "招投标管理"
+      },
+      "description": {
+        "en": "Every tender in one place: when it is due, who is writing which part of the bid, the qualifications it asks for and whether the company holds them, the bid bond and whether it came back, and why bids are won or lost.",
+        "zh-CN": "每个标放在一处：哪天截止、标书谁在写、要求的资质够不够、证书开标前会不会过期、保证金退没退、中没中、输在哪。"
+      },
+      "category": "sales",
+      "risk": "gated-write",
+      "tags": [
+        "tenders",
+        "bids",
+        "procurement",
+        "sales",
+        "risk:gated-write",
+        "public-procurement",
+        "operations"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/tender.webp",
+        "assets/screenshots/requirements.webp",
+        "assets/screenshots/review.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/tender-zh-CN.webp",
+            "assets/screenshots/requirements-zh-CN.webp",
+            "assets/screenshots/review-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "Which bids are due, and what is missing?",
+        "Which bid bonds have not come back?",
+        "Add a tender from this notice."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 50,
+        "files": 30,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-tickets",
       "name": "busa-tickets",
       "displayName": {

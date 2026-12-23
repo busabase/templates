@@ -1,0 +1,126 @@
+{
+  "name": "Weekly Reviews 投标周报",
+  "description": "One page a week: what is due, what is missing, results, and bonds still out. 每周一页：要交哪些、缺什么、开标结果、哪些保证金还没退。",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write-review",
+      "label": {
+        "en": "Write this week’s review",
+        "zh-CN": "写本周的投标周报"
+      },
+      "body": {
+        "en": "Read the `busa-tenders` skill in this folder and follow it. Write one page: tenders due in the next 14 days and what each still lacks; results announced this week and what we lost on; bonds still out and those past the chase line. Plain facts, no praise.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tenders` Skill，按它的规则做。写一页：14 天内要交的标、各自还缺什么；本周开标的结果、输在哪；还没退的保证金和超期该催的。只写事实，不夸。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "losses",
+      "label": {
+        "en": "Why do we lose?",
+        "zh-CN": "我们都输在哪"
+      },
+      "body": {
+        "en": "Read the `busa-tenders` skill in this folder and follow it. Go through the results of the last 12 months: win rate by count and by money, what we lost on, and how far our price was from the winning price. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-tenders` Skill，按它的规则做。翻近 12 个月的开标结果：按个数和按金额的中标率、输在哪、我们的报价和中标价差多少。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Review 周报",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft 草稿",
+            "color": "amber"
+          },
+          {
+            "id": "final",
+            "name": "Final 定稿",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "week-end",
+      "name": "Week ending 周末日期",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "in-hand",
+      "name": "Tenders in hand 在跟几个标",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "bonds-out",
+      "name": "Bonds still out 未退保证金",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by 写入者",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Page 正文",
+      "type": "markdown",
+      "required": false,
+      "position": 6,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every review, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "week-end",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "week-end",
+          "in-hand",
+          "bonds-out"
+        ]
+      }
+    }
+  ]
+}
