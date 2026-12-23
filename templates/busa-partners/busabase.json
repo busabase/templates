@@ -36,6 +36,14 @@
       "assets/screenshots/referrals.webp",
       "assets/screenshots/partner-review.webp"
     ],
+    "video": "assets/recordings/busa-partners-intro.mp4",
+    "videos": [
+      {
+        "src": "assets/recordings/busa-partners-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/busa-partners-intro-poster.jpg"
+      }
+    ],
     "locales": {
       "zh-CN": {
         "screenshots": [

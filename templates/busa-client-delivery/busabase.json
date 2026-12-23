@@ -36,6 +36,14 @@
       "assets/screenshots/signals.webp",
       "assets/screenshots/delivery-review.webp"
     ],
+    "video": "assets/recordings/busa-client-delivery-intro.mp4",
+    "videos": [
+      {
+        "src": "assets/recordings/busa-client-delivery-intro.mp4",
+        "title": "Scenario introduction (English)",
+        "poster": "assets/screenshots/busa-client-delivery-intro-poster.jpg"
+      }
+    ],
     "agentPrompts": [
       "Which client projects are slipping, and how much contract value is at risk?",
       "What can we invoice this week?",
