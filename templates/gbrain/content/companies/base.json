@@ -1,0 +1,128 @@
+{
+  "name": "Companies 公司",
+  "description": "One row per company you deal with: customers, suppliers, partners, investors. Everything known about it hangs off this row. 和你打交道的每家公司一行：客户、供应商、合作方、投资人。关于它的一切都挂在这一行上。",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "company-brief",
+      "label": {
+        "en": "Tell me where we stand with this company",
+        "zh-CN": "说说这家公司现在什么情况"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. For the company I name: what is agreed now, what changed and when, what we still owe them, what they still owe us, and what is missing. Every line names the meeting it came from. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。针对我说的公司：现在算数的决定、哪些改过、什么时候改的、我们还欠对方什么、对方还欠我们什么、还缺什么信息。每一条都写明出自哪次会议。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "add-company",
+      "label": {
+        "en": "Remember this company",
+        "zh-CN": "记住这家公司"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Add the company and the people I describe. Look for an existing row first; if one looks like the same company or person, ask me instead of adding a second.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。把我说的公司和人记下来。先查有没有已经记过的；看着像同一家或同一个人，就先问我，不要重复添加。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Company 公司",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind 类型",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "customer",
+            "name": "Customer 客户",
+            "color": "cyan"
+          },
+          {
+            "id": "supplier",
+            "name": "Supplier 供应商",
+            "color": "slate"
+          },
+          {
+            "id": "partner",
+            "name": "Partner 合作方",
+            "color": "emerald"
+          },
+          {
+            "id": "investor",
+            "name": "Investor 投资人",
+            "color": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "city",
+      "name": "City 城市",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "owner",
+      "name": "Looked after by 我方负责人",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "about",
+      "name": "About 简介",
+      "type": "longtext",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "updated-on",
+      "name": "Last updated 最近更新",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "All 全部",
+      "description": "Every company, latest update first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "updated-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "kind",
+          "city",
+          "owner",
+          "updated-on"
+        ]
+      }
+    }
+  ]
+}

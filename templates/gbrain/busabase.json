@@ -1,0 +1,48 @@
+{
+  "format": "busabase-package@1",
+  "name": "gbrain",
+  "displayName": {
+    "en": "GBrain-style Company Brain",
+    "zh-CN": "GBrain 公司大脑"
+  },
+  "description": {
+    "en": "Ask one question before you meet someone and get what was agreed, what changed and who owes what, each with the meeting it came from. Independent template inspired by Garry Tan's open-source GBrain; not an official product.",
+    "zh-CN": "见一个人之前问一句，就知道谈定了什么、改过什么、谁还欠谁，每一条都写明出自哪次会议。参考 Garry Tan 开源项目 GBrain 的公开做法独立制作，不是官方产品。"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "tags": ["company-memory", "meetings", "knowledge", "crm", "risk:gated-write"],
+  "template": {
+    "category": "productivity",
+    "schemaVersion": 1,
+    "airapp": "gbrain-app",
+    "tags": ["company-memory", "meetings", "knowledge", "decisions", "briefing"],
+    "screenshots": [
+      "assets/screenshots/cover.webp",
+      "assets/screenshots/overview.webp",
+      "assets/screenshots/brief.webp",
+      "assets/screenshots/decision.webp",
+      "assets/screenshots/attention.webp"
+    ],
+    "locales": {
+      "zh-CN": {
+        "screenshots": [
+          "assets/screenshots/cover-zh-CN.webp",
+          "assets/screenshots/overview-zh-CN.webp",
+          "assets/screenshots/brief-zh-CN.webp",
+          "assets/screenshots/decision-zh-CN.webp",
+          "assets/screenshots/attention-zh-CN.webp"
+        ],
+        "video": "assets/recordings/gbrain-zh-CN.mp4"
+      }
+    },
+    "agentPrompts": [
+      "What do I need to know before I meet Zhang Qiming?",
+      "Remember these meeting notes: file the decisions and promises.",
+      "What have we promised and not done yet?"
+    ],
+    "secrets": [],
+    "requires": { "airapp": true },
+    "video": "assets/recordings/gbrain.mp4"
+  }
+}

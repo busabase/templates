@@ -1,0 +1,228 @@
+{
+  "name": "Decisions & Promises 决定和承诺",
+  "description": "One row per decision or promise, with the exact words and the meeting it came from. A changed decision is never overwritten: the old row points to the new one. 每条决定或承诺一行，附原话和出自哪次会议。决定改了不覆盖：旧的那条指向新的那条。",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "changed",
+      "label": {
+        "en": "This decision has changed",
+        "zh-CN": "这个决定改了"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Record the new decision with its source, then set the old one to replaced and point it at the new one. Never edit the words of the old row.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。把新的决定记下来，写明出处；再把旧的那条改成「已被取代」，并指向新的那条。旧那条的内容一个字都不改。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "confirm",
+      "label": {
+        "en": "Go through what is waiting for me",
+        "zh-CN": "一条条过待确认的"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Show me every row with status proposed, one at a time, with the exact words and the meeting. Set it to current only when I say yes.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。把状态为「待确认」的逐条给我看，附原话和会议。我说对，才改成「算数」。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "late",
+      "label": {
+        "en": "What have we promised and not done?",
+        "zh-CN": "我们答应了、还没做到的有哪些"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. List our open promises, late ones first, with who does it, the date and the meeting. Then list what others owe us. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。列出我们答应了还没做到的，超期的在前：谁来做、哪天前、出自哪次会。再列别人欠我们的。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "statement",
+      "name": "What 内容",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind 类型",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "decision",
+            "name": "Decision 决定",
+            "color": "cyan"
+          },
+          {
+            "id": "we-promised",
+            "name": "We promised 我们答应的",
+            "color": "amber"
+          },
+          {
+            "id": "they-promised",
+            "name": "They promised 对方答应的",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "proposed",
+            "name": "To confirm 待确认",
+            "color": "amber"
+          },
+          {
+            "id": "current",
+            "name": "Current 算数",
+            "color": "cyan"
+          },
+          {
+            "id": "done",
+            "name": "Done 已做到",
+            "color": "emerald"
+          },
+          {
+            "id": "replaced",
+            "name": "Replaced 已被取代",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "company",
+      "name": "Company 公司",
+      "type": "relation",
+      "required": false,
+      "position": 3,
+      "options": {
+        "targetBaseSlug": "companies",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "meeting",
+      "name": "Source meeting 出自哪次会",
+      "type": "relation",
+      "required": false,
+      "position": 4,
+      "options": {
+        "targetBaseSlug": "meetings",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "quote",
+      "name": "Exact words 原话",
+      "type": "longtext",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "owner",
+      "name": "Who does it 谁来做",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "due-on",
+      "name": "Due 哪天前",
+      "type": "date",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "replaced-by",
+      "name": "Replaced by 被哪条取代",
+      "type": "relation",
+      "required": false,
+      "position": 8,
+      "options": {
+        "targetBaseSlug": "facts",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "recorded-on",
+      "name": "Recorded 记录日期",
+      "type": "date",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Everything recorded, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "recorded-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "statement",
+          "kind",
+          "status",
+          "company",
+          "meeting",
+          "due-on"
+        ]
+      }
+    },
+    {
+      "slug": "to-confirm",
+      "name": "To confirm 待确认",
+      "description": "Pulled out by an agent, waiting for a person",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "proposed"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "recorded-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "statement",
+          "kind",
+          "company",
+          "meeting",
+          "quote"
+        ]
+      }
+    }
+  ]
+}

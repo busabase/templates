@@ -1,0 +1,73 @@
+// Every visible string, in both languages. Screens look keys up here; none
+// hard-code copy, so a third locale is one more block.
+const common = {
+  en: {
+    views: 'Views', language: 'Language', guide: 'Help & settings', loading: 'Reading the latest page of each table…', refresh: 'Refresh', retry: 'Retry', close: 'Close', back: 'Back', open: 'Open navigation',
+    openFull: 'Open full page', select: 'Select a row to see it here.', notLoaded: 'Not in the loaded rows', empty: 'Nothing here yet.', matches: 'No loaded rows match.', clear: 'Clear filters', more: 'Load more', all: 'All', allOwners: 'Everyone',
+    search: 'Filter loaded rows', partial: 'Some tables could not be read; their numbers are missing, not zero.', stale: 'This data is more than 15 minutes old. Refresh to see the latest.',
+    attention: 'Look at these first', needsYou: 'Look at these first', seeAll: (count) => `See all ${count}`, item: 'Item', table: 'Table', whyHere: 'Why it is here', owner: 'Owner', statusFilter: 'Status', ownerFilter: 'Owner',
+    askTitle: 'What you can ask your agent', boundaryTitle: 'What this app does not do', runtimeTitle: 'Connection', guideTitle: 'How this works', loopTitle: 'In four steps', provider: 'Data source', runtime: 'Runtime',
+    hintHosted: 'Running inside Busabase with your own session. Check that this folder was installed whole and that you can read it.', hintStandalone: 'Running standalone. Connect to Busabase from the setup screen, or open the app inside Busabase.',
+    hintDevProxy: 'Running standalone with a server-side credential. Check its Space and permissions.', hintUnknown: 'Could not tell where this app is running. Reload, or open it from Busabase.',
+    permission: 'This account cannot read this desk.', setup: 'This desk is not installed completely.', error: 'The data could not be read.',
+  },
+  'zh-CN': {
+    views: '视图', language: '语言', guide: '帮助与设置', loading: '正在读取每张表最新的一页…', refresh: '刷新', retry: '重试', close: '关闭', back: '返回', open: '打开导航',
+    openFull: '打开完整页面', select: '选择一行在这里查看。', notLoaded: '不在已加载的记录中', empty: '这里还没有内容。', matches: '已加载的记录中没有匹配项。', clear: '清除筛选', more: '加载更多', all: '全部', allOwners: '所有人',
+    search: '筛选已加载的记录', partial: '部分表读取失败，相关数字是缺失而不是零。', stale: '数据已超过 15 分钟，刷新查看最新内容。',
+    attention: '先看这几件', needsYou: '先看这几件', seeAll: (count) => `查看全部 ${count} 项`, item: '事项', table: '所在表', whyHere: '为什么在这里', owner: '负责人', statusFilter: '状态', ownerFilter: '负责人',
+    askTitle: '你可以对 Agent 说', boundaryTitle: '这个应用不做什么', runtimeTitle: '连接', guideTitle: '这个怎么用', loopTitle: '四步', provider: '数据来源', runtime: '运行环境',
+    hintHosted: '正在 Busabase 内以你的账号运行。请确认这个文件夹是完整安装的，并且你有读取权限。', hintStandalone: '正在独立运行。请在设置页连接 Busabase，或在 Busabase 里打开这个应用。',
+    hintDevProxy: '正在独立运行并使用服务端凭据。请检查它的空间和权限。', hintUnknown: '无法判断应用运行在哪里。请刷新，或从 Busabase 中打开。',
+    permission: '这个账号没有读取权限。', setup: '没有完整安装。', error: '数据读取失败。',
+  },
+};
+
+export const messages = {
+  en: {
+    ...common.en,
+    overview: 'Before you meet', reasonSummary: 'Late promises, facts with no source, things to confirm', allOwners: 'Everyone on our side', ownerFilter: 'Our side', owner: 'Our side', comma: ', ',
+    today: 'Today', tomorrow: 'Tomorrow', inDays: (days) => `In ${days} days`, daysAgo: (days) => `${days} ${days === 1 ? 'day' : 'days'} ago`,
+    hero: (day, company, known, changed) => `${day} you meet <b>${company}</b>. There are <b>${known}</b> things to know${changed ? `, and <b>${changed}</b> ${changed === 1 ? 'decision has' : 'decisions have'} changed since you started talking` : ''}.`,
+    heroNone: 'No meeting is planned. Ask your agent about anyone you know.',
+    tilePlanned: 'Meetings ahead', plannedDetail: (meetings, companies) => `${meetings} past meetings, ${companies} companies on file`, tileOurs: 'We still owe', tileTheirs: 'They still owe us', lateDetail: (count) => (count ? `${count} already late` : 'none late'),
+    tileCited: 'Facts with a source', citedDetail: (count) => (count ? `${count} still to confirm` : 'nothing to confirm'),
+    mainTitle: 'Who you meet next', weOwe: (count, late) => (late ? `We owe ${count}, ${late} late` : `We owe ${count}`), theyOwe: (count) => `They owe ${count}`, changedCount: (count) => `${count} changed`, gapCount: (count) => `${count} ${count === 1 ? 'gap' : 'gaps'}`, openBrief: 'Read this first',
+    changesTitle: 'Decisions that changed', nothingPlanned: 'No meetings ahead.', askFirst: 'Ask your agent: “Remember this”, and paste your notes.', nothingWaiting: 'Nothing late, nothing without a source, nothing to confirm.',
+    thingsToKnow: (count) => (count === 1 ? 'thing to know' : 'things to know'), allCited: (meetings) => `Every one has a source, from ${meetings} ${meetings === 1 ? 'meeting' : 'meetings'}`, someCited: (cited, known) => `${cited} of ${known} have a source`,
+    decisionsTitle: 'What is agreed now', oursTitle: 'What we promised', theirsTitle: 'What they promised', confirmTitle: 'Not agreed yet', gapsTitle: 'What is missing', peopleTitle: 'Who you are dealing with', pastTitle: 'Earlier meetings', fromMeeting: 'What came out of it', meetingsTitle: 'Meetings together',
+    from: (date, title) => `From ${date} · ${title}`, noSource: 'No source', was: 'Was:', nowIs: 'Now:', lateSince: (date) => `Late, was due ${date}`, dueOn: (date) => `Due ${date}`, nothingKnown: 'Nothing on file about this person yet.',
+    gapNever: 'You have no notes from any meeting with them.', gapStale: (days) => `The last notes are ${days} days old. Check email and chat before relying on them.`, gapPerson: (name, role) => `${name} (${role}) is new to you. Nothing on file.`, gapSource: (title) => `“${title}” has no source.`,
+    oursColumn: 'We owe', theirsColumn: 'They owe', lastMet: 'Last met', sourceColumn: 'Source', openCompany: (name) => `Everything about ${name}`,
+    reason: { ours: 'We are late', theirs: 'They are late', unlogged: 'No notes yet', nosource: 'No source', confirm: 'To confirm' },
+    loop: [
+      'Give your agent whatever you have: meeting notes, a transcript, a chat. It files the meeting, the people and the company, and links them.',
+      'It pulls out each decision and promise with the exact words. They count once you say yes.',
+      'When a decision changes, the old one stays and points to the new one, so nobody works from the wrong version.',
+      'Before a meeting, ask “what do I need to know?”. Every line says which meeting it came from, and what is missing is said too.',
+    ],
+  },
+  'zh-CN': {
+    ...common['zh-CN'],
+    overview: '见面之前', reasonSummary: '超期的承诺、没有出处的、等你确认的', allOwners: '我方所有人', ownerFilter: '我方负责人', owner: '我方负责人', comma: '、',
+    today: '今天', tomorrow: '明天', inDays: (days) => `${days} 天后`, daysAgo: (days) => `${days} 天前`,
+    hero: (day, company, known, changed) => `${day}见<b>${company}</b>，有 <b>${known}</b> 件事要知道${changed ? `，其中 <b>${changed}</b> 个决定中途改过` : ''}。`,
+    heroNone: '没有要开的会。想了解谁，直接问你的 Agent。',
+    tilePlanned: '接下来的会', plannedDetail: (meetings, companies) => `已记 ${meetings} 次会，${companies} 家公司`, tileOurs: '我们还欠', tileTheirs: '对方还欠', lateDetail: (count) => (count ? `${count} 件已超期` : '没有超期'),
+    tileCited: '有出处的', citedDetail: (count) => (count ? `${count} 条等你确认` : '没有待确认的'),
+    mainTitle: '接下来要见谁', weOwe: (count, late) => (late ? `我们欠 ${count} 件，超期 ${late}` : `我们欠 ${count} 件`), theyOwe: (count) => `对方欠 ${count} 件`, changedCount: (count) => `改过 ${count} 条`, gapCount: (count) => `缺 ${count} 样`, openBrief: '先看这页',
+    changesTitle: '改过的决定', nothingPlanned: '没有要开的会。', askFirst: '对 Agent 说「把这个记住」，再贴上你的笔记。', nothingWaiting: '没有超期的，没有缺出处的，也没有等你确认的。',
+    thingsToKnow: () => '件要知道的事', allCited: (meetings) => `每一件都有出处，来自 ${meetings} 次会`, someCited: (cited, known) => `${known} 件里 ${cited} 件有出处`,
+    decisionsTitle: '现在算数的决定', oursTitle: '我们答应的', theirsTitle: '对方答应的', confirmTitle: '还没谈定的', gapsTitle: '还缺什么', peopleTitle: '对方是谁', pastTitle: '以前的会', fromMeeting: '这次会定下的', meetingsTitle: '一起开过的会',
+    from: (date, title) => `出自 ${date} · ${title}`, noSource: '没有出处', was: '原来：', nowIs: '现在：', lateSince: (date) => `已超期，原定 ${date}`, dueOn: (date) => `${date}前`, nothingKnown: '还没有这个人的记录。',
+    gapNever: '还没有和对方开会的记录。', gapStale: (days) => `最近一次记录是 ${days} 天前，先翻翻邮件和聊天再用。`, gapPerson: (name, role) => `${name}（${role}）没见过，也没有记录。`, gapSource: (title) => `「${title}」没有出处。`,
+    oursColumn: '我们欠', theirsColumn: '对方欠', lastMet: '上次见', sourceColumn: '出处', openCompany: (name) => `${name}的全部记录`,
+    reason: { ours: '我们超期', theirs: '对方超期', unlogged: '会后没记', nosource: '没有出处', confirm: '待确认' },
+    loop: [
+      '手上有什么就给 Agent 什么：会议笔记、录音转文字、聊天记录。它把会议、人、公司归好，互相关联。',
+      '它把每条决定和承诺单独摘出来，附上原话。你点头了才算数。',
+      '决定改了，旧的留着，并指向新的，谁都不会拿错版本。',
+      '见面前问一句「我要知道什么」。每一条都写明出自哪次会，缺什么也直说。',
+    ],
+  },
+};
