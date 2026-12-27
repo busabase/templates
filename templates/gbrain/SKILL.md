@@ -50,7 +50,8 @@ Answer in the language the person uses.
 
 ## Find this brain — by its stamp, never by name
 
-Install stamps the Folder and every node in it. Resolve them from that stamp; a same-name Base in
+Install stamps the Folder and every node in it except the Docs, which go by their slug inside that
+Folder. Resolve them from that stamp; a same-name Base in
 another folder is someone else's data.
 
 ```bash
@@ -59,7 +60,7 @@ npx --yes busabase-cli@latest nodes list --output json | node -e '
   const all = walk(JSON.parse(require("fs").readFileSync(0)));
   for (const root of all.filter((n) => n.metadata?.appId === "gbrain" && n.metadata?.resourceKey === "app-root")) {
     console.log(`brain ${root.name} (folder ${root.id})`);
-    for (const n of root.children || []) console.log(`  ${n.metadata?.resourceKey}: ${n.type} ${n.baseId || n.id}`);
+    for (const n of root.children || []) console.log(`  ${n.metadata?.resourceKey || n.slug}: ${n.type} ${n.baseId || n.id}`);
   }'
 ```
 
@@ -67,7 +68,7 @@ Each Base is found by its `resourceKey`: `companies`, `people`, `meetings`, `fac
 `projects`, `pages`, `sources`, `takes`, `questions`. The Files drive and the Docs are in the same
 folder. If two are installed, ask which one before writing.
 
-A fresh install opens on sample rows about a fictional home-goods maker, in Chinese, dated around
+A fresh install opens on sample rows about a fictional home-goods maker, in English, dated around
 the end of December 2026. While they are still there, say that an answer comes from sample data.
 "Tomorrow's meeting" on sample data means the nearest row with status `planned`; name its date.
 Offer to archive the sample rows before the first real meeting goes in, and list them first.
@@ -111,7 +112,11 @@ Offer to archive the sample rows before the first real meeting goes in, and list
 bottom, each with its source: only add. Relations are arrays of record ids.
 
 Always fill the date field of a row (`updated-on`, `on`, `recorded-on`, `added-on`, `said-on`,
-`checked-on`): the app sorts by it.
+`checked-on`): the app sorts by it. `recorded-on` is the day it was said, not the day it was filed;
+`updated-on` is the day you change the row.
+
+The app carries its own copy of the sample rows. Ignore search hits in `app/js/demo-data.js`; they are
+not records.
 
 ## The rules — once, everywhere
 
@@ -125,7 +130,7 @@ gap           = no past meeting · last notes older than 30 days · someone comi
                 · a fact with no source
 ```
 
-`staleDays` (30) lives in `config.js`, and the app computes the same rules (`model.js`).
+`staleDays` (30) lives in the app's `app/js/config.js`, and the app computes the same rules (`app/js/model.js`).
 
 ## Pick the skill
 
@@ -166,14 +171,19 @@ the Boundaries below always hold.
 1. Find the person or company. Two people with the same name: ask which.
 2. Read the company's facts and its last three meetings. Follow `replaced-by` to the newest row;
    never give a replaced decision as the current one.
-3. Answer on one screen, in this order, leaving out what is empty:
+3. Look in `sources` for rows of that company with status `to-read`, and open the file. A call that is
+   not filed yet may change everything above. Say what it would change, as not confirmed, and offer to
+   file it.
+4. Answer on one screen, in this order, leaving out what is empty:
    - **Late, ours**: what we promised and have not done. This is what they will raise first.
    - **Agreed now**: decisions in force. If one changed, say what it was before.
+   - **Still ours to do**: our open promises that are not late, with their dates.
    - **They owe us**: open promises, late ones marked.
+   - **Not filed yet**: what step 3 found.
    - **Not agreed yet**: rows with status `proposed`, worded as asks, not as facts.
    - **Who is coming**: role and what they care about.
    - **Missing**: every gap from the rules above.
-4. End each line with its source: `(Dec 17, visit to the Guangzhou store)`. A line with no source
+5. End each line with its source: `(Dec 17, visit to the Guangzhou store)`. A line with no source
    says so. If the tables do not hold the answer, say "not on file"; do not fill it in from general
    knowledge.
 
@@ -195,7 +205,16 @@ An idea, a question or "maybe" is not a decision. Leave it in the notes.
 ### A decision changed
 
 Create the new row with its own source. Then set the old one to `replaced` and point `replaced-by` at
-the new row. Never edit the old statement or its quote.
+the new row. Never edit the old statement or its quote. A promise that gets a new date is handled the
+same way.
+
+Then look for the old value everywhere else, or the next answer will repeat it:
+
+- `questions`: write the new answer, its `source` and `checked-on`. Not confirmed yet: set `recheck`.
+- `projects` and `pages` of that company: rewrite `truth` if it gives the old value, and add a
+  `timeline` line.
+
+These follow from the same yes. Say which rows you changed.
 
 ### A promise was kept
 

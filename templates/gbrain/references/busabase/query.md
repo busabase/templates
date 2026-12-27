@@ -17,7 +17,8 @@ Read the main `SKILL.md` first (tables, fields, rules). This skill only reads.
    - A decision or a promise: `facts` of that company, newest first. Follow `replaced-by` to the end.
    - What happened: `meetings` by date, then the `timeline` of the matching `projects` and `pages`.
    - A topic or a way of working: `pages`. Something under way: `projects`. Both by title and in `truth`.
-   - A question people keep asking: `questions`. Use the answer only if its status is `current`.
+   - A question people keep asking: `questions`. Use the answer only if its status is `current`
+     and the `facts` of that company still agree. If they do not, the fact wins; offer to fix the row.
    - What someone thinks will happen: `takes`. Say whose view it is; it is not a fact.
 3. **Follow the links.** "Who do we know at X" is `people` whose `company` is X, then the `meetings`
    they were in. "How are A and B connected" is the meetings and pages that name both.

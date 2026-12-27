@@ -79,7 +79,14 @@ const first = (records, value) => relationIds(value).map((id) => records.find((r
 
 export const companyOf = (records, row) => (row.baseKey === 'companies' ? row : first(records, row.fields.company));
 export const sourceOf = (records, fact) => first(records, fact.fields.meeting);
-export const replacementOf = (records, fact) => first(records, fact.fields['replaced-by']);
+const nextOf = (records, fact) => first(records, fact.fields['replaced-by']);
+/** What holds now in place of this decision, however many times it changed since. */
+export function replacementOf(records, fact) {
+  const seen = new Set([fact.id]);
+  let now = null;
+  for (let next = nextOf(records, fact); next && !seen.has(next.id); next = nextOf(records, next)) { seen.add(next.id); now = next; }
+  return now;
+}
 /** What this decision took the place of. */
 export const replacedByThis = (records, fact) => linkedFrom(records, 'facts', 'replaced-by', fact.id);
 export const factsOf = (records, company) => linkedFrom(records, 'facts', 'company', company.id);
@@ -131,9 +138,9 @@ export const pagesOf = (records, company) => [
   ...linkedFrom(records, 'pages', 'company', company.id).filter((row) => row.fields.status === 'current'),
 ];
 
-/** Decisions that took the place of an earlier one, newest first. */
-export const changes = (records) => of(records, 'facts').filter((row) => row.fields.status === 'replaced')
-  .map((old) => ({ old, now: replacementOf(records, old) })).filter((pair) => pair.now)
+/** Decisions that took the place of an earlier one, newest first: one pair each, the last two steps of a longer chain. */
+export const changes = (records) => of(records, 'facts').filter((row) => row.fields.status === 'replaced' && row.fields.kind === 'decision')
+  .map((old) => ({ old, now: replacementOf(records, old) })).filter((pair) => pair.now && pair.now === nextOf(records, pair.old))
   .sort((a, b) => newest(a.now, b.now));
 
 const RANK = { ours: 0, theirs: 1, unlogged: 2, nosource: 3, confirm: 4 };

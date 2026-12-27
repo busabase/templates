@@ -34,6 +34,9 @@ If a step has no line in this map, say which step and what you did instead. Do n
 | `writing/`, `research/`, `analysis/`, `guides/`, `reports/`, `daily/` | A Doc in this folder | Long text people read |
 | `personal/`, `household/`, `civic/`, `hiring/`, diary, health, family | Nothing | This is a company brain. Say it was left out |
 
+If a skill, this map and `skills-index.md` name different places, the index wins, then this map. If the
+person only wants an answer in chat, save nothing.
+
 One subject, one row. The primary subject decides the table, as in `_brain-filing-rules.md`.
 
 ## Parts of a page become fields

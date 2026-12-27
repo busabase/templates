@@ -3,7 +3,7 @@
 // fictional.
 //
 // Every text is written twice, [English, 中文]. A fresh install opens on the
-// Chinese rows (`demoRecords`, which scripts/sync-content.mjs writes into
+// English rows (`demoRecords`, which scripts/sync-content.mjs writes into
 // content/<base>/records.ndjson); `?demo=1` shows the language of the page.
 //
 // Relation values name another row's `key`.
@@ -47,14 +47,14 @@ const MEETINGS = [
   ['mt-hc-3', ['Haichuan: visit to the Guangzhou store', '海川：拜访广州门店'], '2026-12-17', 'done', 'co-haichuan', ['pe-zhang'], P.wuQian, HAND,
     ['Zhang Qiming is opening three stores and cash is tight until spring. The deposit goes down to 20%. He asked for exclusivity in Guangzhou; we did not answer.\n\n- Deposit 20%, balance before shipping\n- We bring the new coffee table sample by December 25\n- We send the contract with tiered prices by December 29\n- He confirms the opening dates of the three stores by December 26', '张启明要开 3 家新店，开春前资金紧，定金降到 20%。对方提出要广州独家，我们没有答复。\n\n- 定金 20%，发货前付清余款\n- 12 月 25 日前把新茶几样品送到\n- 12 月 29 日前把阶梯价版合同发过去\n- 对方 12 月 26 日前确认 3 家新店的开业日期']],
   ['mt-bc-1', ['Beichen: first meeting', '北辰：第一次见面'], '2026-10-28', 'done', 'co-beichen', ['pe-luo', 'pe-tang'], P.fengBo, RECORDING,
-    ['They will test one hotel before signing for twelve. The sample rooms were planned for before New Year.\n\n- One sample hotel first, then the contract for 12\n- Sample rooms ready by December 31', '对方要先试一家，再签 12 家。样板间原定元旦前做好。\n\n- 先做 1 家样板店，通过再签 12 家\n- 样板间 12 月 31 日前交付']],
+    ['They will test one hotel before signing for twelve. Three sample rooms were planned for before New Year.\n\n- One sample hotel first, then the contract for 12\n- Sample rooms ready by December 31', '对方要先试一家，再签 12 家。3 间样板间原定元旦前做好。\n\n- 先做 1 家样板店，通过再签 12 家\n- 样板间 12 月 31 日前交付']],
   ['mt-bc-2', ['Beichen: sample rooms', '北辰：样板间进度'], '2026-12-03', 'done', 'co-beichen', ['pe-luo', 'pe-tang'], P.fengBo, RECORDING,
     ['The building permit is late, so the sample rooms move to January 15. Luo Yan asked again for the fire-safety report.\n\n- Sample rooms ready by January 15\n- We send the fire-safety report by December 20\n- Tang Ning sends the final room plans by December 30\n- Luo Yan raised 60-day payment', '施工许可晚了，样板间改到 1 月 15 日。罗岩又问了一次防火检测报告。\n\n- 样板间 1 月 15 日交付\n- 12 月 20 日前我们给防火检测报告\n- 唐宁 12 月 30 日前给最终房型图\n- 罗岩提出 60 天账期']],
   ['mt-ml-1', ['Mulin: oak price', '沐林：橡木板价格'], '2026-11-05', 'done', 'co-mulin', ['pe-mu'], P.geXin, CALL, ['Oak price stays the same until the end of the year.', '橡木板价格年底前不变。']],
   ['mt-ml-2', ['Mulin: 2027 supply', '沐林：2027 年供货'], '2026-12-10', 'done', 'co-mulin', ['pe-mu'], P.geXin, HAND,
     ['Oak goes up 4% from January and is then fixed until June.\n\n- Up 4%, fixed until June 30\n- They send the new emission test report by December 18\n- We send the January volume forecast by January 5', '1 月起橡木板涨 4%，之后锁到 6 月。\n\n- 涨 4%，锁价到 6 月 30 日\n- 对方 12 月 18 日前寄新的环保检测报告\n- 我们 1 月 5 日前给 1 月订量预测']],
   ['mt-yf-1', ['Yunfan: damaged deliveries', '云帆：大件破损'], '2026-11-12', 'done', 'co-yunfan', ['pe-cheng'], P.suKe, CALL,
-    ['Damage reached 1.6% in October. Above 1%, Yunfan pays in full.', '10 月破损率到了 1.6%。超过 1% 的部分由云帆全赔。']],
+    ['Damage reached 1.6% in October. Above 1%, Yunfan pays in full, if we send photos within 24 hours.', '10 月破损率到了 1.6%。超过 1% 由云帆全赔，我们要在 24 小时内给照片。']],
   ['mt-qs-1', ['Qingshan: autumn update', '青杉：秋季沟通'], '2026-09-22', 'done', 'co-qingshan', ['pe-gu'], P.shenYi, HAND, ['We are not raising money this year. A short update every quarter.', '今年不融资，每季度更新一次情况。']],
   ['mt-qs-2', ['Qingshan: lunch in Shanghai', '青杉：上海午餐'], '2026-11-20', 'done', 'co-qingshan', ['pe-gu'], P.shenYi, HAND,
     ['Gu Qing thinks spring is a better window.\n\n- Talk about a round in March 2027\n- We send the fourth-quarter numbers by January 10\n- Gu Qing introduces two hotel chains by December 31', '顾清认为开春时机更好。\n\n- 2027 年 3 月再谈融资\n- 我们 1 月 10 日前发四季度经营数据\n- 顾清 12 月 31 日前介绍 2 家连锁酒店']],
@@ -139,7 +139,7 @@ const PAGES = [
 // [key, title, kind, status, author, file, takeaway, quotes, company, added]
 const SOURCES = [
   ['so-oak', ['Oak board price list, December', '12 月橡木板价目表'], 'document', 'read', ['Mulin Boards', '沐林板材'], null,
-    ['Prices hold until the end of January. Ask again before the February order.', '价格保持到 1 月底。2 月下单前要再问一次。'], ['“Prices valid until January 31, 2027.”', '「价格有效期至 2027 年 1 月 31 日。」'], 'co-mulin', '2026-12-10'],
+    ['Oak is fixed until the end of June. Other boards only until January 31, so ask again before the February order.', '橡木板锁价到 6 月底。其他板材只到 1 月 31 日，2 月下单前要再问一次。'], ['“Oak: valid until June 30, 2027. All other boards: January 31, 2027.”', '「橡木板有效期至 2027 年 6 月 30 日，其他板材至 2027 年 1 月 31 日。」'], 'co-mulin', '2026-12-10'],
   ['so-call', ['Haichuan call, sample transcript', '海川电话，示例录音稿'], 'transcript', 'to-read', ['Phone call, Wu Qian', '电话，吴倩'], ['samples/haichuan-call.md', 'samples/haichuan-call-zh-CN.md'],
     ['Not filed yet. Try it: ask your agent to file this transcript.', '还没归档。可以试一下：让你的 Agent 把这份录音稿归档。'], null, 'co-haichuan', '2026-12-26'],
   ['so-fire', ['Fire-safety report, first pages', '防火检测报告，前几页'], 'document', 'to-read', ['Test lab', '检测机构'], null,
@@ -150,7 +150,7 @@ const SOURCES = [
 const TAKES = [
   ['tk-volume', ['Haichuan passes ¥2 million in 2027', '海川 2027 年能过 200 万'], 'bet', 'open', P.wuQian, 80, '2026-11-18', '2027-12-31', 'co-haichuan', 'mt-hc-2', null, null],
   ['tk-hotel', ['Beichen signs before the Spring Festival', '北辰春节前会签'], 'bet', 'open', P.fengBo, 55, '2026-12-03', '2027-02-05', 'co-beichen', null, ['Meeting with Beichen, Dec 3', '12 月 3 日和北辰的会'], null],
-  ['tk-oak', ['Oak prices go up in the fourth quarter', '四季度橡木会涨价'], 'bet', 'right', P.geXin, 70, '2026-09-20', '2026-12-10', 'co-mulin', null, ['Purchasing review, Sep 20', '9 月 20 日采购复盘'], ['Mulin’s December list confirmed it.', '沐林 12 月的价目表证实了。']],
+  ['tk-oak', ['Mulin announces a higher oak price before New Year', '沐林元旦前会通知橡木涨价'], 'bet', 'right', P.geXin, 70, '2026-09-20', '2026-12-10', 'co-mulin', null, ['Purchasing review, Sep 20', '9 月 20 日采购复盘'], ['On December 10 they told us: up 4% from January.', '12 月 10 日对方通知：1 月起涨 4%。']],
   ['tk-repeat', ['Repeat purchases matter more than growth', '复购比增长重要'], 'view', 'open', ['Gu Qing, Qingshan Capital', '顾清，青杉资本'], null, '2026-11-20', null, 'co-qingshan', 'mt-qs-2', null, null],
 ];
 
@@ -180,4 +180,4 @@ export function demoRecordsFor(locale) {
 }
 
 /** What a fresh install opens on. */
-export const demoRecords = demoRecordsFor('zh-CN');
+export const demoRecords = demoRecordsFor('en');

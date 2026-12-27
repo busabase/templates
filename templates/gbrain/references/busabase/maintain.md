@@ -10,15 +10,16 @@ person chooses. Nothing is changed during the check.
 | Source | A fact not `replaced` with no `meeting`; a page or a bet with neither `source` nor `meeting` | Find the meeting. Cannot find it: set the fact back to `proposed` |
 | Quote | A `quote` that is not in the transcript of its meeting. Notes that are only a summary cannot prove a quote: count those once as "cannot check", not as mistakes | Copy the right words, or empty it and say so |
 | Chain | `replaced` with no `replaced-by`, or pointing at a row that is itself replaced with nothing after it | Point it at the row in force |
-| Conflict | Two `current` decisions of one company that cannot both be true | Ask which one holds |
+| Conflict | Two `current` decisions of one company that cannot both be true; a page, project or source that says something else than the decision in force | Ask which one holds |
 | Loose rows | A person with no company; a meeting with no company; a company nothing points to | Add the link, or ask if it is still needed |
 | Mentioned, not linked | Notes or a page naming someone who has a row, with no link | Add the link |
 | Doubles | Two rows that look like one person, company or page | Show both. Merge only after a yes |
-| Late | Open promises past their date for more than 14 days | Ask: done, a new date, or dropped? |
+| Late | Open promises past their date. Give the total, and how many are over 14 days | Over 14 days, ask: done, a new date, or dropped? |
 | Unwritten | A `planned` meeting whose day has passed | Ask for the notes |
-| Stale | `truth` older than the newest line of its `timeline` | Rewrite `truth` from the timeline |
+| Stale | `truth` that does not match the newest line of its `timeline` | Rewrite `truth` from the timeline |
 | Questions | An answer whose fact was replaced since `checked-on` | Set it to `recheck`, propose the new answer |
 | Bets | `takes` still `open` after `check-on` | Ask how it turned out |
+| Not filed | `sources` with status `to-read`; a call or a document about a company you meet soon comes first | `meeting-ingestion` or `capture` |
 | Inbox | `inbox` pages older than 7 days | `capture`, "Filing the inbox" |
 
 ## Steps

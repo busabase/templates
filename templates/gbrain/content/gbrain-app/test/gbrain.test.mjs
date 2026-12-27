@@ -4,7 +4,7 @@ import { appConfig } from '../app/js/config.js';
 import { renderMarkdown } from '../app/js/markdown.js';
 import { messages } from '../app/js/messages.js';
 import {
-  attentionItems, briefFor, changes, hasNoSource, isLate, isUnlogged, overviewMetrics, pagesOf, safeDisplay, upcoming,
+  attentionItems, briefFor, changes, hasNoSource, isLate, isUnlogged, overviewMetrics, pagesOf, replacementOf, safeDisplay, upcoming,
 } from '../app/js/model.js';
 
 globalThis.window = { location: { search: '' } };
@@ -37,6 +37,15 @@ test('a replaced decision is never given as the current one', () => {
   }
   assert.ok(!texts(briefFor(rows, haichuan, TODAY).decisions).includes('Deposit 30%'));
   assert.deepEqual(changes(rows).map((pair) => [pair.old.fields.statement, pair.now.fields.statement])[0], ['Deposit 30%', 'Deposit 20%, balance before shipping']);
+});
+
+test('a decision that changed twice shows the newest one', () => {
+  const [first, second] = ['Deposit 30%', 'Deposit 20%, balance before shipping'].map((value) => named('facts', 'statement', value));
+  const third = { id: 'third', baseKey: 'facts', fields: { ...second.fields, statement: 'Deposit 15%', 'recorded-on': '2026-12-26' } };
+  const later = [...rows.filter((row) => row !== second), { ...second, fields: { ...second.fields, status: 'replaced', 'replaced-by': [third.id] } }, third];
+  assert.equal(replacementOf(later, first).id, third.id);
+  const deposits = changes(later).filter((pair) => pair.old.fields.statement.startsWith('Deposit'));
+  assert.deepEqual(deposits.map((pair) => [pair.old.id, pair.now.id]), [[second.id, third.id]]);
 });
 
 test('gaps are said out loud: a new person, old notes, a fact with no source', () => {
@@ -92,7 +101,7 @@ test('both languages hold the same rows and the same message keys', () => {
     for (const [index, row] of en[key].entries()) assert.deepEqual(Object.keys(row.fields), Object.keys(zh[key][index].fields), row.key);
   }
   assert.ok(Object.values(en).flat().every((row) => !/[一-鿿]/.test(JSON.stringify(row.fields))), 'no Chinese in the English rows');
-  assert.match(demoRecords.companies[0].fields.name, /[一-鿿]/, 'a fresh install opens in Chinese');
+  assert.deepEqual(demoRecords, en, 'a fresh install opens in English');
   assert.deepEqual(Object.keys(messages.en).sort(), Object.keys(messages['zh-CN']).sort());
 });
 

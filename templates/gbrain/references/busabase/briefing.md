@@ -10,10 +10,11 @@ Write the window at the top so nobody has to guess.
 ## Steps
 
 1. **What changed.** `facts` recorded in the window; put decisions that replaced an older one first,
-   with the old one next to them. Then `projects` and `pages` updated in the window.
+   with the old one next to them. Then `projects` and `pages` updated in the window,
+   and `sources` added in it. One still `to-read` may change what is below: say so.
 2. **Who is waiting for us.** Open promises we made: late ones first, then those due within 48 hours.
    Then what others owe us and is late.
-3. **Today's meetings.** `meetings` with status `planned` and today's date. For each: who is coming,
+3. **Today's and tomorrow's meetings.** `meetings` with status `planned` and those dates. For each: who is coming,
    their role, what they care about, and the one or two things most likely to come up. Someone who
    matches two people is "not sure which", never a guess.
 4. **Out of date, only where it matters today.** A company you meet today whose last notes are older
@@ -27,12 +28,15 @@ Write the window at the top so nobody has to guess.
 # Briefing, <date> (since <start of window>)
 ## Waiting for us
 - **Late** Bring the new coffee table sample, due Dec 25, Wu Qian (Dec 17, Haichuan visit)
-## Today
+## They owe us
+## Today and tomorrow
 ### <meeting>
 Who, one line each. What will come up, with its source.
 ## Changed
 - Deposit is now 20%; it was 30% (Dec 17, Haichuan visit)
+## Under way
 ## Out of date
+## Not filed yet
 ## Not on file
 ```
 

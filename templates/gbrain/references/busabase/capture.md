@@ -18,7 +18,8 @@ Not by where it came from, and not by what format it is in.
 | An article, a book, a video, a document | `sources`; the original goes in Files |
 | What someone believes or predicts | `takes` |
 
-Two would fit: is someone working on it? Then it is a project. Could you teach it? Then it is a
+Their own idea in their own words is an `idea` if it is something to do, an `original` if it is how they
+see things. Two would fit: is someone working on it? Then it is a project. Could you teach it? Then it is a
 concept. Still unsure: save it with status `inbox` and say so. A quick save beats a lost thought.
 
 ## Steps
@@ -30,7 +31,8 @@ concept. Still unsure: save it with status `inbox` and say so. A quick save beat
    kept it go in `takeaway`, one or two exact quotes in `quotes`, plus `author` and `link`. No reason
    given: ask, or leave it out. Do not copy a whole article that belongs to someone else.
 4. **Say where it came from.** `source` or `meeting` must be filled. "Said by <name>, <date>" is fine.
-5. **Link it** to the company or the meeting it concerns.
+5. **Link it** to the company or the meeting it concerns. About a group, not one company: leave the link
+   empty.
 6. **Report back:** the link, the kind, and whether it is a new page or an addition.
 
 ## Two parts of a page
