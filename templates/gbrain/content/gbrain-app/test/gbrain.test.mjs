@@ -4,7 +4,7 @@ import { appConfig } from '../app/js/config.js';
 import { renderMarkdown } from '../app/js/markdown.js';
 import { messages } from '../app/js/messages.js';
 import {
-  attentionItems, briefFor, changes, hasNoSource, isLate, isUnlogged, overviewMetrics, safeDisplay, upcoming,
+  attentionItems, briefFor, changes, hasNoSource, isLate, isUnlogged, overviewMetrics, pagesOf, safeDisplay, upcoming,
 } from '../app/js/model.js';
 
 globalThis.window = { location: { search: '' } };
@@ -94,6 +94,19 @@ test('both languages hold the same rows and the same message keys', () => {
   assert.ok(Object.values(en).flat().every((row) => !/[一-鿿]/.test(JSON.stringify(row.fields))), 'no Chinese in the English rows');
   assert.match(demoRecords.companies[0].fields.name, /[一-鿿]/, 'a fresh install opens in Chinese');
   assert.deepEqual(Object.keys(messages.en).sort(), Object.keys(messages['zh-CN']).sort());
+});
+
+test('every page, bet and answer says where it came from, and the brief lists what is in use', () => {
+  const of = (key) => rows.filter((row) => row.baseKey === key);
+  for (const row of [...of('pages'), ...of('takes')]) assert.ok(row.fields.source || row.fields.meeting, JSON.stringify(row.fields));
+  for (const row of of('questions')) assert.ok(row.fields.source, row.fields.question);
+  for (const row of [...of('projects'), ...of('pages')]) assert.match(row.fields.timeline, /^- \d{4}-\d{2}-\d{2}/, row.fields.title);
+  assert.deepEqual(pagesOf(rows, haichuan).map((row) => row.fields.title), ['Haichuan 2027 contract', 'Tiered prices beat one flat discount']);
+});
+
+test('a view or a bet never counts as a decision', () => {
+  assert.ok(briefFor(rows, haichuan, TODAY).decisions.every((row) => row.baseKey === 'facts'));
+  assert.deepEqual(appConfig.bases.find((base) => base.key === 'takes').fields.find((item) => item.slug === 'status').options.choices.map((choice) => choice.id), ['open', 'right', 'wrong', 'partly']);
 });
 
 test('demo pages honour sort and limit', () => {

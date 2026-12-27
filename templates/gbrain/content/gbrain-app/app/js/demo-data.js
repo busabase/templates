@@ -104,6 +104,63 @@ const FACTS = [
   ['fa-lx-share', ['Lanxi takes 8% of sales', '兰溪拿销售额的 8%'], 'decision', 'proposed', 'co-lanxi', null, null, null, null, null, '2026-12-20'],
 ];
 
+// [key, title, kind, status, company, owner, next step, by, truth, timeline, updated]
+const PROJECTS = [
+  ['pr-refit', ['Beichen refit: 12 hotels in 2027', '北辰翻新：2027 年 12 家酒店'], 'deal', 'active', 'co-beichen', P.fengBo, ['Send the fire-safety report', '发防火检测报告'], '2027-01-06',
+    ['Three sample rooms first, then the other hotels. Nothing moves until the fire-safety report is in.', '先做 3 间样板间，再推其他酒店。防火检测报告不到，后面都不动。'],
+    ['- 2026-12-03: They asked for the fire-safety report before anything else. (Beichen meeting)', '- 2026-12-03：对方要求先看防火检测报告。（北辰的会）'], '2026-12-03'],
+  ['pr-spring', ['Spring range with Lanxi', '和兰溪的春季联名'], 'project', 'active', 'co-lanxi', P.suKe, ['Settle the share of sales', '谈定分成比例'], '2027-01-15',
+    ['Six pieces, on sale in March. The share of sales is not agreed yet.', '首批 6 款，3 月上线。分成比例还没谈定。'],
+    ['- 2026-12-08: Agreed on six pieces for the first drop. (Lanxi meeting)\n- 2026-12-20: Someone wrote down an 8% share, with no source.', '- 2026-12-08：定了首批 6 款。（兰溪的会）\n- 2026-12-20：有人记了 8% 分成，没有出处。'], '2026-12-20'],
+  ['pr-haichuan', ['Haichuan 2027 contract', '海川 2027 年合同'], 'deal', 'active', 'co-haichuan', P.wuQian, ['Bring the contract with tiered prices', '带上阶梯价版合同'], '2026-12-29',
+    ['Price and delivery are agreed. Sole distribution in Guangzhou is still an ask, not a decision.', '价格和交期谈定了。广州独家还只是对方的要求，没有定。'],
+    ['- 2026-10-14: First talk, one flat price. (Haichuan meeting)\n- 2026-11-18: The flat price became a tiered one. (Haichuan meeting)\n- 2026-12-17: Deposit went from 30% to 20%. (Guangzhou visit)', '- 2026-10-14：第一次谈，统一价。（海川的会）\n- 2026-11-18：统一价改成阶梯价。（海川的会）\n- 2026-12-17：定金从 30% 改成 20%。（拜访广州门店）'], '2026-12-17'],
+];
+
+// [key, title, kind, status, truth, timeline, company, meeting, source, owner, updated]
+const PAGES = [
+  ['pg-tier', ['Tiered prices beat one flat discount', '阶梯价比统一折扣好谈'], 'concept', 'current',
+    ['A flat discount gives the margin away on day one. A tier gives the buyer a reason to order more, and us a reason to say yes.', '统一折扣一上来就把利润让掉了。阶梯价让对方有理由多订，我们也有理由答应。'],
+    ['- 2026-11-18: Haichuan moved from a flat 10% to a tier at ¥2 million. (Haichuan meeting)', '- 2026-11-18：海川从统一 9 折改成满 200 万的阶梯价。（海川的会）'], 'co-haichuan', 'mt-hc-2', null, P.wuQian, '2026-11-18'],
+  ['pg-late', ['Late samples cost more than late invoices', '样品晚了，比发票晚了更伤'], 'original', 'current',
+    ['“They forget a late invoice. Nobody forgets the sample that did not come.”', '「发票晚了没人记得，样品没到谁都记得。」'],
+    ['- 2026-12-19: Said by Wu Qian in the Friday review. Kept word for word.', '- 2026-12-19：吴倩在周五复盘时说的，原话保留。'], null, null, ['Friday review, Wu Qian', '周五复盘，吴倩'], P.wuQian, '2026-12-19'],
+  ['pg-damage', ['Damage photos within 24 hours', '破损 24 小时内拍照'], 'concept', 'current',
+    ['Yunfan pays in full once damage passes 1%, but only with photos taken within 24 hours.', '破损超过 1% 云帆全赔，前提是 24 小时内有照片。'],
+    ['- 2026-11-12: Agreed with Yunfan. (Yunfan meeting)', '- 2026-11-12：和云帆谈定。（云帆的会）'], 'co-yunfan', 'mt-yf-1', null, P.suKe, '2026-11-12'],
+  ['pg-rental', ['Rent out sample rooms by the month', '样板间按月出租'], 'idea', 'current',
+    ['Let a hotel try a furnished room for a month before it buys. Nobody is working on this yet.', '让酒店先租一个月样板间，再决定买不买。现在还没人在做。'],
+    ['- 2026-12-05: Came up on the way back from Beijing.', '- 2026-12-05：从北京回来的路上想到的。'], null, null, ['Voice memo, Feng Bo', '语音备忘，冯博'], P.fengBo, '2026-12-05'],
+  ['pg-inbox', ['Two stores asked for darker walnut', '有两家店问深一点的胡桃色'], 'idea', 'inbox',
+    ['Two store managers asked in the same week. Not filed yet.', '同一周有两位店长问。还没整理。'],
+    ['- 2026-12-26: Captured from a chat.', '- 2026-12-26：从聊天里随手记下。'], null, null, ['Team chat', '团队群聊'], P.wuQian, '2026-12-26'],
+];
+
+// [key, title, kind, status, author, file, takeaway, quotes, company, added]
+const SOURCES = [
+  ['so-oak', ['Oak board price list, December', '12 月橡木板价目表'], 'document', 'read', ['Mulin Boards', '沐林板材'], null,
+    ['Prices hold until the end of January. Ask again before the February order.', '价格保持到 1 月底。2 月下单前要再问一次。'], ['“Prices valid until January 31, 2027.”', '「价格有效期至 2027 年 1 月 31 日。」'], 'co-mulin', '2026-12-10'],
+  ['so-call', ['Haichuan call, sample transcript', '海川电话，示例录音稿'], 'transcript', 'to-read', ['Phone call, Wu Qian', '电话，吴倩'], ['samples/haichuan-call.md', 'samples/haichuan-call-zh-CN.md'],
+    ['Not filed yet. Try it: ask your agent to file this transcript.', '还没归档。可以试一下：让你的 Agent 把这份录音稿归档。'], null, 'co-haichuan', '2026-12-26'],
+  ['so-fire', ['Fire-safety report, first pages', '防火检测报告，前几页'], 'document', 'to-read', ['Test lab', '检测机构'], null,
+    ['The full report is still to come. Beichen will not go on without it.', '完整报告还没到。没有它，北辰不会往下谈。'], null, 'co-beichen', '2026-12-22'],
+];
+
+// [key, claim, kind, status, holder, sure, said, check, company, meeting, source, outcome]
+const TAKES = [
+  ['tk-volume', ['Haichuan passes ¥2 million in 2027', '海川 2027 年能过 200 万'], 'bet', 'open', P.wuQian, 80, '2026-11-18', '2027-12-31', 'co-haichuan', 'mt-hc-2', null, null],
+  ['tk-hotel', ['Beichen signs before the Spring Festival', '北辰春节前会签'], 'bet', 'open', P.fengBo, 55, '2026-12-03', '2027-02-05', 'co-beichen', null, ['Meeting with Beichen, Dec 3', '12 月 3 日和北辰的会'], null],
+  ['tk-oak', ['Oak prices go up in the fourth quarter', '四季度橡木会涨价'], 'bet', 'right', P.geXin, 70, '2026-09-20', '2026-12-10', 'co-mulin', null, ['Purchasing review, Sep 20', '9 月 20 日采购复盘'], ['Mulin’s December list confirmed it.', '沐林 12 月的价目表证实了。']],
+  ['tk-repeat', ['Repeat purchases matter more than growth', '复购比增长重要'], 'view', 'open', ['Gu Qing, Qingshan Capital', '顾清，青杉资本'], null, '2026-11-20', null, 'co-qingshan', 'mt-qs-2', null, null],
+];
+
+// [key, question, answer, status, based on, company, owner, checked]
+const QUESTIONS = [
+  ['qu-deposit', ['What deposit does Haichuan pay?', '海川付多少定金？'], ['20%, and the balance before shipping. It was 30% until December 17.', '20%，发货前付清余款。12 月 17 日以前是 30%。'], 'current', ['Decision “Deposit 20%, balance before shipping”, visit to the Guangzhou store, Dec 17', '决定「定金 20%，发货前付清余款」，12 月 17 日拜访广州门店'], 'co-haichuan', P.wuQian, '2026-12-17'],
+  ['qu-damage', ['Who pays when goods arrive damaged?', '货到破损谁赔？'], ['Yunfan pays in full once damage passes 1%, with photos taken within 24 hours.', '破损超过 1% 云帆全赔，24 小时内要有照片。'], 'current', ['Meeting with Yunfan, Nov 12', '11 月 12 日和云帆的会'], 'co-yunfan', P.suKe, '2026-11-12'],
+  ['qu-share', ['What share does Lanxi take?', '兰溪拿多少分成？'], ['Not agreed. Someone wrote 8%, with no source.', '还没谈定。有人记了 8%，没有出处。'], 'recheck', ['Nothing on file supports the 8%', '没有任何记录能支持 8%'], 'co-lanxi', P.suKe, '2026-12-20'],
+];
+
 /** The sample rows in one language. */
 export function demoRecordsFor(locale) {
   const at = locale === 'zh-CN' ? 1 : 0;
@@ -114,6 +171,11 @@ export function demoRecordsFor(locale) {
     people: PEOPLE.map(([key, name, company, role, met, cares, updated]) => row(key, [['name', x(name)], ['company', company], ['role', x(role)], ['met', met], ['cares-about', x(cares)], ['updated-on', updated]])),
     meetings: MEETINGS.map(([key, title, on, status, company, people, ours, source, notes]) => row(key, [['title', x(title)], ['on', on], ['status', status], ['company', company], ['people', people], ['ours', x(ours)], ['source', x(source)], ['notes', x(notes)]])),
     facts: FACTS.map(([key, statement, kind, status, company, meeting, quote, owner, due, replacedBy, recorded]) => row(key, [['statement', x(statement)], ['kind', kind], ['status', status], ['company', company], ['meeting', meeting], ['quote', x(quote)], ['owner', x(owner)], ['due-on', due], ['replaced-by', replacedBy], ['recorded-on', recorded]])),
+    projects: PROJECTS.map(([key, title, kind, status, company, owner, next, by, truth, timeline, updated]) => row(key, [['title', x(title)], ['kind', kind], ['status', status], ['company', company], ['owner', x(owner)], ['next-step', x(next)], ['next-on', by], ['truth', x(truth)], ['timeline', x(timeline)], ['updated-on', updated]])),
+    pages: PAGES.map(([key, title, kind, status, truth, timeline, company, meeting, source, owner, updated]) => row(key, [['title', x(title)], ['kind', kind], ['status', status], ['truth', x(truth)], ['timeline', x(timeline)], ['company', company], ['meeting', meeting], ['source', x(source)], ['owner', x(owner)], ['updated-on', updated]])),
+    sources: SOURCES.map(([key, title, kind, status, author, file, takeaway, quotes, company, added]) => row(key, [['title', x(title)], ['kind', kind], ['status', status], ['author', x(author)], ['file', x(file)], ['takeaway', x(takeaway)], ['quotes', x(quotes)], ['company', company], ['added-on', added]])),
+    takes: TAKES.map(([key, claim, kind, status, holder, sure, said, check, company, meeting, source, outcome]) => row(key, [['claim', x(claim)], ['kind', kind], ['status', status], ['holder', x(holder)], ['sure', sure], ['said-on', said], ['check-on', check], ['company', company], ['meeting', meeting], ['source', x(source)], ['outcome', x(outcome)]])),
+    questions: QUESTIONS.map(([key, question, answer, status, source, company, owner, checked]) => row(key, [['question', x(question)], ['answer', x(answer)], ['status', status], ['source', x(source)], ['company', company], ['owner', x(owner)], ['checked-on', checked]])),
   };
 }
 

@@ -1,8 +1,8 @@
 {
   "type": "airapp",
   "name": "Company Brain 公司大脑",
-  "description": "Companies, people, meetings, and every decision and promise with the meeting it came from. 公司、人、会议，以及每条决定和承诺出自哪次会。",
-  "position": 4,
+  "description": "Companies, people, meetings, every decision and promise with the meeting it came from, plus projects, ideas, sources, bets and standing questions. 公司、人、会议、每条决定和承诺出自哪次会，以及项目、想法、资料、预测和常问的问题。",
+  "position": 16,
   "agentPrompts": [
     {
       "key": "brief",

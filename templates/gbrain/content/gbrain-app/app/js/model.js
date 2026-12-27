@@ -125,6 +125,12 @@ export function briefFor(records, company, today, meeting = null) {
   return { decisions, ours, theirs, toConfirm, people, past, gaps, known: known.length, cited: known.filter((row) => !hasNoSource(row)).length, changed: decisions.filter((row) => replacedByThis(records, row).length).length };
 }
 
+/** Projects and knowledge pages about a company that are still in use. */
+export const pagesOf = (records, company) => [
+  ...linkedFrom(records, 'projects', 'company', company.id).filter((row) => row.fields.status === 'active'),
+  ...linkedFrom(records, 'pages', 'company', company.id).filter((row) => row.fields.status === 'current'),
+];
+
 /** Decisions that took the place of an earlier one, newest first. */
 export const changes = (records) => of(records, 'facts').filter((row) => row.fields.status === 'replaced')
   .map((old) => ({ old, now: replacementOf(records, old) })).filter((pair) => pair.now)

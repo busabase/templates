@@ -5863,8 +5863,8 @@
         "zh-CN": "GBrain 公司大脑"
       },
       "description": {
-        "en": "Ask one question before you meet someone and get what was agreed, what changed and who owes what, each with the meeting it came from. Independent template inspired by Garry Tan's open-source GBrain; not an official product.",
-        "zh-CN": "见一个人之前问一句，就知道谈定了什么、改过什么、谁还欠谁，每一条都写明出自哪次会议。参考 Garry Tan 开源项目 GBrain 的公开做法独立制作，不是官方产品。"
+        "en": "Ask one question before you meet someone and get what was agreed, what changed and who owes what, each with the meeting it came from. One skill for your agent, with the 77 skills of Garry Tan's open-source GBrain (MIT) inside. Not an official GBrain product.",
+        "zh-CN": "见一个人之前问一句，就知道谈定了什么、改过什么、谁还欠谁，每一条都写明出自哪次会议。你的 AI 只装一个技能，里面带着 Garry Tan 开源项目 GBrain（MIT 协议）的 77 个技能。不是 GBrain 官方产品。"
       },
       "category": "productivity",
       "risk": "gated-write",
@@ -5906,10 +5906,10 @@
       "license": "MIT",
       "stats": {
         "folders": 0,
-        "docs": 0,
-        "bases": 4,
-        "records": 59,
-        "files": 30,
+        "docs": 6,
+        "bases": 9,
+        "records": 77,
+        "files": 250,
         "airapps": 1,
         "skill": true
       }

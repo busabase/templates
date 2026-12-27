@@ -1,0 +1,182 @@
+{
+  "name": "Sources 资料",
+  "description": "One row per article, book, video, document or transcript worth going back to. The original stays whole in Files; this row says what it is and what to take from it. 值得回头看的文章、书、视频、文件、录音稿一行一份。原件完整放在文件盘，这里写它是什么、能用上什么。",
+  "position": 6,
+  "agentPrompts": [
+    {
+      "key": "read-this",
+      "label": {
+        "en": "Read this for me",
+        "zh-CN": "帮我读这份"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Pick the right skill in it for what I give you (an article, a book, a video, a PDF). Say what it is in three lines, what I can use, and one or two exact quotes. Keep the original in Files and add a row here.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。按我给你的东西（文章、书、视频、PDF）挑里面合适的技能。用三行说清它讲什么、我能用上什么，再附一两句原文。原件放进文件盘，在这张表加一行。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "where-from",
+      "label": {
+        "en": "Which source says this?",
+        "zh-CN": "这句话出自哪份资料"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Find the source that supports what I quote, with the exact words. If none does, say so. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。找出能支持我这句话的资料，附原文。没有就直说。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Title 标题",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind 类型",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "article",
+            "name": "Article 文章",
+            "color": "cyan"
+          },
+          {
+            "id": "book",
+            "name": "Book 书",
+            "color": "emerald"
+          },
+          {
+            "id": "video",
+            "name": "Video or podcast 视频或播客",
+            "color": "amber"
+          },
+          {
+            "id": "document",
+            "name": "Document 文件",
+            "color": "slate"
+          },
+          {
+            "id": "transcript",
+            "name": "Transcript or chat 录音稿或聊天",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "to-read",
+            "name": "To read 待读",
+            "color": "amber"
+          },
+          {
+            "id": "read",
+            "name": "Read 已读",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "author",
+      "name": "Author or sender 作者或来源",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "link",
+      "name": "Link 链接",
+      "type": "url",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "file",
+      "name": "Path in Files 文件盘里的位置",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "takeaway",
+      "name": "What to take from it 能用上什么",
+      "type": "markdown",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "quotes",
+      "name": "Exact quotes 原文摘录",
+      "type": "longtext",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "company",
+      "name": "Company 公司",
+      "type": "relation",
+      "required": false,
+      "position": 8,
+      "options": {
+        "targetBaseSlug": "companies",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "added-on",
+      "name": "Added 收录日期",
+      "type": "date",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every source, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "added-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "kind",
+          "status",
+          "author",
+          "company",
+          "added-on"
+        ]
+      }
+    }
+  ]
+}

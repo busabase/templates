@@ -1,0 +1,200 @@
+{
+  "name": "Projects 项目",
+  "description": "One row per thing somebody is working on, deals included: what is true now, the next step, and a timeline that only grows. 有人在做的每件事一行，生意也算：现在的结论、下一步，以及只增不改的时间线。",
+  "position": 4,
+  "agentPrompts": [
+    {
+      "key": "project-state",
+      "label": {
+        "en": "Where does this project stand?",
+        "zh-CN": "这个项目现在怎么样"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. For the project I name: what is true now, what changed and when, the next step and who does it, and what is missing. Every line has its source. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。针对我说的项目：现在的结论、什么时候改过什么、下一步是什么、谁来做、还缺什么。每一条写明出处。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "project-update",
+      "label": {
+        "en": "Update this project",
+        "zh-CN": "更新这个项目"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Add what I tell you to the timeline with today’s date and its source, then rewrite what is true now and the next step. Never edit an old timeline line.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。把我说的加进时间线，写上今天的日期和出处，再改写「现在的结论」和下一步。旧的时间线一行都不改。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Project 项目",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind 类型",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "project",
+            "name": "Project 项目",
+            "color": "cyan"
+          },
+          {
+            "id": "deal",
+            "name": "Deal 生意",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "active",
+            "name": "Active 进行中",
+            "color": "cyan"
+          },
+          {
+            "id": "paused",
+            "name": "Paused 暂停",
+            "color": "amber"
+          },
+          {
+            "id": "done",
+            "name": "Done 已完成",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "company",
+      "name": "Company 公司",
+      "type": "relation",
+      "required": false,
+      "position": 3,
+      "options": {
+        "targetBaseSlug": "companies",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "owner",
+      "name": "Owner 负责人",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "next-step",
+      "name": "Next step 下一步",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "next-on",
+      "name": "Next step by 下一步哪天前",
+      "type": "date",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "truth",
+      "name": "What is true now 现在的结论",
+      "type": "markdown",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "timeline",
+      "name": "Timeline 时间线",
+      "type": "markdown",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "updated-on",
+      "name": "Last updated 最近更新",
+      "type": "date",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every project, latest update first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "updated-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "company",
+          "owner",
+          "next-step",
+          "next-on"
+        ]
+      }
+    },
+    {
+      "slug": "active",
+      "name": "Active 进行中",
+      "description": "What somebody is working on now, nearest step first",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "active"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "next-on",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "company",
+          "owner",
+          "next-step",
+          "next-on"
+        ]
+      }
+    }
+  ]
+}

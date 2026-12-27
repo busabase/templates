@@ -1,6 +1,6 @@
 ---
 name: gbrain
-description: A company's shared memory in the style of GBrain — the companies and people you deal with, every meeting, and each decision and promise with its exact words and the meeting it came from. Use when someone is about to meet a person or company and asks what they need to know, asks what was agreed, what changed, who owes whom, or who is waiting for them; when they hand over meeting notes, a transcript, a chat or a voice memo and say "remember this"; when a decision has changed; or when they want to confirm what an agent pulled out. Answers always carry their source and say what is missing. This is a Busabase template, not the open-source gbrain CLI; do not run `gbrain` commands for it. 中文触发：见张总之前我要知道什么、帮我准备明天的会、上次和他们谈定了什么、这个决定改过没有、我们还欠谁什么、对方答应过什么、把这个记住、把会议记录存进来、公司大脑、GBrain 模板。
+description: A company's shared memory in the style of GBrain — the companies and people you deal with, every meeting, and each decision and promise with its exact words and the meeting it came from. Use when someone is about to meet a person or company and asks what they need to know, asks what was agreed, what changed, who owes whom, or who is waiting for them; when they hand over meeting notes, a transcript, a chat or a voice memo and say "remember this"; when a decision has changed; when they want to confirm what an agent pulled out; or for any other job on the company brain, such as a daily briefing, saving a thought or an article, fixing a mistake, research, or a health check. Answers always carry their source and say what is missing. This is a Busabase template, not the open-source gbrain CLI; do not run `gbrain` commands for it. 中文触发：见张总之前我要知道什么、帮我准备明天的会、上次和他们谈定了什么、这个决定改过没有、我们还欠谁什么、对方答应过什么、把这个记住、把会议记录存进来、写今天的简报、记一下这个想法、这个不对改过来、给公司大脑做体检、公司大脑、GBrain 模板。
 metadata:
   category: productivity
   tags:
@@ -15,6 +15,11 @@ metadata:
       - people
       - meetings
       - facts
+      - projects
+      - pages
+      - sources
+      - takes
+      - questions
     risk: gated-write
 ---
 
@@ -24,11 +29,11 @@ Before you meet someone, ask one question: **what do I need to know?** The answe
 what is agreed now, what changed, what we owe them, what they owe us, who is coming, and what is
 missing. Every line names the meeting it came from.
 
-The idea follows how Garry Tan describes [GBrain](https://github.com/garrytan/gbrain), his open-source
-project: people, companies and meetings that link to each other, one memory that every AI reads and
-writes, answers with sources, and corrections that can be found. This template is an independent
-build of that idea on Busabase tables. It contains none of GBrain's code, is not made or endorsed by
-its author, and does not need the `gbrain` command line tool.
+One skill, 77 inside. The skills of [GBrain](https://github.com/garrytan/gbrain), Garry Tan's
+open-source project (MIT), are in the `references` folder, unchanged. They say how to do a job;
+`references/busabase-map.md` says where things go here. GBrain's engine and command line are not
+included: Busabase does the storing and searching. This is not made or endorsed by GBrain's author, and
+is not the hosted service at gbrain.io.
 
 ```txt
  notes, transcript, chat ──► one meeting row, linked to the company and the people
@@ -58,8 +63,9 @@ npx --yes busabase-cli@latest nodes list --output json | node -e '
   }'
 ```
 
-Each Base is found by its `resourceKey`: `companies`, `people`, `meetings`, `facts`. If two are
-installed, ask which one before writing.
+Each Base is found by its `resourceKey`: `companies`, `people`, `meetings`, `facts`,
+`projects`, `pages`, `sources`, `takes`, `questions`. The Files drive and the Docs are in the same
+folder. If two are installed, ask which one before writing.
 
 A fresh install opens on sample rows about a fictional home-goods maker, in Chinese, dated around
 the end of December 2026. While they are still there, say that an answer comes from sample data.
@@ -74,6 +80,11 @@ Offer to archive the sample rows before the first real meeting goes in, and list
 | `people` 人 | One person you meet | The agent, after looking for an existing row |
 | `meetings` 会议 | One meeting, call or visit, past or planned | The agent, from the notes it is given |
 | `facts` 决定和承诺 | One decision or one promise | The agent proposes; a person confirms |
+| `projects` 项目 | One thing under way, deals included | The agent, after looking for an existing row |
+| `pages` 知识页 | One idea, concept, original thought or note | The agent, after looking for an existing page |
+| `sources` 资料 | One article, book, video, document or transcript | The agent; the original goes in Files |
+| `takes` 观点和预测 | One view or bet, and how it turned out | The agent; a person says right or wrong |
+| `questions` 常问的问题 | One question people keep asking | The agent proposes; a person confirms |
 
 - **companies** — `name`, `kind` (`customer`, `supplier`, `partner`, `investor`), `city`, `owner`
   (who on our side looks after them), `about`, `updated-on`.
@@ -83,8 +94,24 @@ Offer to archive the sample rows before the first real meeting goes in, and list
 - **facts** — `statement`, `kind` (`decision`, `we-promised`, `they-promised`), `status`
   (`proposed`, `current`, `done`, `replaced`), `company`, `meeting` (the source), `quote` (exact
   words), `owner`, `due-on`, `replaced-by`, `recorded-on`.
+- **projects** — `title`, `kind` (`project`, `deal`), `status` (`active`, `paused`, `done`), `company`,
+  `owner`, `next-step`, `next-on`, `truth`, `timeline`, `updated-on`.
+- **pages** — `title`, `kind` (`idea`, `concept`, `original`, `note`), `status` (`inbox`, `current`,
+  `retired`), `truth`, `timeline`, `company`, `meeting`, `source`, `owner`, `updated-on`.
+- **sources** — `title`, `kind` (`article`, `book`, `video`, `document`, `transcript`), `status`
+  (`to-read`, `read`), `author`, `link`, `file` (path in the Files drive), `takeaway`, `quotes`,
+  `company`, `added-on`.
+- **takes** — `claim`, `kind` (`view`, `bet`, `hunch`), `status` (`open`, `right`, `wrong`, `partly`),
+  `holder`, `sure` (0 to 100, empty if not said), `said-on`, `check-on`, `company`, `meeting`, `source`,
+  `outcome`.
+- **questions** — `question`, `answer`, `status` (`current`, `recheck`), `source`, `company`, `owner`,
+  `checked-on`.
 
-Always fill `updated-on` and `recorded-on`: the app sorts by them.
+`truth` is what is true now: rewrite it when things change. `timeline` is dated lines, newest at the
+bottom, each with its source: only add. Relations are arrays of record ids.
+
+Always fill the date field of a row (`updated-on`, `on`, `recorded-on`, `added-on`, `said-on`,
+`checked-on`): the app sorts by it.
 
 ## The rules — once, everywhere
 
@@ -99,6 +126,38 @@ gap           = no past meeting · last notes older than 30 days · someone comi
 ```
 
 `staleDays` (30) lives in `config.js`, and the app computes the same rules (`model.js`).
+
+## Pick the skill
+
+The person says what they want; you pick. Never make them choose from the list.
+
+1. **Before a meeting, "remember this", a changed decision, a kept promise**: the workflows below.
+2. **One of the six daily jobs**: read its file and follow it.
+
+   | They say | Read |
+   | --- | --- |
+   | Any other question | `references/busabase/query.md` |
+   | "File this transcript", notes that need checking | `references/busabase/meeting-ingestion.md` |
+   | "What is on today", "what changed" | `references/busabase/briefing.md` |
+   | A thought, a link, a document to keep | `references/busabase/capture.md` |
+   | "That is wrong" | `references/busabase/correction-pipeline.md` |
+   | "Check the brain", doubles, missing sources | `references/busabase/maintain.md` |
+
+3. **Anything else**: find it in `references/skills-index.md`, read `references/busabase-map.md`, then
+   the original, whose path the index gives. The index says whether it works here,
+   needs a tool the person's agent has, is a Busabase feature, or is not needed.
+
+Files inside this skill are read like this:
+
+```bash
+npx --yes busabase-cli@latest nodes read-file --kind skill --node-id <this skill's node id> \
+  --file-path references/skills-index.md --output json
+```
+
+Read the Doc `gbrain-our-company` before writing anything for the person, and the Docs
+`gbrain-filing-rules`, `gbrain-source-rules` and `gbrain-privacy-rules` before the first write of a
+session. People edit those Docs. Where a Doc and this file disagree on what goes where, the Doc wins;
+the Boundaries below always hold.
 
 ## Workflows
 
@@ -145,7 +204,8 @@ Set it to `done`. Do not delete it: next time it shows that both sides deliver.
 ## Not this brain
 
 - A sales pipeline with stages and forecasts: that is `busa-crm`.
-- Handbooks and how-to pages: that is `busa-wiki`.
+- Handbooks with reviews and owners for a whole team: that is `busa-wiki`. `pages` holds what you
+  learned; it is not the official procedure.
 - Tasks inside the team: keep them in your task tool. A promise belongs here when someone outside
   the company is waiting for it, or we are waiting for them.
 

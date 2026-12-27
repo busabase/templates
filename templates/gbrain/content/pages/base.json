@@ -1,0 +1,213 @@
+{
+  "name": "Knowledge pages 知识页",
+  "description": "Ideas, concepts and your own thinking. The top is what is true now; the timeline below only grows. 想法、概念、自己的观点。上面写现在的结论，下面的时间线只增不改。",
+  "position": 5,
+  "agentPrompts": [
+    {
+      "key": "capture",
+      "label": {
+        "en": "Save this thought",
+        "zh-CN": "把这个想法记下来"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Use its `capture` skill. Save what I give you in my own words, with where it came from. If a page on the same thing exists, add to it instead of making a second one.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。用里面的 `capture` 技能。用我的原话记下来，写明出处。如果已经有同一件事的页，就补进去，不要另建一页。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "file-inbox",
+      "label": {
+        "en": "File what is waiting",
+        "zh-CN": "整理待归档的"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Use its `capture` skill. Go through the pages with status inbox, propose a kind and links for each, and change them after I say yes.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。用里面的 `capture` 技能。把「待整理」的逐条过一遍，建议类型和关联，我点头后再改。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Title 标题",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind 类型",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "idea",
+            "name": "Idea 想法",
+            "color": "amber"
+          },
+          {
+            "id": "concept",
+            "name": "Concept 概念",
+            "color": "cyan"
+          },
+          {
+            "id": "original",
+            "name": "Original 原创",
+            "color": "emerald"
+          },
+          {
+            "id": "note",
+            "name": "Note 笔记",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "inbox",
+            "name": "To file 待整理",
+            "color": "amber"
+          },
+          {
+            "id": "current",
+            "name": "Current 现行",
+            "color": "cyan"
+          },
+          {
+            "id": "retired",
+            "name": "Retired 不再用",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "truth",
+      "name": "What is true now 现在的结论",
+      "type": "markdown",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "timeline",
+      "name": "Timeline 时间线",
+      "type": "markdown",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "company",
+      "name": "Company 公司",
+      "type": "relation",
+      "required": false,
+      "position": 5,
+      "options": {
+        "targetBaseSlug": "companies",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "meeting",
+      "name": "Source meeting 出自哪次会",
+      "type": "relation",
+      "required": false,
+      "position": 6,
+      "options": {
+        "targetBaseSlug": "meetings",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "source",
+      "name": "Source 出处",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "owner",
+      "name": "Kept by 谁维护",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "updated-on",
+      "name": "Last updated 最近更新",
+      "type": "date",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every page, latest update first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "updated-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "kind",
+          "status",
+          "source",
+          "owner",
+          "updated-on"
+        ]
+      }
+    },
+    {
+      "slug": "to-file",
+      "name": "To file 待整理",
+      "description": "Quick captures nobody has filed yet",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "inbox"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "updated-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "kind",
+          "truth",
+          "source",
+          "updated-on"
+        ]
+      }
+    }
+  ]
+}

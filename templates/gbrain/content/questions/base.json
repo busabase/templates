@@ -1,0 +1,128 @@
+{
+  "name": "Standing questions 常问的问题",
+  "description": "Questions people keep asking, each with its answer, where the answer came from, and the day it was last checked. 大家反复会问的问题：答案、答案的出处、最近一次核对的日期。",
+  "position": 8,
+  "agentPrompts": [
+    {
+      "key": "recheck",
+      "label": {
+        "en": "Are these answers still right?",
+        "zh-CN": "这些答案还对吗"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Check each answer against what the brain holds now. Show the ones that no longer match, with the old and the new source. Change them after I say yes.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。拿大脑里现在的内容逐条核对。不再成立的列出来，写明旧依据和新依据。我点头后再改。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "pin",
+      "label": {
+        "en": "Keep this question",
+        "zh-CN": "把这个问题留下来"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Save the question I name with its answer and every row it is based on. Use only what the brain holds; if it is not on file, say so.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。把我说的问题存下来，写上答案和每一条依据。只用大脑里有的内容；没有就直说。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "question",
+      "name": "Question 问题",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "answer",
+      "name": "Answer 答案",
+      "type": "markdown",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "current",
+            "name": "Holds 有效",
+            "color": "emerald"
+          },
+          {
+            "id": "recheck",
+            "name": "Check again 要重新核对",
+            "color": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "source",
+      "name": "Based on 依据",
+      "type": "longtext",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "company",
+      "name": "Company 公司",
+      "type": "relation",
+      "required": false,
+      "position": 4,
+      "options": {
+        "targetBaseSlug": "companies",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "owner",
+      "name": "Who can confirm 谁能确认",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "checked-on",
+      "name": "Last checked 最近核对",
+      "type": "date",
+      "required": false,
+      "position": 6,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every question, last checked first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "checked-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "question",
+          "status",
+          "owner",
+          "checked-on"
+        ]
+      }
+    }
+  ]
+}

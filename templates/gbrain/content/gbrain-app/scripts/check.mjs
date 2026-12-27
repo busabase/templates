@@ -10,7 +10,7 @@ assert.ok(manifest.scripts.dev, 'package.json has a dev script');
 assert.equal(appConfig.binding, 'runtime');
 assert.equal(appConfig.spaceId, undefined, 'a template never ships a Space id');
 assert.equal(appConfig.permissions.change_request_procedures.length, 0, 'read-only app');
-assert.equal(appConfig.bases.length, 4);
+assert.equal(appConfig.bases.length, 9);
 for (const base of appConfig.bases) {
   assert.ok(base.readLimit >= 1 && base.readLimit <= 50, `${base.key} readLimit within 1–50`);
   assert.equal(base.nodeId, undefined); assert.equal(base.baseId, undefined);

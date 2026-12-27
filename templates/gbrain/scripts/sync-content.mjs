@@ -88,7 +88,7 @@ for (const [position, base] of appConfig.bases.entries()) {
   targets.set(`content/${base.key}/records.ndjson`, (demoRecords[base.key] || []).map((row) => JSON.stringify({ key: row.key, fields: row.fields })).join('\n') + '\n');
 }
 targets.set('content/_folder.json', json({ name: appConfig.folder.name, description: appConfig.folder.description, agentPrompts: appConfig.folderPrompts }));
-targets.set('content/gbrain-app/_node.json', json({ type: 'airapp', name: appConfig.airApp.name, description: appConfig.folder.description, position: appConfig.bases.length, agentPrompts: appConfig.folderPrompts }));
+targets.set('content/gbrain-app/_node.json', json({ type: 'airapp', name: appConfig.airApp.name, description: appConfig.folder.description, position: appConfig.bases.length + 7, agentPrompts: appConfig.folderPrompts }));
 
 const stale = [];
 for (const [relative, content] of targets) {

@@ -1,0 +1,220 @@
+{
+  "name": "Views & bets 观点和预测",
+  "description": "Who believes what, how sure they are, and whether it turned out right. A view is not a fact, so it never goes into Decisions & Promises. 谁这么认为、有多大把握、后来对不对。观点不是事实，所以不放进「决定和承诺」。",
+  "position": 7,
+  "agentPrompts": [
+    {
+      "key": "log-bet",
+      "label": {
+        "en": "Write down this bet",
+        "zh-CN": "把这个预测记下来"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Record who says it, how sure they are, the day to check it, and the source. Keep the exact claim. If they gave no number, leave it empty.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。记下谁说的、多大把握、哪天回头看、出处。说法保留原话。没说多大把握就空着。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "check-bets",
+      "label": {
+        "en": "Which bets can we check now?",
+        "zh-CN": "哪些预测该揭晓了"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. List the open bets whose check date has passed, with what the brain knows about how it went. Do not mark any as right or wrong until I say so.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。列出已经到日子、还没揭晓的预测，附上大脑里现有的结果。我说了再标对错。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "claim",
+      "name": "Claim 说法",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "kind",
+      "name": "Kind 类型",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "view",
+            "name": "View 观点",
+            "color": "cyan"
+          },
+          {
+            "id": "bet",
+            "name": "Bet 预测",
+            "color": "amber"
+          },
+          {
+            "id": "hunch",
+            "name": "Hunch 直觉",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "status",
+      "name": "Outcome 结果",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "open",
+            "name": "Not known yet 还不知道",
+            "color": "cyan"
+          },
+          {
+            "id": "right",
+            "name": "Right 说对了",
+            "color": "emerald"
+          },
+          {
+            "id": "wrong",
+            "name": "Wrong 说错了",
+            "color": "rose"
+          },
+          {
+            "id": "partly",
+            "name": "Partly 对了一半",
+            "color": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "holder",
+      "name": "Who says so 谁说的",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "sure",
+      "name": "How sure (0-100) 把握（0-100）",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "said-on",
+      "name": "Said on 哪天说的",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "check-on",
+      "name": "Check on 哪天回头看",
+      "type": "date",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "company",
+      "name": "Company 公司",
+      "type": "relation",
+      "required": false,
+      "position": 7,
+      "options": {
+        "targetBaseSlug": "companies",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "meeting",
+      "name": "Source meeting 出自哪次会",
+      "type": "relation",
+      "required": false,
+      "position": 8,
+      "options": {
+        "targetBaseSlug": "meetings",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "source",
+      "name": "Source 出处",
+      "type": "text",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "outcome",
+      "name": "What happened 后来怎样",
+      "type": "longtext",
+      "required": false,
+      "position": 10,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every view and bet, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "said-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "claim",
+          "kind",
+          "holder",
+          "sure",
+          "status",
+          "check-on"
+        ]
+      }
+    },
+    {
+      "slug": "open",
+      "name": "Not known yet 还不知道",
+      "description": "Bets still to be checked, nearest first",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "open"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "check-on",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "claim",
+          "holder",
+          "sure",
+          "check-on"
+        ]
+      }
+    }
+  ]
+}
