@@ -1,0 +1,32 @@
+{
+  "type": "drive",
+  "name": "Files 文件盘",
+  "description": "Originals kept whole: transcripts, PDFs, price lists, exports. The Sources table says what each one is. 原件：录音稿、PDF、价目表、导出文件。每份是什么，写在「资料」表里。",
+  "position": 15,
+  "agentPrompts": [
+    {
+      "key": "file-sample",
+      "label": {
+        "en": "File the sample transcript",
+        "zh-CN": "把示例录音稿归档"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow its `meeting-ingestion` skill on `samples/haichuan-call.md` (invented data). Show me the meeting, the decisions and the promises before you write anything.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按里面的 `meeting-ingestion` 处理 `samples/haichuan-call-zh-CN.md`（虚构数据）。写入前先把会议、决定和承诺列给我看。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "find-original",
+      "label": {
+        "en": "Find the original",
+        "zh-CN": "找原件"
+      },
+      "body": {
+        "en": "Find the original file behind what I name: look in the Sources table first, then here. Give me the path and one line on what it is. Do not change anything.",
+        "zh-CN": "找出我说的内容对应的原件：先查「资料」表，再查这里。告诉我位置和一句话说明。不要修改任何内容。"
+      },
+      "intent": "read-only"
+    }
+  ]
+}

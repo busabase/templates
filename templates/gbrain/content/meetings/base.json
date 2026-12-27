@@ -1,0 +1,168 @@
+{
+  "name": "Meetings 会议",
+  "description": "One row per meeting, call or visit, past or planned. The notes are the evidence every decision and promise points back to. 每次会议、电话或拜访一行，已经开的和要开的都在。会议记录就是每条决定和承诺的出处。",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "log-meeting",
+      "label": {
+        "en": "Save these meeting notes",
+        "zh-CN": "把这份会议记录存进来"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Save the notes I give you as one meeting, linked to the company and the people. Then pull out each decision and promise as its own row, with the exact words and a link to this meeting, status proposed. If one changes an earlier decision, say which. Show me the list to confirm.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。把我给你的记录存成一次会议，关联到公司和人。再把里面的每条决定和承诺单独记一条：附上原话、关联这次会议、状态先写「待确认」。如果改了以前的决定，指出是哪一条。列出来让我确认。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "prepare",
+      "label": {
+        "en": "Prepare me for this meeting",
+        "zh-CN": "帮我准备这次会"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Write the brief for the planned meeting I name. Every line names the earlier meeting it came from, and the gaps are listed. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。给我说的这次会写一页要知道的。每一条都写明出自以前哪次会，缺的也列出来。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Meeting 会议",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "on",
+      "name": "Date 日期",
+      "type": "date",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 2,
+      "options": {
+        "choices": [
+          {
+            "id": "planned",
+            "name": "Planned 要开的",
+            "color": "cyan"
+          },
+          {
+            "id": "done",
+            "name": "Done 已开",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "company",
+      "name": "Company 公司",
+      "type": "relation",
+      "required": false,
+      "position": 3,
+      "options": {
+        "targetBaseSlug": "companies",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "people",
+      "name": "With 对方到场的人",
+      "type": "relation",
+      "required": false,
+      "position": 4,
+      "options": {
+        "targetBaseSlug": "people",
+        "multiple": true
+      }
+    },
+    {
+      "slug": "ours",
+      "name": "From our side 我方到场",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "source",
+      "name": "Notes came from 记录来源",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "notes",
+      "name": "Notes 会议记录",
+      "type": "markdown",
+      "required": false,
+      "position": 7,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every meeting, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "on",
+          "status",
+          "company",
+          "ours"
+        ]
+      }
+    },
+    {
+      "slug": "planned",
+      "name": "Planned 要开的",
+      "description": "Meetings still to come",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "planned"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "on",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "on",
+          "company",
+          "people",
+          "ours"
+        ]
+      }
+    }
+  ]
+}

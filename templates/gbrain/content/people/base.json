@@ -1,0 +1,120 @@
+{
+  "name": "People 人",
+  "description": "One row per person you meet: where they work, what they decide and what they care about at work. No private details. 见过或要见的每个人一行：在哪家公司、管什么、工作上在意什么。不记私人信息。",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "person-brief",
+      "label": {
+        "en": "What do I need to know before I meet them?",
+        "zh-CN": "见这个人之前，我要知道什么"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Write the brief for the person I name, the way the skill describes: what is agreed now, what we owe, what they owe, what they care about, and the gaps. Every line names its meeting. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。按 Skill 里的写法，给我说的这个人写一页见面前要知道的：现在算数的决定、我们欠的、对方欠的、对方在意什么、还缺什么。每一条都写明出自哪次会议。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "promises-person",
+      "label": {
+        "en": "What did this person promise us?",
+        "zh-CN": "这个人答应过我们什么"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. List every open promise from this person’s company to us, with the date it was due and the meeting it came from. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。列出对方公司答应过、还没做到的每一件事：哪天该做到、出自哪次会议。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Name 姓名",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "company",
+      "name": "Company 公司",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "companies",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "role",
+      "name": "Role 职务",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "met",
+      "name": "Met before 见过没有",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "yes",
+            "name": "Met 见过",
+            "color": "emerald"
+          },
+          {
+            "id": "no",
+            "name": "Not yet 还没见过",
+            "color": "amber"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "cares-about",
+      "name": "Cares about 在意什么",
+      "type": "longtext",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "updated-on",
+      "name": "Last updated 最近更新",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "all",
+      "name": "All 全部",
+      "description": "Everyone, latest update first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "updated-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "company",
+          "role",
+          "met"
+        ]
+      }
+    }
+  ]
+}

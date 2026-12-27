@@ -1,0 +1,56 @@
+{
+  "type": "airapp",
+  "name": "Company Brain 公司大脑",
+  "description": "Companies, people, meetings, every decision and promise with the meeting it came from, plus projects, ideas, sources, bets and standing questions. 公司、人、会议、每条决定和承诺出自哪次会，以及项目、想法、资料、预测和常问的问题。",
+  "position": 16,
+  "agentPrompts": [
+    {
+      "key": "brief",
+      "label": {
+        "en": "What do I need to know before my next meeting?",
+        "zh-CN": "下一个要见的人，我要知道什么"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Find my next planned meeting and write the brief: what is agreed now, what changed, what we owe, what they owe, who is coming, and the gaps. Every line names the meeting it came from. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。找到我下一场要开的会，写一页要知道的：现在算数的决定、哪些改过、我们欠的、对方欠的、谁会来、还缺什么。每一条都写明出自哪次会议。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "remember",
+      "label": {
+        "en": "Remember this",
+        "zh-CN": "把这个记住"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. Take what I give you (notes, a chat, a transcript) and file it: the meeting, the people, and each decision or promise with its exact words. Leave them as proposed and show me the list.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。把我给你的东西（笔记、聊天、录音转文字）归好：会议、人，以及每条决定和承诺，附原话。先记成「待确认」，列给我看。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "owe",
+      "label": {
+        "en": "Who is waiting for us?",
+        "zh-CN": "谁在等我们"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. List every promise we made that is still open, late ones first, with who does it and the meeting. Do not change anything.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。列出我们答应了还没做到的每一件，超期的在前，写清谁来做、出自哪次会。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "start-real",
+      "label": {
+        "en": "Replace the samples with my own meetings",
+        "zh-CN": "把示例换成我自己的"
+      },
+      "body": {
+        "en": "Read the `gbrain` skill in this folder and follow it. First list the sample rows and ask me before archiving them. Then ask for my last three meeting notes and file them one by one.",
+        "zh-CN": "先阅读本文件夹里的 `gbrain` Skill，按它的规则做。先列出示例记录，问过我再归档。然后请我给最近三次会议的记录，一份一份归好。"
+      },
+      "intent": "change"
+    }
+  ]
+}
