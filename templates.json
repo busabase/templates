@@ -4652,6 +4652,63 @@
       }
     },
     {
+      "subdir": "templates/busa-quotes",
+      "name": "busa-quotes",
+      "displayName": {
+        "en": "Quote Approvals",
+        "zh-CN": "报价审批"
+      },
+      "description": {
+        "en": "Every price quoted to a business customer, checked before it goes out: discount, margin, lines below the floor price and what they paid last time. The agent drafts and works it out; people approve discounts and send.",
+        "zh-CN": "每份报价发出去前，先算清折扣、毛利和底价。Agent 起草，价由人批。"
+      },
+      "category": "sales",
+      "risk": "gated-write",
+      "tags": [
+        "quotes",
+        "discount-approval",
+        "sales",
+        "b2b",
+        "risk:gated-write",
+        "pricing",
+        "margin"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/quote.webp",
+        "assets/screenshots/approval.webp",
+        "assets/screenshots/products.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/quote-zh-CN.webp",
+            "assets/screenshots/approval-zh-CN.webp",
+            "assets/screenshots/products-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "What is waiting for approval?",
+        "Draft a quote for this customer.",
+        "What did we charge them last time?"
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 60,
+        "files": 30,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-radar",
       "name": "busa-radar",
       "displayName": {

@@ -1,0 +1,153 @@
+{
+  "name": "Weekly Reviews 报价周报",
+  "description": "One page every Monday: what is quoted and at what margin, what waits for a decision, what was won and lost and why. 每周一一页：进行中的报价有多少、毛利率多少、哪些等人批、成了哪些、丢了哪些、为什么。",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write",
+      "label": {
+        "en": "Write this week’s review",
+        "zh-CN": "写这周的报价周报"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. Write one page under 250 words: open quotes and their margin; what waits for whom and why; quotes sent without the approval they needed; quotes whose cost went up or whose date has passed; what was won and lost last week and what the customer said. Plain numbers, no adjectives.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。写一页，400 字以内：进行中的报价多少、毛利率多少；等谁批、为什么；该批没批就发出去的；成本涨了或过了有效期的；上周成交和丢单各多少、客户怎么说。只写数字，不写形容词。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "discounts",
+      "label": {
+        "en": "Who discounts the most?",
+        "zh-CN": "谁打折打得最多"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. By salesperson: money quoted, average discount and margin weighted by money, and how many quotes needed the owner. Say how many quotes each number rests on. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。按销售列：报了多少钱、按金额加权的平均折扣和毛利率、有几份要老板批。写明每个数字是几份报价算出来的。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Review 周报",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft 草稿",
+            "color": "amber"
+          },
+          {
+            "id": "final",
+            "name": "Final 定稿",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "day",
+      "name": "Day 日期",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "open-total",
+      "name": "Open quotes 进行中的金额",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "margin",
+      "name": "Margin on open quotes 进行中的毛利率",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "waiting",
+      "name": "Waiting for approval 等审批的份数",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "won",
+      "name": "Won last week 上周成交",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "lost",
+      "name": "Lost last week 上周丢单",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by 写入者",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Page 正文",
+      "type": "markdown",
+      "required": false,
+      "position": 9,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every review, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "day",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "day",
+          "open-total",
+          "margin",
+          "waiting",
+          "won",
+          "lost"
+        ]
+      }
+    }
+  ]
+}

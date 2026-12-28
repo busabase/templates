@@ -1,0 +1,144 @@
+{
+  "name": "Price List 价目表",
+  "description": "One row per product sold to business customers: list price, what it costs now, and the floor price nobody goes under without asking. 卖给企业客户的每个产品一行：目录价、现在的成本、不问人不能低于的底价。",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "cost-change",
+      "label": {
+        "en": "A cost changed. Which quotes does it touch?",
+        "zh-CN": "成本变了，影响哪些报价"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. Record the new cost I give you, keep the old one in `previous-cost` with the date, then list every quote not yet won or lost that was priced on the old cost, with its margin before and after. Do not change any price or floor price.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。记下我给的新成本，把旧成本和日期留在「之前的成本」里，再列出所有还没成交也没丢单、按旧成本报的报价，写出毛利率前后各是多少。不要改任何售价和底价。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "floor-check",
+      "label": {
+        "en": "Is any floor price too low?",
+        "zh-CN": "有没有底价定低了"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. For each product, work out the margin at its floor price from the cost now, and list the ones under the owner’s line. Change nothing; people set floor prices.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。按现在的成本算每个产品卖到底价时的毛利率，列出低于「要老板批」那条线的。底价由人定，不要修改。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Product 产品",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "sku",
+      "name": "SKU 货号",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "list-price",
+      "name": "List price 目录价",
+      "type": "number",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "unit-cost",
+      "name": "Cost now 现在的成本",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "floor-price",
+      "name": "Floor price 底价",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "previous-cost",
+      "name": "Cost before 之前的成本",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "cost-changed-on",
+      "name": "Cost changed on 成本变动日期",
+      "type": "date",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 7,
+      "options": {
+        "choices": [
+          {
+            "id": "selling",
+            "name": "On sale 在售",
+            "color": "emerald"
+          },
+          {
+            "id": "stopped",
+            "name": "No longer quoted 不再报价",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "note",
+      "name": "Note 说明",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "by-price",
+      "name": "Highest price first 价高的在前",
+      "description": "Every product by list price",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "list-price",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "sku",
+          "list-price",
+          "unit-cost",
+          "floor-price",
+          "cost-changed-on",
+          "status"
+        ]
+      }
+    }
+  ]
+}
