@@ -1,0 +1,148 @@
+{
+  "name": "Answer Library 答案库",
+  "description": "One row per approved answer: the wording to quote, who approved it, when it has to be looked at again, the document that proves it and when that document expires. 每条批准过的答案一行：可以引用的原文、谁批准的、哪天要复核、哪份文件能证明、文件哪天到期。",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "expiring",
+      "label": {
+        "en": "What is about to expire?",
+        "zh-CN": "哪些快过期了"
+      },
+      "body": {
+        "en": "Read the `busa-questionnaires` skill in this folder and follow it. List proof documents that have expired or expire within 30 days and answers past their review date, each with its owner and the open questions that cite it. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-questionnaires` Skill，按它的规则做。列出已过期或 30 天内到期的证明文件，以及过了复核日的答案，每条写负责人和正在引用它的题。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "renew",
+      "label": {
+        "en": "A document was renewed",
+        "zh-CN": "有份证明文件换新了"
+      },
+      "body": {
+        "en": "Read the `busa-questionnaires` skill in this folder and follow it. Update the evidence document and expiry of the answer I name from the new document I give you. Set drafted any confirmed question of an unsent questionnaire that cites it, so its owner looks again.",
+        "zh-CN": "先阅读本文件夹里的 `busa-questionnaires` Skill，按它的规则做。按我给的新文件，更新我说的那条答案的文件和到期日。还没交的问卷里引用它的题，如果已确认，改回「已起草待确认」，让负责人再看一眼。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Topic 主题",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "approved",
+            "name": "Approved 已批准",
+            "color": "emerald"
+          },
+          {
+            "id": "draft",
+            "name": "To approve 待批准",
+            "color": "amber"
+          },
+          {
+            "id": "retired",
+            "name": "Retired 已停用",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "answer",
+      "name": "Approved answer 批准的答案",
+      "type": "longtext",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "owner",
+      "name": "Owner 负责人",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "approved-on",
+      "name": "Approved on 批准日期",
+      "type": "date",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "review-by",
+      "name": "Review by 复核日",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "evidence",
+      "name": "Evidence document 证明文件",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "evidence-expires",
+      "name": "Document expires 文件到期",
+      "type": "date",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "note",
+      "name": "Note 说明",
+      "type": "longtext",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "expiring",
+      "name": "Expiring first 先到期的在前",
+      "description": "Answers by when their document expires",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "evidence-expires",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "owner",
+          "evidence",
+          "evidence-expires",
+          "review-by"
+        ]
+      }
+    }
+  ]
+}
