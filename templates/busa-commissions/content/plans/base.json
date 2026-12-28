@@ -1,0 +1,149 @@
+{
+  "name": "Commission Rules 提成规则",
+  "description": "One row per rule: what it covers, the rate, the monthly threshold after which a higher rate applies, and what has to happen before the commission is payable. 每条提成规则一行：适用哪些订单、比例多少、每月超过多少换高一档、什么时候才能发。",
+  "position": 0,
+  "agentPrompts": [
+    {
+      "key": "explain",
+      "label": {
+        "en": "Explain this rule with an example",
+        "zh-CN": "拿一单举例讲讲这条规则"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. Explain the rule I name in three lines and work one real deal through it, step by step. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。用三句话讲清我说的这条规则，再拿一单真实的一步步算给我看。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "what-if",
+      "label": {
+        "en": "What would a different rate cost?",
+        "zh-CN": "比例改一改，要多发多少"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. Work last month’s lines again with the rate or threshold I name and show the difference per salesperson. This is arithmetic for a person to decide with; do not change the rule or any line.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。用我说的比例或起跳线把上个月的明细重算一遍，按人列出差多少。只给人做决定用，不改规则，也不改任何明细。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "name",
+      "name": "Rule 规则",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "active",
+            "name": "In force 生效中",
+            "color": "emerald"
+          },
+          {
+            "id": "retired",
+            "name": "Retired 已停用",
+            "color": "slate"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "covers",
+      "name": "What it covers 适用订单",
+      "type": "longtext",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "rate",
+      "name": "Rate (%) 比例（%）",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "threshold",
+      "name": "Monthly threshold 每月起跳线",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "higher-rate",
+      "name": "Rate above it (%) 超出部分比例（%）",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "released",
+      "name": "Payable when 什么时候能发",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "from",
+      "name": "In force from 生效日",
+      "type": "date",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "approved-by",
+      "name": "Approved by 批准人",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "in-force",
+      "name": "In force 生效中的",
+      "description": "Rules in force",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "active"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "from",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "name",
+          "covers",
+          "rate",
+          "threshold",
+          "higher-rate",
+          "released"
+        ]
+      }
+    }
+  ]
+}

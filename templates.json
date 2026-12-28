@@ -931,6 +931,62 @@
       }
     },
     {
+      "subdir": "templates/busa-commissions",
+      "name": "busa-commissions",
+      "displayName": {
+        "en": "Sales Commissions",
+        "zh-CN": "销售提成核算"
+      },
+      "description": {
+        "en": "Each salesperson's commission, order by order: money that arrived × rate, held until the customer pays, taken back for returns. The agent shows the working on every line; salespeople check it, the sales head confirms, Finance pays.",
+        "zh-CN": "每个销售的提成逐单算清楚：到账的钱乘比例，客户没付的算待回款，退货的扣回，每一单都写明怎么算的。Agent 负责算和解释，销售核对，主管确认，财务发放。"
+      },
+      "category": "finance",
+      "risk": "gated-write",
+      "tags": [
+        "sales-commission",
+        "compensation",
+        "finance",
+        "sales",
+        "risk:gated-write",
+        "incentives"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/statement.webp",
+        "assets/screenshots/entries.webp",
+        "assets/screenshots/rules.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/statement-zh-CN.webp",
+            "assets/screenshots/entries-zh-CN.webp",
+            "assets/screenshots/rules-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "Can we pay this month's commission?",
+        "Why is this commission what it is?",
+        "Settle last month."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 60,
+        "files": 30,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-creators",
       "name": "busa-creators",
       "displayName": {
