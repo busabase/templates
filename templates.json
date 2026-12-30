@@ -4708,6 +4708,63 @@
       }
     },
     {
+      "subdir": "templates/busa-questionnaires",
+      "name": "busa-questionnaires",
+      "displayName": {
+        "en": "Customer Questionnaires",
+        "zh-CN": "客户审核问卷"
+      },
+      "description": {
+        "en": "Customer security, factory-audit, onboarding and ESG questionnaires, answered from one library of approved answers. The agent drafts and quotes its source, a named person confirms each question, and expired proof is flagged.",
+        "zh-CN": "客户下单前的问卷，从批准过的答案起草。每题有依据、有人确认，证明过期会提醒。"
+      },
+      "category": "operations",
+      "risk": "gated-write",
+      "tags": [
+        "security-questionnaire",
+        "factory-audit",
+        "supplier-onboarding",
+        "compliance",
+        "b2b",
+        "risk:gated-write",
+        "esg"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/questionnaire.webp",
+        "assets/screenshots/answers.webp",
+        "assets/screenshots/question.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/questionnaire-zh-CN.webp",
+            "assets/screenshots/answers-zh-CN.webp",
+            "assets/screenshots/question-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "A customer sent a questionnaire.",
+        "Where does every questionnaire stand?",
+        "What is about to expire?"
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 69,
+        "files": 30,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-quotes",
       "name": "busa-quotes",
       "displayName": {
