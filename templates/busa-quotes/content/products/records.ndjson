@@ -1,0 +1,10 @@
+{"key":"pr-wardrobe","fields":{"name":"双门衣柜","sku":"WD-201","list-price":3680,"unit-cost":2160,"floor-price":2850,"status":"selling","previous-cost":1980,"cost-changed-on":"2026-12-18","note":"板材 12月18日涨价，底价还没重新看过。"}}
+{"key":"pr-sofa","fields":{"name":"三人布艺沙发","sku":"SF-310","list-price":4680,"unit-cost":2750,"floor-price":3650,"status":"selling","previous-cost":2560,"cost-changed-on":"2026-12-15","note":"12月15日起换了面料供应商。"}}
+{"key":"pr-bed","fields":{"name":"1.8米床架","sku":"BD-180","list-price":3280,"unit-cost":1890,"floor-price":2500,"status":"selling"}}
+{"key":"pr-mattress","fields":{"name":"1.8米弹簧床垫","sku":"MT-180","list-price":2180,"unit-cost":1180,"floor-price":1580,"status":"selling"}}
+{"key":"pr-table","fields":{"name":"1.6米餐桌","sku":"DT-160","list-price":2980,"unit-cost":1720,"floor-price":2280,"status":"selling"}}
+{"key":"pr-lobby","fields":{"name":"大堂单人椅","sku":"LC-120","list-price":1980,"unit-cost":1150,"floor-price":1520,"status":"selling"}}
+{"key":"pr-desk","fields":{"name":"1.2米书桌","sku":"WK-120","list-price":1280,"unit-cost":720,"floor-price":960,"status":"selling"}}
+{"key":"pr-chair","fields":{"name":"橡木餐椅","sku":"CH-045","list-price":680,"unit-cost":380,"floor-price":510,"status":"selling"}}
+{"key":"pr-night","fields":{"name":"床头柜","sku":"NS-050","list-price":560,"unit-cost":300,"floor-price":410,"status":"selling"}}
+{"key":"pr-lamp","fields":{"name":"落地灯","sku":"LP-150","list-price":460,"unit-cost":230,"floor-price":320,"status":"selling"}}

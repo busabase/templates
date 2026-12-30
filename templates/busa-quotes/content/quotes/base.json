@@ -1,0 +1,306 @@
+{
+  "name": "Quotes 报价单",
+  "description": "One row per quote to a customer: how much, how far under list, what margin is left, whose approval it needs, who gave it, and how it ended. 给客户的每份报价一行：多少钱、比目录价低多少、还剩多少毛利、该谁批、谁批的、最后成没成。",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "draft",
+      "label": {
+        "en": "Draft a quote for this customer",
+        "zh-CN": "给这家客户起草一份报价"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. Ask for the customer, products and quantities if I have not said them. Price each line from the price list and what this customer paid last time, work out discount and margin, and say whose approval it needs. Save it as a draft; do not send it.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。我没说清客户、产品和数量就先问。每行按价目表和这家客户上次的成交价来定，算出折扣和毛利率，写明该谁批。存成草稿，不要发出去。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "ask",
+      "label": {
+        "en": "Prepare this quote for approval",
+        "zh-CN": "把这份报价整理好送审"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. Recompute the quote from its lines, write in plain words why it needs approval — lines below floor, discount, margin, the last price — and the salesperson’s reason, then set it to waiting. If the reason is missing, ask for it. Do not approve anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。按明细重算这份报价，用大白话写清为什么要审批：哪几行低于底价、折扣多少、毛利率多少、上次成交价，以及销售给的理由，再把状态改成等审批。没有理由就先问。不要替人批。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "last-price",
+      "label": {
+        "en": "What did we charge them last time?",
+        "zh-CN": "上次给他们什么价"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. For the customer I name, list each product they have bought, the last price they paid, the date and the margin at that price. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。针对我说的客户，列出买过的每个产品、上次成交价、日期和当时的毛利率。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Quote 报价",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "customer",
+      "name": "Customer 客户",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "salesperson",
+      "name": "Salesperson 负责销售",
+      "type": "text",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "version",
+      "name": "Version 第几版",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 4,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft 草稿",
+            "color": "slate"
+          },
+          {
+            "id": "waiting",
+            "name": "Waiting for approval 等审批",
+            "color": "amber"
+          },
+          {
+            "id": "approved",
+            "name": "Approved, not sent 已批未发",
+            "color": "cyan"
+          },
+          {
+            "id": "sent",
+            "name": "With the customer 客户在看",
+            "color": "cyan"
+          },
+          {
+            "id": "won",
+            "name": "Won 成交",
+            "color": "emerald"
+          },
+          {
+            "id": "lost",
+            "name": "Lost 丢单",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "quoted-on",
+      "name": "Quoted on 报价日",
+      "type": "date",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "valid-until",
+      "name": "Valid until 有效到",
+      "type": "date",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "total",
+      "name": "Total 总价",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "cost",
+      "name": "Cost when quoted 报价时的成本",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "discount",
+      "name": "Under list 比目录价低",
+      "type": "number",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "margin",
+      "name": "Margin 毛利率",
+      "type": "number",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "below-floor",
+      "name": "Lines below floor 低于底价的行数",
+      "type": "number",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "approver",
+      "name": "Needs approval from 该谁批",
+      "type": "select",
+      "required": false,
+      "position": 12,
+      "options": {
+        "choices": [
+          {
+            "id": "salesperson",
+            "name": "Salesperson 销售自己定",
+            "color": "emerald"
+          },
+          {
+            "id": "sales-head",
+            "name": "Sales head 销售总监",
+            "color": "amber"
+          },
+          {
+            "id": "owner",
+            "name": "Owner 老板",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "reason-asked",
+      "name": "Why this price 报价理由",
+      "type": "longtext",
+      "required": false,
+      "position": 13,
+      "options": {}
+    },
+    {
+      "slug": "decided-by",
+      "name": "Approved by 谁批的",
+      "type": "text",
+      "required": false,
+      "position": 14,
+      "options": {}
+    },
+    {
+      "slug": "decided-on",
+      "name": "Approved on 哪天批的",
+      "type": "date",
+      "required": false,
+      "position": 15,
+      "options": {}
+    },
+    {
+      "slug": "decision",
+      "name": "What was decided 怎么批的",
+      "type": "longtext",
+      "required": false,
+      "position": 16,
+      "options": {}
+    },
+    {
+      "slug": "closed-on",
+      "name": "Won or lost on 成交或丢单日",
+      "type": "date",
+      "required": false,
+      "position": 17,
+      "options": {}
+    },
+    {
+      "slug": "outcome",
+      "name": "What the customer said 客户怎么说",
+      "type": "longtext",
+      "required": false,
+      "position": 18,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "waiting",
+      "name": "Waiting for approval 等审批的",
+      "description": "Quotes somebody has to decide",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "waiting"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "quoted-on",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "salesperson",
+          "total",
+          "discount",
+          "margin",
+          "below-floor",
+          "approver",
+          "reason-asked"
+        ]
+      }
+    },
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every quote, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "quoted-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "salesperson",
+          "total",
+          "discount",
+          "margin",
+          "approver",
+          "valid-until"
+        ]
+      }
+    }
+  ]
+}
