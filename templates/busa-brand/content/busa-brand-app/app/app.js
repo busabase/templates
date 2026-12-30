@@ -1,3 +1,4 @@
+import { asDate, isDayOnly } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { normalizeDriftAlertRow, normalizeItemRow } from "./js/brand-model.js?v=0.1.0";
 import { renderOverview, renderRecordView, renderSettings, submitDecision } from "./js/brand-views.js";
@@ -143,7 +144,7 @@ export function enumLabel(value, group = "status") {
 
 export function date(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     month: "short",
@@ -154,8 +155,8 @@ export function date(value) {
 
 export function dateTime(value) {
   if (!value) return "";
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? "" : parsed.toLocaleString(activeLang() === "zh" ? "zh-Hans" : "en-US");
+  const parsed = asDate(value);
+  return Number.isNaN(parsed.getTime()) ? "" : parsed[isDayOnly(value) ? "toLocaleDateString" : "toLocaleString"](activeLang() === "zh" ? "zh-Hans" : "en-US");
 }
 
 // ── Routing ────────────────────────────────────────────────────────────────

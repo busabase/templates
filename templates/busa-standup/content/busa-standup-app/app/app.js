@@ -1,3 +1,4 @@
+import { localDay } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.1.3";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.3";
@@ -213,9 +214,16 @@ function nowMs() {
   return Date.now();
 }
 
+// Today in the team's time zone when it has one, else where the reader is.
+function todayIso() {
+  const timeZone = teamTimezone();
+  if (!timeZone) return localDay(nowMs());
+  return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(nowMs());
+}
+
 function ageDays(isoDate) {
   if (!isoDate) return 0;
-  return Math.max(0, Math.round((nowMs() - Date.parse(`${isoDate}T00:00:00.000Z`)) / 86400000));
+  return Math.max(0, Math.round((Date.parse(todayIso()) - Date.parse(isoDate)) / 86400000));
 }
 
 export function blockerAgeDays(blocker) {

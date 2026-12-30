@@ -1,3 +1,4 @@
+import { localDay } from './dates.js';
 const toNumber = (value, fallback = 0) => {
   if (value === null || value === undefined || value === "") return fallback;
   const number = Number(value);
@@ -37,7 +38,7 @@ const normalizeEvidenceType = (value) => {
 
 // How stale the evidence is, in whole days. Null when undated — which is itself
 // worth showing, since an undated find cannot be judged for freshness at all.
-export function evidenceAgeDays(evidenceDate, today = new Date()) {
+export function evidenceAgeDays(evidenceDate, today = new Date(`${localDay()}T00:00:00Z`)) {
   if (!evidenceDate) return null;
   const captured = new Date(`${evidenceDate}T00:00:00Z`);
   if (Number.isNaN(captured.getTime())) return null;

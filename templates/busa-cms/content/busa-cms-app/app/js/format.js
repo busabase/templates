@@ -1,3 +1,4 @@
+import { asDate } from "./dates.js";
 import { t } from "./i18n.js";
 import { store } from "./store.js";
 
@@ -11,7 +12,7 @@ export function escapeHtml(value) {
 
 export function formatDate(value) {
   if (!value) return "";
-  const date = new Date(value);
+  const date = asDate(value);
   if (Number.isNaN(date.getTime())) return String(value);
   return date.toLocaleDateString(store.uiLanguage === "zh-CN" ? "zh-CN" : "en-US", {
     year: "numeric",

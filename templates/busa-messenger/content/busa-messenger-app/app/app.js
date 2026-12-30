@@ -1,3 +1,4 @@
+import { asDate, isDayOnly } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.1.0";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
@@ -149,20 +150,19 @@ export function enumLabel(value, group = "status") {
 
 export function dateTime(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     month: "short",
     day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
+    ...(isDayOnly(value) ? {} : { hour: "2-digit", minute: "2-digit" }),
   }).format(parsed);
 }
 
 // Month and day only — for a narrow list column; the detail shows the time.
 export function shortDate(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     month: "short",

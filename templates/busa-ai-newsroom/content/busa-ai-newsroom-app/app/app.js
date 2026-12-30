@@ -1,3 +1,4 @@
+import { asDate, isDayOnly } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.1.0";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
@@ -142,8 +143,8 @@ function enumLabel(value, group = "status") {
 
 function dateTime(value) {
   if (!value) return "";
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? "" : parsed.toLocaleString(activeLang() === "zh" ? "zh-CN" : "en-US");
+  const parsed = asDate(value);
+  return Number.isNaN(parsed.getTime()) ? "" : parsed[isDayOnly(value) ? "toLocaleDateString" : "toLocaleString"](activeLang() === "zh" ? "zh-CN" : "en-US");
 }
 
 // ── Routing ────────────────────────────────────────────────────────────────

@@ -15,6 +15,7 @@
 // watchlist/signals/questions/briefs/reports/movers/opportunities/sync_log/
 // settings rows (already snake_cased by the provider) into the
 // RadarSnapshot/ConfigSummary shapes documented in references/radar-schema.md.
+import { localDay } from './dates.js';
 
 export const DECISION_KINDS = ["signal", "brief", "opportunity", "report"];
 export const SIGNAL_ACTIONS = ["approve", "watch", "ignore", "block"];
@@ -330,8 +331,8 @@ export function buildSnapshot({
     generated_at: new Date(now).toISOString(),
     source: "busa-radar",
     range: {
-      start: new Date(now - 7 * DAY_MS).toISOString().slice(0, 10),
-      end: new Date(now).toISOString().slice(0, 10),
+      start: localDay(now - 7 * DAY_MS),
+      end: localDay(now),
     },
     metrics: {},
     watchlist: normalizedWatchlist,

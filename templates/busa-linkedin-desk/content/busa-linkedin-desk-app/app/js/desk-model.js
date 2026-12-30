@@ -5,6 +5,7 @@
 // Every field slug and enum id below mirrors `content/<base>/base.json`,
 // the package's single field declaration. `scripts/check-desk-consistency.mjs`
 // (template root) fails if a slug or enum id used here is not declared there.
+import { asDate } from './dates.js';
 
 export const STALE_DAYS = 7; // the desk's standing rule: a thread quiet longer than this needs a nudge
 
@@ -86,7 +87,7 @@ const asId = (value) => {
 
 const parseTime = (value) => {
   if (!value) return null;
-  const time = new Date(value).getTime();
+  const time = asDate(value).getTime();
   return Number.isNaN(time) ? null : time;
 };
 

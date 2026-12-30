@@ -252,6 +252,7 @@ npx busabase-cli@latest index . --repo busabase/templates -o templates.json
 npx busabase-cli@latest index . --repo busabase/templates -o templates.json --check
 node scripts/check-app-writes.mjs
 node scripts/check-app-sdk-helpers.mjs
+node scripts/check-app-local-dates.mjs
 ```
 
 - `check` must report **0 errors** for every template you touched. It errors on a declared file
@@ -274,6 +275,10 @@ node scripts/check-app-sdk-helpers.mjs
   `// allow-private-copy: <reason>`.
   It also fails when a page loads a classic `<script src>` (no `type="module"`) whose file has an
   `import` or `export`: that is a syntax error, and the page opens without the file's contents.
+
+- `scripts/check-app-local-dates.mjs` fails when an AirApp or a template script takes today's date
+  in UTC. Use `localDay()` from the app's `app/js/dates.js`; if the UTC day is really wanted, say why
+  on that line with `// allow-utc-day: <reason>`.
 
 ### Commit with Git LFS
 

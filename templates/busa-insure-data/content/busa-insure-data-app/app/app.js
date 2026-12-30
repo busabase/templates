@@ -1,3 +1,4 @@
+import { asDate } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.1.0";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
@@ -353,7 +354,7 @@ function escapeHtml(value) {
 
 function formatDate(value) {
   if (!value) return "";
-  const date = new Date(value);
+  const date = asDate(value);
   if (Number.isNaN(date.getTime())) return String(value);
   return date.toLocaleDateString(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     year: "numeric",

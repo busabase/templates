@@ -1,3 +1,4 @@
+import { asDate, isDayOnly } from "./dates.js";
 import {
   DETAIL_MODES,
   STATUS_ROUTES,
@@ -92,11 +93,11 @@ const riskBadges = (risks) =>
 
 function dateTime(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     dateStyle: "medium",
-    timeStyle: "short",
+    ...(isDayOnly(value) ? {} : { timeStyle: "short" }),
   }).format(parsed);
 }
 

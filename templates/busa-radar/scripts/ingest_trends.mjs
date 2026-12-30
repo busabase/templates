@@ -158,7 +158,7 @@ async function main() {
   const declared = (key) => resources.bases.find((base) => base.key === key);
 
   const now = new Date().toISOString();
-  const today = now.slice(0, 10);
+  const today = new Date(now).toLocaleDateString("en-CA");
   const [moverRows, opportunityRows] = await Promise.all([
     readAll(client, declared("movers")),
     readAll(client, declared("opportunities")),

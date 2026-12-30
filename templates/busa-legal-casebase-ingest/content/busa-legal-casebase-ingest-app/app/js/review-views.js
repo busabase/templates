@@ -1,3 +1,4 @@
+import { asDate, isDayOnly } from "./dates.js";
 import {
   DETAIL_MODES,
   ITEM_VIEW_STATUS,
@@ -474,17 +475,17 @@ function jsonBlock(value) {
 
 export function dateTime(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     dateStyle: "medium",
-    timeStyle: "short",
+    ...(isDayOnly(value) ? {} : { timeStyle: "short" }),
   }).format(parsed);
 }
 
 function shortDate(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", { month: "short", day: "numeric" }).format(parsed);
 }

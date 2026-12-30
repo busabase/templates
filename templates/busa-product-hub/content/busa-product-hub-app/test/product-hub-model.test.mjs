@@ -341,7 +341,7 @@ test("buildConfigSummary: reads seller/platforms/warehouses/review-policy/sync o
 // (-> Feb 1, 31 elapsed), Feb 2026 has 28 (-> Mar 1, 59 elapsed), Mar has 31
 // (-> Apr 1, 90 elapsed).
 
-const CERT_NOW = "2026-01-01T00:00:00.000Z";
+const CERT_NOW = "2026-01-01T12:00:00.000Z";
 
 test("certStatusFor: CERT_EXPIRING_SOON_DAYS is 90", () => {
   assert.equal(CERT_EXPIRING_SOON_DAYS, 90);

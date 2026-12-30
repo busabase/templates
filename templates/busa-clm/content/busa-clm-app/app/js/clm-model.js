@@ -11,6 +11,7 @@
 // persisted the old local decisions.json handoff bucket, which this
 // Busabase-only shape replaces with direct field writes on each record
 // itself (see references/clm-notes.md).
+import { daysAway } from './dates.js';
 
 export const STAGES = ["intake", "review", "negotiation", "approval", "signature_ready", "active", "renewal", "closed"];
 export const RISK_LEVELS = ["low", "medium", "high"];
@@ -288,9 +289,8 @@ export function atRiskObligationsCount(obligations = []) {
 
 function daysFromNow(dateText = "", nowMs = Date.now()) {
   if (!dateText) return null;
-  const parsed = new Date(dateText).getTime();
-  if (Number.isNaN(parsed)) return null;
-  return (parsed - nowMs) / (24 * 60 * 60 * 1000);
+  const days = daysAway(dateText, nowMs);
+  return Number.isNaN(days) ? null : days;
 }
 
 // Renewal-notice detection: a contract counts toward the renewal window if

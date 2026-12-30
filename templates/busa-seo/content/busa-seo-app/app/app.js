@@ -1,3 +1,4 @@
+import { asDate } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.1.3";
 import {
@@ -259,7 +260,7 @@ export function date(value) {
 		month: "short",
 		day: "2-digit",
 		year: "numeric",
-	}).format(new Date(value));
+	}).format(asDate(value));
 }
 
 export function deltaHtml(

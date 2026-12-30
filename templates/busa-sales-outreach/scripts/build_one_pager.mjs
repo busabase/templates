@@ -85,7 +85,7 @@ try {
 await client.records.changeRequest({
   recordId: profile.recordId,
   operation: "update",
-  fields: { "collateral-file": pdfName, "updated-at": new Date().toISOString().slice(0, 10) },
+  fields: { "collateral-file": pdfName, "updated-at": new Date().toLocaleDateString("en-CA") },
   message: `Build factual one-page collateral for ${profile.offerName}`,
   author: appConfig.appId,
   autoMerge: true,

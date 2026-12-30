@@ -1,3 +1,4 @@
+import { asDate, isDayOnly } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.1.0";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
@@ -145,7 +146,7 @@ export function date(value) {
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     month: "short",
     day: "2-digit",
-  }).format(new Date(value));
+  }).format(asDate(value));
 }
 
 export function dateTime(value) {
@@ -153,9 +154,8 @@ export function dateTime(value) {
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     month: "short",
     day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date(value));
+    ...(isDayOnly(value) ? {} : { hour: "2-digit", minute: "2-digit" }),
+  }).format(asDate(value));
 }
 
 export function ageOf(startIso) {

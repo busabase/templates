@@ -1,3 +1,4 @@
+import { asDate, isDayOnly } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.1.0";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
@@ -198,14 +199,13 @@ function pct(value) {
 }
 
 function dateTime(value) {
-  const parsed = new Date(value || "");
+  const parsed = asDate(value || "");
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     year: "numeric",
     month: "short",
     day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
+    ...(isDayOnly(value) ? {} : { hour: "2-digit", minute: "2-digit" }),
   }).format(parsed);
 }
 

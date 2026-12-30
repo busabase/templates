@@ -1,7 +1,8 @@
+import { localDay } from '../dates.js';
 import { inspectProvisionedResources, createAirAppRecords } from '../../vendor/busabase-airapp.js';
 import { appConfig } from '../config.js';
 import { createRuntimeClient } from '../busabase-client.js';
-import { isoDay, mergeById, normalizeRecord, resolveFilters } from '../model.js';
+import { mergeById, normalizeRecord, resolveFilters } from '../model.js';
 import { bindInstalledResources } from '../resource-binding.js';
 
 /**
@@ -10,7 +11,7 @@ import { bindInstalledResources } from '../resource-binding.js';
  * nothing here pages on its own. Failures are reported per source, never
  * replaced with demo rows.
  */
-export function createLiveProvider(client = null, inspect = inspectProvisionedResources, today = () => isoDay(Date.now())) {
+export function createLiveProvider(client = null, inspect = inspectProvisionedResources, today = () => localDay()) {
   let bases;
   async function resources() {
     if (bases) return bases;

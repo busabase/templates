@@ -28,6 +28,7 @@
 // pattern busa-expo-leads uses for its lead SLA bucket (slaStateFor) -- so
 // the certificate list is always correct relative to when it is opened,
 // never stale relative to whenever a record was last written.
+import { daysAway } from './dates.js';
 
 export function parseJsonValue(value = "", fallback = null) {
   if (!value) return fallback;
@@ -354,7 +355,7 @@ export function certStatusFor(expiryDateIso, nowIso = new Date().toISOString()) 
   const expiry = Date.parse(expiryDateIso || "");
   const now = Date.parse(nowIso) || Date.now();
   if (!Number.isFinite(expiry)) return "expired";
-  const daysRemaining = (expiry - now) / 86_400_000;
+  const daysRemaining = daysAway(expiryDateIso, now);
   if (daysRemaining < 0) return "expired";
   if (daysRemaining <= CERT_EXPIRING_SOON_DAYS) return "expiring_soon";
   return "valid";

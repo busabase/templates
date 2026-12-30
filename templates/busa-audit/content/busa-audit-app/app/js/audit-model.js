@@ -15,6 +15,7 @@
 //
 // OPERATION_BY_RULE and planExecution are ported verbatim from the retired
 // scripts/execute_decisions.ts.
+import { localDay } from './dates.js';
 
 export const DEFAULT_RULES = {
   days_to_invoice: 14,
@@ -35,7 +36,7 @@ export function dateOnly(value = "") {
     return `${match[1]}-${match[2].padStart(2, "0")}-${match[3].padStart(2, "0")}`;
   }
   const parsed = new Date(raw);
-  return Number.isNaN(parsed.getTime()) ? "" : parsed.toISOString().slice(0, 10);
+  return Number.isNaN(parsed.getTime()) ? "" : localDay(parsed);
 }
 
 export function daysBetween(fromDate = "", toDate = "") {
@@ -311,7 +312,7 @@ export function deriveSnapshot(snapshot, rules, now = new Date().toISOString()) 
     invoice.outstanding = round2(Number(invoice.amount || 0) - paid);
     invoice.days_overdue = 0;
     if (!isCreditNote(invoice) && invoice.outstanding > 0.005 && invoice.due_date) {
-      invoice.days_overdue = Math.max(daysBetween(invoice.due_date, now), 0);
+      invoice.days_overdue = Math.max(daysBetween(invoice.due_date, localDay(now)), 0);
     }
     if (isCreditNote(invoice)) invoice.status = "credit_note";
     else if (invoice.outstanding <= 0.005) invoice.status = "paid";
@@ -519,7 +520,7 @@ export function detectAnomalies(snapshot, rules, now) {
   // 1. missing_invoice: order without any invoice after N days.
   for (const order of orders) {
     if (order.invoice_status !== "missing" || !order.order_date) continue;
-    const age = daysBetween(order.order_date, now);
+    const age = daysBetween(order.order_date, localDay(now));
     if (age <= rules.days_to_invoice) continue;
     detected.push({
       id: `anom-missing_invoice-${order.order_id}`,
@@ -641,7 +642,7 @@ export function detectAnomalies(snapshot, rules, now) {
             currency: invoice.currency,
           },
         ],
-        computed: `Outstanding ${moneyText(invoice.outstanding, invoice.currency)} · ${invoice.days_overdue} days past due as of ${now.slice(0, 10)}.`,
+        computed: `Outstanding ${moneyText(invoice.outstanding, invoice.currency)} · ${invoice.days_overdue} days past due as of ${localDay(now)}.`,
       },
       proposed_action: "chase_receivable",
       draft: chaseDraft(company, invoice, order),

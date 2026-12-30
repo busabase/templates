@@ -1,3 +1,4 @@
+import { localDay } from "./dates.js";
 import { appConfig } from "./config.js?v=0.5.0";
 import { closeConnectGate, connectGateStatus, passConnectGate, renderSetupRequired } from "./connect-gate.js?v=0.5.0";
 import { getProvider } from "./providers/index.js?v=0.5.0";
@@ -94,7 +95,7 @@ const escapeHtml = (value) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => localDay();
 
 // `#/<view>[/<record>][?peek=<record>]`. A path record id always opens the
 // full page; `?peek=` opens the view's declared drawer/split mode instead.

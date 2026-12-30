@@ -103,6 +103,12 @@ filter choices, and the `pending` / `change_request_id` its UI reads.
   wrong one.
 - **The AirApp's `package.json` needs a `dev` script.** Busabase starts an app
   with `npm run dev`; without it the app installs and then never boots.
+- **"Today" is the reader's calendar day, not the UTC day.** An AirApp takes it
+  from its `app/js/dates.js` (`localDay`, `asDate`, `daysAway`; copy the file
+  from another template, every copy is identical). `toISOString()` names the
+  previous day until 08:00 in Beijing, and `new Date("2026-12-11")` shows as
+  December 10 in the Americas. `node scripts/check-app-local-dates.mjs` fails on
+  the first of these.
 - **`resourceKey` must match the slug the package ships under.** Install stamps
   nodes with it, and the app looks its own resources up by it.
 - **Sample rows: at most 50 per Base.** They are merged on install rather than
@@ -124,6 +130,7 @@ Open a pull request. Before you do:
 npx busabase-cli index . --repo busabase/templates -o templates.json --check
 node scripts/check-app-writes.mjs
 node scripts/check-app-sdk-helpers.mjs
+node scripts/check-app-local-dates.mjs
 ```
 
 The second command fails when an AirApp forces review on a person's own write

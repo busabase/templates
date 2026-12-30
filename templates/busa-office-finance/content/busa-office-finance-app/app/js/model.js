@@ -1,3 +1,4 @@
+import { localDay } from './dates.js';
 export const fieldsOf = (r) =>
   r.headCommit?.payload || r.headCommit?.fields || r.fields || {};
 export function normalize(r, baseKey) {
@@ -34,7 +35,7 @@ export function attentionReason(record, now) {
   if (
     f.due &&
     !done.includes(f.status) &&
-    f.due.slice(0, 10) < new Date(now).toISOString().slice(0, 10)
+    f.due.slice(0, 10) < localDay(now)
   )
     return "overdueReason";
   if (["pending", "review", "preparing", "unmatched"].includes(f.status))
