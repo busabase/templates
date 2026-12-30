@@ -344,12 +344,21 @@ body.ws-layout-split .ws-table.table-lines th:first-child, body.ws-layout-split 
 @media (max-width: 720px) {
   .qt-board, .qt-head { grid-template-columns: minmax(0, 1fr); }
   .ws-detail-page .detail-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* Each line of the quote becomes its own block; eight columns do not fit a phone. */
+}
+/* The quote detail can be far narrower than the window (beside the list, inside
+   Busabase's own sidebar), so these follow the panel's width, not the screen's. */
+#detailContent { container: qt-detail / inline-size; }
+@container qt-detail (max-width: 560px) {
+  .qt-head { grid-template-columns: minmax(0, 1fr); }
+  /* Each line of the quote becomes its own block; eight columns do not fit. */
   .qt-lines thead { display: none; }
   .qt-lines tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .qt-lines td { display: block; padding: 0; border: 0; text-align: left; }
   .qt-lines td::before { content: attr(data-label); display: block; color: var(--muted); font-size: var(--text-xs); font-weight: 450; }
   .qt-lines td.qt-name { grid-column: 1 / -1; font-weight: 600; } .qt-lines td.qt-name::before { display: none; }
+}
+@container qt-detail (max-width: 320px) {
+  .qt-lines tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* The board lines up with the card's own title. */
 #mainCard > .qt-legend, #mainCard > .qt-board { margin-inline: 20px; }
