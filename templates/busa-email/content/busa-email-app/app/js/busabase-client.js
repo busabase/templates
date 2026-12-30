@@ -89,8 +89,32 @@ export function createEmailClient() {
     }
   }
 
+  // The SDK reads this app's Folder to find its Bases, and that answer already
+  // lists the Drive. Remember it, so opening the app does not ask for the same
+  // Folder a second time.
+  let folderDetail = null;
+  const provisioningClient = {
+    bases: sdk.bases,
+    nodes: {
+      list: (input) => sdk.nodes.list(input),
+      createChangeRequest: (input) => sdk.nodes.createChangeRequest(input),
+      updateMetadata: (input) => sdk.nodes.updateMetadata(input),
+      get: async (input) => {
+        const detail = await sdk.nodes.get(input);
+        if (input.type === "folder") folderDetail = detail;
+        return detail;
+      },
+    },
+  };
+
   async function locateDrive(folderNodeId) {
-    const detail = await sdk.nodes.get({ nodeId: folderNodeId, type: "folder" });
+    const known = folderDetail?.node?.id === folderNodeId ? driveIn(folderDetail) : null;
+    // Only a Drive that was found is taken from that answer. "Not there" is
+    // always asked again, because the caller creates one on hearing it.
+    return known || driveIn(await sdk.nodes.get({ nodeId: folderNodeId, type: "folder" }));
+  }
+
+  function driveIn(detail) {
     const children = detail.children || [];
     let drive = appConfig.drive.nodeId ? children.find((item) => item.id === appConfig.drive.nodeId) : null;
     // The ownership stamp before the slug: a Template Center install renames a
@@ -110,14 +134,14 @@ export function createEmailClient() {
   }
 
   async function inspectResources() {
-    const resources = await inspectProvisionedResources(sdk, resourceConfig);
+    const resources = await inspectProvisionedResources(provisioningClient, resourceConfig);
     syncResolvedConfig(resources);
     const drive = resources.folder ? await locateDrive(resources.folder.nodeId) : null;
     return { folder: resources.folder, bases: resources.bases, drive, missing: resources.missing };
   }
 
   async function provisionResources() {
-    const resources = await provisionDeclaredResources(sdk, resourceConfig);
+    const resources = await provisionDeclaredResources(provisioningClient, resourceConfig);
     syncResolvedConfig(resources);
     let drive = await locateDrive(resources.folder.nodeId);
     if (!drive) {
