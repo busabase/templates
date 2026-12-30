@@ -1599,7 +1599,7 @@
         "List the drafted replies that are ready to send, newest first.",
         "Summarise what changed in the inbox since yesterday."
       ],
-      "version": "0.3.4",
+      "version": "0.3.5",
       "license": "MIT",
       "stats": {
         "folders": 0,
