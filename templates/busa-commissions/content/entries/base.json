@@ -1,0 +1,249 @@
+{
+  "name": "Deal Lines 逐单明细",
+  "description": "One row per order on a statement: the money it is worked out on, the rate, the commission, whether it is payable, not settled, held or taken back, and any question from the salesperson. 提成单上的每一单一行：按多少钱算、比例多少、提成多少，可发、待核实、待回款还是扣回，销售有没有异议。",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "add",
+      "label": {
+        "en": "Add this month’s receipts",
+        "zh-CN": "把这个月的到账算进来"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. For each customer payment this month, add a payable line to the salesperson’s statement with the rule, the money and the working. Turn a held line into a payable one when its money arrives. A deal no rule covers gets an unsettled line with no rule and no commission, for a person to decide.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。把这个月每一笔客户到账，加成一条可发明细，写清用哪条规则、按多少钱、怎么算。待回款的钱到了，就把那条改成可发。没有规则管的单记成「待核实」，规则和提成留空，等人定。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "answer",
+      "label": {
+        "en": "Answer the open questions",
+        "zh-CN": "回复销售的异议"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. For each question without an answer: if a rule settles it, write the answer with the working. If it needs a decision, write the facts and both amounts for the sales head, and leave the answer empty.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。没答复的异议逐条看：规则写明了的，把算法写成答复；要人定的，把事实和两种算法的金额列给销售主管，答复先空着。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "held",
+      "label": {
+        "en": "What is held, and for how long?",
+        "zh-CN": "还有哪些提成待回款"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. List held lines, oldest first, with the customer, the money, the commission and the days since delivery. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。列出待回款的明细，最久的在前，写客户、货款、提成和发货后过了几天。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Line 明细",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "statement",
+      "name": "Statement 提成单",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "statements",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "plan",
+      "name": "Rule 规则",
+      "type": "relation",
+      "required": false,
+      "position": 2,
+      "options": {
+        "targetBaseSlug": "plans",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "state",
+      "name": "State 状态",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "payable",
+            "name": "Payable 可发",
+            "color": "emerald"
+          },
+          {
+            "id": "unsettled",
+            "name": "Not settled 待核实",
+            "color": "amber"
+          },
+          {
+            "id": "held",
+            "name": "Held 待回款",
+            "color": "cyan"
+          },
+          {
+            "id": "clawback",
+            "name": "Taken back 扣回",
+            "color": "rose"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "order",
+      "name": "Order 订单号",
+      "type": "text",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "customer",
+      "name": "Customer 客户",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "on",
+      "name": "Received on 到账日期",
+      "type": "date",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "money",
+      "name": "Money received 到账金额",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "share",
+      "name": "Share (%) 分成（%）",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "rate",
+      "name": "Rate (%) 比例（%）",
+      "type": "number",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "above",
+      "name": "Part above the threshold 超过起跳线的部分",
+      "type": "number",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "commission",
+      "name": "Commission 提成",
+      "type": "number",
+      "required": false,
+      "position": 11,
+      "options": {}
+    },
+    {
+      "slug": "basis",
+      "name": "How it was worked out 怎么算的",
+      "type": "longtext",
+      "required": false,
+      "position": 12,
+      "options": {}
+    },
+    {
+      "slug": "question",
+      "name": "Question 销售的异议",
+      "type": "longtext",
+      "required": false,
+      "position": 13,
+      "options": {}
+    },
+    {
+      "slug": "answer",
+      "name": "Answer 答复",
+      "type": "longtext",
+      "required": false,
+      "position": 14,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every line, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "statement",
+          "state",
+          "on",
+          "money",
+          "share",
+          "rate",
+          "commission"
+        ]
+      }
+    },
+    {
+      "slug": "held",
+      "name": "Held 待回款的",
+      "description": "Commission waiting for the customer to pay, oldest first",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "state",
+            "operator": "equals",
+            "value": "held"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "on",
+            "direction": "asc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "statement",
+          "on",
+          "money",
+          "commission"
+        ]
+      }
+    }
+  ]
+}

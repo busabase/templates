@@ -1,0 +1,54 @@
+{
+  "name": "Sales Commissions",
+  "description": "Each salesperson’s commission, order by order, with the working. 每个销售的提成，逐单写明怎么算的。",
+  "agentPrompts": [
+    {
+      "key": "ready",
+      "label": {
+        "en": "Can we pay this month’s commission?",
+        "zh-CN": "这个月的提成能发了吗"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. Answer in a few lines: the total to pay, how many statements are confirmed, and exactly what blocks each of the others. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。几行话回答：一共要发多少、几张提成单已确认、剩下的每张卡在哪。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "settle",
+      "label": {
+        "en": "Settle last month",
+        "zh-CN": "把上个月结一下"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. Add last month’s customer payments as lines, take back commission on returned goods, check splits and rules, add up every statement, and write the month note as a draft. Do not confirm or pay anything.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。把上个月的客户到账逐单算进来，退货的扣回，查分成和规则，把每张提成单加总，再写一份月结说明草稿。不要替人确认，也不要发放。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "why",
+      "label": {
+        "en": "Why is this commission what it is?",
+        "zh-CN": "这笔提成为什么是这个数"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. For the deal or person I name, show the working: money × share × rate, the part above the threshold, what is held and why. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。针对我说的单或人，把算法写出来：金额 × 分成 × 比例、超过起跳线的部分、哪些待回款、为什么。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "question",
+      "label": {
+        "en": "Record a salesperson’s question",
+        "zh-CN": "记一条销售的异议"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. Write the question on the line it is about, in the salesperson’s own words, set the line to not settled and the statement to questioned. Do not change the amount.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。把异议用销售自己的话写到对应那条明细上，这条改成「待核实」，提成单改成「有异议」。金额先不动。"
+      },
+      "intent": "change"
+    }
+  ]
+}

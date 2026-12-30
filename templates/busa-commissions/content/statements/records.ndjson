@@ -1,0 +1,12 @@
+{"key":"st-11-xu","fields":{"title":"徐岚 · 11月","salesperson":"徐岚","month":"2026-11-01","status":"confirmed","earned":18768,"clawed-back":390,"to-pay":18378,"unsettled":0,"held":7680,"sent-on":"2026-12-17","confirmed-by":"陈锐（销售主管）"}}
+{"key":"st-11-fang","fields":{"title":"方浩 · 11月","salesperson":"方浩","month":"2026-11-01","status":"questioned","earned":29520,"clawed-back":0,"to-pay":29520,"unsettled":2688,"held":36400,"sent-on":"2026-12-17","note":"问星屿算不算新客户。"}}
+{"key":"st-11-luo","fields":{"title":"罗斌 · 11月","salesperson":"罗斌","month":"2026-11-01","status":"questioned","earned":19840,"clawed-back":0,"to-pay":19840,"unsettled":1040,"held":8340,"sent-on":"2026-12-17","note":"不同意扣回恒信那批床架。"}}
+{"key":"st-11-song","fields":{"title":"宋佳 · 11月","salesperson":"宋佳","month":"2026-11-01","status":"checking","earned":11736,"clawed-back":0,"to-pay":11736,"unsettled":0,"held":4900,"sent-on":"2026-12-18","note":"还没回复。"}}
+{"key":"st-11-he","fields":{"title":"何静 · 11月","salesperson":"何静","month":"2026-11-01","status":"checking","earned":14120,"clawed-back":0,"to-pay":14120,"unsettled":2592,"held":0,"sent-on":"2026-12-18","note":"拾光咖啡还没算进来，没有适用的规则。"}}
+{"key":"st-11-zhou","fields":{"title":"周恺 · 11月","salesperson":"周恺","month":"2026-11-01","status":"checking","earned":11844,"clawed-back":612,"to-pay":11232,"unsettled":2160,"held":3690,"sent-on":"2026-12-18","note":"蓉城家居和何静怎么分，要先定下来。"}}
+{"key":"st-12-xu","fields":{"title":"徐岚 · 12月","salesperson":"徐岚","month":"2026-12-01","status":"draft","earned":1290,"clawed-back":0,"to-pay":1290,"unsettled":0,"held":0}}
+{"key":"st-12-fang","fields":{"title":"方浩 · 12月","salesperson":"方浩","month":"2026-12-01","status":"draft","earned":7900,"clawed-back":0,"to-pay":7900,"unsettled":0,"held":0}}
+{"key":"st-12-luo","fields":{"title":"罗斌 · 12月","salesperson":"罗斌","month":"2026-12-01","status":"draft","earned":8200,"clawed-back":0,"to-pay":8200,"unsettled":0,"held":0}}
+{"key":"st-12-song","fields":{"title":"宋佳 · 12月","salesperson":"宋佳","month":"2026-12-01","status":"draft","earned":1728,"clawed-back":0,"to-pay":1728,"unsettled":0,"held":0}}
+{"key":"st-12-he","fields":{"title":"何静 · 12月","salesperson":"何静","month":"2026-12-01","status":"draft","earned":4500,"clawed-back":0,"to-pay":4500,"unsettled":0,"held":0}}
+{"key":"st-12-zhou","fields":{"title":"周恺 · 12月","salesperson":"周恺","month":"2026-12-01","status":"draft","earned":2376,"clawed-back":0,"to-pay":2376,"unsettled":0,"held":0}}
