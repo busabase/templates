@@ -931,6 +931,62 @@
       }
     },
     {
+      "subdir": "templates/busa-commissions",
+      "name": "busa-commissions",
+      "displayName": {
+        "en": "Sales Commissions",
+        "zh-CN": "销售提成核算"
+      },
+      "description": {
+        "en": "Each salesperson's commission, order by order: money that arrived × rate, held until the customer pays, taken back for returns. The agent shows the working on every line; salespeople check it, the sales head confirms, Finance pays.",
+        "zh-CN": "每个销售的提成逐单算清楚：到账的钱乘比例，客户没付的算待回款，退货的扣回，每一单都写明怎么算的。Agent 负责算和解释，销售核对，主管确认，财务发放。"
+      },
+      "category": "finance",
+      "risk": "gated-write",
+      "tags": [
+        "sales-commission",
+        "compensation",
+        "finance",
+        "sales",
+        "risk:gated-write",
+        "incentives"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/statement.webp",
+        "assets/screenshots/entries.webp",
+        "assets/screenshots/rules.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/statement-zh-CN.webp",
+            "assets/screenshots/entries-zh-CN.webp",
+            "assets/screenshots/rules-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "Can we pay this month's commission?",
+        "Why is this commission what it is?",
+        "Settle last month."
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 60,
+        "files": 30,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
       "subdir": "templates/busa-creators",
       "name": "busa-creators",
       "displayName": {
@@ -4647,6 +4703,120 @@
         "bases": 6,
         "records": 8,
         "files": 39,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
+      "subdir": "templates/busa-questionnaires",
+      "name": "busa-questionnaires",
+      "displayName": {
+        "en": "Customer Questionnaires",
+        "zh-CN": "客户审核问卷"
+      },
+      "description": {
+        "en": "Customer security, factory-audit, onboarding and ESG questionnaires, answered from one library of approved answers. The agent drafts and quotes its source, a named person confirms each question, and expired proof is flagged.",
+        "zh-CN": "客户下单前的问卷，从批准过的答案起草。每题有依据、有人确认，证明过期会提醒。"
+      },
+      "category": "operations",
+      "risk": "gated-write",
+      "tags": [
+        "security-questionnaire",
+        "factory-audit",
+        "supplier-onboarding",
+        "compliance",
+        "b2b",
+        "risk:gated-write",
+        "esg"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/questionnaire.webp",
+        "assets/screenshots/answers.webp",
+        "assets/screenshots/question.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/questionnaire-zh-CN.webp",
+            "assets/screenshots/answers-zh-CN.webp",
+            "assets/screenshots/question-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "A customer sent a questionnaire.",
+        "Where does every questionnaire stand?",
+        "What is about to expire?"
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 69,
+        "files": 30,
+        "airapps": 1,
+        "skill": true
+      }
+    },
+    {
+      "subdir": "templates/busa-quotes",
+      "name": "busa-quotes",
+      "displayName": {
+        "en": "Quote Approvals",
+        "zh-CN": "报价审批"
+      },
+      "description": {
+        "en": "Every price quoted to a business customer, checked before it goes out: discount, margin, lines below the floor price and what they paid last time. The agent drafts and works it out; people approve discounts and send.",
+        "zh-CN": "每份报价发出去前，先算清折扣、毛利和底价。Agent 起草，价由人批。"
+      },
+      "category": "sales",
+      "risk": "gated-write",
+      "tags": [
+        "quotes",
+        "discount-approval",
+        "sales",
+        "b2b",
+        "risk:gated-write",
+        "pricing",
+        "margin"
+      ],
+      "screenshots": [
+        "assets/screenshots/cover.webp",
+        "assets/screenshots/overview.webp",
+        "assets/screenshots/quote.webp",
+        "assets/screenshots/approval.webp",
+        "assets/screenshots/products.webp"
+      ],
+      "locales": {
+        "zh-CN": {
+          "screenshots": [
+            "assets/screenshots/cover-zh-CN.webp",
+            "assets/screenshots/overview-zh-CN.webp",
+            "assets/screenshots/quote-zh-CN.webp",
+            "assets/screenshots/approval-zh-CN.webp",
+            "assets/screenshots/products-zh-CN.webp"
+          ]
+        }
+      },
+      "agentPrompts": [
+        "What is waiting for approval?",
+        "Draft a quote for this customer.",
+        "What did we charge them last time?"
+      ],
+      "version": "0.1.0",
+      "license": "MIT",
+      "stats": {
+        "folders": 0,
+        "docs": 0,
+        "bases": 4,
+        "records": 60,
+        "files": 30,
         "airapps": 1,
         "skill": true
       }

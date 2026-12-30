@@ -1,0 +1,211 @@
+{
+  "name": "Statements 提成单",
+  "description": "One row per salesperson per month: what was earned on money that arrived, what is taken back for returns, what to pay, what is not settled yet, and what is held until customers pay. 每人每月一行：按到账算出多少、退货扣回多少、本月应发多少、多少待核实、多少待回款。",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "work-out",
+      "label": {
+        "en": "Work this month out again",
+        "zh-CN": "把这个月重算一遍"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. Add up the lines of each statement for the month I name and update earned, taken back, to pay, not settled and held. Skip statements that are confirmed or paid; if one of those no longer adds up, tell me instead.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。把我说的月份每张提成单的明细加一遍，更新已挣到、扣回、本月应发、待核实、待回款。已确认或已发放的不动；如果对不上，告诉我就行。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "explain",
+      "label": {
+        "en": "Explain one person’s statement",
+        "zh-CN": "讲讲某个人的提成单"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. For the salesperson and month I name, list every line as money × rate = commission, then what is not settled, what is held and what was taken back, and why. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。针对我说的人和月份，逐单写清「金额 × 比例 = 提成」，再写哪些待核实、哪些待回款、哪些扣回、为什么。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Statement 提成单",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "salesperson",
+      "name": "Salesperson 销售",
+      "type": "text",
+      "required": false,
+      "position": 1,
+      "options": {}
+    },
+    {
+      "slug": "month",
+      "name": "Month 月份",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 3,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Month still running 当月未结",
+            "color": "slate"
+          },
+          {
+            "id": "checking",
+            "name": "With the salesperson 销售核对中",
+            "color": "amber"
+          },
+          {
+            "id": "questioned",
+            "name": "Questioned 有异议",
+            "color": "rose"
+          },
+          {
+            "id": "confirmed",
+            "name": "Confirmed 主管已确认",
+            "color": "emerald"
+          },
+          {
+            "id": "paid",
+            "name": "Paid 已发放",
+            "color": "cyan"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "earned",
+      "name": "Earned 已挣到",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "clawed-back",
+      "name": "Taken back 扣回",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "to-pay",
+      "name": "To pay 本月应发",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "unsettled",
+      "name": "Not settled 待核实",
+      "type": "number",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "held",
+      "name": "Held 待回款",
+      "type": "number",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "sent-on",
+      "name": "Sent to check 发去核对",
+      "type": "date",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "confirmed-by",
+      "name": "Confirmed by 谁确认的",
+      "type": "text",
+      "required": false,
+      "position": 10,
+      "options": {}
+    },
+    {
+      "slug": "note",
+      "name": "Note 说明",
+      "type": "longtext",
+      "required": false,
+      "position": 11,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "by-month",
+      "name": "Latest month first 最近月份在前",
+      "description": "Statements, newest month first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "month",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "earned",
+          "clawed-back",
+          "to-pay",
+          "unsettled",
+          "held",
+          "sent-on"
+        ]
+      }
+    },
+    {
+      "slug": "questioned",
+      "name": "Questioned 有异议的",
+      "description": "Statements a salesperson disagrees with",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "questioned"
+          }
+        ],
+        "sorts": [
+          {
+            "fieldSlug": "month",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "to-pay",
+          "sent-on",
+          "note"
+        ]
+      }
+    }
+  ]
+}

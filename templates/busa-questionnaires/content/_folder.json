@@ -1,0 +1,54 @@
+{
+  "name": "Customer Questionnaires",
+  "description": "Security, factory-audit, onboarding and ESG questionnaires, answered from one approved library. 安全、验厂、准入、ESG 问卷，用同一个答案库来答。",
+  "agentPrompts": [
+    {
+      "key": "where",
+      "label": {
+        "en": "Where does every questionnaire stand?",
+        "zh-CN": "每份问卷到哪一步了"
+      },
+      "body": {
+        "en": "Read the `busa-questionnaires` skill in this folder and follow it. For each questionnaire not sent: days left, questions confirmed, drafted, with no basis, with outdated proof and not entered, the order waiting on it, and whether it may miss its date. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-questionnaires` Skill，按它的规则做。每份没交的问卷：还剩几天，已确认、已起草待确认、没依据、证明过期、还没录的各多少题，关系到多少钱的订单，会不会来不及。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "new",
+      "label": {
+        "en": "A customer sent a questionnaire",
+        "zh-CN": "客户发来一份问卷"
+      },
+      "body": {
+        "en": "Read the `busa-questionnaires` skill in this folder and follow it. Take in the file I give you: one row for it, one per question. Draft from approved, current library answers only, quoting them word for word; give every other question to a named person with what is needed. Send nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-questionnaires` Skill，按它的规则做。把我给的文件录进来：问卷一行，每题一行。只用已批准、没过期的答案起草，照原文引用；其余每题交给具体的人，写明缺什么。不要发给客户。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "monday",
+      "label": {
+        "en": "Run the Monday round",
+        "zh-CN": "跑一遍周一的流程"
+      },
+      "body": {
+        "en": "Read the `busa-questionnaires` skill in this folder and follow it. Update each open questionnaire’s counts from its questions, check every cited document and review date, redraft questions whose library answer has since been approved, then write this week’s review. Send nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-questionnaires` Skill，按它的规则做。按全部题目更新每份问卷的题数；检查引用到的证明文件和复核日；答案库里新批准了的，把对应的题补上草稿；最后写这周的周报。不要发给客户。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "send-pack",
+      "label": {
+        "en": "Prepare the pack to send",
+        "zh-CN": "整理一份可以交的"
+      },
+      "body": {
+        "en": "Read the `busa-questionnaires` skill in this folder and follow it. For a questionnaire that is ready, lay out every question with its confirmed answer in the customer’s order and list the files to attach. I check it and send it myself.",
+        "zh-CN": "先阅读本文件夹里的 `busa-questionnaires` Skill，按它的规则做。把已经齐了的问卷，按客户的题序排好每题的答案，列出要附的文件。我检查后自己发。"
+      },
+      "intent": "read-only"
+    }
+  ]
+}

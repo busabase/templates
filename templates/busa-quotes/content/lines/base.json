@@ -1,0 +1,129 @@
+{
+  "name": "Quote Lines 报价明细",
+  "description": "One row per product on a quote: how many, at what price, with the list price and cost as they were on the day. 报价单上的每个产品一行：数量、单价，以及报价当天的目录价和成本。",
+  "position": 2,
+  "agentPrompts": [
+    {
+      "key": "below-floor",
+      "label": {
+        "en": "Which lines are below the floor?",
+        "zh-CN": "哪些行低于底价"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. List every line on a quote not yet won or lost whose price is under the product’s floor price: quote, product, quoted price, floor price, the gap per piece and in total. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。列出还没成交也没丢单的报价里，单价低于底价的每一行：哪份报价、什么产品、报价、底价、每件差多少、一共差多少。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "add",
+      "label": {
+        "en": "Add a line to a quote",
+        "zh-CN": "给报价加一行"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. Add the product and quantity I describe to the draft I name, copying today’s list price and cost onto the line, then recompute the quote’s totals and whose approval it needs. A quote already sent needs a new version first.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。把我说的产品和数量加到指定的草稿上，抄下当天的目录价和成本，再重算这份报价的合计和该谁批。已经发给客户的报价，要先出新版本。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Line 明细",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "quote",
+      "name": "Quote 报价单",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "quotes",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "product",
+      "name": "Product 产品",
+      "type": "relation",
+      "required": false,
+      "position": 2,
+      "options": {
+        "targetBaseSlug": "products",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "qty",
+      "name": "Quantity 数量",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "price",
+      "name": "Quoted price 报价",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "list-price",
+      "name": "List price that day 当天目录价",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "unit-cost",
+      "name": "Cost that day 当天成本",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "quoted-on",
+      "name": "Quoted on 报价日",
+      "type": "date",
+      "required": false,
+      "position": 7,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every line, newest quote first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "quoted-on",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "quote",
+          "product",
+          "qty",
+          "price",
+          "list-price",
+          "unit-cost"
+        ]
+      }
+    }
+  ]
+}

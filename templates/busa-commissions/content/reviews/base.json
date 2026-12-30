@@ -1,0 +1,143 @@
+{
+  "name": "Month Notes 月结说明",
+  "description": "One page per month: what to pay, what is held, what was taken back, the open questions and what someone has to decide before paying. 每月一页：发多少、待核实多少、待回款多少、扣回多少、还有哪些异议、发放前要人定什么。",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write",
+      "label": {
+        "en": "Write this month’s note",
+        "zh-CN": "写这个月的月结说明"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. Write one page under 250 words: to pay, not settled, held and taken back; the questions still open with both amounts; deals no rule covers; splits that do not add up; what someone must decide before Finance pays. Plain numbers.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。写一页，400 字以内：应发、待核实、待回款、扣回各多少；还没解决的异议和两种算法的金额；没有规则管的单；分成加起来不对的单；发放前谁要定什么。只写数字。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "compare",
+      "label": {
+        "en": "Compare with last month",
+        "zh-CN": "和上个月比一比"
+      },
+      "body": {
+        "en": "Read the `busa-commissions` skill in this folder and follow it. Compare this month with the last one: total to pay, held, and which salesperson moved the most and because of which deals. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-commissions` Skill，按它的规则做。和上个月比：应发多少、待回款多少、谁变化最大、因为哪几单。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Month 月份说明",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft 草稿",
+            "color": "amber"
+          },
+          {
+            "id": "final",
+            "name": "Final 定稿",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "month",
+      "name": "Month 月份",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "to-pay",
+      "name": "To pay 本月应发",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "unsettled",
+      "name": "Not settled 待核实",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "held",
+      "name": "Held 待回款",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "clawed-back",
+      "name": "Taken back 扣回",
+      "type": "number",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by 写入者",
+      "type": "text",
+      "required": false,
+      "position": 7,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Page 正文",
+      "type": "markdown",
+      "required": false,
+      "position": 8,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every month, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "month",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "to-pay",
+          "unsettled",
+          "held",
+          "clawed-back"
+        ]
+      }
+    }
+  ]
+}

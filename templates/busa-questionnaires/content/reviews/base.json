@@ -1,0 +1,135 @@
+{
+  "name": "Weekly Reviews 问卷周报",
+  "description": "One page every Monday: which questionnaires are open, which may miss their date, who holds the questions with no basis, and which proof needs renewing. 每周一一页：哪些问卷没交、哪些可能来不及、没依据的题在谁手上、哪些证明文件要更新。",
+  "position": 3,
+  "agentPrompts": [
+    {
+      "key": "write",
+      "label": {
+        "en": "Write this week’s review",
+        "zh-CN": "写这周的问卷周报"
+      },
+      "body": {
+        "en": "Read the `busa-questionnaires` skill in this folder and follow it. Write one page under 250 words: open questionnaires and the orders behind them, the ones that may miss their date, questions with no basis by person, proof to renew, and what can go out now. Plain facts, no adjectives.",
+        "zh-CN": "先阅读本文件夹里的 `busa-questionnaires` Skill，按它的规则做。写一页，400 字以内：还没交的问卷和相关订单、可能来不及的、没依据的题按人列、要更新的证明文件、现在就能交的。只写事实，不写形容词。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "compare",
+      "label": {
+        "en": "What keeps coming up?",
+        "zh-CN": "哪些题老是答不上来"
+      },
+      "body": {
+        "en": "Read the `busa-questionnaires` skill in this folder and follow it. Across the questionnaires on record, list the subjects that had no basis more than once, with who has answered them so far, so they can be added to the library. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-questionnaires` Skill，按它的规则做。翻一遍记录里的问卷，列出不止一次没依据的主题、以前是谁答的，方便补进答案库。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Review 周报",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 1,
+      "options": {
+        "choices": [
+          {
+            "id": "draft",
+            "name": "Draft 草稿",
+            "color": "amber"
+          },
+          {
+            "id": "final",
+            "name": "Final 定稿",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "day",
+      "name": "Day 日期",
+      "type": "date",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "open-count",
+      "name": "Questionnaires open 没交的问卷",
+      "type": "number",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "order-value",
+      "name": "Orders waiting 待成交订单",
+      "type": "number",
+      "required": false,
+      "position": 4,
+      "options": {}
+    },
+    {
+      "slug": "no-basis",
+      "name": "No basis 没依据的题",
+      "type": "number",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "written-by",
+      "name": "Written by 写入者",
+      "type": "text",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "body",
+      "name": "Page 正文",
+      "type": "markdown",
+      "required": false,
+      "position": 7,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "latest",
+      "name": "Latest first 最新在前",
+      "description": "Every review, newest first",
+      "type": "table",
+      "config": {
+        "filters": [],
+        "sorts": [
+          {
+            "fieldSlug": "day",
+            "direction": "desc"
+          }
+        ],
+        "visibleFieldSlugs": [
+          "title",
+          "status",
+          "day",
+          "open-count",
+          "order-value",
+          "no-basis"
+        ]
+      }
+    }
+  ]
+}

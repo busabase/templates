@@ -1,0 +1,194 @@
+{
+  "name": "Questions 全部题目",
+  "description": "One row per question: the draft answer quoted from the library, the library answer it rests on, the file to attach, and the person who confirms it. With nothing in the library to rest on, the answer stays empty and a person is named. 每道题一行：从答案库引用来的答案、依据哪一条、要附哪份文件、谁来确认。答案库里没有依据的，答案留空，写明交给谁。",
+  "position": 1,
+  "agentPrompts": [
+    {
+      "key": "mine",
+      "label": {
+        "en": "Which questions are mine?",
+        "zh-CN": "哪些题在我手上"
+      },
+      "body": {
+        "en": "Read the `busa-questionnaires` skill in this folder and follow it. List the open questions with my name on them: first those with no basis and what each needs, then the drafts I have to confirm, soonest due questionnaire first. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-questionnaires` Skill，按它的规则做。列出还没完、写着我名字的题：先列没依据的和各缺什么，再列等我确认的，先到期的问卷在前。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "answer",
+      "label": {
+        "en": "Record my answer to a question",
+        "zh-CN": "记下我对某一题的回答"
+      },
+      "body": {
+        "en": "Read the `busa-questionnaires` skill in this folder and follow it. Save the answer I give, in my words, as a new library answer marked waiting for approval, with the file I name. Ask whether I approve it for reuse. Only when I have confirmed the question itself, mark it confirmed.",
+        "zh-CN": "先阅读本文件夹里的 `busa-questionnaires` Skill，按它的规则做。把我给的回答按原话存进答案库，标成待批准，附上我说的文件，再问我能不能批准以后复用。只有我确认了这一题，才标成已确认。"
+      },
+      "intent": "change"
+    }
+  ],
+  "fields": [
+    {
+      "slug": "title",
+      "name": "Question 题目",
+      "type": "text",
+      "required": true,
+      "position": 0,
+      "options": {}
+    },
+    {
+      "slug": "questionnaire",
+      "name": "Questionnaire 问卷",
+      "type": "relation",
+      "required": false,
+      "position": 1,
+      "options": {
+        "targetBaseSlug": "questionnaires",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "number",
+      "name": "No. 题号",
+      "type": "number",
+      "required": false,
+      "position": 2,
+      "options": {}
+    },
+    {
+      "slug": "section",
+      "name": "Section 分组",
+      "type": "text",
+      "required": false,
+      "position": 3,
+      "options": {}
+    },
+    {
+      "slug": "status",
+      "name": "Status 状态",
+      "type": "select",
+      "required": false,
+      "position": 4,
+      "options": {
+        "choices": [
+          {
+            "id": "no-basis",
+            "name": "No basis 没依据",
+            "color": "amber"
+          },
+          {
+            "id": "drafted",
+            "name": "Drafted 已起草待确认",
+            "color": "cyan"
+          },
+          {
+            "id": "confirmed",
+            "name": "Confirmed 已确认",
+            "color": "emerald"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "owner",
+      "name": "Who confirms 谁确认",
+      "type": "text",
+      "required": false,
+      "position": 5,
+      "options": {}
+    },
+    {
+      "slug": "draft-answer",
+      "name": "Answer 答案",
+      "type": "longtext",
+      "required": false,
+      "position": 6,
+      "options": {}
+    },
+    {
+      "slug": "basis",
+      "name": "Library answer used 依据",
+      "type": "relation",
+      "required": false,
+      "position": 7,
+      "options": {
+        "targetBaseSlug": "answers",
+        "multiple": false
+      }
+    },
+    {
+      "slug": "evidence",
+      "name": "File to attach 附件",
+      "type": "text",
+      "required": false,
+      "position": 8,
+      "options": {}
+    },
+    {
+      "slug": "needs",
+      "name": "What is needed 缺什么",
+      "type": "longtext",
+      "required": false,
+      "position": 9,
+      "options": {}
+    },
+    {
+      "slug": "asked-on",
+      "name": "Entered 录入日期",
+      "type": "date",
+      "required": false,
+      "position": 10,
+      "options": {}
+    }
+  ],
+  "views": [
+    {
+      "slug": "no-basis",
+      "name": "No basis yet 没依据的",
+      "description": "Questions waiting for a person",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "no-basis"
+          }
+        ],
+        "sorts": [],
+        "visibleFieldSlugs": [
+          "title",
+          "questionnaire",
+          "section",
+          "owner",
+          "needs"
+        ]
+      }
+    },
+    {
+      "slug": "to-confirm",
+      "name": "To confirm 等确认的",
+      "description": "Drafted answers waiting for their owner",
+      "type": "table",
+      "config": {
+        "filters": [
+          {
+            "fieldSlug": "status",
+            "operator": "equals",
+            "value": "drafted"
+          }
+        ],
+        "sorts": [],
+        "visibleFieldSlugs": [
+          "title",
+          "questionnaire",
+          "owner",
+          "draft-answer",
+          "basis",
+          "evidence"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"key":"pl-wholesale","fields":{"name":"经销批发","status":"active","covers":"经销商、贸易公司的常规订单。","rate":1.5,"threshold":800000,"higher-rate":2.2,"released":"客户的钱到账","from":"2026-01-01","approved-by":"陈锐（销售主管）"}}
+{"key":"pl-project","fields":{"name":"酒店公寓项目","status":"active","covers":"酒店、公寓、办公空间的家具项目，按期付款。","rate":2,"threshold":1000000,"higher-rate":2.8,"released":"客户的钱到账","from":"2026-01-01","approved-by":"陈锐（销售主管）"}}
+{"key":"pl-stores","fields":{"name":"连锁门店","status":"active","covers":"家居店、商超的订单，包括展厅布置。","rate":1.8,"released":"客户的钱到账","from":"2026-01-01","approved-by":"陈锐（销售主管）"}}
+{"key":"pl-new","fields":{"name":"新客户首单","status":"active","covers":"只算第一单，第二单起按客户类型走对应规则。","rate":3,"released":"客户的钱到账","from":"2026-01-01","approved-by":"陈锐（销售主管）"}}
+{"key":"pl-clear","fields":{"name":"清仓品","status":"active","covers":"清仓名单上的货，不管卖给谁。","rate":0.8,"released":"客户的钱到账","from":"2026-07-01","approved-by":"陈锐（销售主管）"}}

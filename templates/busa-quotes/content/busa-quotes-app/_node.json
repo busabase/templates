@@ -1,0 +1,56 @@
+{
+  "type": "airapp",
+  "name": "Quote Approvals",
+  "description": "Every price quoted, checked and approved before it goes out. 每个报价，算清、批过再发。",
+  "position": 4,
+  "agentPrompts": [
+    {
+      "key": "waiting",
+      "label": {
+        "en": "What is waiting for approval?",
+        "zh-CN": "有哪些报价等审批"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. For each quote waiting: customer, total, discount, margin, lines below floor, whose approval it needs, the last price this customer paid and the salesperson’s reason. Largest first. Change nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。每份等审批的报价写：客户、总价、折扣、毛利率、几行低于底价、该谁批、这家客户上次成交价、销售的理由。金额大的在前。不要修改任何记录。"
+      },
+      "intent": "read-only"
+    },
+    {
+      "key": "new-quote",
+      "label": {
+        "en": "Quote this for a customer",
+        "zh-CN": "给客户报个价"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. Draft the quote I describe from the price list and this customer’s last prices, work out discount and margin, and say whose approval it needs. Save it as a draft and send nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。按价目表和这家客户上次成交价，起草我说的报价，算出折扣和毛利率，写明该谁批。存成草稿，什么都不要发出去。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "monday",
+      "label": {
+        "en": "Run the Monday round",
+        "zh-CN": "跑一遍周一的流程"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. Recompute every open quote from its lines, list the ones whose cost went up or whose date has passed, list any that were sent without the approval they needed, then write this week’s review. Approve nothing and send nothing.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。按明细重算每份进行中的报价；列出成本涨了的、过了有效期的、该批没批就发出去的；最后写这周的报价周报。不要替人审批，也不要发任何东西。"
+      },
+      "intent": "change"
+    },
+    {
+      "key": "approve",
+      "label": {
+        "en": "Record a decision on a quote",
+        "zh-CN": "记下一份报价的审批结果"
+      },
+      "body": {
+        "en": "Read the `busa-quotes` skill in this folder and follow it. Record the decision I give you in my words, with who decided and when, and move the quote to approved or back to draft. If I am not the person whose approval it needs, say so and do not record it as approved.",
+        "zh-CN": "先阅读本文件夹里的 `busa-quotes` Skill，按它的规则做。用我的原话记下审批结果、谁批的、哪天批的，把报价改成已批，或者退回草稿。如果我不是该批的那个人，先说明，不要记成已批。"
+      },
+      "intent": "change"
+    }
+  ]
+}
