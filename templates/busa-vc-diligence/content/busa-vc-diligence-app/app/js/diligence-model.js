@@ -8,6 +8,7 @@
 // (scripts/check-diligence-consistency.mjs) fails if a slug or enum id used
 // here is not declared there. English labels are exactly the choice names
 // declared in base.json — installed names are plain English.
+import { asDate } from './dates.js';
 
 export const LABELS = {
   en: {
@@ -101,7 +102,7 @@ export const asId = (value) => {
 
 const parseTime = (value) => {
   if (!value) return null;
-  const time = new Date(value).getTime();
+  const time = asDate(value).getTime();
   return Number.isNaN(time) ? null : time;
 };
 

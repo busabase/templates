@@ -1,3 +1,4 @@
+import { asDate } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.4.0";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.4.0";
@@ -393,7 +394,7 @@ function num(value) {
 
 function date(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-CN" : "en-US", {
     month: "short",

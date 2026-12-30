@@ -90,7 +90,7 @@ const renderHtml = (profile) => `<!doctype html>
   </header>
   ${profile.highlights ? `<section><h2>个人概述</h2><p>${escapeHtml(profile.highlights)}</p></section>` : ""}
   ${renderBlocks(profile.resumeSource)}
-  <footer>更新于 ${escapeHtml(profile.updatedAt || new Date().toISOString().slice(0, 10))}</footer>
+  <footer>更新于 ${escapeHtml(profile.updatedAt || new Date().toLocaleDateString("en-CA"))}</footer>
 </body></html>`;
 
 const client = createTrustedClient();
@@ -149,7 +149,7 @@ try {
 await client.records.changeRequest({
   recordId: profile.recordId,
   operation: "update",
-  fields: { "resume-file": pdfName, "updated-at": new Date().toISOString().slice(0, 10) },
+  fields: { "resume-file": pdfName, "updated-at": new Date().toLocaleDateString("en-CA") },
   message: `Build typeset resume PDF for ${profile.name}`,
   author: appConfig.appId,
   autoMerge: true,

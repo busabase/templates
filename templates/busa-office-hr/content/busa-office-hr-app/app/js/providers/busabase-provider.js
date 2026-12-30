@@ -1,3 +1,4 @@
+import { localDay } from '../dates.js';
 import { inspectProvisionedResources, createAirAppRecords } from '../../vendor/busabase-airapp.js';
 import { appConfig } from '../config.js';
 import { createRuntimeClient } from '../busabase-client.js';
@@ -40,7 +41,7 @@ export function createLiveProvider(client = null, inspect = inspectProvisionedRe
         totalCount[item.base.key] = item.count.status === 'fulfilled' ? item.count.value.total : null;
       }
       if (failures.length === resolved.length) throw new Error('SESSION_REQUIRED: No workflow records could be read. Check your Busabase session and permissions.');
-      return { records, pageInfo, totalCount, failures, refreshedAt: new Date().toISOString(), asOf: new Date().toISOString().slice(0, 10) };
+      return { records, pageInfo, totalCount, failures, refreshedAt: new Date().toISOString(), asOf: localDay() };
     },
     async loadMore(key, cursor) {
       const base = (await resources()).find((item) => item.key === key);

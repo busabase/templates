@@ -1,3 +1,4 @@
+import { localDay } from "../dates.js";
 import { connectionFacts, createRuntimeClient, currentSpaceId, resolveRuntimeResources } from "../busabase-client.js";
 import { appConfig } from "../config.js";
 import { analyze, LIVE_STATUS } from "../content-model.js";
@@ -229,7 +230,7 @@ export const busabaseProvider = {
         // A first publish gets today's date; re-publishing keeps the original, so
         // a typo fix does not move the post to the top of the blog index.
         ...(status === "published"
-          ? { "published-at": publishedAt || new Date().toISOString().slice(0, 10) }
+          ? { "published-at": publishedAt || localDay() }
           : {}),
       },
       message: status === "published" ? `Publish: ${title}` : `Unpublish: ${title}`,

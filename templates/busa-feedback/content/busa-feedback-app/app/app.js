@@ -1,3 +1,4 @@
+import { asDate } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.1.0";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
@@ -146,7 +147,7 @@ const locale = () => (activeLang() === "zh" ? "zh-Hans" : "en-US");
 
 export function date(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(locale(), { month: "short", day: "2-digit", year: "numeric" }).format(parsed);
 }
@@ -154,7 +155,7 @@ export function date(value) {
 // Month + day only, for a narrow table column; the full date goes in the title.
 export function shortDate(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(locale(), { month: "short", day: "numeric" }).format(parsed);
 }

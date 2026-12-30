@@ -82,7 +82,7 @@ function dateOnly(value) {
     return `${match[1]}-${match[2].padStart(2, "0")}-${match[3].padStart(2, "0")}`;
   }
   const parsed = new Date(raw);
-  return Number.isNaN(parsed.getTime()) ? "" : parsed.toISOString().slice(0, 10);
+  return Number.isNaN(parsed.getTime()) ? "" : parsed.toLocaleDateString("en-CA");
 }
 
 // Minimal CSV parser: handles quoted fields, embedded commas, escaped quotes

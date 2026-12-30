@@ -1,3 +1,4 @@
+import { localDay } from './dates.js';
 const toNumber = (value, fallback = 0) => {
   if (value === null || value === undefined || value === "") return fallback;
   const number = Number(value);
@@ -26,7 +27,7 @@ export const confidenceLabel = (confidence) => ({ high: "高", medium: "中", lo
 export const evidenceLabel = (type) =>
   ({ "first-party": "一方来源", "public-directory": "公开目录", "market-signal": "市场信号" })[type] || "未标注";
 
-export function evidenceAgeDays(evidenceDate, today = new Date()) {
+export function evidenceAgeDays(evidenceDate, today = new Date(`${localDay()}T00:00:00Z`)) {
   if (!evidenceDate) return null;
   const captured = new Date(`${evidenceDate}T00:00:00Z`);
   if (Number.isNaN(captured.getTime())) return null;

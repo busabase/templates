@@ -1,3 +1,4 @@
+import { asDate } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.2.7";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.2.7";
@@ -139,7 +140,7 @@ export function date(value) {
     month: "short",
     day: "2-digit",
     year: "numeric",
-  }).format(new Date(value));
+  }).format(asDate(value));
 }
 
 // ── Routing ────────────────────────────────────────────────────────────────

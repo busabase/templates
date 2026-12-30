@@ -1,3 +1,4 @@
+import { localDay } from "./dates.js";
 import { appConfig } from "./config.js?v=0.4.0";
 import { closeConnectGate, connectGateStatus, passConnectGate, renderSetupRequired } from "./connect-gate.js?v=0.4.0";
 import {
@@ -68,7 +69,7 @@ const escapeHtml = (value) =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => localDay();
 
 // ── Routing ────────────────────────────────────────────────────────────────
 // `#/<view>[/<company>][?peek=<company>&q=<search>]`. A path id is always the
@@ -208,7 +209,7 @@ const statusPill = (company) =>
 const referenceDate = () => {
   const day = currentState?.provider?.today;
   const parsed = day ? new Date(`${day}T00:00:00Z`) : null;
-  return parsed && !Number.isNaN(parsed.getTime()) ? parsed : new Date();
+  return parsed && !Number.isNaN(parsed.getTime()) ? parsed : new Date(`${localDay()}T00:00:00Z`);
 };
 
 const freshness = (company) => {

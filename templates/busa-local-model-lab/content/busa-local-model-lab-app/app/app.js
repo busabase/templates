@@ -1,3 +1,4 @@
+import { asDate } from "./js/dates.js";
 import { appConfig } from "./js/config.js?v=0.1.3";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.3";
 import { getProvider } from "./js/providers/index.js?v=0.1.3";
@@ -214,7 +215,7 @@ function formatTime(value) {
 
 function formatDate(value) {
   if (!value) return "-";
-  const date = new Date(value);
+  const date = asDate(value);
   if (Number.isNaN(date.getTime())) return "-";
   return date.toLocaleDateString(activeLang() === "zh" ? "zh-CN" : "en-US", { dateStyle: "medium" });
 }

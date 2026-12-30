@@ -1,3 +1,4 @@
+import { asDate, isDayOnly } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import {
   renderOverview,
@@ -170,13 +171,12 @@ export function count(value) {
 
 export function dateTime(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     month: "short",
     day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
+    ...(isDayOnly(value) ? {} : { hour: "2-digit", minute: "2-digit" }),
   }).format(parsed);
 }
 

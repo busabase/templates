@@ -15,6 +15,7 @@
 // services/expiries/spend_providers/spend_products/actions/events/settings
 // rows (already snake_cased by the provider) into the DevopsSnapshot/
 // ConfigSummary shapes documented in references/ops-schema.md.
+import { daysAway } from './dates.js';
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -42,7 +43,7 @@ export function daysLeftFrom(expiresOn = "", now = Date.now()) {
   if (!expiresOn) return 9999;
   const parsed = Date.parse(expiresOn);
   if (Number.isNaN(parsed)) return 9999;
-  return Math.ceil((parsed - now) / DAY_MS);
+  return Math.ceil(daysAway(expiresOn, now));
 }
 
 function parseJsonValue(value = "", fallback = null) {

@@ -1,3 +1,4 @@
+import { asDate, isDayOnly } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.1.0";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
@@ -184,7 +185,7 @@ export function compactNumber(value) {
 
 const validDate = (value) => {
   if (!value) return null;
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 };
 
@@ -203,8 +204,7 @@ export function dateTime(value) {
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     month: "short",
     day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
+    ...(isDayOnly(value) ? {} : { hour: "2-digit", minute: "2-digit" }),
   }).format(parsed);
 }
 

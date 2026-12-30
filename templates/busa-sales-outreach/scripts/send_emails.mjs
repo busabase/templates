@@ -133,7 +133,7 @@ const transport = nodemailer.createTransport({
   auth: { user: smtp.SMTP_USER, pass: smtp.SMTP_PASS },
 });
 
-const sentAt = new Date().toISOString().slice(0, 10);
+const sentAt = new Date().toLocaleDateString("en-CA");
 let failures = 0;
 
 for (const company of queued) {

@@ -167,7 +167,7 @@ async function main() {
         evidence: row.evidence || "",
         proposed_action: row.proposed_action,
         draft: row.draft || "",
-        agent_notes: [row.agent_notes, `Auto-resolved: the flagged condition cleared on ${now.slice(0, 10)}.`]
+        agent_notes: [row.agent_notes, `Auto-resolved: the flagged condition cleared on ${new Date(now).toLocaleDateString("en-CA")}.`]
           .filter(Boolean)
           .join(" "),
         created_at: row.created_at,

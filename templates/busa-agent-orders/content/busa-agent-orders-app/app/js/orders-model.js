@@ -6,6 +6,7 @@
 // where `fields` are keyed by the Base field slug (kebab-case), exactly as the
 // records API returns them. The normalize* functions below are the ONLY place
 // raw values are coerced, and they run on every page (first or Nth).
+import { localDay } from './dates.js';
 
 export const AGENT_ORDER = ["meta-muse", "chatgpt", "gemini", "perplexity", "other"];
 export const PROPOSAL_STATUSES = ["proposed", "changes-requested", "approved", "applied", "blocked"];
@@ -66,7 +67,7 @@ export const dayOf = (value) => {
   if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0, 10);
   if (!raw) return "";
   const parsed = new Date(raw);
-  return Number.isNaN(parsed.getTime()) ? "" : parsed.toISOString().slice(0, 10);
+  return Number.isNaN(parsed.getTime()) ? "" : localDay(parsed);
 };
 
 export const numberOrNull = (value) => {

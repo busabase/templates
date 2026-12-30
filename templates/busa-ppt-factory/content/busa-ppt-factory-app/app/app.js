@@ -1,3 +1,4 @@
+import { asDate, isDayOnly } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.1.0";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
@@ -129,11 +130,11 @@ export function escapeHtml(value) {
 
 export function date(value, withTime = true) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return parsed.toLocaleString(state.lang === "zh" ? "zh-CN" : "en-US", {
     dateStyle: "medium",
-    ...(withTime ? { timeStyle: "short" } : {}),
+    ...(withTime && !isDayOnly(value) ? { timeStyle: "short" } : {}),
   });
 }
 

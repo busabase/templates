@@ -217,6 +217,7 @@ npx busabase-cli@latest index . --repo busabase/templates -o templates.json
 npx busabase-cli@latest index . --repo busabase/templates -o templates.json --check
 node scripts/check-app-writes.mjs
 node scripts/check-app-sdk-helpers.mjs
+node scripts/check-app-local-dates.mjs
 ```
 
 - 你改动过的每个模板，`check` 都必须是 **0 个错误**。声明了但磁盘上不存在的文件会报错；语言代码拼错、英文列表里混入本地化文件会报警告。改动之前就存在的警告不归你修。
@@ -227,6 +228,7 @@ node scripts/check-app-sdk-helpers.mjs
 - `scripts/check-app-writes.mjs` 会在 AirApp 对用户自己的写入强制送审时报错（写死 `autoMerge: false`，或按运行环境推算这个值）。不要传 `autoMerge`，按 Busabase 返回的结果告诉用户是已保存还是已提交审核。如果某个写入确实要第二个人批准后才能对外发出，就在那一行用 `// allow-forced-review: <原因>` 写明原因。
 - `scripts/check-app-sdk-helpers.mjs` 会在 AirApp 又把 `busabase-sdk/airapp` 已经提供的东西写了一遍时报错：本地的 `isQueued`、`fetch("__airapp/runtime")`，或把 SDK 的 “Sent for review.” 那句话原样写出来。请从应用自己打包进来的 `busabase-airapp.js` 里引入 `isAirAppWriteQueued`、调用 `detectAirAppRuntime()`、用 `airAppWriteMessage`。某处副本确实要保留，就在那一行或上一行用 `// allow-private-copy: <原因>` 写明原因。
 页面用普通 `<script src>`（没有 `type="module"`）加载的文件里如果有 `import` 或 `export`，它也会报错：那是语法错误，页面打开后这个文件的内容整个丢失。
+- `scripts/check-app-local-dates.mjs` 会在 AirApp 或模板脚本用 UTC 取“今天”时报错。请改用应用里 `app/js/dates.js` 的 `localDay()`；确实需要 UTC 日期时，就在那一行用 `// allow-utc-day: <原因>` 写明原因。
 
 ### 用 Git LFS 提交
 

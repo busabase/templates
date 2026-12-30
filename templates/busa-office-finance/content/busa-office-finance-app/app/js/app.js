@@ -1,3 +1,4 @@
+import { localDay } from "./dates.js";
 import { appConfig } from "./config.js";
 import { messages } from "./messages.js";
 import { detectAirAppRuntime } from "../vendor/busabase-airapp.js";
@@ -605,7 +606,7 @@ function render() {
     '</nav><div class="sidebar-bottom"><div><div class="subtle">' +
     t("asof") +
     "</div><strong>" +
-    new Date(state.reviewTime).toISOString().slice(0, 10) +
+    localDay(state.reviewTime) +
     '</strong></div><div class="sidebar-tools"><select id="locale" aria-label="' +
     t("language") +
     '"><option value="en" ' +

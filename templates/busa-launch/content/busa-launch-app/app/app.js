@@ -1,3 +1,4 @@
+import { asDate, daysAway, isDayOnly } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import { appConfig } from "./js/config.js?v=0.1.0";
 import { closeConnectGate, passConnectGate, renderSetupRequired } from "./js/connect-gate.js?v=0.1.0";
@@ -141,7 +142,7 @@ export function enumLabel(value, group = "status") {
 
 export function date(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     month: "short",
@@ -152,17 +153,15 @@ export function date(value) {
 
 export function dateTime(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
-  return parsed.toLocaleString(activeLang() === "zh" ? "zh-Hans" : "en-US");
+  return parsed[isDayOnly(value) ? "toLocaleDateString" : "toLocaleString"](activeLang() === "zh" ? "zh-Hans" : "en-US");
 }
 
 export function daysUntil(targetDate, from) {
   if (!targetDate) return null;
-  const target = new Date(`${targetDate}T00:00:00Z`).getTime();
-  const base = from ? new Date(from).getTime() : Date.now();
-  if (Number.isNaN(target) || Number.isNaN(base)) return null;
-  return Math.ceil((target - base) / 86400000);
+  const days = daysAway(targetDate, from || Date.now());
+  return Number.isNaN(days) ? null : Math.ceil(days);
 }
 
 // ── Routing ────────────────────────────────────────────────────────────────

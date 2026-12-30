@@ -1,3 +1,4 @@
+import { asDate, isDayOnly } from "./js/dates.js";
 import { messages } from "./i18n/messages.js";
 import {
   atRiskObligationsCount,
@@ -183,7 +184,7 @@ export function e(value) {
 
 export function date(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-CN" : "en-US", {
     year: "numeric",
@@ -194,14 +195,13 @@ export function date(value) {
 
 export function datetime(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-CN" : "en-US", {
     year: "numeric",
     month: "short",
     day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
+    ...(isDayOnly(value) ? {} : { hour: "2-digit", minute: "2-digit" }),
   }).format(parsed);
 }
 

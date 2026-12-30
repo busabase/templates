@@ -14,6 +14,7 @@
 // candidates/trend_items/proposals/sources/sync_log/settings rows (already
 // snake_cased by the provider) into the PicksSnapshot/ConfigSummary shapes
 // documented in references/picks-schema.md.
+import { localDay } from './dates.js';
 
 // ── Decision vocabulary (the product-research radar verbs) ────────────────
 export const DECISION_KINDS = ["candidate", "proposal", "trend"];
@@ -317,8 +318,8 @@ export function buildSnapshot({
     source: "busa-picks",
     base_currency: base_currency || "USD",
     range: {
-      start: new Date(now - 7 * 24 * 3600 * 1000).toISOString().slice(0, 10),
-      end: new Date(now).toISOString().slice(0, 10),
+      start: localDay(now - 7 * 24 * 3600 * 1000),
+      end: localDay(now),
     },
     metrics: {},
     sources: normalizedSources,

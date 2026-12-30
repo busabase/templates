@@ -6,6 +6,7 @@
 // where `fields` are keyed by the Base field slug (kebab-case), exactly as the
 // records API returns them. The normalize* functions below are the ONLY place
 // raw values are coerced, and they run on every page (first or Nth).
+import { localDay } from './dates.js';
 
 export const AGENT_ORDER = ["chatgpt", "gemini", "meta-muse", "amazon-rufus", "perplexity", "other"];
 export const FIX_STATUSES = ["proposed", "changes-requested", "approved", "applied", "blocked"];
@@ -63,7 +64,7 @@ export const dayOf = (value) => {
   if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0, 10);
   if (!raw) return "";
   const parsed = new Date(raw);
-  return Number.isNaN(parsed.getTime()) ? "" : parsed.toISOString().slice(0, 10);
+  return Number.isNaN(parsed.getTime()) ? "" : localDay(parsed);
 };
 
 const numberOrNull = (value) => {
@@ -369,6 +370,6 @@ export const decideFix = (fix, action, note = "") => {
 export const freshness = ({ latest = "", cadence = "", now = new Date() } = {}) => {
   if (!latest) return { stale: false, days: null, limit: CADENCE_DAYS[cadence] || 7 };
   const limit = CADENCE_DAYS[cadence] || 7;
-  const days = Math.floor((Date.parse(dayOf(now.toISOString())) - Date.parse(latest)) / 86_400_000);
+  const days = Math.floor((Date.parse(localDay(now)) - Date.parse(latest)) / 86_400_000);
   return { stale: days > limit, days, limit };
 };

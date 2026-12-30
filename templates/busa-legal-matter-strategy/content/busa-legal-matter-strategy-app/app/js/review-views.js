@@ -1,3 +1,4 @@
+import { asDate, daysAway, isDayOnly } from "./dates.js";
 import {
   DETAIL_MODES,
   STATUS_ROUTES,
@@ -93,11 +94,11 @@ const riskBadges = (risks) =>
 
 function dateTime(value) {
   if (!value) return "";
-  const parsed = new Date(value);
+  const parsed = asDate(value);
   if (Number.isNaN(parsed.getTime())) return "";
   return new Intl.DateTimeFormat(activeLang() === "zh" ? "zh-Hans" : "en-US", {
     dateStyle: "medium",
-    timeStyle: "short",
+    ...(isDayOnly(value) ? {} : { timeStyle: "short" }),
   }).format(parsed);
 }
 
@@ -110,9 +111,9 @@ const gapCount = (item) => {
 const isPartial = (key) => Boolean(state.pagination[key]);
 
 function nearDeadline(item, now = Date.now()) {
-  const deadline = Date.parse(field(item, "deadline", ""));
-  if (!Number.isFinite(deadline) || !OPEN_STATUSES.has(item.status)) return false;
-  return deadline - now <= NEAR_DEADLINE_DAYS * 86_400_000;
+  const deadline = field(item, "deadline", "");
+  if (!Number.isFinite(Date.parse(deadline)) || !OPEN_STATUSES.has(item.status)) return false;
+  return daysAway(deadline, now) <= NEAR_DEADLINE_DAYS;
 }
 
 function issueColumn(title, values) {
